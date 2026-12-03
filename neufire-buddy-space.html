@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuMeta · 搭子空间</title>
+<script src="_vendor/vue.global.prod.js"></script>
+<style>
+  :root{
+    --paper:#f4e8d2; --paper-2:#ead9bc; --paper-3:#fdf7e9;
+    --ink:#2b2a4a; --ink-2:#45436b; --muted:#7c7460; --faint:#a79c86;
+    --coral:#b23a33; --coral-2:#8f2c27; --mustard:#dfa63e; --olive:#6f8f5f;
+    --latin:'Segoe UI','Inter',sans-serif; --hand:'Segoe Print','Comic Sans MS',cursive;
+    --kai:'KaiTi','STKaiti','Songti SC','SimSun',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);
+    background:radial-gradient(900px 560px at 80% -8%,#fbf3e2 0%,rgba(251,243,226,0) 60%),#f4e8d2;
+    min-height:100vh;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  svg{display:block}
+  [v-cloak]{display:none!important}
+
+  /* ===== 与放学地图一致的深色页眉 ===== */
+  .app-header{position:relative;z-index:60;height:54px;display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--ink);color:#fff8e9;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .app-header .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .app-header .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg);box-shadow:none}
+  .app-header .brand b{font-family:var(--latin);font-size:16px;font-weight:800;letter-spacing:-.3px;color:#fff8e9}
+  .app-header .brand .tag{font-family:var(--latin);font-size:6px;font-weight:700;letter-spacing:.8px;color:#ffebc7;background:rgba(255,250,240,.13);border:1px solid rgba(255,250,240,.28);border-radius:999px;padding:2px 6px}
+  .app-header .app-nav{display:flex;align-items:center;justify-content:center;gap:26px;flex:1}
+  .app-header .app-nav a{position:relative;font-size:11.5px;color:rgba(255,248,233,.7);padding:6px 1px;text-decoration:none;white-space:nowrap}
+  .app-header .app-nav a:hover{color:#fff}
+  .app-header .app-nav a.active{color:#fff;font-weight:700}
+  .app-header .app-nav a.active::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;border-radius:50%;background:var(--mustard);transform:translateX(-50%)}
+  .app-header .header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+  .app-header .week-chip{font-family:var(--latin);font-size:7px;font-weight:700;letter-spacing:.5px;color:#ffebc7;background:rgba(255,250,240,.12);border:1px solid rgba(255,250,240,.25);border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .app-header .round-btn{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,248,233,.92);color:var(--ink);border:1px solid rgba(255,255,255,.4);position:relative;box-shadow:0 3px 9px rgba(10,10,40,.18)}
+  .app-header .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .app-header .round-btn .dot{position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--coral);border:1px solid var(--paper)}
+  .app-header .user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,248,233,.95);color:var(--ink);border-radius:999px;padding:3px 9px 3px 3px}
+  .app-header .user-avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#f2a17a,#d45a55);display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
+  .app-header .user-meta b{display:block;font-size:9px;font-weight:800;line-height:1.2}
+  .app-header .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
+
+  /* ===== 房间场景 ===== */
+  .room{position:relative;height:calc(100vh - 54px);min-height:620px;overflow:hidden;background:#f2e5cb}
+  .scene{position:absolute;inset:0}
+  .room-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .grain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.13;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+
+  /* 顶部钱袋 */
+  .wallet{position:absolute;top:15px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:8}
+  .coin{display:flex;align-items:center;gap:5px;height:29px;padding:0 10px 0 4px;background:rgba(253,247,233,.95);border:1.4px solid var(--ink);border-radius:999px;font-size:7.5px;font-weight:800;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
+  .coin i{font-style:normal;width:21px;height:21px;border-radius:50%;background:#f6e9c8;display:grid;place-items:center;font-size:10px}
+  .coin b{font-family:var(--latin);color:var(--coral-2);font-size:9px;margin-left:1px}
+
+  /* ===== 左右手绘面板 ===== */
+  .panel{position:absolute;z-index:12;background:linear-gradient(175deg,#fdf8ec,#f2e4c9);border:1.6px solid var(--ink);border-radius:14px;box-shadow:6px 7px 0 rgba(43,42,74,.14),0 18px 34px rgba(58,40,20,.16);padding:13px 13px 12px}
+  .panel::before{content:"";position:absolute;top:-7px;left:50%;width:76px;height:15px;transform:translateX(-50%) rotate(-2deg);background:rgba(223,166,62,.42);border:1px solid rgba(43,42,74,.18);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;margin-bottom:9px;border-bottom:1.4px dashed rgba(43,42,74,.18)}
+  .panel-title{font-family:var(--kai);font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .panel-title i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#f6e9c8;border:1.2px solid #d9bf88;display:grid;place-items:center;font-size:8px}
+  .panel-soft{font-family:var(--latin);font-size:6.8px;color:var(--faint);letter-spacing:.4px}
+
+  .roster{left:24px;top:24px;width:252px;max-height:calc(100% - 48px);display:flex;flex-direction:column;transform:rotate(-.35deg)}
+  .roster-list{overflow-y:auto;min-height:0;padding-right:1px}
+  .roster-list::-webkit-scrollbar{width:4px}
+  .roster-list::-webkit-scrollbar-thumb{background:rgba(43,42,74,.2);border-radius:999px}
+  .buddy-item{width:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:7px;border-radius:9px;border:1.5px solid transparent;position:relative;transition:.15s;background:none}
+  .buddy-item:hover{background:rgba(255,250,240,.55)}
+  .buddy-item.on{background:linear-gradient(135deg,#f8e9c8,#f4dfb7);border-color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.15)}
+  .buddy-ava{width:38px;height:38px;border-radius:50%;background:var(--paper-3);border:1.5px solid #d9c6a8;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
+  .buddy-ava svg{width:31px;height:31px}
+  .buddy-meta{flex:1;min-width:0}
+  .buddy-meta b{display:block;font-size:10px;font-weight:800;color:var(--ink-2)}
+  .buddy-meta small{display:block;font-size:6.8px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stars{display:flex;gap:1px;margin-top:2px;font-size:7px;line-height:1;color:#d8c6a6}
+  .stars .on{color:var(--mustard)}
+  .buddy-dot{width:6px;height:6px;border-radius:50%;background:var(--olive);flex:0 0 auto;box-shadow:0 0 0 2px rgba(111,143,95,.18)}
+  .buddy-dot.pending{background:var(--coral);box-shadow:0 0 0 2px rgba(178,58,51,.16)}
+  .buddy-dot.studying{background:var(--mustard);box-shadow:0 0 0 2px rgba(223,166,62,.18)}
+
+  .bind-area{margin-top:8px;padding-top:8px;border-top:1.4px dashed rgba(43,42,74,.14)}
+  .add-buddy{width:100%;height:34px;border:1.5px dashed rgba(43,42,74,.45);border-radius:8px;font-size:8.5px;font-weight:800;color:var(--ink-2);background:rgba(255,250,240,.45)}
+  .add-buddy:hover{background:rgba(255,250,240,.85)}
+  .bind-row{display:flex;gap:5px}
+  .bind-row input{flex:1;min-width:0;height:32px;border:1.5px solid #d9c6a8;border-radius:7px;background:var(--paper-3);padding:0 8px;font-size:9px;color:var(--ink);outline:none}
+  .bind-row input:focus{border-color:var(--coral)}
+  .bind-row button{height:32px;padding:0 10px;border-radius:7px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:8.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13);white-space:nowrap}
+  .bind-msg{font-size:7.5px;color:var(--coral-2);margin-top:5px;line-height:1.4}
+  .bind-cancel{display:block;font-size:7px;color:var(--faint);margin:4px auto 0;text-decoration:underline}
+  .bind-tip{font-size:6.6px;color:var(--faint);margin-top:7px;text-align:center;letter-spacing:.2px}
+
+  .info{right:24px;top:24px;width:288px;max-height:calc(100% - 48px);overflow-y:auto;transform:rotate(.35deg)}
+  .info::-webkit-scrollbar{width:4px}
+  .info::-webkit-scrollbar-thumb{background:rgba(43,42,74,.2);border-radius:999px}
+  .info-hero{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .info-ava{width:46px;height:46px;border-radius:50%;background:var(--paper-3);border:1.6px solid var(--ink);display:grid;place-items:center;flex:0 0 auto}
+  .info-ava svg{width:38px;height:38px}
+  .info-main{flex:1;min-width:0}
+  .info-main b{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:900;color:var(--ink)}
+  .info-main b i{font-style:normal;font-size:6px;font-weight:700;color:var(--coral-2);border:1px solid rgba(178,58,51,.35);border-radius:4px;padding:1px 4px}
+  .info-main small{display:block;font-size:7px;color:var(--muted);margin-top:2px}
+  .info-stars{font-size:8px;margin-top:3px}
+  .heart-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbe8d9;border:1.4px solid rgba(178,58,51,.3);border-radius:9px;padding:4px 7px;color:var(--coral-2);font-size:7px;font-weight:800;line-height:1.2;flex:0 0 auto}
+  .heart-chip b{font-family:var(--latin);font-size:10px}
+
+  .section{margin-top:9px}
+  .sec-label{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+  .sec-label span{font-family:var(--latin);font-size:7px;color:var(--faint);font-weight:700}
+  .bar{height:9px;border-radius:999px;background:#e9d9bf;border:1.4px solid #d8c4a4;overflow:hidden;box-shadow:inset 0 1px 2px rgba(80,60,30,.08)}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e8bf6a,#c07b5a);transition:width .4s}
+  .sec-meta{display:flex;justify-content:space-between;font-size:6.8px;color:var(--faint);margin-top:3px}
+  .sec-meta b{color:var(--coral-2)}
+  .mood-row{display:flex;align-items:center;gap:7px}
+  .mood-emoji{width:28px;height:28px;border-radius:50%;background:#f6e9c8;border:1.4px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .mood-row .bar{flex:1}
+  .gift-btn{width:26px;height:26px;border-radius:7px;border:1.3px solid #d9bf88;background:#f6e9c8;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+  .gift-btn:hover{background:#fbe8bf}
+  .mood-note{font-size:7px;color:var(--muted);line-height:1.5;margin-top:5px;padding-left:1px}
+  .abilities{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ability{background:rgba(255,250,240,.55);border:1.3px solid #e2d3b8;border-radius:8px;padding:6px 3px;text-align:center}
+  .ability i{font-style:normal;font-size:12px;display:block;line-height:1.2}
+  .ability b{display:block;font-family:var(--latin);font-size:11px;color:var(--ink);margin-top:1px}
+  .ability small{display:block;font-size:6.2px;color:var(--faint);margin-top:1px;white-space:nowrap}
+  .lucky-strip{margin-top:11px;padding-top:9px;border-top:1.4px dashed rgba(43,42,74,.18)}
+  .ls-top{display:flex;justify-content:space-between;align-items:center;font-size:8px;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+  .ls-top span{font-family:var(--latin);font-size:7px;color:var(--faint)}
+  .ls-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:6.8px;color:var(--faint)}
+  .ls-foot button{height:24px;padding:0 9px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
+  .unbind-link{display:block;width:100%;margin-top:9px;font-size:7px;color:var(--coral-2);text-decoration:underline;text-align:center}
+  .empty{font-size:9px;color:var(--muted);text-align:center;padding:34px 12px;line-height:1.8}
+
+  /* ===== 中间的 Lucky 与垫子 ===== */
+  .stage{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:540px;height:440px;z-index:5;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+  .stage>*{pointer-events:auto}
+  .mat{position:absolute;left:50%;bottom:0;width:378px;height:104px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#a9bd90 0%,#8fa47a 62%,#7c9168 100%);border:2.5px solid #3b3440;box-shadow:inset 0 7px 0 rgba(255,255,255,.18),inset 0 -8px 0 rgba(59,52,64,.08),0 12px 18px rgba(59,52,64,.18)}
+  .mat::before{content:"";position:absolute;inset:14px 26px;border-radius:50%;border:2px dashed rgba(253,247,233,.5)}
+  .paw{position:absolute;left:50%;bottom:13px;width:36px;height:28px;transform:translateX(-50%);opacity:.6}
+  .stage::before{content:"";position:absolute;left:50%;bottom:64px;width:430px;height:310px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,248,230,.55),rgba(255,248,230,0) 70%);z-index:0;pointer-events:none}
+  .cat{position:relative;z-index:2;width:292px;height:auto;margin-bottom:20px;cursor:pointer;filter:drop-shadow(0 20px 16px rgba(70,50,30,.26));animation:catFloat 4.2s ease-in-out infinite;transform-origin:50% 92%}
+  .cat.pulse{animation:catPulse .7s ease-out}
+  @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.7deg)}}
+  @keyframes catPulse{0%{transform:scale(1)}38%{transform:scale(1.07) rotate(-1.6deg)}100%{transform:scale(1)}}
+
+  .name-tag{position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-1.4deg);background:var(--paper-3);border:1.5px solid var(--ink);border-radius:6px;padding:3px 9px;font-size:8.5px;font-weight:800;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.14);white-space:nowrap;z-index:4}
+  .name-tag b{font-family:var(--latin);font-size:9px}
+  .name-tag span{font-family:var(--latin);font-size:6.5px;color:var(--coral-2);margin-left:4px}
+  .name-tag::before{content:"";position:absolute;top:-6px;left:50%;width:34px;height:10px;transform:translateX(-50%) rotate(2deg);background:rgba(223,166,62,.45);border:1px solid rgba(43,42,74,.15)}
+
+  .bubble{position:absolute;left:-116px;top:112px;width:198px;background:var(--paper-3);border:1.5px solid var(--ink);border-radius:12px;padding:8px 9px;box-shadow:3px 4px 0 rgba(43,42,74,.13);transform:rotate(-1.5deg);z-index:4;display:flex;gap:7px;align-items:flex-start}
+  .bubble::after{content:"";position:absolute;right:-8px;top:22px;width:12px;height:12px;background:var(--paper-3);border-right:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)}
+  .bubble-ava{width:26px;height:26px;border-radius:50%;background:#f6e9c8;border:1.2px solid #d9c6a8;display:grid;place-items:center;flex:0 0 auto}
+  .bubble-ava svg{width:22px;height:22px}
+  .bubble b{font-size:8px;color:var(--ink-2)}
+  .bubble p{font-size:7px;color:var(--muted);line-height:1.45;margin-top:2px}
+
+  .floor-actions{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);z-index:7;display:flex;gap:22px}
+  .floor-btn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7px;font-weight:800;color:var(--ink-2)}
+  .floor-btn i{width:38px;height:38px;border-radius:50%;background:var(--paper-3);border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:2px 3px 0 rgba(43,42,74,.14);transition:.15s}
+  .floor-btn:hover i{transform:translateY(-2px);background:#fffdf6}
+
+  .toast{position:fixed;z-index:90;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:12px;padding:10px 18px;font-size:11px;font-weight:700;box-shadow:0 18px 36px rgba(20,50,80,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:1280px){
+    .roster{left:16px;width:232px}
+    .info{right:16px;width:266px}
+    .stage{width:480px}
+    .cat{width:260px}
+    .mat{width:334px;height:94px}
+    .bubble{left:-104px;width:178px}
+  }
+  @media (max-width:1200px){
+    .bubble{display:none}
+  }
+  @media (max-width:1040px){
+    .room{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;padding-bottom:18px}
+    .scene{position:relative;height:540px}
+    .stage{bottom:54px;width:460px;height:400px}
+    .cat{width:236px}
+    .mat{width:306px;height:86px}
+    .wallet{top:10px}
+    .floor-actions{bottom:10px;gap:18px}
+    .roster,.info{position:relative;left:auto;right:auto;top:auto;width:auto;max-height:none;margin:0 14px 14px;transform:none;order:2}
+    .info{order:3}
+    .bubble{display:none}
+  }
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 10a6 6 0 10-12 0c0 5-2 6.5-2 6.5h16S18 15 18 10zM10 20a2 2 0 004 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+</svg>
+<header class="app-header">
+  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
+  <nav class="app-nav">
+    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="#">我的课程</a><a href="#">我的任务</a><a class="active" href="#">我的搭子</a>
+  </nav>
+  <div class="header-right">
+    <span class="week-chip">第 10 周 · 周三</span>
+    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
+    <button class="round-btn" title="通知"><svg class="ico"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
+  </div>
+</header>
+
+<div id="app" v-cloak>
+<main class="room">
+  <div class="scene">
+    <svg class="room-art" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfe4e6"/><stop offset="1" stop-color="#eef4e4"/>
+        </linearGradient>
+        <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ecd7b0"/><stop offset="1" stop-color="#e0c294"/>
+        </linearGradient>
+        <pattern id="wallpaper" width="56" height="72" patternUnits="userSpaceOnUse">
+          <path d="M28 0v72" stroke="#d2bb96" stroke-width="1.2" opacity=".35"/>
+          <path d="M28 30l6 6-6 6-6-6z" fill="none" stroke="#d2bb96" stroke-width="1" opacity=".28"/>
+        </pattern>
+        <filter id="wobble" x="-2%" y="-2%" width="104%" height="104%">
+          <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="9" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+        </filter>
+      </defs>
+
+      <!-- 墙 -->
+      <rect width="1440" height="860" fill="#f2e5cb"/>
+      <rect width="1440" height="566" fill="url(#wallpaper)"/>
+      <path d="M0 0h1440v92c-240 22-480 28-720 16S240 76 0 92z" fill="#f7eeda" opacity=".5"/>
+
+      <!-- 地板 -->
+      <rect x="0" y="546" width="1440" height="22" fill="#e7d2ae" stroke="#3b3440" stroke-width="2.5"/>
+      <rect x="0" y="568" width="1440" height="292" fill="url(#floorGrad)"/>
+      <g stroke="#c7a575" stroke-width="1.5" opacity=".5">
+        <path d="M0 600h1440M0 642h1440M0 692h1440M0 750h1440M0 816h1440"/>
+        <path d="M90 568v292M230 568v292M390 568v292M560 568v292M740 568v292M930 568v292M1120 568v292M1310 568v292"/>
+      </g>
+      <polygon points="456,568 806,568 1000,860 322,860" fill="#fff8e6" opacity=".25"/>
+
+      <!-- 窗户 -->
+      <rect x="448" y="110" width="360" height="326" rx="10" fill="#d9c19a" opacity=".55"/>
+      <rect x="438" y="96" width="360" height="326" rx="10" fill="#fbf3e2" stroke="#3b3440" stroke-width="6"/>
+      <rect x="456" y="114" width="324" height="258" rx="5" fill="url(#skyGrad)" stroke="#3b3440" stroke-width="2.5"/>
+      <circle cx="722" cy="172" r="27" fill="#f5d489" stroke="#3b3440" stroke-width="2"/>
+      <g fill="#fdfaf0" opacity=".9" stroke="#3b3440" stroke-width="1.4">
+        <path d="M494 186c-2-16 20-22 28-10 10-10 30-4 28 12 12 0 14 14 2 16h-54c-12-2-12-16-4-18z"/>
+        <path d="M690 238c-2-12 15-17 21-8 8-8 23-3 22 9 9 0 10 11 1 12h-41c-9-1-9-12-3-13z" opacity=".75"/>
+      </g>
+      <path d="M456 350l30-26 24 22 18-14 26 26 18-10 28 28 22-16 30 24 18-12 26 26 20-14 28 22 20-12v34H456z" fill="#c7d9c8" stroke="#3b3440" stroke-width="1.3" opacity=".6"/>
+      <g fill="none" stroke="#3b3440" stroke-width="1.6" stroke-linecap="round" opacity=".65">
+        <path d="M548 214c5-6 10-6 15 0M520 230c4-5 8-5 12 0"/>
+      </g>
+      <g stroke="#3b3440" stroke-width="5" stroke-linecap="round">
+        <path d="M618 114v258M456 245h324"/>
+      </g>
+      <rect x="416" y="414" width="404" height="17" rx="3" fill="#e8d2ab" stroke="#3b3440" stroke-width="2.5"/>
+      <g stroke="#3b3440" stroke-width="2">
+        <rect x="730" y="384" width="9" height="30" fill="#c07b5a"/>
+        <rect x="742" y="376" width="9" height="38" fill="#6f8f5f"/>
+        <rect x="754" y="388" width="9" height="26" fill="#dfa63e"/>
+        <path d="M780 414c0-12 4-24 10-30 6 8 8 20 6 30z" fill="#6f8f5f"/>
+        <circle cx="790" cy="376" r="10" fill="#8fa47a"/>
+      </g>
+      <g stroke="#3b3440" stroke-width="3" stroke-linejoin="round">
+        <path d="M414 94c30 8 40 50 33 98s-7 94 3 140 5 74-6 92h-34z" fill="#c97b5a"/>
+        <path d="M438 100c14 40 12 92 4 138s-8 88 2 144" fill="none" stroke="#a96347" stroke-width="2" opacity=".7"/>
+        <path d="M822 94c-30 8-40 50-33 98s7 94-3 140-5 74 6 92h34z" fill="#c97b5a"/>
+        <path d="M798 100c-14 40-12 92-4 138s8 88-2 144" fill="none" stroke="#a96347" stroke-width="2" opacity=".7"/>
+      </g>
+      <g fill="#dfa63e" stroke="#3b3440" stroke-width="2">
+        <rect x="418" y="288" width="34" height="12" rx="6" transform="rotate(-8 435 294)"/>
+        <rect x="784" y="288" width="34" height="12" rx="6" transform="rotate(8 801 294)"/>
+      </g>
+
+      <!-- 小旗 -->
+      <path d="M236 58Q700 112 1204 52" fill="none" stroke="#3b3440" stroke-width="2"/>
+      <g stroke="#3b3440" stroke-width="2" stroke-linejoin="round">
+        <path d="M310 70l26 2-12 30z" fill="#dfa63e"/>
+        <path d="M392 82l26 1-13 30z" fill="#c97b5a"/>
+        <path d="M476 92l26 0-13 30z" fill="#8fa47a"/>
+        <path d="M560 100l26-1-12 30z" fill="#f2e4c6"/>
+        <path d="M646 105l26-1-12 30z" fill="#dfa63e"/>
+        <path d="M732 106l26-1-12 30z" fill="#c97b5a"/>
+        <path d="M818 103l26-1-12 30z" fill="#8fa47a"/>
+        <path d="M904 96l26-1-12 30z" fill="#f2e4c6"/>
+        <path d="M990 86l26-1-13 30z" fill="#dfa63e"/>
+        <path d="M1076 74l26-1-13 30z" fill="#c97b5a"/>
+        <path d="M1162 62l24-1-12 28z" fill="#8fa47a"/>
+      </g>
+
+      <!-- 相框 -->
+      <g transform="rotate(-2 910 190)" stroke="#3b3440">
+        <rect x="858" y="122" width="108" height="138" rx="4" fill="#fbf3e0" stroke-width="4"/>
+        <rect x="868" y="132" width="88" height="118" rx="2" fill="#f2e2c6" stroke-width="1.5"/>
+        <path d="M892 158l-8-18 20 10zM932 158l8-18-20 10z" fill="#d59a5e" stroke-width="2"/>
+        <circle cx="912" cy="186" r="26" fill="#d59a5e" stroke-width="2.5"/>
+        <circle cx="902" cy="182" r="3" fill="#3b3440" stroke="none"/>
+        <circle cx="922" cy="182" r="3" fill="#3b3440" stroke="none"/>
+        <path d="M908 194c3 3 7 3 10 0" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <path d="M884 190l-12-2M884 196l-11 4M940 190l12-2M940 196l11 4" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(2 1016 202)" stroke="#3b3440">
+        <rect x="984" y="150" width="86" height="106" rx="4" fill="#fbf3e0" stroke-width="4"/>
+        <rect x="992" y="158" width="70" height="90" rx="2" fill="#e7eedf" stroke-width="1.5"/>
+        <path d="M1006 204c8-20 34-20 42 0-8 12-34 12-42 0z" fill="#dfa63e" stroke-width="2"/>
+        <path d="M1048 204l12-9v18z" fill="#dfa63e" stroke-width="2"/>
+        <circle cx="1020" cy="199" r="2.4" fill="#3b3440" stroke="none"/>
+        <path d="M1012 188c4-6 12-8 20-6" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(-1 1024 296)" stroke="#3b3440">
+        <rect x="984" y="262" width="82" height="68" rx="4" fill="#fbf3e0" stroke-width="4"/>
+        <ellipse cx="1025" cy="302" rx="11" ry="9" fill="#c97b5a" stroke-width="1.6"/>
+        <circle cx="1009" cy="286" r="4.5" fill="#c97b5a" stroke-width="1.4"/>
+        <circle cx="1021" cy="281" r="4.5" fill="#c97b5a" stroke-width="1.4"/>
+        <circle cx="1034" cy="284" r="4.5" fill="#c97b5a" stroke-width="1.4"/>
+        <circle cx="1044" cy="292" r="4" fill="#c97b5a" stroke-width="1.4"/>
+      </g>
+
+      <!-- 挂钟 -->
+      <g stroke="#3b3440">
+        <circle cx="842" cy="330" r="24" fill="#fbf3e0" stroke-width="3"/>
+        <circle cx="842" cy="330" r="18" fill="none" stroke-width="1" opacity=".5"/>
+        <path d="M842 330v-11M842 330l8 5" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="842" cy="330" r="2" fill="#3b3440" stroke="none"/>
+      </g>
+
+      <!-- 置物架 -->
+      <g stroke="#3b3440" stroke-linejoin="round">
+        <rect x="882" y="414" width="238" height="9" rx="2" fill="#e0c79e" stroke-width="2.5"/>
+        <rect x="896" y="380" width="12" height="34" fill="#c97b5a" stroke-width="1.6"/>
+        <rect x="911" y="372" width="12" height="42" fill="#6f8f5f" stroke-width="1.6"/>
+        <rect x="926" y="386" width="12" height="28" fill="#dfa63e" stroke-width="1.6"/>
+        <path d="M958 414v-26h22v26z" fill="#f2e4c6" stroke-width="1.8"/>
+        <path d="M962 396c2-8 12-8 14 0" fill="#6f8f5f" stroke-width="1.4"/>
+        <rect x="1010" y="388" width="34" height="26" rx="3" fill="#e7eedf" stroke-width="1.6"/>
+        <circle cx="1020" cy="400" r="3" fill="#dfa63e" stroke-width="1"/>
+        <circle cx="1032" cy="400" r="3" fill="#c97b5a" stroke-width="1"/>
+      </g>
+
+      <!-- 沙发 -->
+      <g filter="url(#wobble)" stroke="#3b3440" stroke-linejoin="round">
+        <rect x="848" y="502" width="306" height="132" rx="32" fill="#8ea578" stroke-width="5"/>
+        <rect x="832" y="602" width="338" height="88" rx="28" fill="#9db386" stroke-width="5"/>
+        <rect x="814" y="562" width="50" height="134" rx="24" fill="#86a06f" stroke-width="5"/>
+        <rect x="1138" y="562" width="50" height="134" rx="24" fill="#86a06f" stroke-width="5"/>
+        <g transform="rotate(-4 930 560)">
+          <rect x="878" y="528" width="96" height="78" rx="15" fill="#dfa63e" stroke-width="3.5"/>
+          <path d="M900 542c8 10 8 30 0 44M944 542c-8 10-8 30 0 44" fill="none" stroke-width="1.6" opacity=".5"/>
+        </g>
+        <g transform="rotate(3 1052 556)">
+          <rect x="1002" y="526" width="96" height="80" rx="15" fill="#f2e4c6" stroke-width="3.5"/>
+          <path d="M1024 540l16 14-8 20-18-6-4-18z" fill="#c97b5a" stroke-width="1.6"/>
+        </g>
+        <path d="M852 646h300" fill="none" stroke-width="3" opacity=".5"/>
+        <path d="M872 690v24M1130 690v24" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <!-- 绿植 -->
+      <g stroke="#3b3440" stroke-linejoin="round">
+        <path d="M300 676h88l-11 66h-66z" fill="#c07b5a" stroke-width="4"/>
+        <path d="M344 676v-140" fill="none" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#6f8f5f" stroke-width="3">
+          <ellipse cx="314" cy="560" rx="26" ry="52" transform="rotate(-32 314 560)"/>
+          <ellipse cx="374" cy="548" rx="26" ry="54" transform="rotate(28 374 548)"/>
+          <ellipse cx="322" cy="500" rx="22" ry="46" transform="rotate(-52 322 500)"/>
+          <ellipse cx="366" cy="492" rx="22" ry="46" transform="rotate(46 366 492)"/>
+          <ellipse cx="344" cy="464" rx="20" ry="42" transform="rotate(4 344 464)"/>
+        </g>
+        <g fill="none" stroke="#4f6a43" stroke-width="1.5" opacity=".6">
+          <path d="M316 592l-4-64M372 588l4-62M328 526l-4-46M360 520l4-44M344 500v-32"/>
+        </g>
+      </g>
+
+      <!-- 地上的小物 -->
+      <g stroke="#3b3440" stroke-linejoin="round">
+        <ellipse cx="562" cy="778" rx="44" ry="12" fill="#d8c19a" opacity=".55" stroke="none"/>
+        <path d="M526 746h72c0 20-16 32-36 32s-36-12-36-32z" fill="#c97b5a" stroke-width="3.5"/>
+        <ellipse cx="562" cy="746" rx="36" ry="9" fill="#f2e4c6" stroke-width="2.5"/>
+        <text x="562" y="764" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#8f2c27" stroke="none">LUCKY</text>
+      </g>
+      <g stroke="#3b3440">
+        <circle cx="908" cy="782" r="25" fill="#dfa63e" stroke-width="3.5"/>
+        <path d="M890 770c10 6 24 18 34 30M884 790c12-2 30-8 44-20M896 802c4-14 10-28 20-40" fill="none" stroke="#a8721f" stroke-width="2"/>
+        <path d="M933 786c26 8 44 18 60 30" fill="none" stroke="#a8721f" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g stroke="#3b3440" stroke-linejoin="round">
+        <rect x="1044" y="802" width="42" height="10" rx="3" fill="#c97b5a" stroke-width="2"/>
+        <rect x="1050" y="790" width="34" height="12" rx="3" fill="#6f8f5f" stroke-width="2"/>
+        <rect x="1038" y="812" width="52" height="9" rx="3" fill="#dfa63e" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="grain"></div>
+
+    <div class="wallet">
+      <span class="coin"><i>🪙</i>学识 <b>{{ points }}</b></span>
+      <span class="coin"><i>🍚</i>食物 <b>{{ pet.food }}</b></span>
+      <span class="coin"><i>💛</i>心情 <b>{{ pet.mood }}%</b></span>
+    </div>
+
+    <div class="stage">
+      <div class="name-tag"><b>Lucky</b> · 小猫 <span>Lv.{{ level }}</span></div>
+      <div class="bubble" v-if="selected">
+        <span class="bubble-ava" v-html="avatars[selected.animal]"></span>
+        <div><b>{{ selected.name }}</b><p>{{ selected.note }}</p></div>
+      </div>
+      <div class="mat">
+        <svg class="paw" viewBox="0 0 40 32" aria-hidden="true">
+          <ellipse cx="20" cy="22" rx="8" ry="7" fill="#f4e8d2"/>
+          <circle cx="9" cy="12" r="4" fill="#f4e8d2"/><circle cx="17" cy="8" r="4" fill="#f4e8d2"/>
+          <circle cx="27" cy="9" r="4" fill="#f4e8d2"/><circle cx="34" cy="15" r="3.5" fill="#f4e8d2"/>
+        </svg>
+      </div>
+      <img class="cat" :class="{pulse:petPulse}" src="assets/lucky-sticker.png" alt="Lucky" @click="petLucky">
+    </div>
+
+    <div class="floor-actions">
+      <button class="floor-btn" @click="feed"><i>🍚</i>食盆</button>
+      <button class="floor-btn" @click="dress"><i>👕</i>衣物</button>
+      <button class="floor-btn" @click="openBook"><i>📖</i>图鉴</button>
+    </div>
+  </div>
+
+  <!-- 左：搭子选择 -->
+  <aside class="panel roster">
+    <div class="panel-head">
+      <div class="panel-title"><i>🐾</i>搭子选择</div>
+      <span class="panel-soft">{{ boundBuddies.length }} 位</span>
+    </div>
+    <div class="roster-list">
+      <button class="buddy-item" v-for="b in boundBuddies" :key="b.id"
+              :class="{on:selected && selected.id===b.id}" @click="selectBuddy(b.id)">
+        <span class="buddy-ava" v-html="avatars[b.animal]"></span>
+        <div class="buddy-meta">
+          <b>{{ b.name }}</b>
+          <small>学号 {{ b.id }} · {{ statusLabel(b) }}</small>
+          <div class="stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(b)}">★</span></div>
+        </div>
+        <span class="buddy-dot" :class="b.status"></span>
+      </button>
+      <div class="empty" v-if="!boundBuddies.length">还没有搭子<br>先绑定一位同学吧</div>
+    </div>
+    <div class="bind-area">
+      <button class="add-buddy" v-if="!showBind" @click="openBind">＋ 绑定新搭子</button>
+      <div class="bind-row" v-else>
+        <input ref="bindInput" v-model="bindId" placeholder="输入学号，如 20240105" maxlength="12" @keyup.enter="bindBuddy" aria-label="输入学号">
+        <button @click="bindBuddy">绑定</button>
+      </div>
+      <button class="bind-cancel" v-if="showBind" @click="showBind=false;bindMsg=''">收起</button>
+      <div class="bind-msg" v-if="bindMsg">{{ bindMsg }}</div>
+      <div class="bind-tip">按学号绑定 · 可绑定多个 · 不会重复</div>
+    </div>
+  </aside>
+
+  <!-- 右：搭子信息 -->
+  <aside class="panel info">
+    <div class="panel-head">
+      <div class="panel-title"><i>✎</i>搭子信息</div>
+      <span class="panel-soft">角色档案</span>
+    </div>
+    <template v-if="selected">
+      <div class="info-hero">
+        <span class="info-ava" v-html="avatars[selected.animal]"></span>
+        <div class="info-main">
+          <b>{{ selected.name }} <i>{{ animalLabel(selected.animal) }}</i></b>
+          <small>学号 {{ selected.id }}</small>
+          <div class="stars info-stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(selected)}">★</span></div>
+        </div>
+        <div class="heart-chip">❤<b>{{ buddyHearts(selected) }}</b></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-label">好感度 <span>Lv.{{ buddyLevel(selected) }}</span></div>
+        <div class="bar"><i :style="{width:buddyProgress(selected)+'%'}"></i></div>
+        <div class="sec-meta"><span>再陪伴 {{ 100-buddyProgress(selected) }} 点到下一级</span><b>{{ buddyProgress(selected) }}%</b></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-label">心情状态 <span>{{ moodText(selected) }}</span></div>
+        <div class="mood-row">
+          <span class="mood-emoji">{{ moodEmoji(selected) }}</span>
+          <div class="bar"><i :style="{width:moodPct(selected)+'%'}"></i></div>
+          <button class="gift-btn" @click="sendGift" title="送一颗小星星">🎁</button>
+        </div>
+        <p class="mood-note">{{ selected.note }}</p>
+      </div>
+
+      <div class="section">
+        <div class="sec-label">能力记录 <span>本周</span></div>
+        <div class="abilities">
+          <div class="ability"><i>📅</i><b>{{ buddyDays(selected) }}</b><small>打卡天数</small></div>
+          <div class="ability"><i>🔥</i><b>{{ buddyStreak(selected) }}</b><small>连续天数</small></div>
+          <div class="ability"><i>📚</i><b>{{ buddyHours(selected) }}</b><small>陪伴学时</small></div>
+        </div>
+      </div>
+
+      <div class="lucky-strip">
+        <div class="ls-top"><b>Lucky 成长</b><span>Lv.{{ level }}</span></div>
+        <div class="bar"><i :style="{width:growthPct+'%'}"></i></div>
+        <div class="ls-foot">
+          <span>还需 {{ needMore }} 学识</span>
+          <button @click="upgrade">升级 Lucky</button>
+        </div>
+      </div>
+      <button class="unbind-link" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
+    </template>
+    <div class="empty" v-else>还没有搭子<br>在左边绑定一位同学吧</div>
+  </aside>
+
+  <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
+</main>
+</div>
+
+<script>
+const {createApp}=Vue;
+const LS_KEY='lucky-checkin-cafe-v1';
+const avatars={
+  bear:`<svg viewBox="0 0 40 40"><circle cx="10" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="30" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="10" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="30" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="20" cy="22" r="11.5" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="26" rx="6.2" ry="4.8" fill="#f0dcc2"/><circle cx="16" cy="20" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="20" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="24.4" rx="2" ry="1.3" fill="#5f4630"/><path d="M17 28c1.8 1.4 4.2 1.4 6 0" stroke="#5f4630" stroke-width="1.2" fill="none"/></svg>`,
+  cat:`<svg viewBox="0 0 40 40"><path d="M9 17L8 7l9 6M31 17l1-10-9 6" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="20" cy="23" r="11.5" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="27" rx="6" ry="4.4" fill="#f7e5cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><path d="M17.6 25.4h4.8l-2.4 2z" fill="#c97a72"/></svg>`,
+  rabbit:`<svg viewBox="0 0 40 40"><ellipse cx="14" cy="10" rx="5" ry="10" fill="#c9c2b5" stroke="#2b2a4a" stroke-width="1.5" transform="rotate(-14 14 10)"/><ellipse cx="26" cy="10" rx="5" ry="10" fill="#c9c2b5" stroke="#2b2a4a" stroke-width="1.5" transform="rotate(14 26 10)"/><ellipse cx="14" cy="10" rx="2" ry="6" fill="#e8b2ac" transform="rotate(-14 14 10)"/><ellipse cx="26" cy="10" rx="2" ry="6" fill="#e8b2ac" transform="rotate(14 26 10)"/><circle cx="20" cy="24" r="11" fill="#d8d1c4" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="16" cy="22" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="22" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="26.5" rx="1.7" ry="1.2" fill="#c97a72"/></svg>`,
+  fox:`<svg viewBox="0 0 40 40"><path d="M5 6l9 8-4 4zM35 6l-9 8 4 4z" fill="#d9824f" stroke="#2b2a4a" stroke-width="1.4"/><path d="M5 6l6 6-3 2zM35 6l-6 6 3 2z" fill="#f0c7a0"/><circle cx="20" cy="23" r="11.5" fill="#d9824f" stroke="#2b2a4a" stroke-width="1.5"/><path d="M9 20c4-3 8-3 11-1 3-2 7-2 11 1-3 8-7 12-11 12S12 28 9 20z" fill="#f8e6cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="26" rx="2" ry="1.4" fill="#3a2a1a"/></svg>`
+};
+const pool={
+  '20240105':{name:'小满',animal:'rabbit',note:'在图书馆自习',status:'studying',stars:4,hearts:132,mood:78,days:11,streak:4,hours:33},
+  '20240106':{name:'阿泽',animal:'fox',note:'刚下课',status:'pending',stars:3,hearts:104,mood:64,days:7,streak:2,hours:24},
+  '20240107':{name:'团团',animal:'bear',note:'今天已打卡',status:'done',stars:5,hearts:176,mood:90,days:23,streak:10,hours:61},
+  '20240108':{name:'南星',animal:'cat',note:'正在赶报告',status:'studying',stars:4,hearts:121,mood:71,days:13,streak:5,hours:38}
+};
+createApp({
+  data(){
+    let saved={};
+    try{saved=JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){}
+    const pet=saved.pet&&typeof saved.pet==='object'?{food:saved.pet.food??2,mood:saved.pet.mood??72}:{food:2,mood:72};
+    let savedBuddies=null;
+    try{savedBuddies=JSON.parse(localStorage.getItem('lucky-bound-buddies')||'null')}catch(e){}
+    const defaults=[
+      {id:'20240101',name:'小石',animal:'bear',note:'还在赶实验报告',status:'pending',stars:4,hearts:128,mood:74,days:12,streak:5,hours:36},
+      {id:'20240102',name:'阿祁',animal:'cat',note:'已在图书馆打卡',status:'done',stars:5,hearts:168,mood:88,days:21,streak:9,hours:58},
+      {id:'20240103',name:'柚子',animal:'rabbit',note:'正在刷题库',status:'studying',stars:3,hearts:96,mood:66,days:8,streak:3,hours:22},
+      {id:'20240104',name:'阿岚',animal:'fox',note:'刚下课，往食堂走',status:'studying',stars:4,hearts:118,mood:72,days:15,streak:6,hours:41}
+    ];
+    const buddies=Array.isArray(savedBuddies)?savedBuddies:defaults;
+    let savedSel='';
+    try{savedSel=localStorage.getItem('lucky-selected-buddy')||''}catch(e){}
+    return {
+      avatars, pet,
+      points:Number.isFinite(saved.points)?saved.points:236,
+      level:7, petPulse:false, toast:'',
+      bindId:'', bindMsg:'', showBind:false,
+      boundBuddies:buddies,
+      selectedId:buddies.some(b=>b.id===savedSel)?savedSel:(buddies[0]?buddies[0].id:''),
+      buddyPool:pool
+    };
+  },
+  computed:{
+    selected(){return this.boundBuddies.find(b=>b.id===this.selectedId)||this.boundBuddies[0]||null},
+    nextNeed(){return 400},
+    growthPct(){return Math.min(100,Math.round(this.points/this.nextNeed*100))},
+    needMore(){return Math.max(0,this.nextNeed-this.points)}
+  },
+  methods:{
+    statusLabel(b){return b.status==='done'?'已打卡':b.status==='pending'?'待打卡':'学习中'},
+    animalLabel(a){return {cat:'猫系',bear:'熊系',rabbit:'兔系',fox:'狐系'}[a]||'搭子'},
+    moodText(b){return b.status==='done'?'元气满满':b.status==='pending'?'在等你':(b.mood||70)>=75?'很专注':'有点累'},
+    moodEmoji(b){return b.status==='done'?'😊':b.status==='pending'?'😴':(b.mood||70)>=75?'🤓':'😌'},
+    moodPct(b){return b.mood||(b.status==='done'?88:b.status==='studying'?74:62)},
+    buddyStars(b){return b.stars||Math.min(5,3+(parseInt(String(b.id).slice(-1),10)||0)%3)},
+    buddyHearts(b){return b.hearts||80+((parseInt(String(b.id).slice(-2),10)||12)*3)%90},
+    buddyProgress(b){return b.progress||40+((parseInt(String(b.id).slice(-2),10)||12)*7)%55},
+    buddyLevel(b){return b.level||4+this.buddyStars(b)},
+    buddyDays(b){return b.days||6+((parseInt(String(b.id).slice(-2),10)||12)%18)},
+    buddyStreak(b){return b.streak||2+((parseInt(String(b.id).slice(-1),10)||2)%6)},
+    buddyHours(b){return b.hours||12+((parseInt(String(b.id).slice(-2),10)||12)%40)},
+    selectBuddy(id){this.selectedId=id;this.persistSelected()},
+    openBind(){this.showBind=true;this.bindMsg='';this.$nextTick(()=>this.$refs.bindInput&&this.$refs.bindInput.focus())},
+    bindBuddy(){
+      const id=this.bindId.trim();
+      if(!/^\d{6,12}$/.test(id)){this.bindMsg='请输入 6–12 位学号';return}
+      if(this.boundBuddies.some(b=>b.id===id)){this.bindMsg='这个学号已经绑定啦';return}
+      const info=this.buddyPool[id]||{name:'同学'+id.slice(-2),animal:['bear','cat','rabbit','fox'][this.boundBuddies.length%4],note:'新绑定的学习搭子',status:'pending'};
+      this.boundBuddies.push({id,...info});
+      this.selectedId=id;this.persistSelected();
+      this.bindId='';this.showBind=false;this.bindMsg='已绑定 '+info.name+' · 学号 '+id;
+      this.saveBound();
+    },
+    unbind(id){
+      const b=this.boundBuddies.find(x=>x.id===id);
+      this.boundBuddies=this.boundBuddies.filter(x=>x.id!==id);
+      if(this.selectedId===id){
+        this.selectedId=this.boundBuddies[0]?this.boundBuddies[0].id:'';
+        this.persistSelected();
+      }
+      this.bindMsg='已解除'+(b?' '+b.name+' · ':' ')+'学号 '+id;
+      this.saveBound();
+    },
+    persistSelected(){try{localStorage.setItem('lucky-selected-buddy',this.selectedId)}catch(e){}},
+    petLucky(){this.toast='Lucky 蹭了蹭你的手，打了个小呼噜';this.flash();this.pulse()},
+    feed(){
+      if(this.points<10){this.toast='学识不够啦，先去地图打卡赚一点吧';this.flash();return}
+      this.points-=10;this.pet.food+=1;this.pet.mood=Math.min(100,this.pet.mood+6);this.save();
+      this.toast='Lucky 吃到了小饭团，饱腹值和心情都涨了一点';this.flash();this.pulse();
+    },
+    dress(){this.toast='Lucky 试了一件小披风，在垫子上转了两圈';this.flash();this.pulse()},
+    openBook(){this.toast='图鉴里已经收集了 7 个小故事';this.flash()},
+    sendGift(){
+      if(!this.selected)return;
+      this.toast='给 '+this.selected.name+' 送了一颗小星星，好感度 +5';this.flash();
+    },
+    upgrade(){
+      if(this.points<100){this.toast='升级需要 100 学识，先去地图打卡攒一攒';this.flash();return}
+      this.points-=100;this.level+=1;this.save();
+      this.toast='Lucky 升级到 Lv.'+this.level+'，冒出了一圈小火星';this.flash();this.pulse();
+    },
+    pulse(){this.petPulse=false;requestAnimationFrame(()=>{this.petPulse=true});clearTimeout(this._p);this._p=setTimeout(()=>this.petPulse=false,700)},
+    flash(){clearTimeout(this._t);this._t=setTimeout(()=>this.toast='',2800)},
+    saveBound(){try{localStorage.setItem('lucky-bound-buddies',JSON.stringify(this.boundBuddies))}catch(e){}},
+    save(){try{localStorage.setItem(LS_KEY,JSON.stringify({points:this.points,pet:this.pet,checked:(JSON.parse(localStorage.getItem(LS_KEY)||'{}').checked||{})}))}catch(e){}}
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
