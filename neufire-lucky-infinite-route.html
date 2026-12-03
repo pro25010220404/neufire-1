@@ -203,6 +203,7 @@
   .week-arrow:disabled{opacity:.35;cursor:default;background:var(--paper-3)}
   .week-title{display:flex;align-items:baseline;gap:7px;white-space:nowrap;min-width:0}
   .week-title .kicker{font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
+  .week-title .arch{font-style:normal;color:#8a6420;letter-spacing:.6px}
   .week-title b{font-family:var(--kai);font-size:12px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis}
   .week-title .city{font-family:var(--hand);font-size:10px;color:#8a6420;letter-spacing:.4px}
   .dock-spacer{flex:1}
@@ -432,20 +433,22 @@
     <section class="day-card" :class="{flipped:cardFlipped}" v-if="cardOpen && selectedDay" :key="'card-'+selectedDay.n" :style="postcardStyle">
       <button class="dc-close" @click="cardOpen=false" aria-label="关闭">×</button>
       <div>
-        <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.en }} · WEEK {{ pad(weekNo) }}</span>
+        <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.en }} · WEEK {{ pad(shownWeek) }}</span>
         <span class="dc-state" :class="selectedDay.state">{{ stateLabel }}</span>
       </div>
       <h2 class="dc-title">{{ selectedDay.place }}</h2>
-      <div class="dc-date">第 {{ weekNo }} 周 · {{ selectedDay.dow }} · {{ selectedDay.md }}</div>
+      <div class="dc-date">第 {{ shownWeek }} 周 · {{ selectedDay.dow }} · {{ selectedDay.md }}</div>
       <p class="warm" v-if="selectedDay.state==='done'">“{{ selectedDay.quote }}”</p>
       <p class="warm teaser" v-else-if="selectedDay.isToday">“先在这里停一下，收下今天想对你说的话。”</p>
       <p class="warm teaser" v-else>“还没走到这里，先把前面的路走完吧。”</p>
 
-      <div class="pt-title">今日任务 <b>{{ doneTasks }}/3</b></div>
-      <div class="pt-row" v-for="(t,i) in tasks" :key="i">
-        <button class="pt-check" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
-        <div class="pt-text" :class="{done:t.done}"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
-      </div>
+      <div v-if="!isArchive" class="pt-title">今日任务 <b>{{ doneTasks }}/3</b></div>
+      <template v-if="!isArchive">
+        <div class="pt-row" v-for="(t,i) in tasks" :key="i">
+          <button class="pt-check" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+          <div class="pt-text" :class="{done:t.done}"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
+        </div>
+      </template>
 
       <div v-if="selectedDay.isToday && selectedDay.state!=='done'" class="checkin-row">
         <button class="checkin-btn" :disabled="doneTasks<3" @click="checkIn">完成任务，在这里打卡 <b>+20</b></button>
@@ -464,7 +467,7 @@
         </div>
         <div class="shop-foot"><span>学识 <b>{{ points }}</b></span><span>Lucky 食物 <b>{{ pet.food }}</b></span></div>
       </div>
-      <button v-if="selectedDay.state==='done'" class="forward-btn" @click="advance">继续往前走 →</button>
+      <button v-if="selectedDay.state==='done' && !isArchive" class="forward-btn" @click="advance">继续往前走 →</button>
     </section>
   </transition>
 
@@ -500,12 +503,13 @@
 
   <section class="route-dock">
     <div class="dock-top">
-      <button class="week-arrow" disabled title="已经是最早的一周">‹</button>
-      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(weekNo) }}</span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
-      <button class="week-arrow" disabled title="完成本周 7 天后自动翻页">›</button>
+      <button class="week-arrow" :disabled="!canPrev" :title="canPrev?'上一周':'已经是最早的一周'" @click="goWeek(-1)">‹</button>
+      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
+      <button class="week-arrow" :disabled="!canNext" :title="canNext?'下一周':'这是本周'" @click="goWeek(1)">›</button>
       <div class="dock-spacer"></div>
       <span class="dock-points">✦ {{ points }} 学识</span>
-      <button class="today-pill" @click="goToday">回到今天</button>
+      <button v-if="isArchive" class="today-pill" @click="backToLive">回到本周</button>
+      <button v-else class="today-pill" @click="goToday">回到今天</button>
     </div>
     <div class="day-tabs">
       <button v-for="d in weekDays" :key="'tab'+d.n" class="day-tab" :class="{active:selected===d.n,done:d.state==='done',current:d.isToday&&d.state!=='done',locked:d.state==='locked'}" @click="selectDay(d.n)">
@@ -705,6 +709,7 @@ createApp({
       cardOpen: false,
       stationOpen: false,
       weekComplete: false,
+      viewWeek: null,
       toast: '',
       tasks: TASK_POOL.map(t => ({...t, done:false})),
       cam: {s:Math.max(innerWidth/6144, (innerHeight-54)/1024), tx:0, ty:0},
@@ -717,13 +722,18 @@ createApp({
   },
 
   computed:{
-    currentMap(){ return MAPS[(this.weekNo - 1) % MAPS.length]; },
-    nextMap(){ return MAPS[this.weekNo % MAPS.length]; },
-    mapNo(){ return ((this.weekNo - 1) % MAPS.length) + 1; },
+    shownWeek(){ return this.viewWeek || this.weekNo; },
+    isArchive(){ return this.viewWeek !== null && this.viewWeek !== this.weekNo; },
+    canPrev(){ return this.shownWeek > 1; },
+    canNext(){ return this.shownWeek < this.weekNo; },
+    currentMap(){ return MAPS[(this.shownWeek - 1) % MAPS.length]; },
+    nextMap(){ return MAPS[this.shownWeek % MAPS.length]; },
+    mapNo(){ return ((this.shownWeek - 1) % MAPS.length) + 1; },
 
     /* red dashed segment: from the start to the furthest completed node */
     donePath(){
       if(!this.routeLen || !this.pinLens.length) return '';
+      if(this.isArchive) return this.buildPath(this.routeLen);
       const idx = this.doneDays.length ? Math.max(...this.doneDays) : -1;
       if(idx < 0) return '';
       return this.buildPath(this.pinLens[idx]);
@@ -731,23 +741,24 @@ createApp({
 
     weekDays(){
       const map = this.currentMap;
+      const wk = this.shownWeek;
       return map.stops.map((stop, i) => {
-        const dt = dateFor(this.weekNo, i);
-        const isDone = this.doneDays.includes(i);
+        const dt = dateFor(wk, i);
+        const isDone = this.isArchive ? true : this.doneDays.includes(i);
         const state = isDone ? 'done' : (i === this.todayIdx ? 'current' : 'locked');
         return {
-          n: i + 1, idx: i, week: this.weekNo,
+          n: i + 1, idx: i, week: wk,
           place: stop.name, shopType: stop.type,
           left: PIN_POS[i][0], top: PIN_POS[i][1],
           md: dt.md, dow: dt.dow, en: dt.en,
-          state, isToday: i === this.todayIdx,
-          quote: QUOTES[(dayOffset(this.weekNo, i)) % QUOTES.length]
+          state, isToday: !this.isArchive && i === this.todayIdx,
+          quote: QUOTES[(dayOffset(wk, i)) % QUOTES.length]
         };
       });
     },
 
     selectedDay(){ return this.weekDays[this.selected - 1] || this.weekDays[0]; },
-    weekRange(){ return dateFor(this.weekNo, 0).md + ' — ' + dateFor(this.weekNo, 6).md; },
+    weekRange(){ return dateFor(this.shownWeek, 0).md + ' — ' + dateFor(this.shownWeek, 6).md; },
     stateLabel(){ const d = this.selectedDay; return d.state === 'done' ? 'DONE' : d.state === 'current' ? 'TODAY' : 'LOCKED'; },
     shopItems(){ return SHOPS[this.selectedDay.shopType] || SHOPS.daily; },
     petMood(){ return this.pet.mood >= 80 ? '今天心情超好' : this.pet.mood >= 50 ? '暖乎乎地跟着你' : '有点饿了，想吃饭团'; },
@@ -885,6 +896,26 @@ createApp({
     goStart(){ this.cardOpen = false; this.stationOpen = false; this.centerAt(1.5, 63); },
     openStation(){ this.cardOpen = false; this.stationOpen = true; this.centerAt(95.5, 58); },
 
+    /* ── browse past weeks (read only) ── */
+    goWeek(delta){
+      const target = Math.min(this.weekNo, Math.max(1, this.shownWeek + delta));
+      if(target === this.shownWeek) return;
+      this.cardOpen = false;
+      this.stationOpen = false;
+      this.viewWeek = target === this.weekNo ? null : target;
+      this.selected = this.viewWeek === null ? this.todayIdx + 1 : 4;
+      this.toast = this.viewWeek === null ? '回到本周 · 继续往前走' : '翻阅第 ' + this.viewWeek + ' 周的手账';
+      this.flash();
+    },
+    backToLive(){
+      this.viewWeek = null;
+      this.cardOpen = false;
+      this.selected = this.todayIdx + 1;
+      this.centerOn(this.todayIdx);
+      this.toast = '回到本周 · 继续往前走';
+      this.flash();
+    },
+
     toggleTask(t){ t.done = !t.done; },
     buy(item){
       if(this.points < item.price) return;
@@ -905,6 +936,7 @@ createApp({
     },
 
     checkIn(){
+      if(this.isArchive) return;
       const d = this.selectedDay;
       if(!d || d.idx !== this.todayIdx || d.state === 'done' || this.doneTasks < 3) return;
       this.doneDays = [...this.doneDays, d.idx].sort((a,b) => a-b);
@@ -923,6 +955,7 @@ createApp({
     },
 
     advance(){
+      if(this.isArchive) return;
       const cur = this.selectedDay;
       if(!cur || cur.state !== 'done' || cur.idx >= 6) return;
       this.todayIdx = cur.idx + 1;
@@ -936,6 +969,7 @@ createApp({
 
     /* the only transition: swap the background sheet, keep the foreground alive */
     turnPage(){
+      this.viewWeek = null;
       clearTimeout(this._weekTimer);
       if(!this.weekComplete) return;
       const target = this.nextMap;
