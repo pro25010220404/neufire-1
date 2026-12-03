@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuMeta · 学习副本</title>
+<script src="_vendor/vue.global.prod.js"></script>
+<style>
+  :root{
+    --paper:#f6ecd8; --paper-2:#efdfc2; --paper-3:#fdf7e9;
+    --ink:#2b2a4a; --ink-2:#45436b; --muted:#7c7460; --faint:#a79c86;
+    --coral:#b23a33; --coral-2:#8f2c27; --mustard:#dfa63e; --olive:#6f8f5f;
+    --latin:'Segoe UI','Inter',sans-serif;
+    --hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+    --kai:'KaiTi','STKaiti','Songti SC','SimSun',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);background:#e3e9dd;overflow:hidden;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  [v-cloak]{display:none!important}
+
+  /* ---------- header (same as the other pages) ---------- */
+  .app-header{position:relative;z-index:60;height:54px;display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--ink);color:#fff8e9;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg)}
+  .brand b{font-family:var(--latin);font-size:16px;font-weight:800;letter-spacing:-.3px}
+  .brand .tag{font-family:var(--latin);font-size:6px;font-weight:700;letter-spacing:.8px;color:#ffebc7;background:rgba(255,250,240,.13);border:1px solid rgba(255,250,240,.28);border-radius:999px;padding:2px 6px}
+  .app-nav{display:flex;align-items:center;justify-content:center;gap:26px;flex:1}
+  .app-nav a{position:relative;font-size:11.5px;color:rgba(255,248,233,.7);padding:6px 1px;text-decoration:none;white-space:nowrap}
+  .app-nav a:hover{color:#fff}
+  .app-nav a.active{color:#fff;font-weight:700}
+  .app-nav a.active::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;border-radius:50%;background:var(--mustard);transform:translateX(-50%)}
+  .header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+  .week-chip{font-family:var(--latin);font-size:7px;font-weight:700;letter-spacing:.5px;color:#ffebc7;background:rgba(255,250,240,.12);border:1px solid rgba(255,250,240,.25);border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .round-btn{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,248,233,.92);color:var(--ink);border:1px solid rgba(255,255,255,.4);position:relative;box-shadow:0 3px 9px rgba(10,10,40,.18)}
+  .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,248,233,.95);color:var(--ink);border-radius:999px;padding:3px 9px 3px 3px}
+  .user-avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#f2a17a,#d45a55);display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
+  .user-meta b{display:block;font-size:9px;font-weight:800;line-height:1.2}
+  .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
+
+  /* ---------- sea / viewport ---------- */
+  .map-shell{position:relative;height:calc(100vh - 54px);overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 20% 14%,#fbf7e9 0%,rgba(251,247,233,0) 62%),
+      radial-gradient(820px 540px at 80% 82%,#f2f5e8 0%,rgba(242,245,232,0) 58%),
+      linear-gradient(180deg,#e9efe2 0%,#dfe8dd 100%);
+  }
+  .sea-pattern{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(rgba(84,108,90,.20) 1px,transparent 1.25px);background-size:26px 26px}
+  .map-shell::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+  .cloud{position:absolute;border-radius:50%;filter:blur(20px);background:rgba(255,253,244,.55);pointer-events:none}
+  .cloud.c1{width:300px;height:96px;left:4%;top:12%;animation:drift 46s ease-in-out infinite}
+  .cloud.c2{width:220px;height:76px;right:8%;bottom:20%;animation:drift 58s ease-in-out infinite reverse}
+  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
+
+  .map-viewport{position:absolute;inset:0;z-index:2;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+  .map-viewport:active{cursor:grabbing}
+  .map-world{position:absolute;left:0;top:0;width:2700px;height:2100px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  .map-world.dragging{transition:none}
+  .sea-deco{position:absolute;inset:0;width:2700px;height:2100px;overflow:visible;z-index:0;pointer-events:none}
+  .route-svg{position:absolute;inset:0;width:2700px;height:2100px;overflow:visible;z-index:1;pointer-events:none}
+  .route-svg path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 11;opacity:.55;animation:dashMove 5s linear infinite;filter:drop-shadow(0 1px 1px rgba(43,42,74,.16))}
+  @keyframes dashMove{to{stroke-dashoffset:-48}}
+
+  /* ---------- island ---------- */
+  .island{position:absolute;transform:translate(-50%,-50%);z-index:6;transition:transform .18s ease,opacity .35s ease;cursor:pointer}
+  .island:hover{transform:translate(-50%,-50%) scale(1.025)}
+  .island-float{position:relative;width:100%;height:100%;animation:islandFloat 6.5s ease-in-out infinite}
+  @keyframes islandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .island-float svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.13));transition:filter .2s ease}
+  .island.selected .island-float svg{filter:drop-shadow(0 12px 16px rgba(43,42,74,.13)) drop-shadow(0 0 14px rgba(223,166,62,.55))}
+  .island-tag{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(2deg);background:var(--ink);color:#fff8e9;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.18);z-index:6;pointer-events:none}
+  .island-sign{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(175deg,#fdf7e9,#f0e2c6);border:2px solid var(--ink);border-radius:6px;padding:4px 11px 5px;text-align:center;box-shadow:2.5px 3px 0 rgba(43,42,74,.18);white-space:nowrap;z-index:6;pointer-events:none;transition:transform .18s ease,box-shadow .18s ease}
+  .island:hover .island-sign{transform:translateX(-50%) rotate(-.5deg) translateY(-2px);box-shadow:3px 4px 0 rgba(43,42,74,.2)}
+  .island-sign span{display:block;font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1px;color:var(--coral);line-height:1.2}
+  .island-sign b{display:block;font-family:var(--kai);font-size:14px;line-height:1.25;letter-spacing:.3px}
+  .island-sign small{display:block;font-size:6.5px;color:var(--muted);line-height:1.3;letter-spacing:.2px}
+  .island.selected .island-sign{box-shadow:3px 4px 0 rgba(43,42,74,.2),0 0 0 4px rgba(223,166,62,.34)}
+  .home-cat{position:absolute;left:50%;top:46%;width:31%;transform:translate(-50%,-68%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(43,42,74,.18))}
+  .home.island .island-sign b{font-size:15px}
+
+  /* focus mode: dim the rest of the sea */
+  .map-world.has-focus .island:not(.focused){opacity:0;pointer-events:none}
+  .map-world.has-focus .island:not(.focused) .island-tag,
+  .map-world.has-focus .island:not(.focused) .island-sign{opacity:0}
+  .map-world.has-focus .route-svg{opacity:.05}
+  .map-world.has-focus .sea-deco{opacity:.6}
+  .island-sign,.island-tag{transition:opacity .3s ease}
+  .island.focused .island-sign,.island.focused .island-tag{opacity:0}
+
+  /* task route inside a focused island */
+  .island-route{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
+  .island-route .route-cream{fill:none;stroke:#fdf7e9;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+  .island-route .route-dash{fill:none;stroke:#5b4d3a;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 5;opacity:.55}
+  .route-stop{position:absolute;z-index:8;width:15px;height:15px;transform:translate(-50%,-50%);border-radius:50%;border:1.6px solid var(--stop,#b23a33);background:#fdf7e9;color:var(--stop,#b23a33);display:grid;place-items:center;font-family:var(--latin);font-size:8px;font-weight:800;box-shadow:1.5px 2px 0 rgba(43,42,74,.18);transition:transform .15s,box-shadow .15s;animation:stopIn .45s ease both}
+  .route-stop.done{background:var(--stop,#6f8f5f);border-color:var(--stop,#6f8f5f);color:#fff8e9}
+  .route-stop.active{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 5px rgba(223,166,62,.42),1.5px 2px 0 rgba(43,42,74,.18)}
+  .route-stop svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes stopIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .rs-label{position:absolute;top:50%;transform:translateY(-50%);width:106px;background:rgba(253,247,233,.97);border:1.5px solid rgba(43,42,74,.55);border-radius:5px;padding:3px 6px;font-size:7px;line-height:1.25;color:var(--ink);box-shadow:1.5px 2px 0 rgba(43,42,74,.12);text-align:left;pointer-events:none}
+  .route-stop.side-right .rs-label{left:calc(100% + 7px)}
+  .route-stop.side-left .rs-label{right:calc(100% + 7px);text-align:right}
+  .rs-label b{display:block;font-size:7.5px;font-weight:800;line-height:1.3}
+  .rs-label small{display:block;font-size:6px;color:var(--muted);margin-top:1px}
+  .rs-label{opacity:0;visibility:hidden;transition:opacity .15s ease}
+  .route-stop:hover .rs-label,.route-stop.active .rs-label{opacity:1;visibility:visible}
+  .island.dense .route-stop{width:14px;height:14px;font-size:7px;border-width:1.4px}
+  .island-route.dense .route-cream{stroke-width:3}
+  .island-route.dense .route-dash{stroke-width:1.05;stroke-dasharray:1 4.5}
+
+  .chapter-node{position:absolute;z-index:8;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--c,#b23a33);background:#fdf7e9;color:var(--c,#b23a33);display:grid;place-items:center;font-family:var(--latin);font-size:9px;font-weight:800;box-shadow:1.5px 2px 0 rgba(43,42,74,.2);transition:transform .15s,box-shadow .15s;animation:stopIn .45s ease both}
+  .chapter-node.done{background:var(--c,#6f8f5f);color:#fff8e9}
+  .chapter-node.active{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 5px rgba(223,166,62,.35),1.5px 2px 0 rgba(43,42,74,.2)}
+  .chapter-node svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+  .cn-tag{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;background:rgba(253,247,233,.97);border:1.5px solid rgba(43,42,74,.5);border-radius:5px;padding:2px 6px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.12);pointer-events:none}
+  .chapter-node.side-r .cn-tag{left:calc(100% + 7px)}
+  .chapter-node.side-l .cn-tag{right:calc(100% + 7px)}
+  .cn-tag b{font-family:var(--kai);font-size:7.5px;font-weight:700;color:var(--ink)}
+  .cn-tag small{font-family:var(--latin);font-size:6.5px;font-weight:800;color:var(--muted)}
+  .cn-tag .pending{color:#9b8f7c;font-weight:700}
+  .cn-now{font-style:normal;font-family:var(--latin);font-size:5.5px;font-weight:800;color:#8a6420;background:#f6e9c8;border:1px solid #d9bf88;border-radius:99px;padding:1px 4px}
+  .chapter-node.current:not(.active){box-shadow:0 0 0 4px rgba(223,166,62,.28),1.5px 2px 0 rgba(43,42,74,.2)}
+  .chapter-node.empty{border-style:dashed;opacity:.72}
+
+  .chapter-pop{width:356px;max-height:calc(100% - 140px);overflow:auto}
+  .task-desc{display:block;font-size:7px;line-height:1.45;color:#6b5e4a;margin-top:2px}
+  .phase-empty{margin-top:9px;padding:12px 10px;border:1.5px dashed rgba(43,42,74,.3);border-radius:8px;text-align:center;background:rgba(255,250,240,.5)}
+  .phase-empty b{display:block;font-family:var(--kai);font-size:12px;color:var(--ink)}
+  .phase-empty small{display:block;font-size:7.5px;color:var(--muted);margin-top:3px}
+  .add-task-btn{width:100%;margin-top:10px;height:32px;border-radius:7px;border:1.5px dashed rgba(43,42,74,.4);background:rgba(255,250,240,.55);font-size:8.5px;font-weight:800;color:var(--ink-2)}
+  .add-task-btn:hover{background:#fff6df}
+
+  /* ---------- sea info card ---------- */
+  .sea-card{position:absolute;z-index:36;left:16px;top:16px;width:246px;padding:12px 14px 11px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:9px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.12);transform:rotate(-.6deg)}
+  .sea-kicker{font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1.4px;color:var(--coral)}
+  .sea-title{font-family:var(--kai);font-size:19px;font-weight:700;letter-spacing:.4px;margin-top:2px}
+  .sea-desc{font-size:8px;line-height:1.6;color:var(--muted);margin-top:5px}
+  .sea-stats{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .sea-stat{background:rgba(255,250,240,.72);border:1px solid rgba(43,42,74,.18);border-radius:6px;padding:3px 7px;font-size:8px;color:var(--muted)}
+  .sea-stat b{color:var(--ink-2);font-weight:800}
+  .sea-stat.gold{background:#f6e9c8;border-color:#d9bf88;color:#8a6420}
+  .sea-legend{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:6.5px;color:var(--muted);letter-spacing:.3px}
+  .sea-legend i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ink);background:var(--mustard);transform:rotate(-4deg)}
+
+  /* ---------- course / home card ---------- */
+  /* chapter legend in focus */
+  .chapter-card{position:absolute;z-index:36;left:16px;top:16px;width:176px;padding:10px 12px 9px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:9px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 12px 24px rgba(58,40,20,.12);transform:rotate(-.6deg)}
+  .cc-kicker{font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1.2px;color:var(--coral)}
+  .cc-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed rgba(43,42,74,.12)}
+  .cc-row:last-child{border-bottom:0}
+  .cc-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(43,42,74,.45);flex:0 0 auto}
+  .cc-row b{flex:1;font-family:var(--kai);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc-row small{font-family:var(--latin);font-size:7px;font-weight:800;color:var(--muted)}
+
+  .d-card{position:absolute;z-index:44;right:22px;top:76px;width:368px;max-height:calc(100% - 196px);overflow:auto;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:11px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 22px 44px rgba(58,40,20,.2);padding:16px 17px 15px;transform:rotate(.35deg)}
+  .d-card::-webkit-scrollbar{width:6px}
+  .d-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
+  .dc-close{position:absolute;right:9px;top:9px;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);display:grid;place-items:center;background:rgba(255,250,240,.7);font-size:14px;line-height:1;color:var(--ink-2)}
+  .dc-kicker-row{display:flex;align-items:center;gap:6px}
+  .dc-dot{width:9px;height:9px;border-radius:3px;border:1.5px solid var(--ink);transform:rotate(-8deg);flex:0 0 auto}
+  .dc-kicker{font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
+  .dc-count{margin-left:auto;font-family:var(--latin);font-size:8px;font-weight:800;color:var(--ink-2);background:rgba(223,166,62,.18);border:1px solid rgba(43,42,74,.18);border-radius:999px;padding:2px 7px}
+  .dc-title{font-family:var(--kai);font-size:26px;font-weight:700;line-height:1.15;margin:6px 0 2px;letter-spacing:.2px}
+  .dc-meta{font-size:8.5px;color:var(--muted);letter-spacing:.3px}
+  .dc-bar{height:7px;border-radius:99px;background:#e4d3b4;border:1px solid rgba(43,42,74,.18);overflow:hidden;margin-top:11px}
+  .dc-bar i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
+  .dc-sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:13px;padding-top:10px;border-top:1.5px dashed rgba(43,42,74,.18)}
+  .dc-sec h3{font-family:var(--kai);font-size:15px;font-weight:700}
+  .dc-sec b{font-family:var(--latin);font-size:8px;color:var(--coral)}
+  .dc-task{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(43,42,74,.10)}
+  .dc-task:last-of-type{border-bottom:0}
+  .dc-check{width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(43,42,74,.28);background:rgba(255,250,240,.75);color:#fff;display:grid;place-items:center;flex:0 0 auto;margin-top:1px;transition:.15s}
+  .dc-check:hover{border-color:var(--olive)}
+  .dc-check.on{background:var(--olive);border-color:var(--olive)}
+  .dc-check svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .dc-task-main b{display:block;font-size:9.5px;font-weight:700;color:#4c3e2c;line-height:1.35}
+  .dc-task-main small{display:block;font-size:7px;color:var(--muted);margin-top:1px}
+  .dc-task-main.done b{text-decoration:line-through;color:#9b8f7c}
+  .dc-pass{margin-top:11px;padding:8px 10px;background:rgba(111,143,95,.15);border:1.5px dashed rgba(111,143,95,.55);border-radius:7px;font-size:9px;font-weight:800;color:#4d6a41;text-align:center}
+  .dc-foot{margin-top:10px;font-size:7.5px;color:var(--muted);line-height:1.5;text-align:center}
+
+  .task-pop{position:absolute;z-index:46;right:22px;top:76px;width:312px;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:11px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 22px 44px rgba(58,40,20,.2);padding:15px 16px;transform:rotate(.3deg)}
+  .tp-kicker{font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
+  .tp-title{font-family:var(--kai);font-size:22px;font-weight:700;line-height:1.25;margin:6px 0 3px}
+  .tp-stage{font-size:8.5px;color:var(--muted)}
+  .tp-tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .tp-type{font-size:7.5px;font-weight:800;color:var(--coral-2);background:rgba(178,58,51,.08);border:1px solid rgba(178,58,51,.35);border-radius:4px;padding:2px 6px}
+  .tp-est{font-size:7.5px;font-weight:800;color:#6d6652;background:rgba(43,42,74,.06);border:1px solid rgba(43,42,74,.2);border-radius:4px;padding:2px 6px}
+  .tp-desc{margin-top:9px;font-size:8.5px;line-height:1.6;color:#5a4d3a}
+  .tp-due{display:inline-block;margin-top:9px;font-size:8px;font-weight:800;color:var(--coral-2);background:rgba(178,58,51,.08);border:1px dashed rgba(178,58,51,.4);border-radius:4px;padding:3px 7px}
+  .tp-done-btn{width:100%;margin-top:12px;height:40px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:10.5px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.16)}
+  .tp-done-btn.on{background:#6f8f5f;color:#fff8e9;border-color:#4d6a41}
+  .tp-nav{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:8px;color:var(--muted);font-family:var(--latin);font-weight:700}
+  .tp-nav button{height:26px;padding:0 10px;border-radius:6px;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);font-size:8px;font-weight:800;color:var(--ink-2)}
+  .tp-nav button:disabled{opacity:.35;cursor:default}
+
+  .warm{margin:11px 0 0;padding:11px 12px 10px;background:rgba(223,166,62,.11);border-left:3px solid rgba(178,58,51,.4);font-family:var(--kai);font-size:14px;line-height:1.65;color:#4c3e2c}
+  .home-lucky{display:flex;align-items:center;gap:10px;margin-top:11px}
+  .home-lucky img{width:54px;height:auto;filter:drop-shadow(0 4px 4px rgba(43,42,74,.16))}
+  .home-lucky b{display:block;font-family:var(--kai);font-size:18px;line-height:1.2}
+  .home-lucky small{display:block;font-size:8px;color:var(--muted);margin-top:1px}
+  .home-points{margin-left:auto;font-family:var(--latin);font-size:9px;font-weight:800;color:#8a6420;background:#f6e9c8;border:1px solid #d9bf88;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .checkin-btn{width:100%;margin-top:12px;height:42px;border-radius:9px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);color:var(--ink);font-size:11px;font-weight:900;box-shadow:3px 4px 0 rgba(43,42,74,.16);transition:.15s}
+  .checkin-btn:hover:not(:disabled){transform:translateY(-1px)}
+  .checkin-btn:disabled{opacity:.55;cursor:default;box-shadow:2px 2px 0 rgba(43,42,74,.1)}
+  .home-links{margin-top:10px;text-align:center;font-size:8px;color:var(--muted)}
+  .home-links a{color:var(--coral-2);font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(178,58,51,.5)}
+
+  /* ---------- dock ---------- */
+  .island-dock{position:absolute;z-index:42;left:50%;bottom:14px;transform:translateX(-50%) rotate(-.2deg);width:min(1120px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.14)}
+  .island-dock:before,.island-dock:after{content:"";position:absolute;top:-8px;width:70px;height:16px;background:rgba(232,206,150,.72);border-left:1px dashed rgba(120,95,55,.3);border-right:1px dashed rgba(120,95,55,.3)}
+  .island-dock:before{left:30px;transform:rotate(-3deg)}
+  .island-dock:after{right:30px;transform:rotate(2deg)}
+  .dock-info{flex-shrink:0;line-height:1.25;padding-right:10px;border-right:1.5px dashed rgba(43,42,74,.18)}
+  .dock-info .k{display:block;font-family:var(--latin);font-size:5.8px;font-weight:800;letter-spacing:1.2px;color:var(--coral)}
+  .dock-info b{display:block;font-family:var(--kai);font-size:12px;letter-spacing:.3px;white-space:nowrap}
+  .dock-info small{display:block;font-size:7px;color:var(--muted);white-space:nowrap}
+  .dock-chips{flex:1;display:flex;align-items:center;gap:5px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+  .dock-chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0;display:flex;align-items:center;gap:5px;height:27px;padding:0 9px;border-radius:999px;border:1.5px solid rgba(43,42,74,.22);background:rgba(255,250,240,.7);font-size:8.5px;font-weight:700;color:var(--ink-2);transition:.15s;white-space:nowrap}
+  .chip:hover{background:#fff6df;border-color:rgba(43,42,74,.45)}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:#fff8e9;box-shadow:1.5px 2px 0 rgba(43,42,74,.22)}
+  .chip .cdot{width:8px;height:8px;border-radius:2.5px;border:1.2px solid rgba(43,42,74,.55);flex:0 0 auto;transform:rotate(-8deg)}
+  .chip.active .cdot{border-color:rgba(255,255,255,.6)}
+  .chip em{font-style:normal;font-family:var(--latin);font-size:6.5px;font-weight:800;opacity:.65}
+  .dock-tools{flex-shrink:0;display:flex;align-items:center;gap:4px;padding-left:10px;border-left:1.5px dashed rgba(43,42,74,.18)}
+  .demo-label{font-family:var(--latin);font-size:5.8px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+  .demo-btn{height:24px;padding:0 8px;border-radius:6px;border:1.5px solid rgba(43,42,74,.22);background:rgba(255,250,240,.7);font-size:7.5px;font-weight:800;color:var(--ink-2)}
+  .demo-btn.active{background:var(--mustard);border-color:var(--ink);color:var(--ink);box-shadow:1.5px 1.5px 0 rgba(43,42,74,.18)}
+  .fit-btn{height:24px;padding:0 9px;border-radius:6px;border:1.5px solid var(--ink);background:var(--paper-3);font-size:7.5px;font-weight:800;color:var(--ink-2);box-shadow:1.5px 1.5px 0 rgba(43,42,74,.14)}
+  .fit-btn:hover{background:#fff6df}
+
+  .dock-back{flex-shrink:0;height:30px;padding:0 11px;border-radius:7px;border:1.5px solid var(--ink);background:var(--paper-3);font-size:8.5px;font-weight:800;color:var(--ink-2);box-shadow:1.5px 2px 0 rgba(43,42,74,.14)}
+  .dock-back:hover{background:#fff6df}
+  .dock-focus-info{display:flex;align-items:center;gap:8px;min-width:0}
+  .dock-focus-info .cdot{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ink);transform:rotate(-8deg);flex:0 0 auto}
+  .dock-focus-info b{font-family:var(--kai);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock-focus-info small{font-size:7px;color:var(--muted);white-space:nowrap}
+  .dock-flex{flex:1}
+  .dock-progress{font-family:var(--latin);font-size:8px;font-weight:800;color:var(--ink-2);background:rgba(223,166,62,.18);border:1px solid rgba(43,42,74,.18);border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+  .map-note{position:absolute;z-index:34;right:18px;bottom:96px;font-family:var(--latin);font-size:6px;letter-spacing:1.4px;color:#6f6450;opacity:.72;pointer-events:none;text-align:right;line-height:1.7}
+  .map-note b{letter-spacing:1.5px;color:var(--ink-2)}
+
+  .toast{position:fixed;z-index:90;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:10px;padding:9px 16px;font-size:11px;font-weight:700;box-shadow:0 12px 30px rgba(10,10,40,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast b{color:var(--mustard)}
+
+  .pop-enter-active,.pop-leave-active{transition:opacity .22s ease,transform .22s ease}
+  .pop-enter-from,.pop-leave-to{opacity:0;transform:rotate(.35deg) translateY(8px)}
+
+  /* entering-island loading screen */
+  .enter-mask{position:fixed;inset:0;z-index:88;display:grid;place-items:center;background:rgba(30,29,58,.8);backdrop-filter:blur(6px);animation:maskIn .18s ease}
+  .enter-card{width:330px;padding:20px 24px 22px;background:linear-gradient(175deg,#fdf7e9,#f0e1c5);border:2px solid var(--ink);border-radius:14px;box-shadow:0 26px 60px rgba(8,8,30,.45);text-align:center;transform:rotate(-.4deg);animation:enterCard .35s cubic-bezier(.2,.8,.3,1.1)}
+  .enter-kicker{font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:1.6px;color:var(--coral)}
+  .enter-title{font-family:var(--kai);font-size:25px;font-weight:700;margin:5px 0 2px}
+  .enter-sub{font-size:8px;color:var(--muted)}
+  .enter-island{width:126px;height:126px;margin:8px auto 2px;animation:enterBob 1.6s ease-in-out infinite}
+  .enter-island svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.18))}
+  .enter-bar{height:6px;border-radius:99px;background:#e4d3b4;border:1px solid rgba(43,42,74,.18);overflow:hidden;margin-top:10px}
+  .enter-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dfa63e,#b23a33);animation:enterFill .95s ease forwards}
+  .enter-text{font-family:var(--latin);font-size:6.5px;letter-spacing:1.4px;color:var(--muted);margin-top:7px}
+  @keyframes enterFill{to{width:100%}}
+  @keyframes enterCard{from{opacity:0;transform:rotate(-.4deg) translateY(12px) scale(.96)}to{opacity:1;transform:rotate(-.4deg) translateY(0) scale(1)}}
+  @keyframes enterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes maskIn{from{opacity:0}to{opacity:1}}
+
+  @media (max-width:1080px){
+    .app-nav{display:none}
+    .sea-card{display:none}
+    .chapter-card{width:154px}
+    .d-card,.task-pop{width:340px;right:14px}
+    .island-dock{width:calc(100vw - 20px);gap:8px}
+    .dock-info{display:none}
+    .dock-tools{padding-left:8px}
+  }
+  @media (max-width:760px){
+    .chapter-card{display:none}
+    .d-card{left:10px;right:10px;top:auto;bottom:118px;width:auto;max-height:48vh}
+    .task-pop{left:10px;right:10px;top:auto;bottom:118px;width:auto}
+    .dock-focus-info small{display:none}
+    .island-dock{bottom:10px;padding:7px 9px}
+    .dock-tools .demo-label{display:none}
+    .map-note{display:none}
+    .toast{bottom:100px}
+    .island-sign{padding:3px 8px 4px}
+    .island-sign b{font-size:12px}
+    .island-sign small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 10a6 6 0 10-12 0c0 5-2 6.5-2 6.5h16S18 15 18 10zM10 20a2 2 0 004 0"/></symbol>
+</svg>
+
+<header class="app-header">
+  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
+  <nav class="app-nav">
+    <a href="neufire-lucky-infinite-route.html">放学地图</a>
+    <a class="active" href="#">学习副本</a>
+    <a href="neufire-buddy-space.html">我的搭子</a>
+  </nav>
+  <div class="header-right">
+    <span class="week-chip">第 10 周 · 周四</span>
+    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
+    <button class="round-btn" title="通知"><svg class="ico"><use href="#i-bell"/></svg></button>
+    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
+  </div>
+</header>
+
+<main id="app" class="map-shell" v-cloak>
+  <div class="sea-pattern"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <div class="map-viewport" ref="viewport"
+       @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag"
+       @wheel.prevent="onWheel">
+    <div class="map-world" :class="{dragging,'has-focus':!!focusId}" :style="{transform:worldTransform}">
+      <svg class="sea-deco" viewBox="0 0 2700 2100" aria-hidden="true">
+        <defs>
+          <pattern id="wavePat" width="112" height="56" patternUnits="userSpaceOnUse">
+            <path d="M8 36 q12 -9 24 0 t24 0 t24 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="2700" height="2100" fill="url(#wavePat)" opacity=".34"/>
+        <g opacity=".8">
+          <g transform="translate(352,438)">
+            <ellipse cx="0" cy="11" rx="42" ry="14" fill="#c9d3c0"/>
+            <ellipse cx="0" cy="4" rx="29" ry="10" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
+            <path d="M-7 2 l3 -13 3 13" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1"/>
+            <ellipse cx="19" cy="10" rx="6" ry="4" fill="#d6cfba" stroke="#2b2a4a" stroke-width="1"/>
+          </g>
+          <g transform="translate(2252,476)">
+            <ellipse cx="0" cy="11" rx="38" ry="13" fill="#c9d3c0"/>
+            <ellipse cx="0" cy="4" rx="26" ry="9" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
+            <ellipse cx="-15" cy="9" rx="6" ry="4" fill="#d6cfba" stroke="#2b2a4a" stroke-width="1"/>
+          </g>
+          <g transform="translate(336,1518)">
+            <ellipse cx="0" cy="11" rx="36" ry="12" fill="#c9d3c0"/>
+            <ellipse cx="0" cy="4" rx="24" ry="9" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
+            <path d="M4 3 l3 -12 3 12" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1"/>
+          </g>
+          <g transform="translate(2268,1454)">
+            <ellipse cx="0" cy="11" rx="44" ry="14" fill="#c9d3c0"/>
+            <ellipse cx="0" cy="4" rx="31" ry="10" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
+            <ellipse cx="17" cy="10" rx="7" ry="4.5" fill="#d6cfba" stroke="#2b2a4a" stroke-width="1"/>
+            <path d="M-16 2 l3 -13 3 13" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1"/>
+          </g>
+        </g>
+        <g transform="translate(2288,1606)" opacity=".32" fill="none" stroke="#2b2a4a" stroke-width="1.4">
+          <circle r="46"/>
+          <circle r="30" stroke-dasharray="2 6"/>
+          <path d="M0 -58 L8 -9 0 0 -8 -9 Z" fill="#2b2a4a" stroke="none"/>
+          <path d="M0 58 L8 9 0 0 -8 9 Z" fill="#2b2a4a" stroke="none" opacity=".45"/>
+          <path d="M-58 0 L-9 8 0 0 -9 -8 Z" fill="#2b2a4a" stroke="none" opacity=".45"/>
+          <path d="M58 0 L9 8 0 0 9 -8 Z" fill="#2b2a4a" stroke="none" opacity=".45"/>
+          <text x="0" y="-68" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="800" fill="#2b2a4a" stroke="none">N</text>
+        </g>
+      </svg>
+      <svg class="route-svg" viewBox="0 0 2700 2100" aria-hidden="true">
+        <path v-for="r in routes" :key="r.id" :d="r.d" :style="{stroke:r.color}"/>
+      </svg>
+
+      <!-- home island -->
+      <div class="island home" :class="{selected:selected==='home'}" data-island="home" :style="pos(home)">
+        <div class="island-float" style="animation-delay:-1.2s">
+          <svg viewBox="0 0 200 200" v-html="home.svg"></svg>
+          <img class="home-cat" src="assets/lucky-sticker.png" alt="Lucky">
+          <div class="island-tag" :style="{background:homeChecked?'#6f8f5f':'#b23a33'}">
+            {{ homeChecked ? '✓ 今日已打卡' : '✦ 今日待打卡' }}
+          </div>
+          <div class="island-sign">
+            <span>MY BASE · 本岛</span><b>Lucky 的小岛</b><small>主线 · 每日打卡</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- course islands -->
+      <div v-for="(o,i) in islands" :key="o.course.id" class="island"
+           :class="{selected:selected===o.course.id, focused:focusId===o.course.id, many:o.course.tasks.length>4, dense:o.course.tasks.length>8}"
+           :data-island="o.course.id" :style="pos(o)">
+        <div class="island-float" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}">
+          <svg viewBox="0 0 200 200" v-html="focusId===o.course.id ? o.svgDetail : o.svgClean"></svg>
+          <div class="island-tag" :style="{background:o.course.color}">
+            {{ courseDone(o.course) }}/{{ o.course.tasks.length }} 任务
+          </div>
+
+          <template v-if="focusId===o.course.id">
+            <svg class="island-route" viewBox="0 0 200 200" aria-hidden="true">
+              <path :d="o.routeD" class="route-cream"/>
+              <path :d="o.routeD" class="route-dash"/>
+            </svg>
+            <button v-for="(g,k) in o.chapterNodes" :key="'cn'+g.stage" class="chapter-node"
+                    :class="[g.side==='left'?'side-l':'side-r', activeChapterName===g.stage?'active':'', g.current?'current':'', phaseTotal(o.course,g.stage)===0?'empty':'', phaseTotal(o.course,g.stage)>0&&phaseDone(o.course,g.stage)===phaseTotal(o.course,g.stage)?'done':'']"
+                    :style="{left:g.left+'%',top:g.top+'%','--c':g.color}"
+                    :data-course="o.course.id" :data-stage="g.stage" :title="g.short">
+              <svg v-if="phaseTotal(o.course,g.stage)>0&&phaseDone(o.course,g.stage)===phaseTotal(o.course,g.stage)" viewBox="0 0 24 24"><use href="#i-check"/></svg>
+              <template v-else>{{ k+1 }}</template>
+              <span class="cn-tag">
+                <b>{{ g.short }}</b>
+                <small v-if="phaseTotal(o.course,g.stage)>0">{{ phaseDone(o.course,g.stage) }}/{{ phaseTotal(o.course,g.stage) }}</small>
+                <small v-else class="pending">待布置</small>
+                <i v-if="g.current" class="cn-now">当前</i>
+              </span>
+            </button>
+          </template>
+
+          <div class="island-sign">
+            <span>COURSE · 副本</span><b>{{ o.course.name }}</b>
+            <small>{{ o.course.tasks.length }} 个任务 · 点击进入</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- intro / legend -->
+  <aside class="sea-card" v-show="!focusId">
+    <div class="sea-kicker">LEARNING DUNGEON</div>
+    <div class="sea-title">学习副本 · 学期海域</div>
+    <p class="sea-desc">一门课是一座岛。岛中间一条小路串起学期阶段；老师陆续布置的任务会按周自动落进对应阶段，不用等一次布置完。</p>
+    <div class="sea-stats">
+      <span class="sea-stat"><b>{{ courses.length }}</b> 座课程岛</span>
+      <span class="sea-stat"><b>{{ totalDone }}</b>/{{ totalTasks }} 任务</span>
+      <span class="sea-stat gold">✦ <b>{{ points }}</b> 学识</span>
+    </div>
+    <div class="sea-legend"><i></i>拖动看海 · 滚轮缩放 · 点岛上岸</div>
+  </aside>
+
+  <!-- course card -->
+  <transition name="pop">
+    <section class="d-card" v-if="cardOpen && selectedCourse" :key="selectedCourse.id">
+      <button class="dc-close" @click="cardOpen=false" aria-label="关闭">×</button>
+      <div class="dc-kicker-row">
+        <span class="dc-dot" :style="{background:selectedCourse.color}"></span>
+        <span class="dc-kicker">COURSE INSTANCE · 副本</span>
+        <span class="dc-count">{{ courseDone(selectedCourse) }}/{{ selectedCourse.tasks.length }}</span>
+      </div>
+      <h2 class="dc-title">{{ selectedCourse.name }}</h2>
+      <div class="dc-meta">{{ selectedCourse.schedule }} · {{ selectedCourse.teacher }}</div>
+      <div class="dc-bar"><i :style="{width:progressOf(selectedCourse)+'%',background:selectedCourse.color}"></i></div>
+
+      <div class="dc-sec"><h3>任务路标</h3><b>{{ courseDone(selectedCourse) }} / {{ selectedCourse.tasks.length }}</b></div>
+      <div class="dc-task" v-for="t in selectedCourse.tasks" :key="t.id">
+        <button class="dc-check" :class="{on:t.done}" @click="toggleTask(selectedCourse,t)">
+          <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+        </button>
+        <div class="dc-task-main" :class="{done:t.done}">
+          <b>{{ t.title }}</b>
+          <small>{{ t.type }} · {{ t.due }}<template v-if="t.done"> · 已完成</template></small>
+        </div>
+      </div>
+      <div class="dc-pass" v-if="progressOf(selectedCourse)===100">🎉 副本通关 · 这门课圆满了</div>
+      <div class="dc-foot">每点亮一个路标 +10 学识 · Lucky 也会开心一点</div>
+    </section>
+  </transition>
+
+  <!-- home card -->
+  <transition name="pop">
+    <section class="d-card home-card" v-if="cardOpen && selected==='home'" key="home">
+      <button class="dc-close" @click="cardOpen=false" aria-label="关闭">×</button>
+      <div class="dc-kicker">DAILY BASE · 本岛</div>
+      <h2 class="dc-title">Lucky 的小岛</h2>
+      <div class="dc-meta">不管这学期几门课，这里永远亮着灯</div>
+      <div class="home-lucky">
+        <img src="assets/lucky-sticker.png" alt="Lucky">
+        <div><b>Lucky</b><small>{{ petMood }}</small></div>
+        <span class="home-points">✦ {{ points }} 学识</span>
+      </div>
+      <p class="warm">“{{ quote }}”</p>
+      <button class="checkin-btn" :disabled="homeChecked" @click="homeCheckIn">
+        {{ homeChecked ? '✓ 今天已经打过卡了' : '在小岛打卡 · +20 学识' }}
+      </button>
+      <div class="home-links">去 <a href="neufire-lucky-infinite-route.html">放学地图</a> 走走 · 看看 <a href="neufire-buddy-space.html">我的搭子</a></div>
+    </section>
+  </transition>
+
+  <!-- task stop popover -->
+  <transition name="pop">
+    <section class="task-pop" v-if="activeTask">
+      <button class="dc-close" @click="activeTaskId=''" aria-label="关闭">×</button>
+      <div class="tp-kicker">{{ activeTask.course.name }} · STOP {{ activeTask.index+1 }}/{{ activeTask.course.tasks.length }}</div>
+      <h2 class="tp-title">{{ activeTask.task.title }}</h2>
+      <div class="tp-stage">{{ activeTask.task.stage }}</div>
+      <div class="tp-tags">
+        <span class="tp-type">{{ activeTask.task.type }}</span>
+        <span class="tp-est">{{ activeTask.task.est }}</span>
+      </div>
+      <p class="tp-desc">{{ activeTask.task.desc }}</p>
+      <div class="tp-due">截止 {{ activeTask.task.due }}</div>
+      <button class="tp-done-btn" :class="{on:activeTask.task.done}" @click="toggleActiveTask">
+        {{ activeTask.task.done ? '✓ 已完成 · 点击撤销' : '完成这一站 · +10 学识' }}
+      </button>
+      <div class="tp-nav">
+        <button :disabled="activeTask.index<=0" @click="gotoTask(-1)">← 上一站</button>
+        <span>STOP {{ activeTask.index+1 }} / {{ activeTask.course.tasks.length }}</span>
+        <button :disabled="activeTask.index>=activeTask.course.tasks.length-1" @click="gotoTask(1)">下一站 →</button>
+      </div>
+    </section>
+  </transition>
+
+  <!-- chapter popover -->
+  <transition name="pop">
+    <section class="task-pop chapter-pop" v-if="activeChapter">
+      <button class="dc-close" @click="activeChapterName=''" aria-label="关闭">×</button>
+      <div class="tp-kicker">{{ activeChapter.course.name }} · PHASE {{ activeChapter.index+1 }}/{{ activeChapter.total }}</div>
+      <h2 class="tp-title">{{ activeChapter.group.label }}</h2>
+      <div class="dc-meta">{{ activeChapter.group.short }}<template v-if="activeChapter.group.total"> · {{ activeChapter.group.done }}/{{ activeChapter.group.total }} 已完成</template><template v-else> · 老师还没布置任务</template></div>
+      <div class="dc-bar"><i :style="{width:(activeChapter.group.total?activeChapter.group.done/activeChapter.group.total*100:0)+'%',background:activeChapter.group.color}"></i></div>
+
+      <div class="dc-sec"><h3>本阶段任务</h3><b>{{ activeChapter.group.done }} / {{ activeChapter.group.total }}</b></div>
+      <div class="dc-task" v-for="t in activeChapter.tasks" :key="t.id">
+        <button class="dc-check" :class="{on:t.done}" @click="toggleTask(activeChapter.course,t)">
+          <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+        </button>
+        <div class="dc-task-main" :class="{done:t.done}">
+          <b>{{ t.title }}</b>
+          <small>{{ t.type }} · {{ t.est }} · {{ t.due }}</small>
+          <small class="task-desc">{{ t.desc }}</small>
+        </div>
+      </div>
+
+      <div class="phase-empty" v-if="activeChapter.tasks.length===0">
+        <b>{{ activeChapter.group.current ? '这一阶段暂时没有任务' : '老师还没布置这一阶段的任务' }}</b>
+        <small>任务会随着老师布置自动出现在这里</small>
+      </div>
+
+      <button class="add-task-btn" @click="addDemoTask">＋ 模拟老师刚布置一个任务</button>
+
+      <div class="tp-nav">
+        <button :disabled="activeChapter.index<=0" @click="goChapter(-1)">← 上一阶段</button>
+        <span>PHASE {{ activeChapter.index+1 }} / {{ activeChapter.total }}</span>
+        <button :disabled="activeChapter.index>=activeChapter.total-1" @click="goChapter(1)">下一阶段 →</button>
+      </div>
+    </section>
+  </transition>
+
+  <div class="map-note" v-show="!focusId"><b>THE SEMESTER SEA</b><br>ONE COURSE · ONE ISLAND</div>
+
+  <!-- dock -->
+  <section class="island-dock">
+    <template v-if="!focusId">
+      <div class="dock-info">
+        <span class="k">SEMESTER SEA</span>
+        <b>{{ courses.length }} 座课程岛</b>
+        <small>已完成 {{ totalDone }}/{{ totalTasks }}</small>
+      </div>
+      <div class="dock-chips">
+        <button class="chip" :class="{active:selected==='home'}" @click="selectChip('home')">
+          <span class="cdot" style="background:#dfa63e"></span>本岛
+        </button>
+        <button v-for="c in courses" :key="c.id" class="chip" :class="{active:selected===c.id}" @click="selectChip(c.id)">
+          <span class="cdot" :style="{background:c.color}"></span>{{ c.name }}
+          <em>{{ courseDone(c) }}/{{ c.tasks.length }}</em>
+        </button>
+      </div>
+      <div class="dock-tools">
+        <span class="demo-label">示例</span>
+        <button class="demo-btn" :class="{active:dataset===6}" @click="setDataset(6)">6 门</button>
+        <button class="demo-btn" :class="{active:dataset===12}" @click="setDataset(12)">12 门</button>
+        <button class="fit-btn" @click="applyFit()">全图</button>
+      </div>
+    </template>
+    <template v-else-if="focusCourse">
+      <button class="dock-back" @click="exitFocus">← 返回群岛</button>
+      <div class="dock-focus-info">
+        <span class="cdot" :style="{background:focusCourse.color}"></span>
+        <b>{{ focusCourse.name }}</b>
+        <small>{{ focusChapters.length }} 个阶段 · {{ focusCourse.tasks.length }} 个任务 · 点阶段看任务</small>
+      </div>
+      <div class="dock-flex"></div>
+      <span class="dock-progress">{{ courseDone(focusCourse) }}/{{ focusCourse.tasks.length }} 任务</span>
+      <button class="fit-btn" @click="openCourseCard">任务清单</button>
+    </template>
+  </section>
+
+  <div class="enter-mask" v-if="enter">
+    <div class="enter-card">
+      <div class="enter-kicker">ENTERING DUNGEON</div>
+      <h2 class="enter-title">{{ enter.name }}</h2>
+      <div class="enter-sub">{{ enter.count }} 个任务 · 正在登岛</div>
+      <div class="enter-island"><svg viewBox="0 0 200 200" v-html="enter.svg"></svg></div>
+      <div class="enter-bar"><i></i></div>
+      <div class="enter-text">LOADING ISLAND...</div>
+    </div>
+  </div>
+
+  <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
+</main>
+
+<script>
+const {createApp} = Vue;
+
+const WORLD_W=2700, WORLD_H=2100;
+const LS_KEY='lucky-checkin-cafe-v1';
+const DU_KEY='lucky-dungeon-v1';
+
+const COLORS=['#b23a33','#6f8f5f','#dfa63e','#4f7d8c','#8f6a9e','#c4704f','#5d8a7a','#a8752e','#7b6a8f','#4d6a8a','#9a6b4f','#6b7f4a'];
+const CHAPTER_COLORS=['#b23a33','#c98a2e','#4f7d8c','#7b6a8f','#6f8f5f','#c4704f'];
+
+const QUOTES=[
+  '别急着变厉害，先把今天的小事做完。',
+  '一门课一座岛，慢慢走，岛会亮起来。',
+  '今天的风很轻，适合把一件事做完。',
+  '把任务一个一个划掉，海面就会安静下来。',
+  '学不动的时候，就去小岛坐一会儿。',
+  '你已经比开学的自己多会了一点。',
+  '路标不会催你，但它一直亮着。',
+  '今天也谢谢你，没有放弃。',
+  '一门一岛，一岛一世界。',
+  '愿你这学期的每座岛，都有人和你一起上。',
+  '不用一次登顶，先走到岛边就好。',
+  '把该做的做了，剩下的交给晚风。'
+];
+
+const KINDS=[
+  {type:'随堂',name:'随堂测',est:'课堂 15 分钟'},
+  {type:'作业',name:'课后习题',est:'约 40 分钟'},
+  {type:'实验',name:'实验报告',est:'约 1 小时'},
+  {type:'测试',name:'阶段小测',est:'约 45 分钟'}
+];
+const DAYS=['周一','周三','周五','周日'];
+const CURRENT_WEEK=10;
+const PHASES=[
+  {short:'第 1-4 周',label:'开学阶段'},
+  {short:'第 5-8 周',label:'上半学期'},
+  {short:'第 9-12 周',label:'期中阶段'},
+  {short:'第 13-16 周',label:'期末阶段'}
+];
+function phaseOfWeek(w){
+  if(!Number.isFinite(w))return Math.min(3,Math.floor((CURRENT_WEEK-1)/4));
+  return Math.max(0,Math.min(3,Math.floor((w-1)/4)));
+}
+function genTasks(prefix,chapters){
+  const rnd=mulberry32(hashStr(prefix+'-plan'));
+  const weeks=[];
+  for(let w=1;w<=12;w++){
+    const r=rnd();
+    let n=1;
+    if(r<0.28)n=0;
+    else if(r>0.7)n=2;
+    weeks.push(n);
+  }
+  let total=weeks.reduce((a,b)=>a+b,0);
+  while(total<16){ weeks[Math.floor(rnd()*12)]++; total++; }
+  const out=[];
+  let idx=0;
+  weeks.forEach(function(n,w){
+    const week=w+1;
+    const chapterIdx=Math.min(chapters.length-1,Math.floor((week-1)/4));
+    for(let j=0;j<n;j++){
+      const kind=KINDS[(idx+j)%KINDS.length];
+      out.push({
+        id:prefix+'-'+(idx+j+1),
+        title:'第 '+week+' 周 · '+chapters[chapterIdx]+' · '+kind.name,
+        stage:chapters[chapterIdx],
+        type:kind.type,
+        est:kind.est,
+        week:week,
+        due:'第 '+week+' 周 · '+DAYS[(idx+j)%4],
+        desc:'完成「'+chapters[chapterIdx]+'」的'+kind.name+'，按老师要求提交。'
+      });
+    }
+    idx+=n;
+  });
+  return out;
+}
+const BASE6=[
+  {id:'ds',name:'数据结构',color:COLORS[0],schedule:'周一 1-2 节',teacher:'李老师',biome:'forest',
+    tasks:genTasks('ds',['第一章 线性表','第二章 树','第三章 图','第四章 查找与排序'])},
+  {id:'os',name:'操作系统',color:COLORS[1],schedule:'周三 3-4 节',teacher:'秦老师',biome:'village',
+    tasks:genTasks('os',['第二章 进程','第三章 内存','第四章 文件','第五章 并发与设备'])},
+  {id:'db',name:'数据库系统',color:COLORS[2],schedule:'周四 5-6 节',teacher:'周老师',biome:'rocky',
+    tasks:genTasks('db',['第三章 查询','第四章 索引','第五章 事务','第六章 恢复'])},
+  {id:'algo',name:'算法设计',color:COLORS[3],schedule:'周二 3-4 节',teacher:'徐老师',biome:'garden',
+    tasks:genTasks('algo',['第一章 算法基础','第二章 排序与选择','第三章 动态规划','第四章 图算法'])},
+  {id:'net',name:'计算机网络',color:COLORS[4],schedule:'周五 1-2 节',teacher:'何老师',biome:'lake',
+    tasks:genTasks('net',['网络层','传输层','应用层','网络安全'])},
+  {id:'eng',name:'大学英语',color:COLORS[5],schedule:'周二 5-6 节',teacher:'Amy',biome:'sport',
+    tasks:genTasks('eng',['Unit 3','Unit 4','Unit 5','Unit 6'])}
+];
+
+const EXTRA6=[
+  {id:'prob',name:'概率论',color:COLORS[6],schedule:'周四 1-2 节',teacher:'孙老师',biome:'rocky',
+    tasks:genTasks('prob',['第三章 随机变量','第四章 数字特征','第五章 大数定律','第六章 参数估计'])},
+  {id:'pe',name:'体育',color:COLORS[7],schedule:'周五 7-8 节',teacher:'马老师',biome:'sport',
+    tasks:genTasks('pe',['体能','球类','田径','体测'])},
+  {id:'math',name:'高等数学',color:COLORS[8],schedule:'周一 3-4 节',teacher:'赵老师',biome:'forest',
+    tasks:genTasks('math',['第一章 极限','第二章 导数','第三章 积分','第四章 微分方程','第五章 级数'])},
+  {id:'phys',name:'大学物理',color:COLORS[9],schedule:'周三 1-2 节',teacher:'郭老师',biome:'lake',
+    tasks:genTasks('phys',['第一章 力学','第二章 振动与波','第三章 电磁学','第四章 光学'])},
+  {id:'se',name:'软件工程',color:COLORS[10],schedule:'周二 7-8 节',teacher:'吴老师',biome:'village',
+    tasks:genTasks('se',['第二章 需求','第三章 设计','第四章 编码','第五章 测试'])},
+  {id:'pol',name:'毛概',color:COLORS[11],schedule:'周四 7-8 节',teacher:'郑老师',biome:'garden',
+    tasks:genTasks('pol',['第一章','第二章','第三章','复习'])}
+];
+
+const ALL12=BASE6.concat(EXTRA6);
+const DATASETS={6:BASE6,12:ALL12};
+
+/* ---------- tiny helpers ---------- */
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function smoothClosed(pts){
+  const n=pts.length;let d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+  for(let i=0;i<n;i++){
+    const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    const c1x=p1[0]+(p2[0]-p0[0])/6,c1y=p1[1]+(p2[1]-p0[1])/6;
+    const c2x=p2[0]-(p3[0]-p1[0])/6,c2y=p2[1]-(p3[1]-p1[1])/6;
+    d+='C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+  }
+  return d+'Z';
+}
+function blobPath(seed,cx,cy,rx,ry,amp,pts){
+  pts=pts||10;
+  const rnd=mulberry32(hashStr(seed));const arr=[];
+  for(let i=0;i<pts;i++){
+    const a=i/pts*Math.PI*2;const j=1+(rnd()-0.5)*amp*2;
+    arr.push([cx+Math.cos(a)*rx*j,cy+Math.sin(a)*ry*j]);
+  }
+  return smoothClosed(arr);
+}
+function treeSvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="13" rx="9" ry="3" fill="#2b2a4a" opacity=".12"/>'
+    +'<rect x="-2.2" y="-2" width="4.4" height="14" rx="1.8" fill="#7a5433" stroke="#2b2a4a" stroke-width="1.1"/>'
+    +'<circle cx="-5" cy="-7" r="8" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1.3"/>'
+    +'<circle cx="5.5" cy="-6" r="8.5" fill="#789866" stroke="#2b2a4a" stroke-width="1.3"/>'
+    +'<circle cx="0" cy="-13" r="9" fill="#82a06f" stroke="#2b2a4a" stroke-width="1.3"/>'
+    +'</g>';
+}
+const BIOMES={
+  forest:{grass:'#8fa778',inner:'#a6bb8a',hill:'#7c9664'},
+  garden:{grass:'#9bb07f',inner:'#b2c294',hill:'#88a06c'},
+  rocky:{grass:'#a2a97e',inner:'#b8bd92',hill:'#8f986e'},
+  lake:{grass:'#94aa80',inner:'#abc097',hill:'#809a6d'},
+  village:{grass:'#9aad7d',inner:'#b1c193',hill:'#879d6b'},
+  sport:{grass:'#97ab76',inner:'#aec08c',hill:'#839a63'}
+};
+function hutSvg(x,y,s,accent){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="9" rx="11" ry="3.5" fill="#2b2a4a" opacity=".12"/>'
+    +'<rect x="-8" y="-1" width="16" height="11" rx="1.5" fill="#f5e8ca" stroke="#2b2a4a" stroke-width="1.4"/>'
+    +'<path d="M-10.5 0 L0 -10.5 10.5 0 Z" fill="'+accent+'" stroke="#2b2a4a" stroke-width="1.4" stroke-linejoin="round"/>'
+    +'<rect x="-2.4" y="3.5" width="4.8" height="6.5" fill="#8a6a45" stroke="#2b2a4a" stroke-width="1"/>'
+    +'</g>';
+}
+function rockSvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="5" rx="11" ry="4" fill="#2b2a4a" opacity=".10"/>'
+    +'<path d="M-10 4 Q-12 -2 -5 -5 Q2 -9 8 -3 Q12 2 8 5 Z" fill="#cfc7b1" stroke="#2b2a4a" stroke-width="1.3" stroke-linejoin="round"/>'
+    +'</g>';
+}
+function flowersSvg(rnd,accent,count){
+  let out='';
+  const palette=[accent,'#dfa63e','#f0e3c6'];
+  for(let i=0;i<count;i++){
+    const a=rnd()*Math.PI*2,rr=18+rnd()*28;
+    const x=100+Math.cos(a)*rr,y=108+Math.sin(a)*rr*.66;
+    out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.1" fill="'+palette[i%palette.length]+'" opacity=".85"/>';
+  }
+  return out;
+}
+function tuftsSvg(rnd,count){
+  let out='';
+  for(let i=0;i<count;i++){
+    const x=34+rnd()*132,y=58+rnd()*92;
+    out+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' q2 -4 4 0 M'+(x+4).toFixed(1)+' '+y.toFixed(1)+' q2 -3 3 0" fill="none" stroke="#6f8259" stroke-width="1" stroke-linecap="round" opacity=".6"/>';
+  }
+  return out;
+}
+function bushSvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<circle cx="-5" cy="0" r="5" fill="#7a9163" stroke="#2b2a4a" stroke-width="1"/>'
+    +'<circle cx="4" cy="-1" r="5.5" fill="#84a06c" stroke="#2b2a4a" stroke-width="1"/>'
+    +'<circle cx="0" cy="-5" r="5" fill="#8ca975" stroke="#2b2a4a" stroke-width="1"/>'
+    +'</g>';
+}
+function fruitTreeSvg(x,y,s,accent){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="13" rx="9" ry="3" fill="#2b2a4a" opacity=".12"/>'
+    +'<rect x="-2" y="-2" width="4" height="14" rx="1.6" fill="#7a5433" stroke="#2b2a4a" stroke-width="1.1"/>'
+    +'<circle cx="-5" cy="-6" r="8" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1.2"/>'
+    +'<circle cx="5" cy="-5" r="8" fill="#789866" stroke="#2b2a4a" stroke-width="1.2"/>'
+    +'<circle cx="0" cy="-12" r="8.5" fill="#82a06f" stroke="#2b2a4a" stroke-width="1.2"/>'
+    +'<circle cx="-6" cy="-6" r="1.7" fill="#e08a3e"/><circle cx="5" cy="-9" r="1.7" fill="#e08a3e"/><circle cx="1" cy="-13" r="1.7" fill="#e08a3e"/>'
+    +'</g>';
+}
+function cloudSvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M-12 2 Q-14 -5 -6 -6 Q-5 -12 2 -11 Q8 -14 11 -7 Q18 -7 16 1 Q13 6 6 5 L-7 5 Q-12 5 -12 2 Z" fill="#fdfaf0" stroke="#2b2a4a" stroke-width="1.2" stroke-linejoin="round"/>'
+    +'</g>';
+}
+function boatSvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M-11 0 L11 0 L7 6 L-7 6 Z" fill="#f1e2c2" stroke="#2b2a4a" stroke-width="1.2" stroke-linejoin="round"/>'
+    +'<path d="M0 -15 L0 -1 M0 -15 L9 -3 L0 -1" fill="#fffdf4" stroke="#2b2a4a" stroke-width="1.1" stroke-linejoin="round"/>'
+    +'<path d="M-15 9 q15 4 30 0" fill="none" stroke="#4f7d8c" stroke-width="1.1" opacity=".6" stroke-linecap="round"/>'
+    +'</g>';
+}
+function lighthouseSvg(x,y,s,accent){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M-6 16 L-4 -10 L4 -10 L6 16 Z" fill="#fdf7e9" stroke="#2b2a4a" stroke-width="1.3" stroke-linejoin="round"/>'
+    +'<path d="M-5 5 L5 5 M-4.5 -1 L4.5 -1" stroke="'+accent+'" stroke-width="2.4"/>'
+    +'<rect x="-4.5" y="-15" width="9" height="5" rx="1.5" fill="#f3d98a" stroke="#2b2a4a" stroke-width="1.2"/>'
+    +'<path d="M-5.5 -15 L0 -20 L5.5 -15 Z" fill="'+accent+'" stroke="#2b2a4a" stroke-width="1.2" stroke-linejoin="round"/>'
+    +'<path d="M-8 -12 L-11 -14 M8 -12 L11 -14" stroke="#e0b45a" stroke-width="1.4" stroke-linecap="round"/>'
+    +'</g>';
+}
+function windmillSvg(x,y,s,accent){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M-7 14 L-4 -8 L4 -8 L7 14 Z" fill="#f5e8ca" stroke="#2b2a4a" stroke-width="1.4" stroke-linejoin="round"/>'
+    +'<path d="M-3 2 L3 2" stroke="'+accent+'" stroke-width="2.2"/>'
+    +'<circle cx="0" cy="-10" r="2.4" fill="#2b2a4a"/>'
+    +'<path d="M0 -10 L0 -24 M0 -10 L13 -15 M0 -10 L0 4 M0 -10 L-13 -15" stroke="#2b2a4a" stroke-width="1.5" stroke-linecap="round"/>'
+    +'</g>';
+}
+function mountainSvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M-26 20 Q-19 3 -11 -12 Q-5 -24 0 -24 Q7 -23 12 -11 Q20 4 25 20 Z" fill="#7e9169" stroke="#2b2a4a" stroke-width="2" stroke-linejoin="round"/>'
+    +'<path d="M-9 -8 Q-4 -22 0 -24 Q5 -22 9 -8 Q4 -4 0 -8 Q-4 -4 -9 -8 Z" fill="#fdf7e9" stroke="#2b2a4a" stroke-width="1.2" stroke-linejoin="round"/>'
+    +'<path d="M-16 12 q9 -4 19 -1 M-8 17 q9 -3 17 -1" fill="none" stroke="#6d8057" stroke-width="1" stroke-linecap="round" opacity=".6"/>'
+    +'</g>';
+}
+function fenceSvg(x,y,w){
+  let s='';
+  for(let i=0;i<=4;i++){
+    s+='<rect x="'+(x+i*w/4).toFixed(1)+'" y="'+y+'" width="2" height="8" fill="#8a6a45" stroke="#2b2a4a" stroke-width="1"/>';
+  }
+  return s+'<path d="M'+x+' '+(y+3)+' H'+(x+w)+' M'+x+' '+(y+7)+' H'+(x+w)+'" stroke="#8a6a45" stroke-width="1.6" stroke-linecap="round"/>';
+}
+function labelSvg(x,y,text){
+  const w=text.length*7+10;
+  return '<g transform="translate('+x+','+y+') rotate(-1.5)">'
+    +'<rect x="'+(-w/2).toFixed(1)+'" y="-8.5" width="'+w+'" height="14" rx="4" fill="#fffdf4" stroke="#2b2a4a" stroke-width="1.2"/>'
+    +'<text x="0" y="2.2" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="7" font-weight="700" fill="#2b2a4a">'+text+'</text>'
+    +'</g>';
+}
+function trackSvg(){
+  return '<ellipse cx="136" cy="132" rx="26" ry="13" fill="#d59a7f" stroke="#2b2a4a" stroke-width="1.8"/>'
+    +'<ellipse cx="136" cy="132" rx="17" ry="7.5" fill="#8fa778" stroke="#2b2a4a" stroke-width="1.2"/>'
+    +'<ellipse cx="136" cy="132" rx="22" ry="10.5" fill="none" stroke="#fdf7e9" stroke-width="1.1" stroke-dasharray="3 4" opacity=".85"/>';
+}
+function pondSvg(x,y,rx,ry){
+  return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="#a9c9c4" stroke="#2b2a4a" stroke-width="1.6"/>'
+    +'<ellipse cx="'+(x+4)+'" cy="'+(y-3)+'" rx="'+(rx*.52).toFixed(1)+'" ry="'+(ry*.4).toFixed(1)+'" fill="#c6e0da" opacity=".85"/>';
+}
+
+const LABELS={
+  forest:[['后山',56,43],['林间',172,146]],
+  village:[['村口',34,80],['风车坡',162,56]],
+  rocky:[['灯塔',151,57],['礁石滩',170,146]],
+  garden:[['橘园',34,116],['花田',168,126]],
+  lake:[['湖心',136,112],['小码头',74,142]],
+  sport:[['操场',136,132],['看台',162,118]]
+};
+function islandSvg(seed,accent,biome,detail){
+  const pal=BIOMES[biome]||BIOMES.forest;
+  const foam=blobPath(seed+'-f',100,112,98,86,.10,14);
+  const sand=blobPath(seed+'-a',100,110,95,82,.13,14);
+  const grass=blobPath(seed+'-b',100,104,92,78,.15,14);
+  const meadow=blobPath(seed+'-m',89,93,64,46,.15);
+  const hill=blobPath(seed+'-h',75,79,36,22,.18);
+  const rnd=mulberry32(hashStr(seed+'-deco'));
+  let contours='';
+  if(!detail){
+    contours='<path d="M74 88 q16 -8 32 -3" fill="none" stroke="'+pal.hill+'" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>'
+      +'<path d="M82 78 q14 -6 28 -2" fill="none" stroke="'+pal.hill+'" stroke-width="1.1" stroke-linecap="round" opacity=".3"/>';
+  }
+  let deco='';
+  if(detail){
+    deco+='<path d="M120 34 q4 -4 8 0 q4 -4 8 0 M100 26 q3 -3 6 0 q3 -3 6 0" fill="none" stroke="#2b2a4a" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>';
+    deco+=rockSvg(58,140,.8)+rockSvg(148,134,.7)+flowersSvg(rnd,accent,6);
+    deco+=tuftsSvg(rnd,10)+bushSvg(62,86,.75)+bushSvg(130,136,.75)+bushSvg(76,72,.7)+bushSvg(148,116,.72);
+    deco+=treeSvg(44,112,.75)+treeSvg(154,104,.75)+treeSvg(64,132,.7)+treeSvg(140,128,.7);
+    deco+='<g transform="translate(192,18)"><ellipse cx="0" cy="4" rx="9" ry="4.5" fill="#ecd9ae" stroke="#2b2a4a" stroke-width="1.2"/><ellipse cx="0" cy="0" rx="6" ry="3.2" fill="#95a97a" stroke="#2b2a4a" stroke-width="1.1"/>'+treeSvg(0,-1,.42)+'</g>';
+    deco+=boatSvg(8,184,.65);
+    if(biome==='forest'){
+      deco+='<path d="M60 92 C68 104 84 108 90 120 C96 132 110 136 126 140" fill="none" stroke="#2b2a4a" stroke-width="4.4" stroke-linecap="round" opacity=".2"/>'
+        +'<path d="M60 92 C68 104 84 108 90 120 C96 132 110 136 126 140" fill="none" stroke="#bcdcd6" stroke-width="3" stroke-linecap="round"/>';
+      deco+=mountainSvg(64,78,.95)+cloudSvg(88,57,.8);
+      deco+=treeSvg(84,96,.9)+treeSvg(84,136,.85)+treeSvg(132,108,.9);
+      deco+=hutSvg(124,116,.72,accent);
+      deco+='<path d="M132 104 q3 -4 0 -8" fill="none" stroke="#cfc7b1" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>';
+    }else if(biome==='village'){
+      deco+=hutSvg(76,118,1.0,accent)+hutSvg(124,108,.85,accent);
+      deco+=windmillSvg(146,100,.85,accent);
+      deco+=fenceSvg(62,132,30);
+      deco+=treeSvg(84,92,.9)+fruitTreeSvg(56,120,.9,accent);
+    }else if(biome==='rocky'){
+      deco+=lighthouseSvg(150,88,1.0,accent);
+      deco+=rockSvg(72,126,1.25)+rockSvg(78,140,1.0)+rockSvg(132,122,.95)+rockSvg(54,112,.8);
+      deco+=treeSvg(84,100,.85);
+      deco+='<path d="M60 146 l4 6 M86 154 l4 6 M116 154 l3 5" stroke="#5f5544" stroke-width="1.3" stroke-linecap="round"/>';
+    }else if(biome==='garden'){
+      deco+=fruitTreeSvg(62,124,1.0,accent)+fruitTreeSvg(84,132,.9,accent)+fruitTreeSvg(138,116,.95,accent);
+      if(seed!=='home')deco+=hutSvg(124,112,.8,accent);
+      deco+=flowersSvg(rnd,accent,8);
+      deco+=fenceSvg(120,142,30);
+    }else if(biome==='lake'){
+      deco+='<path d="M58 94 C66 106 84 108 90 118" fill="none" stroke="#2b2a4a" stroke-width="4.2" stroke-linecap="round" opacity=".2"/>'
+        +'<path d="M58 94 C66 106 84 108 90 118" fill="none" stroke="#bcdcd6" stroke-width="2.8" stroke-linecap="round"/>';
+      deco+=pondSvg(136,132,24,13);
+      deco+='<path d="M118 143 h18" stroke="#8a6a45" stroke-width="3.2" stroke-linecap="round"/>'
+        +'<path d="M122 139 v8 M132 139 v8" stroke="#6b4a2f" stroke-width="1.5"/>';
+      deco+=boatSvg(140,130,.55);
+      deco+=treeSvg(70,96,.9)+treeSvg(136,102,.9)+treeSvg(84,116,.8);
+    }else if(biome==='sport'){
+      deco+=trackSvg();
+      deco+='<g transform="translate(152,98)"><rect x="-1" y="-14" width="2.2" height="20" fill="#8a6a45" stroke="#2b2a4a" stroke-width="1"/><path d="M1.2 -14 L14 -10 1.2 -6 Z" fill="'+accent+'" stroke="#2b2a4a" stroke-width="1" stroke-linejoin="round"/></g>';
+      deco+='<g transform="translate(162,146)"><rect x="-12" y="-2" width="24" height="6" rx="1.5" fill="#d9cba6" stroke="#2b2a4a" stroke-width="1.3"/><path d="M-12 -2 L-7 -8 L17 -8 L24 -2" fill="#cfc1a0" stroke="#2b2a4a" stroke-width="1.3" stroke-linejoin="round"/></g>';
+      deco+=treeSvg(72,100,.9)+treeSvg(60,124,.8);
+    }
+    if(seed!=='home'&&LABELS[biome]){
+      LABELS[biome].forEach(function(l){deco+=labelSvg(l[1],l[2],l[0]);});
+    }
+  }
+  return '<ellipse cx="100" cy="182" rx="70" ry="10" fill="#2b2a4a" opacity=".10"/>'
+    +'<path d="'+foam+'" fill="#fcf7e8" opacity=".85"/>'
+    +'<path d="'+sand+'" fill="#ecd9ae" stroke="#2b2a4a" stroke-width="2.4" stroke-linejoin="round"/>'
+    +'<path d="'+grass+'" fill="#7d7158" transform="translate(2.5,5)"/>'
+    +'<path d="'+grass+'" fill="'+pal.grass+'" stroke="#2b2a4a" stroke-width="2.2" stroke-linejoin="round"/>'
+    +'<path d="'+meadow+'" fill="'+pal.hill+'" opacity=".45"/>'
+    +'<path d="'+hill+'" fill="'+pal.hill+'" opacity=".6"/>'
+    +'<path d="M20 58 q6 -4 12 0 q6 4 12 0" fill="none" stroke="#7fa8b0" stroke-width="1.2" stroke-linecap="round" opacity=".45"/>'
+    +'<path d="M158 168 q6 -4 12 0 q6 4 12 0" fill="none" stroke="#7fa8b0" stroke-width="1.1" stroke-linecap="round" opacity=".4"/>'
+    +contours+deco;
+}
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function dayOfYear(){
+  const d=new Date(),s=new Date(d.getFullYear(),0,0);
+  return Math.floor((d-s)/86400000);
+}
+
+/* ---------- task route (200x200 island space) ---------- */
+const ROUTE_SHORT=[[43,154],[64,143],[54,126],[78,116],[73,95],[99,86],[120,75],[144,60]];
+const ROUTE_LONG=[
+  [40,148],[66,146],[92,149],[118,145],[140,138],[150,128],[144,120],
+  [124,116],[98,119],[72,115],[50,110],[41,101],[47,91],
+  [62,88],[88,90],[112,84],[134,78],[146,68],[142,64]
+];
+/* four broad hand-drawn bends, long enough for 16-20 task stops */
+const ROUTE_DENSE=[
+  [38,160],[72,156],[108,160],[142,152],[158,140],
+  [154,127],[128,120],[96,125],[64,119],[45,110],
+  [40,97],[62,90],[96,95],[130,89],[154,81],
+  [158,69],[140,61],[112,66],[82,61],[56,53],[40,47]
+];
+function routePathD(pts){
+  let d='M'+pts[0][0]+','+pts[0][1];
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1x=p1[0]+(p2[0]-p0[0])/6,c1y=p1[1]+(p2[1]-p0[1])/6;
+    const c2x=p2[0]-(p3[0]-p1[0])/6,c2y=p2[1]-(p3[1]-p1[1])/6;
+    d+='C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2[0]+','+p2[1];
+  }
+  return d;
+}
+const SHORT_D=routePathD(ROUTE_SHORT);
+const LONG_D=routePathD(ROUTE_LONG);
+const DENSE_D=routePathD(ROUTE_DENSE);
+const ROUTE_CENTER=[[100,164],[108,150],[98,136],[106,122],[96,108],[104,94],[96,80],[102,66],[100,54]];
+const CENTER_D=routePathD(ROUTE_CENTER);
+function stageShort(s){
+  const m=s.match(/^(第[一二三四五六七八九十]+章)/);
+  if(m)return m[1];
+  const u=s.match(/^(Unit \d+)/);
+  if(u)return u[1];
+  return s;
+}
+function sampleRoute(pts,count,t0,t1){
+  const segs=[];let total=0;
+  for(let i=0;i<pts.length-1;i++){
+    const dx=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1];
+    const l=Math.hypot(dx,dy);segs.push({a:pts[i],b:pts[i+1],l:l});total+=l;
+  }
+  const out=[];
+  for(let k=0;k<count;k++){
+    const t=count===1?0.5:t0+(k/(count-1))*(t1-t0);
+    let d=t*total,seg=segs[segs.length-1];
+    for(let i=0;i<segs.length;i++){if(d<=segs[i].l){seg=segs[i];break;}d-=segs[i].l;}
+    const r=seg.l?Math.min(1,d/seg.l):0;
+    const x=seg.a[0]+(seg.b[0]-seg.a[0])*r;
+    const y=seg.a[1]+(seg.b[1]-seg.a[1])*r;
+    out.push({left:x/2,top:y/2,side:(x<100?'right':'left')});
+  }
+  return out;
+}
+
+createApp({
+  data(){
+    let dun={},shared={};
+    try{dun=JSON.parse(localStorage.getItem(DU_KEY)||'{}')||{}}catch(e){dun={}}
+    try{shared=JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{}}catch(e){shared={}}
+    const points=Number.isFinite(shared.points)?shared.points:236;
+    const pet=shared.pet&&typeof shared.pet==='object'
+      ? {food:shared.pet.food??2,mood:shared.pet.mood??72}
+      : {food:2,mood:72};
+    return {
+      dataset: (dun.dataset===6||dun.dataset===12)?dun.dataset:6,
+      courses:[], islands:[], routes:[],
+      home:{id:'home',x:WORLD_W/2,y:WORLD_H/2,r:230,svg:islandSvg('home','#b23a33','garden',true)},
+      selected:'home', cardOpen:false, focusId:'', activeTaskId:'', activeChapterName:'', enter:null,
+      cam:{s:.5,tx:0,ty:0}, fitS:.5,
+      dragging:false, dragStart:null, moved:0, pressTarget:null,
+      points, pet,
+      savedTasks:dun.tasks||{},
+      extras:dun.extras||{},
+      rewarded:dun.rewarded||{},
+      homeCheckin:dun.homeCheckin||'',
+      todayKey:todayKey(),
+      quote:QUOTES[dayOfYear()%QUOTES.length],
+      toast:''
+    };
+  },
+  computed:{
+    worldTransform(){const c=this.cam;return 'translate3d('+c.tx+'px,'+c.ty+'px,0) scale('+c.s+')';},
+    selectedCourse(){return this.courses.find(c=>c.id===this.selected)||null;},
+    focusCourse(){return this.courses.find(c=>c.id===this.focusId)||null;},
+    focusChapters(){
+      const c=this.focusCourse;
+      if(!c)return [];
+      const current=Math.floor((CURRENT_WEEK-1)/4);
+      return PHASES.map((p,i)=>{
+        const tasks=c.tasks.filter(t=>phaseOfWeek(t.week)===i);
+        return {name:'p'+i,short:p.short,label:p.label,color:CHAPTER_COLORS[i%CHAPTER_COLORS.length],tasks:tasks,done:tasks.filter(t=>t.done).length,total:tasks.length,current:i===current};
+      });
+    },
+    activeTask(){
+      const c=this.selectedCourse;
+      if(!this.activeTaskId||!c)return null;
+      const i=c.tasks.findIndex(t=>t.id===this.activeTaskId);
+      return i<0?null:{course:c,task:c.tasks[i],index:i};
+    },
+    activeChapter(){
+      const c=this.focusCourse;
+      const name=this.activeChapterName;
+      if(!c||!name)return null;
+      const list=this.focusChapters;
+      const idx=list.findIndex(g=>g.name===name);
+      if(idx<0)return null;
+      return {course:c,group:list[idx],index:idx,total:list.length,tasks:list[idx].tasks.slice().sort((a,b)=>(a.week||0)-(b.week||0))};
+    },
+    homeChecked(){return this.homeCheckin===this.todayKey;},
+    totalTasks(){return this.courses.reduce((n,c)=>n+c.tasks.length,0);},
+    totalDone(){return this.courses.reduce((n,c)=>n+this.courseDone(c),0);},
+    petMood(){return this.pet.mood>=80?'今天心情超好':this.pet.mood>=50?'暖乎乎地跟着你':'有点饿了，想吃饭团';}
+  },
+  created(){
+    this.buildCourses();
+    this.layoutIslands();
+    this.applyFit(false);
+  },
+  mounted(){
+    window.addEventListener('resize',()=>{
+      if(this.focusId)this.focusIsland(this.focusId,true);
+      else this.applyFit(false);
+    });
+    window.addEventListener('keydown',(e)=>{
+      if(e.key!=='Escape')return;
+      if(this.enter)this.cancelEnter();
+      else if(this.activeChapterName)this.activeChapterName='';
+      else if(this.activeTaskId)this.activeTaskId='';
+      else if(this.focusId)this.exitFocus();
+      else this.cardOpen=false;
+    });
+  },
+  methods:{
+    hash(s){return hashStr(s)/4294967295;},
+    buildCourses(){
+      const raw=DATASETS[this.dataset]||DATASETS[6];
+      this.courses=raw.map(c=>{
+        const base=c.tasks.map(t=>({id:t.id,title:t.title,stage:t.stage,type:t.type,est:t.est,week:t.week,due:t.due,desc:t.desc,done:!!this.savedTasks[t.id]}));
+        const extra=(this.extras[c.id]||[]).map(t=>({id:t.id,title:t.title,stage:t.stage,type:t.type,est:t.est,week:t.week,due:t.due,desc:t.desc,done:!!this.savedTasks[t.id]}));
+        return {id:c.id,name:c.name,color:c.color,schedule:c.schedule,teacher:c.teacher,biome:c.biome,tasks:base.concat(extra)};
+      });
+    },
+    layoutIslands(){
+      const cx=WORLD_W/2, cy=WORLD_H/2;
+      this.home={id:'home',x:cx,y:cy,r:230,svg:islandSvg('home','#b23a33','garden',true)};
+      const n=this.courses.length;
+      const innerCount=n<=6?n:Math.ceil(n/2);
+      const outerCount=n<=6?0:n-innerCount;
+      const list=[];
+      this.courses.forEach((c,i)=>{
+        let ang,rad;
+        if(n<=6){
+          ang=-Math.PI/2+(i/n)*Math.PI*2;
+          rad=n<=3?410:480;
+        }else{
+          const isInner=i<innerCount;
+          const cnt=isInner?innerCount:outerCount;
+          const idx=isInner?i:i-innerCount;
+          ang=-Math.PI/2+((idx+(isInner?0:.5))/cnt)*Math.PI*2;
+          rad=isInner?490:800;
+        }
+        ang+=(this.hash(c.id)-.5)*.10;
+        rad+=(this.hash(c.id+'r')-.5)*40;
+        const x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad;
+        const r=182+Math.min(c.tasks.length,6)*5;
+        const nodes=sampleRoute(ROUTE_CENTER,PHASES.length,.12,.88).map(function(p,i){
+          return {left:p.left,top:p.top,side:i%2===0?'right':'left',stage:'p'+i,short:PHASES[i].short,color:CHAPTER_COLORS[i%CHAPTER_COLORS.length],current:i===Math.floor((CURRENT_WEEK-1)/4)};
+        });
+        list.push({
+          course:c,x:x,y:y,r:r,
+          svgClean:islandSvg(c.id,c.color,c.biome,false),
+          svgDetail:islandSvg(c.id,c.color,c.biome,true),
+          routeD:CENTER_D,
+          chapterNodes:nodes
+        });
+      });
+      this.routes=list.map(o=>{
+        const dx=o.x-cx,dy=o.y-cy,len=Math.max(1,Math.hypot(dx,dy));
+        const ux=dx/len,uy=dy/len;
+        const sx=cx+ux*this.home.r*.78, sy=cy+uy*this.home.r*.78;
+        const ex=o.x-ux*o.r*.62, ey=o.y-uy*o.r*.62;
+        const curve=(this.hash(o.course.id+'c')-.5)*90;
+        const mx=(sx+ex)/2+(-uy)*curve, my=(sy+ey)/2+ux*curve;
+        return {id:o.course.id,color:o.course.color,
+          d:'M'+sx.toFixed(1)+','+sy.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1)};
+      });
+      this.islands=list;
+    },
+    pos(o){return {left:o.x+'px',top:o.y+'px',width:(o.r*2)+'px',height:(o.r*2)+'px'};},
+    courseDone(c){return c.tasks.filter(t=>t.done).length;},
+    progressOf(c){return c.tasks.length?Math.round(this.courseDone(c)/c.tasks.length*100):0;},
+    computeFit(){
+      const items=[this.home].concat(this.islands);
+      let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+      items.forEach(o=>{
+        const e=o.r*1.08+16;
+        minX=Math.min(minX,o.x-e);maxX=Math.max(maxX,o.x+e);
+        minY=Math.min(minY,o.y-e);maxY=Math.max(maxY,o.y+e+18);
+      });
+      const vw=innerWidth,vh=innerHeight-54;
+      const padL=24,padR=24,padT=24,padB=124;
+      const aw=Math.max(200,vw-padL-padR), ah=Math.max(160,vh-padT-padB);
+      const bw=Math.max(1,maxX-minX), bh=Math.max(1,maxY-minY);
+      const s=Math.min(aw/bw,ah/bh,1.15);
+      return {s:s,
+        tx:padL+aw/2-s*(minX+maxX)/2,
+        ty:padT+ah/2-s*(minY+maxY)/2};
+    },
+    applyFit(){
+      this.cam=this.computeFit();
+      this.fitS=this.cam.s;
+    },
+    clampCam(){
+      const vw=innerWidth,vh=innerHeight-54,s=this.cam.s;
+      const w=WORLD_W*s,h=WORLD_H*s;
+      if(w>vw){this.cam.tx=Math.min(40,Math.max(vw-w-40,this.cam.tx));}
+      if(h>vh){this.cam.ty=Math.min(40,Math.max(vh-h-40,this.cam.ty));}
+    },
+    focusIsland(id,keep){
+      const o=this.islands.find(i=>i.course.id===id);
+      if(!o)return;
+      this.focusId=id;this.selected=id;
+      if(!keep){this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;}
+      const vw=innerWidth,vh=innerHeight-54;
+      let cx,target,cy;
+      if(vw<=860){
+        cx=vw/2;cy=vh*.37;
+        target=Math.min(vw*.92,(vh-170)*.8);
+      }else{
+        const popLeft=vw>1080?vw-334:vw-354;
+        target=Math.min((vw-360)*.98,vh*.99);
+        cx=Math.min(vw/2,popLeft-0.46*target);
+        cy=vh*.47;
+      }
+      const s=Math.min(2.8,Math.max(.85,target/(2*o.r)));
+      this.cam={s:s,tx:cx-s*o.x,ty:cy-s*o.y};
+    },
+    exitFocus(){
+      this.focusId='';this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;
+      this.$nextTick(()=>this.applyFit());
+    },
+    handleIslandClick(id){
+      if(id==='home'){
+        this.focusId='';this.activeTaskId='';this.activeChapterName='';this.selected='home';this.cardOpen=true;
+        return;
+      }
+      if(this.focusId===id)return;
+      this.beginEnter(id);
+    },
+    beginEnter(id){
+      if(this.enter)return;
+      const o=this.islands.find(i=>i.course.id===id);
+      if(!o)return;
+      this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;
+      this.enter={name:o.course.name,color:o.course.color,count:o.course.tasks.length,svg:o.svgDetail};
+      clearTimeout(this._enterT);
+      this._enterT=setTimeout(()=>{
+        this.focusIsland(id,false);
+        this.enter=null;
+      },1000);
+    },
+    cancelEnter(){
+      clearTimeout(this._enterT);
+      this.enter=null;
+    },
+    openTask(courseId,taskId){
+      this.focusId=courseId;this.selected=courseId;
+      this.activeTaskId=taskId;this.cardOpen=false;this.activeChapterName='';
+    },
+    openChapter(courseId,stage){
+      this.focusId=courseId;this.selected=courseId;
+      this.activeChapterName=stage;this.activeTaskId='';this.cardOpen=false;
+    },
+    goChapter(dir){
+      const list=this.focusChapters;
+      const idx=list.findIndex(g=>g.name===this.activeChapterName);
+      const n=idx+dir;
+      if(idx<0||n<0||n>=list.length)return;
+      this.activeChapterName=list[n].name;
+    },
+    phaseIndex(key){return Number(String(key).slice(1));},
+    phaseTotal(c,key){const i=this.phaseIndex(key);return c.tasks.filter(t=>phaseOfWeek(t.week)===i).length;},
+    phaseDone(c,key){const i=this.phaseIndex(key);return c.tasks.filter(t=>phaseOfWeek(t.week)===i&&t.done).length;},
+    addDemoTask(){
+      const ac=this.activeChapter;
+      if(!ac)return;
+      const c=ac.course,phaseIdx=ac.index;
+      const week=Math.min(16,phaseIdx*4+1+Math.floor(Math.random()*4));
+      const kinds=[['随堂测','随堂','课堂 15 分钟'],['课后习题','作业','约 40 分钟'],['实验报告','实验','约 1 小时'],['阶段小测','测试','约 45 分钟']];
+      const k=kinds[c.tasks.length%kinds.length];
+      const task={
+        id:c.id+'-new-'+Date.now()+'-'+Math.floor(Math.random()*999),
+        title:'第 '+week+' 周 · '+k[0],
+        stage:'第 '+week+' 周',
+        type:k[1],
+        est:k[2],
+        week:week,
+        due:'第 '+week+' 周 · 周五',
+        desc:'老师刚布置的任务，记得先看要求再安排时间。',
+        done:false
+      };
+      if(!this.extras[c.id])this.extras[c.id]=[];
+      this.extras[c.id].push(task);
+      c.tasks.push(task);
+      this.saveDungeon();
+      this.toastMsg('老师刚布置了 1 个任务 · 已放进「'+PHASES[phaseIdx].label+'」');
+    },
+    gotoTask(dir){
+      const at=this.activeTask;if(!at)return;
+      const n=at.index+dir;
+      if(n<0||n>=at.course.tasks.length)return;
+      this.activeTaskId=at.course.tasks[n].id;
+    },
+    toggleActiveTask(){
+      if(this.activeTask)this.toggleTask(this.activeTask.course,this.activeTask.task);
+    },
+    openCourseCard(){
+      if(!this.focusCourse)return;
+      this.selected=this.focusCourse.id;
+      this.cardOpen=true;this.activeTaskId='';this.activeChapterName='';
+    },
+    selectChip(id){
+      if(id==='home')this.handleIslandClick('home');
+      else this.beginEnter(id);
+    },
+    startDrag(e){
+      if(e.button!==undefined&&e.button!==0)return;
+      this.dragging=true;this.moved=0;this.pressTarget=e.target;
+      this.dragStart={x:e.clientX,y:e.clientY,tx:this.cam.tx,ty:this.cam.ty};
+      try{this.$refs.viewport.setPointerCapture(e.pointerId)}catch(_){}
+    },
+    onDrag(e){
+      if(!this.dragging||!this.dragStart)return;
+      const dx=e.clientX-this.dragStart.x,dy=e.clientY-this.dragStart.y;
+      const dist=Math.hypot(dx,dy);
+      if(dist>5){
+        this.moved=Math.max(this.moved,dist);
+        this.cam.tx=this.dragStart.tx+dx;
+        this.cam.ty=this.dragStart.ty+dy;
+        this.clampCam();
+      }
+    },
+    endDrag(){
+      if(this.dragging&&this.moved<6){
+        const t=this.pressTarget;
+        if(t&&t.closest){
+          const node=t.closest('.chapter-node');
+          if(node){
+            this.openChapter(node.dataset.course,node.dataset.stage);
+          }else{
+            const el=t.closest('[data-island]');
+            if(el)this.handleIslandClick(el.dataset.island);
+          }
+        }
+      }
+      this.dragging=false;this.dragStart=null;this.pressTarget=null;
+    },
+    onWheel(e){
+      const old=this.cam.s;
+      const ns=Math.min(2.8,Math.max(this.fitS*.7,old*Math.exp(-e.deltaY*.0012)));
+      if(Math.abs(ns-old)<1e-4)return;
+      const mx=e.clientX,my=e.clientY-54;
+      this.cam.tx=mx-(mx-this.cam.tx)*(ns/old);
+      this.cam.ty=my-(my-this.cam.ty)*(ns/old);
+      this.cam.s=ns;
+      this.clampCam();
+    },
+    toggleTask(course,task){
+      const was=task.done;
+      task.done=!task.done;
+      if(!was){
+        if(!this.rewarded[task.id]){
+          this.rewarded[task.id]=true;
+          this.points+=10;
+          this.pet.mood=Math.min(100,this.pet.mood+2);
+          this.saveShared();
+          this.toastMsg('完成一站「'+task.title+'」· +10 学识');
+        }else{
+          this.toastMsg('重新开始这一站');
+        }
+        if(this.courseDone(course)===course.tasks.length){
+          const nm=course.name;
+          setTimeout(()=>this.toastMsg('🎉 「'+nm+'」副本通关'),900);
+        }
+      }else{
+        this.toastMsg('这一站又变回未完成了');
+      }
+      this.saveDungeon();
+    },
+    homeCheckIn(){
+      if(this.homeChecked){this.toastMsg('今天已经打过卡了，明天再来');return;}
+      this.homeCheckin=this.todayKey;
+      this.points+=20;
+      this.pet.mood=Math.min(100,this.pet.mood+5);
+      this.saveShared();this.saveDungeon();
+      this.toastMsg('在小岛打卡成功 · +20 学识');
+    },
+    setDataset(n){
+      if(n===this.dataset)return;
+      this.dataset=n;
+      this.cancelEnter();
+      this.focusId='';this.activeTaskId='';this.activeChapterName='';
+      this.buildCourses();
+      this.layoutIslands();
+      this.selected='home';
+      this.cardOpen=false;
+      this.saveDungeon();
+      this.$nextTick(()=>this.applyFit());
+    },
+    saveDungeon(){
+      const tasks={};
+      this.courses.forEach(c=>c.tasks.forEach(t=>{if(t.done)tasks[t.id]=true}));
+      this.savedTasks=tasks;
+      try{
+        localStorage.setItem(DU_KEY,JSON.stringify({
+          dataset:this.dataset,tasks:tasks,rewarded:this.rewarded,homeCheckin:this.homeCheckin,extras:this.extras
+        }));
+      }catch(e){}
+    },
+    saveShared(){
+      try{
+        let raw={};
+        try{raw=JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{}}catch(e){raw={}}
+        raw.points=this.points;
+        raw.pet=this.pet;
+        localStorage.setItem(LS_KEY,JSON.stringify(raw));
+      }catch(e){}
+    },
+    toastMsg(msg){
+      this.toast=msg;
+      clearTimeout(this._t);
+      this._t=setTimeout(()=>{this.toast=''},2600);
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
