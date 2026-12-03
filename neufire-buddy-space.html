@@ -157,10 +157,12 @@
   .bubble b{font-size:8px;color:var(--ink-2)}
   .bubble p{font-size:7px;color:var(--muted);line-height:1.45;margin-top:2px}
 
-  .floor-actions{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);z-index:7;display:flex;gap:22px}
-  .floor-btn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7px;font-weight:800;color:var(--ink-2)}
-  .floor-btn i{width:38px;height:38px;border-radius:50%;background:var(--paper-3);border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:2px 3px 0 rgba(43,42,74,.14);transition:.15s}
-  .floor-btn:hover i{transform:translateY(-2px);background:#fffdf6}
+  .bowl-btn{position:absolute;left:-10px;bottom:-2px;width:108px;z-index:6;cursor:pointer;transition:transform .15s ease;filter:drop-shadow(0 8px 9px rgba(59,52,64,.18))}
+  .bowl-btn:hover{transform:translateY(-4px)}
+  .bowl-btn:active{transform:translateY(0) scale(.97)}
+  .bowl-svg{display:block;width:100%;height:auto}
+  .bowl-tip{position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%) rotate(-2deg);background:var(--paper-3);border:1.5px solid var(--ink);border-radius:5px;padding:3px 8px;font-family:var(--kai);font-size:9px;font-weight:700;color:var(--ink);white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.14);pointer-events:auto;cursor:pointer}
+  .bowl-tip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--ink)}
 
   .toast{position:fixed;z-index:90;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:12px;padding:10px 18px;font-size:11px;font-weight:700;box-shadow:0 18px 36px rgba(20,50,80,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -183,7 +185,6 @@
     .cat{width:236px}
     .mat{width:306px;height:86px}
     .wallet{top:10px}
-    .floor-actions{bottom:10px;gap:18px}
     .roster,.info{position:relative;left:auto;right:auto;top:auto;width:auto;max-height:none;margin:0 14px 14px;transform:none;order:2}
     .info{order:3}
     .bubble{display:none}
@@ -199,7 +200,7 @@
 <header class="app-header">
   <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
   <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="#">我的课程</a><a href="#">我的任务</a><a class="active" href="#">我的搭子</a>
+    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">我的搭子</a>
   </nav>
   <div class="header-right">
     <span class="week-chip">第 10 周 · 周三</span>
@@ -378,13 +379,6 @@
         </g>
       </g>
 
-      <!-- 地上的小物 -->
-      <g stroke="#3b3440" stroke-linejoin="round">
-        <ellipse cx="562" cy="778" rx="44" ry="12" fill="#d8c19a" opacity=".55" stroke="none"/>
-        <path d="M526 746h72c0 20-16 32-36 32s-36-12-36-32z" fill="#c97b5a" stroke-width="3.5"/>
-        <ellipse cx="562" cy="746" rx="36" ry="9" fill="#f2e4c6" stroke-width="2.5"/>
-        <text x="562" y="764" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#8f2c27" stroke="none">LUCKY</text>
-      </g>
       <g stroke="#3b3440">
         <circle cx="908" cy="782" r="25" fill="#dfa63e" stroke-width="3.5"/>
         <path d="M890 770c10 6 24 18 34 30M884 790c12-2 30-8 44-20M896 802c4-14 10-28 20-40" fill="none" stroke="#a8721f" stroke-width="2"/>
@@ -418,13 +412,19 @@
         </svg>
       </div>
       <img class="cat" :class="{pulse:petPulse}" src="assets/lucky-sticker.png" alt="Lucky" @click="petLucky">
+      <button class="bowl-btn" @click="feed" aria-label="点击食盆喂 Lucky">
+        <span class="bowl-tip">点碗吃饭</span>
+        <svg class="bowl-svg" viewBox="0 0 120 96" aria-hidden="true">
+          <ellipse cx="60" cy="82" rx="42" ry="8" fill="#2b2a4a" opacity=".13"/>
+          <path d="M20 48h80c0 22-18 36-40 36S20 70 20 48z" fill="#c97b5a" stroke="#3b3440" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="60" cy="48" rx="39" ry="10.5" fill="#f2e4c6" stroke="#3b3440" stroke-width="2.5"/>
+          <path d="M28 47q32-13 64 0q-9 7-32 7t-32-7z" fill="#f7e6c0" stroke="#3b3440" stroke-width="1.6"/>
+          <circle cx="54" cy="46" r="2" fill="#c9a65a"/><circle cx="64" cy="43.5" r="1.7" fill="#c9a65a"/><circle cx="71" cy="46.5" r="1.6" fill="#c9a65a"/>
+          <text x="60" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#8f2c27">LUCKY</text>
+        </svg>
+      </button>
     </div>
 
-    <div class="floor-actions">
-      <button class="floor-btn" @click="feed"><i>🍚</i>食盆</button>
-      <button class="floor-btn" @click="dress"><i>👕</i>衣物</button>
-      <button class="floor-btn" @click="openBook"><i>📖</i>图鉴</button>
-    </div>
   </div>
 
   <!-- 左：搭子选择 -->
