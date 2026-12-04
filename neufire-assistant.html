@@ -880,18 +880,23 @@ function App() {
     <div className="relative min-h-screen text-[#2b2a4a] flex flex-col">
       <Backdrop />
 
-      {/* 顶部条：与其他页面一致的深色页眉 */}
-      <header className="relative z-50 flex items-center gap-4 h-[54px] px-5 bg-[#2b2a4a] text-[#fff8e9] shadow-[0_1px_0_rgba(0,0,0,.18)]">
-        <a
-          href="dashboard-react.html"
-          className="flex items-center gap-1 h-8 px-3 rounded-full bg-[rgba(255,248,233,.92)] border border-[rgba(255,255,255,.4)] font-hud text-[10.5px] font-bold text-[#2b2a4a] cursor-pointer shadow-[0_3px_9px_rgba(10,10,40,.18)] transition-all duration-200 hover:bg-white"
-        >
-          <ChevronLeft className="w-3.5 h-3.5" strokeWidth={2} /> 返回大厅
-        </a>
-        <h1 className="font-game text-[17px] text-[#fff8e9] tracking-wide">AI 助手台</h1>
-        <span className="font-hud text-[10.5px] tracking-[0.24em] text-[rgba(255,248,233,.55)] hidden sm:block">COMPANION CONSOLE</span>
+      {/* 顶部条：与项目其他页面一致的深色页眉 */}
+      <header className="relative z-50 flex items-center gap-5 h-[54px] px-5 bg-[#2b2a4a] text-[#fff8e9] shadow-[0_1px_0_rgba(0,0,0,.18)]">
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="w-7 h-7 rounded-[8px] grid place-items-center bg-[linear-gradient(145deg,#f2a17a,#e27448)] border-[1.5px] border-[rgba(255,255,255,.75)] text-white font-hud font-extrabold text-[15px] -rotate-3">N</div>
+          <b className="font-hud text-[16px] font-extrabold tracking-[-.3px] text-[#fff8e9]">NeuMeta</b>
+          <span className="font-hud text-[6px] font-bold tracking-[.8px] text-[#ffebc7] bg-[rgba(255,250,240,.13)] border border-[rgba(255,250,240,.28)] rounded-full px-1.5 py-0.5">WITH LUCKY</span>
+        </div>
+        <nav className="hidden md:flex items-center justify-center gap-[26px] flex-1">
+          <a href="neufire-lucky-infinite-route.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">放学地图</a>
+          <a href="neufire-learning-dungeon.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">学习副本</a>
+          <a href="neufire-buddy-space.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">我的搭子</a>
+          <a href="neufire-learning-profile.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">学习画像</a>
+          <a href="neufire-message-center.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">消息中心</a>
+          <a href="#" className="relative text-[11.5px] text-white font-bold py-1.5 no-underline whitespace-nowrap">AI助手<span className="absolute left-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-[#dfa63e] -translate-x-1/2" /></a>
+        </nav>
 
-        <div className="ml-auto flex items-center gap-2.5">
+        <div className="ml-auto flex items-center gap-2.5 shrink-0">
           <span className="px-3 py-1 rounded-full bg-[rgba(253,247,233,.95)] border border-[rgba(255,255,255,.4)] font-hud text-[10.5px] font-extrabold text-[#8f2c27] shadow-[2px_2px_0_rgba(43,42,74,.3)]">
             EXP {game.exp}/{game.expMax}
           </span>
