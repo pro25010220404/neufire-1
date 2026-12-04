@@ -187,7 +187,6 @@ h1{
 .msg-avatar svg{width:22px;height:22px}
 .av-sys{background:#D8EEF7;color:#337C96}
 .av-course{background:#DDF2E3;color:#3E8659}
-.av-friend{background:#FBE1E5;color:#B85870}
 .av-reward{background:#FFF0C7;color:#A97614}
 .msg-main{min-width:0}
 .msg-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#A28B76;line-height:1.4}
@@ -205,7 +204,6 @@ h1{
 }
 .pill.sys{background:#E9F5FA;border-color:#B9DDEC;color:#3E8AA4}
 .pill.course{background:#E8F6EC;border-color:#B9E0C4;color:#4E9A68}
-.pill.friend{background:#FDECEF;border-color:#F3C3CD;color:#BB5C72}
 .pill.reward{background:#FFF3CE;border-color:#EACD85;color:#A97614}
 .reward-chip{
   display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#9C6B0F;
@@ -249,7 +247,6 @@ h1{
 .bg-reward{background:linear-gradient(158deg,#FFF1C9,#FFDFB2)}
 .bg-sys{background:linear-gradient(158deg,#E7F6FC,#CFEAF6)}
 .bg-course{background:linear-gradient(158deg,#EAF8EE,#D8F0DE)}
-.bg-friend{background:linear-gradient(158deg,#FDEBEF,#FAD8E0)}
 .detail-art .art{width:88%;height:auto;max-height:158px;display:block;animation:bob 5s ease-in-out infinite}
 .tape{
   position:absolute;top:-2px;left:50%;transform:translateX(-50%) rotate(-3deg);width:92px;height:20px;
@@ -301,47 +298,6 @@ h1{
 .detail-empty .zzz{position:absolute;top:-6px;right:-12px;font-family:var(--font-display);font-size:11px;color:#B49A7C;font-weight:700;transform:rotate(8deg)}
 .detail-empty b{font-size:14px;color:var(--ink);display:block;margin-bottom:4px}
 .detail-empty p{font-size:11.5px;line-height:1.7;margin:0}
-
-/* ---------- modal ---------- */
-.modal-mask{
-  position:fixed;inset:0;background:rgba(51,42,63,.46);backdrop-filter:blur(3px);z-index:120;
-  display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;
-}
-.modal-mask.show{opacity:1;pointer-events:auto}
-.modal{
-  width:min(430px,92vw);background:#FFFBF2;border:2px solid var(--ink);border-radius:24px;
-  padding:20px 20px 18px;box-shadow:8px 8px 0 rgba(36,30,45,.28);transform:translateY(14px) rotate(-.6deg);
-  transition:transform .22s cubic-bezier(.2,.9,.3,1.3);position:relative;
-}
-.modal-mask.show .modal{transform:none}
-.modal h3{font-family:var(--font-display);font-size:21px;margin:0 0 3px;display:flex;align-items:center;gap:8px}
-.modal h3 svg{width:21px;height:21px;color:var(--orange-deep)}
-.modal-sub{font-size:11.5px;color:var(--ink-soft);margin:0 0 14px}
-.modal-close{
-  position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:2px solid #E3D2BA;
-  background:#FFF9EE;color:#937C68;cursor:pointer;display:grid;place-items:center;
-}
-.modal-close:hover{background:#F7E8D2;color:var(--ink)}
-.modal-close svg{width:14px;height:14px}
-.field-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#A38A72;margin:0 0 6px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
-.chip{
-  border:2px solid #E3D2BA;background:#FFF9EE;border-radius:999px;padding:5px 11px;
-  font-size:11.5px;font-weight:800;color:#7E6753;cursor:pointer;transition:.15s;
-}
-.chip:hover{border-color:#C9B08F}
-.chip.on{background:var(--mint);border-color:#4E9A68;color:#2F5C3D}
-.compose-area{
-  width:100%;min-height:104px;resize:vertical;border:2px solid #E3D2BA;border-radius:15px;
-  background:#FFFCF5;padding:11px 12px;font:inherit;font-size:12.5px;line-height:1.7;color:var(--ink);
-  outline:none;transition:.16s;
-}
-.compose-area:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,132,78,.13)}
-.compose-area::placeholder{color:#B8A28D}
-.compose-area.shake{animation:shake .4s ease}
-.modal-foot{display:flex;align-items:center;gap:10px;margin-top:14px}
-.modal-foot small{font-size:10.5px;color:#A38A72;line-height:1.5}
-.modal-foot .btn{margin-left:auto}
 
 /* ---------- toast / confetti ---------- */
 .toast{
@@ -658,9 +614,6 @@ h1{
           <button class="btn ghost" id="markAllBtn" type="button">
             <svg><use href="#ic-check"/></svg>全部已读
           </button>
-          <button class="btn primary" id="composeBtn" type="button">
-            <svg><use href="#ic-send"/></svg>写封信
-          </button>
         </div>
       </section>
 
@@ -683,25 +636,6 @@ h1{
 </div>
 
 <!-- ================= COMPOSE MODAL ================= -->
-<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
-  <div class="modal">
-    <button class="modal-close" id="modalClose" type="button" aria-label="关闭"><svg><use href="#ic-close"/></svg></button>
-    <h3 id="composeTitle"><svg><use href="#ic-mail"/></svg>写一封小信</h3>
-    <p class="modal-sub">邮差小猫已经在门口打哈欠了，快点写吧。</p>
-    <span class="field-label">寄给谁</span>
-    <div class="chips" id="chips">
-      <button class="chip on" type="button">小石头</button>
-      <button class="chip" type="button">阿栗</button>
-      <button class="chip" type="button">桃子老师</button>
-    </div>
-    <span class="field-label">信的内容</span>
-    <textarea class="compose-area" id="composeText" placeholder="写点什么好呢？比如：今天的烤饼干到底怎么分呀…"></textarea>
-    <div class="modal-foot">
-      <small>邮差小猫会在 5 分钟内送达<br>记得贴上一枚小鱼干邮票</small>
-      <button class="btn primary" id="sendBtn" type="button"><svg><use href="#ic-send"/></svg>寄出去</button>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
   <svg><use href="#ic-sparkle"/></svg><span id="toastText"></span>
@@ -736,19 +670,6 @@ const MESSAGES = [
     ],
     cta:'去雪境岛屿',
     roleLine:'Mochi 学园 · 官方'
-  },
-  {
-    id:'m3', cat:'friend', from:'小石头', time:'今天 07:58', group:'今天', read:false,
-    title:'数学关卡卡住了，求救援！',
-    preview:'「分数小铺」第三关的烤饼干到底怎么分呀？',
-    art:'art-chat',
-    body:[
-      '早呀！我在「分数小铺」第三关卡了好久。',
-      '8 块烤饼干要平均分给 3 个小伙伴，多出来的 2 块到底该归谁呀？你上次教我的方法好像有用，能不能再讲一遍？',
-      '中午在喷泉旁边等你，请你喝胡萝卜汽水！'
-    ],
-    cta:'去找小石头',
-    roleLine:'星尘班 · 同级伙伴'
   },
   {
     id:'m4', cat:'course', from:'桃子老师', time:'昨天 20:30', group:'昨天', read:false,
@@ -791,19 +712,6 @@ const MESSAGES = [
     roleLine:'松果邮局 · 官方'
   },
   {
-    id:'m7', cat:'friend', from:'阿栗', time:'昨天 09:12', group:'昨天', read:true,
-    title:'谢谢你昨天教我画流程图！',
-    preview:'我把「怎样养出一盆薄荷」画成流程图啦。',
-    art:'art-chat',
-    body:[
-      '早呀！昨天你教我的流程图真的超好用。',
-      '我把「怎样养出一盆薄荷」画成了流程图，老师说我像个小工程师。',
-      '下次换我教你折纸青蛙，保证一跳三尺远。'
-    ],
-    cta:'回个抱抱',
-    roleLine:'星尘班 · 同级伙伴'
-  },
-  {
     id:'m8', cat:'course', from:'学习小助手', time:'11月30日', group:'更早', read:true,
     title:'本周学习报告新鲜出炉',
     preview:'18 个任务、92% 正确率，你在星尘班排第 3 名。',
@@ -834,7 +742,6 @@ const MESSAGES = [
 const CATS = {
   sys:{ label:'系统公告', icon:'ic-megaphone', avatar:'av-sys' },
   course:{ label:'课程提醒', icon:'ic-clock', avatar:'av-course' },
-  friend:{ label:'伙伴来信', icon:'ic-chat', avatar:'av-friend' },
   reward:{ label:'奖励通知', icon:'ic-gift', avatar:'av-reward' }
 };
 
@@ -843,7 +750,6 @@ const TABS = [
   {id:'unread', label:'未读'},
   {id:'sys', label:'系统公告'},
   {id:'course', label:'课程提醒'},
-  {id:'friend', label:'伙伴来信'},
   {id:'reward', label:'奖励通知'}
 ];
 
@@ -858,7 +764,7 @@ function visibleMessages(){
   const q = state.query.trim().toLowerCase();
   return MESSAGES.filter(m => {
     if(state.tab === 'unread' && m.read) return false;
-    if(['sys','course','friend','reward'].includes(state.tab) && m.cat !== state.tab) return false;
+    if(['sys','course','reward'].includes(state.tab) && m.cat !== state.tab) return false;
     if(q && !(m.title + m.preview + m.from + m.body.join('')).toLowerCase().includes(q)) return false;
     return true;
   });
@@ -1066,14 +972,6 @@ function markAllRead(){
   toast(`读完 ${unread.length} 封信，信箱清爽多啦！`);
 }
 
-function openCompose(){
-  $('#modalMask').classList.add('show');
-  setTimeout(() => $('#composeText').focus(), 180);
-}
-function closeCompose(){
-  $('#modalMask').classList.remove('show');
-}
-
 document.addEventListener('click', (e) => {
   const tab = e.target.closest('.tab');
   if(tab){
@@ -1103,33 +1001,6 @@ document.addEventListener('click', (e) => {
 });
 
 $('#markAllBtn').addEventListener('click', markAllRead);
-$('#composeBtn').addEventListener('click', openCompose);
-$('#modalClose').addEventListener('click', closeCompose);
-$('#modalMask').addEventListener('click', (e) => { if(e.target.id === 'modalMask') closeCompose(); });
-document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeCompose(); });
-
-$('#chips').addEventListener('click', (e) => {
-  const chip = e.target.closest('.chip');
-  if(!chip) return;
-  $('#chips').querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
-  chip.classList.add('on');
-});
-
-$('#sendBtn').addEventListener('click', () => {
-  const area = $('#composeText');
-  if(!area.value.trim()){
-    area.classList.remove('shake');
-    void area.offsetWidth;
-    area.classList.add('shake');
-    area.focus();
-    toast('信纸还是空空的，写点什么吧～');
-    return;
-  }
-  const to = $('#chips .chip.on')?.textContent || '伙伴';
-  area.value = '';
-  closeCompose();
-  toast(`信已经交给邮差小猫啦，${to}很快就会收到！`);
-});
 
 $('#searchInput').addEventListener('input', (e) => {
   state.query = e.target.value;
