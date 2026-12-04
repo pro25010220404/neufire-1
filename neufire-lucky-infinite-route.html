@@ -42,15 +42,47 @@
   .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
 
   /* ── map stage ── */
-  .map-shell{position:relative;height:calc(100vh - 54px);overflow:hidden;background:#e9dcc4}
+  .map-shell{position:relative;height:100vh;overflow:hidden;background:#e9dcc4}
+
+  /* ===== floating house menu ===== */
+  .house-tab{position:fixed;z-index:96;right:0;top:50%;left:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:38px;padding:8px 3px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-right:0;border-radius:10px 0 0 10px;box-shadow:-3px 4px 0 rgba(43,42,74,.16);font-family:var(--kai);font-size:8px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s}
+  .house-tab svg{width:18px;height:18px;flex:0 0 auto}
+  .house-tab:hover{background:#fff6df;transform:translateY(-50%) translateX(-2px)}
+  .house-tab.open{background:var(--ink);color:#fff8e9}
+  .nav-mask{position:fixed;inset:0;z-index:90;background:rgba(20,18,40,.38);backdrop-filter:blur(2px);animation:maskIn .2s ease}
+  .nav-drawer{position:fixed;z-index:100;right:0;left:auto;top:0;bottom:0;width:336px;padding:20px 18px 24px;background:linear-gradient(175deg,#fdf8ec,#f0e2c8);border-left:2px solid var(--ink);border-right:0;box-shadow:-12px 0 34px rgba(20,18,40,.28);overflow:auto;animation:drawerInRight .26s cubic-bezier(.2,.8,.3,1)}
+  @keyframes drawerInRight{from{transform:translateX(104%)}to{transform:translateX(0)}}
+  @keyframes maskIn{from{opacity:0}to{opacity:1}}
+  .nd-head{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1.5px dashed rgba(43,42,74,.2)}
+  .nd-logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid var(--ink);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg)}
+  .nd-brand b{display:block;font-family:var(--latin);font-size:18px;letter-spacing:-.3px}
+  .nd-brand small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+  .nd-close{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);background:rgba(255,250,240,.7);font-size:18px;line-height:1;color:var(--ink-2)}
+  .nd-user{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 11px;background:rgba(255,250,240,.55);border:1.5px solid rgba(43,42,74,.16);border-radius:9px}
+  .nd-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#f2a17a,#d45a55);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+  .nd-user b{display:block;font-size:12.5px}
+  .nd-user small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+  .nd-points{margin-left:auto;font-family:var(--latin);font-size:9.5px;font-weight:800;color:#8a6420;background:#f6e9c8;border:1px solid #d9bf88;border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .nd-sec{font-family:var(--latin);font-size:8.5px;font-weight:800;letter-spacing:1.3px;color:var(--coral);margin:18px 0 8px}
+  .nd-link{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:8px;font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none;border:1.5px solid transparent;transition:.15s}
+  .nd-link:hover{background:rgba(255,250,240,.75);border-color:rgba(43,42,74,.18)}
+  .nd-link.active{background:var(--ink);border-color:var(--ink);color:#fff8e9;box-shadow:2px 2px 0 rgba(43,42,74,.18)}
+  .nd-link i{width:8px;height:8px;border-radius:50%;background:var(--mustard);border:1px solid rgba(43,42,74,.35);flex:0 0 auto}
+  .nd-link.active i{border-color:rgba(255,255,255,.5)}
+  @media (max-width:760px){
+    .house-tab{width:34px;font-size:7.5px;padding:7px 3px}
+    .house-tab svg{width:17px;height:17px}
+    .nav-drawer{width:min(336px,90vw);padding:16px 13px 20px}
+    .nd-link{font-size:13px;padding:10px 11px}
+  }
   .map-viewport{position:absolute;inset:0;z-index:1;overflow:hidden;background:#e7dcc6;cursor:grab;touch-action:none;user-select:none}
   .map-viewport:active{cursor:grabbing}
-  .map-world{position:absolute;left:0;top:0;width:6144px;height:1024px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  .map-world{position:absolute;left:0;top:0;width:6144px;height:623px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
   .map-world.no-anim{transition:none}
   .map-world.dragging{transition:none}
 
   /* ── background sheet: a complete hand-made collage map per week ── */
-  .bg-sheet{position:absolute;inset:0;width:6144px;height:1024px;overflow:hidden;background:#e9dcc2}
+  .bg-sheet{position:absolute;inset:0;width:6144px;height:623px;overflow:hidden;background:#e9dcc2}
   .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .bg-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
   .bg-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(96,72,42,.30),inset 0 0 44px rgba(96,72,42,.14);mix-blend-mode:multiply}
@@ -83,14 +115,12 @@
   .week-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(150,52,44,.4);border-radius:50%}
 
   /* ── walking route: yellow dashed only, no road surface ── */
-  .route-layer{position:absolute;inset:0;width:6144px;height:1024px;z-index:4;pointer-events:none;overflow:visible}
-  .route-under{fill:none;stroke:rgba(92,60,20,.42);stroke-width:5.8;stroke-linecap:round;stroke-dasharray:3.4 7}
-  .route-pending{fill:none;stroke:#f6c95e;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.4 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.6))}
-  .route-done-under{fill:none;stroke:rgba(118,34,22,.45);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:3.4 7}
-  .route-done-halo{fill:none;stroke:rgba(236,106,76,.34);stroke-width:15;stroke-linecap:round;stroke-dasharray:3.4 7;filter:blur(4px)}
-  .route-done{fill:none;stroke:#ef6c4a;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.4 7;filter:drop-shadow(0 0 7px rgba(239,108,74,.85))}
-  .route-glow{fill:none;stroke:rgba(255,190,130,.45);stroke-width:5;stroke-linecap:round;stroke-dasharray:14 26;animation:routeMarch 2.4s linear infinite}
-  @keyframes routeMarch{to{stroke-dashoffset:-38}}
+  .route-layer{position:absolute;inset:0;width:6144px;height:623px;z-index:4;pointer-events:none;overflow:visible}
+  .route-under{fill:none;stroke:rgba(92,60,20,.52);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:5 7}
+  .route-pending{fill:none;stroke:#d28a1f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.9))}
+  .route-done-under{fill:none;stroke:rgba(118,34,22,.58);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
+  .route-done-halo{fill:none;stroke:rgba(255,246,225,.75);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;filter:blur(2px)}
+  .route-done{fill:none;stroke:#d84a32;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(216,74,50,.9))}
   .route-dot-halo{fill:rgba(241,197,106,.22)}
   .route-dot{fill:#ffcf6d;stroke:#fff8e6;stroke-width:1.8;filter:drop-shadow(0 0 8px rgba(255,190,90,.9))}
 
@@ -146,51 +176,84 @@
   .points-chip i{font-style:normal;color:var(--coral)}
 
   /* ── postcard day card ── */
-  .day-card{position:absolute;z-index:45;width:368px;max-height:calc(100% - 128px);overflow:auto;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:11px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 20px 40px rgba(58,40,20,.2);padding:15px 17px;transform:rotate(.3deg);transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1),opacity .25s}
+  .day-card{position:absolute;z-index:45;width:430px;max-height:calc(100% - 112px);overflow:auto;background:linear-gradient(175deg,#fffdf6,#fbf3e2);border:2px solid var(--ink);border-radius:7px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 20px 40px rgba(58,40,20,.2);padding:18px 20px 22px;transform:rotate(.3deg);transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1),opacity .25s}
+  .day-card::after{content:"";position:absolute;left:50%;top:-10px;width:94px;height:20px;transform:translateX(-50%) rotate(-2deg);background:rgba(228,203,152,.68);border-left:1px dashed rgba(120,95,55,.3);border-right:1px dashed rgba(120,95,55,.3);box-shadow:0 1px 2px rgba(80,60,35,.1);pointer-events:none}
+  .polaroid-photo{margin:-2px -4px 14px;background:#fffef9;padding:10px 10px 0;border:1.5px solid rgba(43,42,74,.18);box-shadow:0 4px 10px rgba(58,40,20,.12);transform:rotate(-1deg)}
+  .polaroid-photo img{display:block;width:100%;height:140px;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+  .photo-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 3px 10px;font-family:var(--hand);font-size:12.5px;color:#5c4a33}
+  .photo-cap small{font-family:var(--latin);font-size:8px;color:var(--muted);letter-spacing:.4px;white-space:nowrap}
   .day-card::-webkit-scrollbar{width:6px}
   .day-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
-  .day-card::before{content:"";position:absolute;left:-11px;top:var(--arrow-y,38px);width:18px;height:18px;background:#f3e5cb;border-left:1.5px solid rgba(43,42,74,.3);border-bottom:1.5px solid rgba(43,42,74,.3);transform:rotate(45deg)}
+  .day-card::before{display:none}
   .day-card.flipped::before{left:auto;right:-11px;border-left:0;border-bottom:0;border-right:1.5px solid rgba(43,42,74,.3);border-top:1.5px solid rgba(43,42,74,.3)}
-  .dc-close{position:absolute;right:9px;top:9px;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);display:grid;place-items:center;background:rgba(255,250,240,.7);font-size:14px;line-height:1;color:var(--ink-2)}
-  .dc-kicker{font-family:var(--latin);font-size:7px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
-  .dc-state{font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:.8px;border:1.5px dashed currentColor;border-radius:4px;padding:2px 5px;color:var(--olive);transform:rotate(-2deg);display:inline-block;margin-left:6px}
+  .dc-close{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);display:grid;place-items:center;background:rgba(255,250,240,.82);font-size:16px;line-height:1;color:var(--ink-2);z-index:2}
+  .dc-kicker{font-family:var(--latin);font-size:9px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
+  .dc-state{font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.8px;border:1.5px dashed currentColor;border-radius:4px;padding:2px 6px;color:var(--olive);transform:rotate(-2deg);display:inline-block;margin-left:6px}
   .dc-state.current{color:var(--coral)}
   .dc-state.locked{color:#8b806b}
-  .dc-title{font-family:var(--kai);font-size:27px;font-weight:700;line-height:1.15;margin:5px 0 1px;letter-spacing:.2px}
-  .dc-date{font-size:8.5px;color:var(--muted);letter-spacing:.3px}
-  .warm{margin:12px 0 0;padding:12px 12px 11px;background:rgba(223,166,62,.11);border-left:3px solid rgba(178,58,51,.4);font-family:var(--kai);font-size:15px;line-height:1.7;color:#4c3e2c;transform:rotate(-.2deg)}
+  .dc-title{font-family:var(--kai);font-size:32px;font-weight:700;line-height:1.15;margin:6px 0 3px;letter-spacing:.2px}
+  .dc-date{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+  .warm{margin:14px 0 0;padding:13px 14px 12px;background:rgba(223,166,62,.11);border-left:3px solid rgba(178,58,51,.4);font-family:var(--kai);font-size:17px;line-height:1.7;color:#4c3e2c;transform:rotate(-.2deg)}
   .warm.teaser{color:#7b6140;background:rgba(223,166,62,.06);border-left-color:rgba(43,42,74,.18);font-size:13px}
   .checkin-row{margin-top:12px;display:flex;align-items:center;gap:10px}
-  .checkin-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);color:var(--ink);font-size:12px;font-weight:800;box-shadow:3px 4px 0 rgba(43,42,74,.16);transition:.15s}
+  .checkin-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);color:var(--ink);font-size:14px;font-weight:800;box-shadow:3px 4px 0 rgba(43,42,74,.16);transition:.15s;white-space:nowrap}
   .checkin-btn:hover:not(:disabled){transform:translateY(-1px)}
   .checkin-btn:disabled{opacity:.5;cursor:not-allowed}
   .checkin-btn b{color:var(--coral);font-weight:900}
-  .checkin-hint{font-size:8px;color:var(--muted);line-height:1.5}
-  .done-line,.locked-line{margin-top:12px;font-size:10px;font-weight:800;color:var(--olive);letter-spacing:.2px}
+  .checkin-hint{font-size:9.5px;color:var(--muted);line-height:1.5}
+  .no-hw-tip{margin-top:10px;padding:10px 12px;border:1.5px dashed rgba(43,42,74,.28);border-radius:7px;background:rgba(255,250,240,.5);font-size:11px;line-height:1.5;color:var(--muted)}
+  .ai-required{display:flex;align-items:center;gap:9px;margin:12px 0 6px;padding:10px 12px;border:1.5px solid rgba(178,58,51,.45);border-radius:9px;background:linear-gradient(135deg,rgba(223,166,62,.15),rgba(178,58,51,.06));box-shadow:2px 3px 0 rgba(43,42,74,.08)}
+  .ai-required.done{border-color:rgba(111,143,95,.55);background:rgba(111,143,95,.1)}
+  .ai-ico{width:28px;height:28px;border-radius:50%;background:#f6e9c8;border:1px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .ai-main{flex:1;min-width:0}
+  .ai-main b{display:block;font-size:12px;color:var(--ink)}
+  .ai-main small{display:block;font-size:9px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .learn-extra{margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(43,42,74,.18)}
+  .le-row{display:flex;align-items:center;gap:9px;padding:6px 0}
+  .le-ico{width:28px;height:28px;border-radius:50%;background:#f6e9c8;border:1px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .le-main{flex:1;min-width:0}
+  .le-main b{display:block;font-size:11.5px;color:var(--ink-2)}
+  .le-main small{display:block;font-size:9px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .le-btn{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;border:1.5px solid var(--ink);background:var(--paper-3);font-size:9px;font-weight:800;color:var(--ink-2);text-decoration:none;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.14);white-space:nowrap}
+  .le-btn:hover{background:#fff6df}
+  .note-box{display:flex;gap:7px;margin-top:6px}
+  .note-box input{flex:1;min-width:0;height:34px;border-radius:6px;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.75);padding:0 10px;font:inherit;font-size:10px;color:var(--ink)}
+  .note-box input:focus{outline:none;border-color:var(--coral)}
+  .note-box button{height:34px;padding:0 11px;border-radius:6px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:9.5px;font-weight:800;color:var(--ink);box-shadow:1.5px 1.5px 0 rgba(43,42,74,.14)}
+  .no-hw-toggle{display:block;margin-top:10px;font-size:9px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .no-hw-toggle:hover{color:var(--coral-2)}
+  .card-cta{position:sticky;bottom:0;z-index:3;margin:10px -8px -8px;padding:10px 8px 4px;background:linear-gradient(180deg,rgba(255,253,246,0) 0%,#fdf8ec 28%,#fdf8ec 100%)}
+  .task-cta{position:absolute;z-index:40;left:50%;bottom:98px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:56px;padding:0 16px 0 10px;background:linear-gradient(135deg,#d84a32,#b23a33);color:#fff8e9;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 6px 0 rgba(43,42,74,.22),0 14px 26px rgba(120,35,25,.25);cursor:pointer;transition:.15s;white-space:nowrap}
+  .task-cta:hover{transform:translateX(-50%) translateY(-2px);box-shadow:5px 8px 0 rgba(43,42,74,.22),0 18px 30px rgba(120,35,25,.28)}
+  .tc-ico{width:36px;height:36px;border-radius:50%;background:rgba(255,248,233,.2);border:1.5px solid rgba(255,248,233,.5);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+  .tc-main b{display:block;font-family:var(--kai);font-size:16px;line-height:1.15}
+  .tc-main small{display:block;font-size:9px;color:rgba(255,248,233,.82);margin-top:2px}
+  .tc-go{font-family:var(--latin);font-size:9px;font-weight:800;background:var(--paper-3);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px;margin-left:4px}
+  .done-line,.locked-line{margin-top:12px;font-size:11.5px;font-weight:800;color:var(--olive);letter-spacing:.2px}
   .locked-line{color:#8b806b;font-weight:600}
-  .pt-title{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-family:var(--kai);font-size:14px;font-weight:700}
-  .pt-title b{font-family:var(--latin);font-size:8px;color:var(--coral)}
-  .pt-row{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed rgba(43,42,74,.10)}
+  .pt-title{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-family:var(--kai);font-size:17px;font-weight:700}
+  .pt-title b{font-family:var(--latin);font-size:10px;color:var(--coral)}
+  .pt-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(43,42,74,.10)}
   .pt-row:last-child{border-bottom:0}
-  .pt-check{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);color:#fff;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+  .pt-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);color:#fff;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
   .pt-check.on{background:var(--olive);border-color:var(--olive)}
-  .pt-check svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  .pt-text b{display:block;font-size:9px;font-weight:700;color:#4c3e2c;line-height:1.3}
-  .pt-text small{display:block;font-size:6.8px;color:var(--muted);margin-top:1px}
+  .pt-check svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .pt-text b{display:block;font-size:11.5px;font-weight:700;color:#4c3e2c;line-height:1.35}
+  .pt-text small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
   .pt-text.done b{text-decoration:line-through;color:#9b8f7c}
   .shop{margin-top:13px;border-top:1.5px dashed rgba(43,42,74,.18);padding-top:11px}
-  .shop-title{font-family:var(--kai);font-size:16px;font-weight:700}
-  .shop-sub{font-size:8.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .shop-title{font-family:var(--kai);font-size:18px;font-weight:700}
+  .shop-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
   .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
-  .shop-item{display:flex;align-items:center;gap:7px;padding:7px 8px;text-align:left;background:rgba(255,250,240,.72);border:1.5px solid rgba(43,42,74,.2);border-radius:7px;transition:.15s;min-height:46px}
+  .shop-item{display:flex;align-items:center;gap:8px;padding:8px 9px;text-align:left;background:rgba(255,250,240,.72);border:1.5px solid rgba(43,42,74,.2);border-radius:7px;transition:.15s;min-height:50px}
   .shop-item:hover:not(:disabled){background:#fff6df;transform:translateY(-1px);border-color:rgba(43,42,74,.4)}
   .shop-item:disabled{opacity:.42;cursor:not-allowed}
-  .si-emoji{font-size:18px;line-height:1}
-  .si-name{flex:1;font-size:10px;font-weight:800;line-height:1.25}
-  .si-price{font-family:var(--latin);font-size:7px;font-weight:800;color:var(--coral);white-space:nowrap;align-self:flex-end}
-  .shop-foot{margin-top:8px;font-size:8px;color:var(--muted);display:flex;justify-content:space-between}
+  .si-emoji{font-size:20px;line-height:1}
+  .si-name{flex:1;font-size:11.5px;font-weight:800;line-height:1.25}
+  .si-price{font-family:var(--latin);font-size:8.5px;font-weight:800;color:var(--coral);white-space:nowrap;align-self:flex-end}
+  .shop-foot{margin-top:9px;font-size:9.5px;color:var(--muted);display:flex;justify-content:space-between}
   .shop-foot b{color:var(--ink-2)}
-  .forward-btn{width:100%;margin-top:10px;height:38px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF7E4,#F1CF83);font-size:10px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.15)}
+  .forward-btn{width:100%;margin-top:12px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF7E4,#F1CF83);font-size:12px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.15)}
 
   /* ── bottom route dock (same structure as the reference) ── */
   .route-dock{position:absolute;z-index:35;left:50%;bottom:14px;transform:translateX(-50%) rotate(-.2deg);width:min(860px,calc(100vw - 520px));background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:9px;padding:7px 12px 8px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.16)}
@@ -277,13 +340,18 @@
   @media (max-width:1100px){
     .app-nav{display:none}
     .journey-nav{display:none}
-    .day-card{width:330px}
+    .day-card{width:380px}
     .route-dock{width:calc(100vw - 250px);left:auto;right:12px;transform:rotate(-.2deg)}
     .pet-card{width:190px;left:12px;top:12px}
     .map-note{display:none}
   }
   @media (max-width:760px){
     .pet-card{width:150px;padding:8px}
+    .task-cta{bottom:84px;height:50px;padding:0 12px 0 8px;gap:7px}
+    .tc-ico{width:30px;height:30px;font-size:15px}
+    .tc-main b{font-size:14px}
+    .tc-main small{font-size:8px}
+    .tc-go{display:none}
     .pc-name{font-size:16px}
     .pet-cat{width:38px;height:46px}
     .pet-cat img{width:38px}
@@ -303,20 +371,35 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
 </svg>
 
-<header class="app-header">
-  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
-  <nav class="app-nav">
-    <a class="active" href="#">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a href="neufire-buddy-space.html">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a><a href="neufire-message-center.html">消息中心</a><a href="neufire-assistant.html">AI助手</a>
-  </nav>
-  <div class="header-right">
-    <span class="week-chip">第 10 周 · 周日</span>
-    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
-    <button class="round-btn" title="消息中心" onclick="location.href='neufire-message-center.html'"><svg class="ico"><use href="#i-bell"/></svg><span class="dot"></span></button>
-    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
-  </div>
-</header>
-
 <main id="app" class="map-shell" v-cloak>
+  <button class="house-tab" v-if="!cardOpen" :class="{open:menuOpen}" @click="menuOpen=!menuOpen" aria-label="打开导航">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4.5 15.5L16 5.5l11.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.5 14v12h17V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+    <span>导航</span>
+  </button>
+  <div class="nav-mask" v-if="menuOpen" @click="menuOpen=false"></div>
+  <aside class="nav-drawer" v-if="menuOpen">
+    <div class="nd-head">
+      <div class="nd-logo">N</div>
+      <div class="nd-brand"><b>NeuMeta</b><small>WITH LUCKY · 手账地图</small></div>
+      <button class="nd-close" @click="menuOpen=false" aria-label="关闭">×</button>
+    </div>
+    <div class="nd-user">
+      <div class="nd-avatar">王</div>
+      <div><b>王小雨</b><small>数据结构 2401 班 · 第 {{ weekNo }} 周</small></div>
+      <span class="nd-points">✦ {{ points }}</span>
+    </div>
+    <div class="nd-sec">页面导航</div>
+    <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>放学地图</a>
+    <a class="nd-link" href="neufire-learning-dungeon.html"><i></i>学习副本</a>
+    <a class="nd-link" href="neufire-buddy-space.html"><i></i>我的搭子</a>
+    <a class="nd-link" href="neufire-learning-profile.html"><i></i>学习画像</a>
+    <a class="nd-link" href="neufire-message-center.html"><i></i>消息中心</a>
+    <a class="nd-link" href="neufire-assistant.html"><i></i>AI 助手</a>
+  </aside>
   <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag" @wheel.prevent="onWheel">
     <div class="map-world" :class="{dragging,'no-anim':!worldReady}" :style="{transform:worldTransform}">
 
@@ -375,7 +458,6 @@
         <path ref="routeBase" id="routeBase" class="route-pending" :d="routePath"/>
         <path v-if="donePath" class="route-done-under" :d="donePath"/>
         <path v-if="donePath" class="route-done-halo" :d="donePath"/>
-        <path v-if="donePath" class="route-glow" :d="donePath"/>
         <path v-if="donePath" class="route-done" :d="donePath"/>
         <g class="route-walker">
           <circle class="route-dot-halo" r="12"/>
@@ -386,10 +468,10 @@
         </g>
       </svg>
 
-      <div class="route-start" style="left:92px;top:645px"><span></span>START</div>
+      <div class="route-start" style="left:92px;top:392px"><span></span>START</div>
 
       <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin" :class="[d.state,{selected:selected===d.n}]"
-              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
+              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*623)+'px'}" @click="selectDay(d.n)" :title="d.place">
         <span class="pin-tail"></span>
         <span class="pin-disc">
           <svg v-if="d.state==='done'" viewBox="0 0 24 24" class="pin-ico"><use href="#i-check"/></svg>
@@ -398,11 +480,7 @@
         <span class="pin-tag">D{{ d.n }}</span>
       </button>
 
-      <button class="station-marker" style="left:5868px;top:594px" @click="openStation">
-        <span class="sm-ico">🚄</span><b>青城山站 / 机场</b>
-      </button>
-
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
+      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*623-14)+'px'}">
         <img src="assets/lucky-sticker.png" alt="Lucky">
         <span class="cat-tag">LUCKY</span>
       </div>
@@ -414,6 +492,15 @@
 
   <span class="map-cap"><i></i>地图 {{ pad(mapNo) }}/{{ pad(maps.length) }} · {{ currentMap.city }} · {{ currentMap.sub }}</span>
   <span class="map-note">DRAG · WALK · TURN THE PAGE<br>ONE ROAD · A NEW MAP EVERY 7 DAYS</span>
+
+  <button class="task-cta" v-if="!cardOpen" @click="openDayCard">
+    <span class="tc-ico">📌</span>
+    <span class="tc-main">
+      <b>今日任务</b>
+      <small>{{ noHomework ? '无作业 · AI 对话 + 心得' : selectedDay.place + ' · ' + doneTasks + '/' + tasks.length }}</small>
+    </span>
+    <span class="tc-go">查看 →</span>
+  </button>
 
   <aside class="pet-card">
     <div class="pc-top"><span class="pc-kicker">TODAY'S LUCKY</span><span class="pc-day">DAY {{ pad(todayIdx+1) }}/7</span></div>
@@ -432,6 +519,10 @@
   <transition name="card">
     <section class="day-card" :class="{flipped:cardFlipped}" v-if="cardOpen && selectedDay" :key="'card-'+selectedDay.n" :style="postcardStyle">
       <button class="dc-close" @click="cardOpen=false" aria-label="关闭">×</button>
+      <div class="polaroid-photo">
+        <img :src="currentMap.src" :alt="selectedDay.place" :style="{objectPosition:selectedDay.left+'% 45%'}">
+        <div class="photo-cap"><span>{{ selectedDay.place }}</span><small>DAY {{ pad(selectedDay.n) }} · {{ selectedDay.md }}</small></div>
+      </div>
       <div>
         <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.en }} · WEEK {{ pad(shownWeek) }}</span>
         <span class="dc-state" :class="selectedDay.state">{{ stateLabel }}</span>
@@ -442,18 +533,49 @@
       <p class="warm teaser" v-else-if="selectedDay.isToday">“先在这里停一下，收下今天想对你说的话。”</p>
       <p class="warm teaser" v-else>“还没走到这里，先把前面的路走完吧。”</p>
 
-      <div v-if="!isArchive" class="pt-title">今日任务 <b>{{ doneTasks }}/3</b></div>
-      <template v-if="!isArchive">
-        <div class="pt-row" v-for="(t,i) in tasks" :key="i">
-          <button class="pt-check" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
-          <div class="pt-text" :class="{done:t.done}"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
+      <div v-if="selectedDay.isToday && selectedDay.state!=='done' && !isArchive" class="ai-required" :class="{done:aiTalked}">
+        <span class="ai-ico">🤖</span>
+        <div class="ai-main">
+          <b>今日对话任务 · 必做</b>
+          <small>{{ aiTalked ? '已完成 AI 学习对话' : '去 AI 助手创建一次学习对话，回来才能打卡' }}</small>
         </div>
+        <a class="le-btn" href="neufire-assistant.html">{{ aiTalked ? '已完成' : '去创建对话' }}</a>
+      </div>
+
+      <div v-if="!isArchive" class="pt-title">{{ noHomework ? '今日无作业' : '今日任务' }} <b v-if="!noHomework">{{ doneTasks }}/{{ tasks.length }}</b></div>
+      <template v-if="!isArchive">
+        <template v-if="!noHomework">
+          <div class="pt-row" v-for="(t,i) in tasks" :key="i">
+            <button class="pt-check" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+            <div class="pt-text" :class="{done:t.done}"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
+          </div>
+        </template>
+        <div v-else class="no-hw-tip">老师今天没有布置任务 · 在下面写下今天的学习心得</div>
       </template>
 
-      <div v-if="selectedDay.isToday && selectedDay.state!=='done'" class="checkin-row">
-        <button class="checkin-btn" :disabled="doneTasks<3" @click="checkIn">完成任务，在这里打卡 <b>+20</b></button>
-        <span class="checkin-hint">收下今天的暖句<br>顺便看看火花想吃什么</span>
-      </div>
+      <template v-if="selectedDay.isToday && selectedDay.state!=='done' && !isArchive">
+        <div class="learn-extra">
+          <div class="le-row">
+            <span class="le-ico">✎</span>
+            <div class="le-main">
+              <b>{{ noHomework ? '今日学习心得（必填）' : '今天的学习心得（选填）' }}</b>
+              <small>{{ noteSaved ? '已记录' : (noHomework ? '没有作业的日子，写一句今天学到什么' : '可以写一句今天学到什么') }}</small>
+            </div>
+          </div>
+          <div class="note-box">
+            <input v-model="noteDraft" :placeholder="noHomework ? '今天没有作业，写下你的学习心得…' : '比如：和 AI 聊了进程调度…'" @keyup.enter="saveNote">
+            <button @click="saveNote">记下</button>
+          </div>
+        </div>
+
+        <div class="card-cta">
+          <div class="checkin-row">
+            <button class="checkin-btn" :disabled="!checkinReady" @click="checkIn">{{ checkinLabel }}</button>
+            <span class="checkin-hint">必须先完成 AI 学习对话<br>{{ noHomework ? '无作业日再写一句学习心得' : '作业完成与否都可以打卡' }}</span>
+          </div>
+          <button class="no-hw-toggle" @click="toggleNoHomework">{{ noHomework ? '今天其实有作业' : '老师今天没布置作业' }}</button>
+        </div>
+      </template>
       <div v-else-if="selectedDay.state==='done'" class="done-line">✓ 已打卡 · 暖句和火花的零食都在这里</div>
       <div v-else class="locked-line">还没走到这里 · 先完成前面的路</div>
 
@@ -468,19 +590,6 @@
         <div class="shop-foot"><span>学识 <b>{{ points }}</b></span><span>Lucky 食物 <b>{{ pet.food }}</b></span></div>
       </div>
       <button v-if="selectedDay.state==='done' && !isArchive" class="forward-btn" @click="advance">继续往前走 →</button>
-    </section>
-  </transition>
-
-  <transition name="card">
-    <section class="station-card" v-if="stationOpen">
-      <button class="sc-close" @click="stationOpen=false">×</button>
-      <div class="sc-title">青城山站 / 天府机场</div>
-      <p class="sc-sub">走到这里，可以选择用学识换一张车票或机票，带 Lucky 去更远的地方。路线不会变，窗外的地图会。</p>
-      <div class="transport-row">
-        <button class="transport-item" @click="buyTransport('高铁票',30)"><b>🚄 高铁票</b><span>青城山站 · 约 20 分钟</span><em>30 学识</em></button>
-        <button class="transport-item" @click="buyTransport('机票',80)"><b>✈️ 机票</b><span>天府机场 · 约 1 小时</span><em>80 学识</em></button>
-      </div>
-      <div class="transport-foot"><span>学识 <b>{{ points }}</b></span><span>Lucky 食物 <b>{{ pet.food }}</b></span></div>
     </section>
   </transition>
 
@@ -520,7 +629,6 @@
 
   <div class="journey-nav">
     <button @click="goStart">← 起点</button>
-    <button @click="openStation">车站 / 机场 →</button>
   </div>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
@@ -536,108 +644,87 @@ const PIN_POS = [[7,62],[19,48],[32,60],[45,43],[58,55],[71,67],[84,50]];
 
 const MAPS = [
   {
-    id:'hk-tram', city:'香港', cn:'香港', en:'HONG KONG', country:'HONG KONG', sub:'叮叮车与旧唐楼',
-    src:'assets/map-collage-wide.jpg',
+    id:'xiuxian', city:'修仙界', cn:'修仙', en:'IMMORTAL REALM', country:'云海', sub:'山门与丹霞',
+    src:'assets/maps/修仙.png',
     stops:[
-      {name:'转角杂货店', type:'grocery'},
-      {name:'叮叮车站', type:'cafe'},
-      {name:'街市', type:'street'},
-      {name:'石阶上的猫', type:'daily'},
-      {name:'电车轨', type:'street'},
-      {name:'旧九龙', type:'daily'},
-      {name:'渡口', type:'food'}
+      {name:'焚天祭坛', type:'daily'},
+      {name:'莲池仙岛', type:'cafe'},
+      {name:'竹林亭', type:'street'},
+      {name:'云海山门', type:'grocery'},
+      {name:'长桥渡口', type:'food'},
+      {name:'金光天门', type:'daily'},
+      {name:'渡劫台', type:'cafe'}
     ],
     photos:[],
     deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 01 · walk slowly',cn:'叮叮车会等你，不用跑。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 01 · ascend slowly',cn:'先走完这一段，再问山顶。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
     }
   },
   {
-    id:'nantong', city:'南通', cn:'南通', en:'NANTONG', country:'CHINA', sub:'钟楼与濠河',
-    src:'assets/maps/nantong.jpg',
+    id:'magic', city:'魔法界', cn:'魔法', en:'ARCANE REALM', country:'星界', sub:'法师与浮空城',
+    src:'assets/maps/魔法.png',
     stops:[
-      {name:'钟楼下的报亭', type:'grocery'},
-      {name:'濠河书报亭', type:'cafe'},
-      {name:'蓝印花布店', type:'street'},
-      {name:'石桥上的猫', type:'daily'},
-      {name:'老码头', type:'street'},
-      {name:'巷口面店', type:'food'},
-      {name:'濠西书苑', type:'daily'}
+      {name:'暗紫法坛', type:'daily'},
+      {name:'星象法阵', type:'cafe'},
+      {name:'黑曜城堡', type:'street'},
+      {name:'浮空遗迹', type:'grocery'},
+      {name:'水晶圣殿', type:'cafe'},
+      {name:'湖畔法师', type:'food'},
+      {name:'虚空之门', type:'daily'}
     ],
     photos:[],
     deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 02 · go slowly',cn:'过了桥，就去吃一碗面。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 02 · read the stars',cn:'咒语还没背熟，先看一会儿星星。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
     }
   },
   {
-    id:'hk-collage', city:'香港', cn:'香港', en:'HONG KONG', country:'HONG KONG', sub:'港岛街景拼贴',
-    src:'assets/maps/hongkong-collage.jpg',
+    id:'seoul', city:'首尔', cn:'首尔', en:'SEOUL', country:'KOREA', sub:'古宫与汉江',
+    src:'assets/maps/首尔.png',
     stops:[
-      {name:'茶餐厅', type:'cafe'},
-      {name:'唱片铺', type:'daily'},
-      {name:'果栏', type:'street'},
-      {name:'天星小轮', type:'cafe'},
-      {name:'庙街夜市', type:'food'},
-      {name:'电车总站', type:'street'},
-      {name:'山顶缆车', type:'daily'}
+      {name:'景福宫', type:'daily'},
+      {name:'北村韩屋', type:'cafe'},
+      {name:'南山塔', type:'street'},
+      {name:'汉江大桥', type:'grocery'},
+      {name:'现代天际线', type:'cafe'},
+      {name:'弘大夜市', type:'food'},
+      {name:'清溪川', type:'daily'}
     ],
     photos:[],
     deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 03 · neon & rain',cn:'雨停之前，先喝一杯冻柠茶。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 03 · walk the old walls',cn:'走过宫墙，再去汉江边吹风。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
     }
   },
   {
-    id:'budapest', city:'布达佩斯', cn:'布达佩斯', en:'BUDAPEST', country:'HUNGARY', sub:'多瑙河手绘旅行页',
-    src:'assets/maps/budapest.jpg',
+    id:'athens', city:'雅典', cn:'雅典', en:'ATHENS', country:'GREECE', sub:'卫城与爱琴海',
+    src:'assets/maps/雅典.png',
     stops:[
-      {name:'国会大厦', type:'daily'},
-      {name:'链子桥', type:'cafe'},
-      {name:'中央市场', type:'street'},
-      {name:'多瑙河岸', type:'daily'},
-      {name:'电车 2 号线', type:'street'},
-      {name:'纽约咖啡馆', type:'cafe'},
-      {name:'渔人堡', type:'food'}
+      {name:'雅典卫城', type:'daily'},
+      {name:'雅典娜神像', type:'cafe'},
+      {name:'帕特农神庙', type:'street'},
+      {name:'雅典学院', type:'grocery'},
+      {name:'普拉卡老城', type:'cafe'},
+      {name:'比雷埃夫斯港', type:'food'},
+      {name:'海神庙', type:'daily'}
     ],
     photos:[],
     deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 04 · by the river',cn:'多瑙河的风，把话吹软了。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
-    }
-  },
-  {
-    id:'moscow', city:'莫斯科', cn:'莫斯科', en:'MOSCOW', country:'RUSSIA', sub:'红场拼贴',
-    src:'assets/maps/moscow.jpg',
-    stops:[
-      {name:'红场', type:'daily'},
-      {name:'圣瓦西里', type:'daily'},
-      {name:'古姆百货', type:'grocery'},
-      {name:'地铁站', type:'cafe'},
-      {name:'麻雀山', type:'street'},
-      {name:'阿尔巴特街', type:'street'},
-      {name:'克里姆林宫', type:'food'}
-    ],
-    photos:[],
-    deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 05 · red square',cn:'雪落下来之前，先走完这条路。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 04 · by the aegean',cn:'卫城的风很大，把帽子按好。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
     }
   }
 ];
@@ -646,6 +733,7 @@ const WEEK_CN = ['周一','周二','周三','周四','周五','周六','周日']
 const EN_WEEK = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const WEEK0 = new Date(2026,10,30); // Monday 11/30/2026
 const LS_KEY = 'lucky-weekly-atlas-v1';
+const EXTRA_KEY = 'lucky-daily-extra-v1';
 const QUOTES = [
   '新的一天，从慢慢走开始。','路边的风有点凉，记得把外套拉好。','今天不用很快，走到这里就很好。','如果有点累，就看看树影晃一晃。',
   '超市的灯亮着，像在说：进来看看吧。','给自己买点甜的，日子会软一点。','街角的晚风，今天也很温柔。','湖面很安静，你也可以安静一会儿。',
@@ -682,6 +770,8 @@ createApp({
   data(){
     let saved = {};
     try{saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}')}catch(e){}
+    let extra = {};
+    try{extra = JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}')}catch(e){}
 
     let weekNo = Number.isInteger(saved.weekNo) && saved.weekNo >= 1 ? saved.weekNo : 1;
     let doneDays = Array.isArray(saved.doneDays)
@@ -707,12 +797,17 @@ createApp({
       points,
       pet,
       cardOpen: false,
+      menuOpen: false,
       stationOpen: false,
       weekComplete: false,
       viewWeek: null,
       toast: '',
       tasks: TASK_POOL.map(t => ({...t, done:false})),
-      cam: {s:Math.max(innerWidth/6144, (innerHeight-54)/1024), tx:0, ty:0},
+      notes: extra.notes || {},
+      noHomeworkMap: extra.noHomework || {},
+      noteDraft: '',
+      aiTalked: false,
+      cam: {s:Math.max(innerWidth/6144, innerHeight/623), tx:0, ty:0},
       worldReady: false,
       dragging: false,
       dragStart: null,
@@ -734,9 +829,16 @@ createApp({
     donePath(){
       if(!this.routeLen || !this.pinLens.length) return '';
       if(this.isArchive) return this.buildPath(this.routeLen);
-      const idx = this.doneDays.length ? Math.max(...this.doneDays) : -1;
+      const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
+      const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
       if(idx < 0) return '';
-      return this.buildPath(this.pinLens[idx]);
+      let d = this.buildPath(this.pinLens[idx]);
+      if(d){
+        const px = PIN_POS[idx][0] / 100 * 6144;
+        const py = PIN_POS[idx][1] / 100 * 1024;
+        d += 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
+      }
+      return d;
     },
 
     weekDays(){
@@ -763,33 +865,27 @@ createApp({
     shopItems(){ return SHOPS[this.selectedDay.shopType] || SHOPS.daily; },
     petMood(){ return this.pet.mood >= 80 ? '今天心情超好' : this.pet.mood >= 50 ? '暖乎乎地跟着你' : '有点饿了，想吃饭团'; },
     doneTasks(){ return this.tasks.filter(t => t.done).length; },
+    dayKey(){ return this.weekNo + '-' + this.todayIdx; },
+    noHomework(){ return !!this.noHomeworkMap[this.dayKey]; },
+    noteSaved(){ return !!(this.notes[this.dayKey] || '').trim(); },
+    checkinReady(){ return this.aiTalked && (!this.noHomework || this.noteSaved); },
+    checkinLabel(){
+      if(!this.aiTalked) return '先完成 AI 学习对话';
+      if(this.noHomework && !this.noteSaved) return '再写下今天的学习心得';
+      if(this.noHomework) return 'AI 对话 + 学习心得 · 打卡 +20';
+      if(this.doneTasks > 0) return 'AI 对话 + 任务 · 打卡 +20';
+      return 'AI 对话完成 · 打卡 +20';
+    },
     worldTransform(){ const c = this.cam; return `translate3d(${c.tx}px,${c.ty}px,0) scale(${c.s})`; },
 
     cardLayout(){
-      const d = this.selectedDay;
-      if(!d) return {left:12, top:78, maxH:400, arrowY:38, flipped:false, mobile:false};
-      const vw = innerWidth, vh = innerHeight - 54, s = this.cam.s || 1;
+      const vw = innerWidth, vh = innerHeight;
       const mobile = vw <= 760;
-      const cardW = vw > 1100 ? 370 : 332;
-      const sx = this.cam.tx + s * (d.left/100*6144), sy = this.cam.ty + s * (d.top/100*1024);
-
-      // place the card on whichever side of the pin keeps the pointer attached
-      let left = sx + 62, flipped = false;
-      if(left + cardW > vw - 12){
-        left = sx - 62 - cardW;
-        flipped = true;
-        if(left < 12){
-          left = Math.max(12, Math.min(vw - cardW - 12, left));
-          flipped = left + cardW - 12 < sx - 62;
-        }
-      }
-
-      const minH = Math.min(470, Math.max(320, vh * 0.62));
-      const top = Math.max(78, Math.min(sy - 150, vh - 132 - minH));
-      const maxH = Math.max(280, vh - 132 - top);
-      const arrowY = Math.min(Math.max(26, sy - top - 9), maxH - 44);
-
-      return {left, top, maxH, arrowY, flipped, mobile};
+      const cardW = vw > 1100 ? 430 : 380;
+      const top = 70;
+      const left = Math.max(12, vw - cardW - 26);
+      const maxH = Math.max(360, vh - top - 112);
+      return {left, top, maxH, arrowY:0, flipped:false, mobile};
     },
     postcardStyle(){
       const L = this.cardLayout;
@@ -832,22 +928,22 @@ createApp({
     },
 
     /* ── camera ── */
-    baseScale(){ const vw = innerWidth, vh = innerHeight - 54; return Math.max(vw/6144, vh/1024); },
+    baseScale(){ const vw = innerWidth, vh = innerHeight; return Math.max(vw/6144, vh/623); },
     centerOn(idx, animate){
-      const vw = innerWidth, vh = innerHeight - 54, base = this.baseScale();
+      const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const s = Math.max(base, this.cam.s || base);
-      const x = PIN_POS[idx][0]/100*6144, y = PIN_POS[idx][1]/100*1024;
+      const x = PIN_POS[idx][0]/100*6144, y = PIN_POS[idx][1]/100*623;
       let tx = vw/2 - s*x, ty = vh/2 - s*y;
       tx = Math.min(0, Math.max(vw - s*6144, tx));
-      ty = Math.min(0, Math.max(vh - s*1024, ty));
+      ty = Math.min(0, Math.max(vh - s*623, ty));
       this.cam = {s, tx, ty};
     },
     centerAt(leftPct, topPct){
-      const vw = innerWidth, vh = innerHeight - 54, base = this.baseScale();
+      const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const sc = Math.max(base, this.cam.s || base);
-      let tx = vw/2 - sc*(leftPct/100*6144), ty = vh/2 - sc*(topPct/100*1024);
+      let tx = vw/2 - sc*(leftPct/100*6144), ty = vh/2 - sc*(topPct/100*623);
       tx = Math.min(0, Math.max(vw - sc*6144, tx));
-      ty = Math.min(0, Math.max(vh - sc*1024, ty));
+      ty = Math.min(0, Math.max(vh - sc*623, ty));
       this.cam = {s:sc, tx, ty};
     },
     startDrag(e){
@@ -859,11 +955,11 @@ createApp({
     },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
-      const vw = innerWidth, vh = innerHeight - 54, s = this.cam.s || this.baseScale();
+      const vw = innerWidth, vh = innerHeight, s = this.cam.s || this.baseScale();
       this.cam.tx = this.dragStart.tx + (e.clientX - this.dragStart.x);
       this.cam.ty = this.dragStart.ty + (e.clientY - this.dragStart.y);
       this.cam.tx = Math.min(0, Math.max(vw - s*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - s*1024, this.cam.ty));
+      this.cam.ty = Math.min(0, Math.max(vh - s*623, this.cam.ty));
     },
     endDrag(){ this.dragging = false; this.dragStart = null; },
     onWheel(e){
@@ -874,18 +970,23 @@ createApp({
       this.cam.tx = mx - (mx - this.cam.tx) * (ns/old);
       this.cam.ty = my - (my - this.cam.ty) * (ns/old);
       this.cam.s = ns;
-      const vw = innerWidth, vh = innerHeight - 54;
+      const vw = innerWidth, vh = innerHeight;
       this.cam.tx = Math.min(0, Math.max(vw - ns*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - ns*1024, this.cam.ty));
+      this.cam.ty = Math.min(0, Math.max(vh - ns*623, this.cam.ty));
     },
 
     /* ── interaction ── */
     selectDay(n){
       const d = this.weekDays[n-1]; if(!d) return;
       this.selected = n;
-      this.cardOpen = true;
       this.stationOpen = false;
+      if(d.isToday) this.syncDayExtras();
       this.centerOn(d.idx);
+    },
+    openDayCard(){
+      this.stationOpen = false;
+      this.cardOpen = true;
+      if(this.selectedDay.isToday) this.syncDayExtras();
     },
     goToday(){
       this.selected = this.todayIdx + 1;
@@ -894,7 +995,6 @@ createApp({
       this.centerOn(this.todayIdx);
     },
     goStart(){ this.cardOpen = false; this.stationOpen = false; this.centerAt(1.5, 63); },
-    openStation(){ this.cardOpen = false; this.stationOpen = true; this.centerAt(95.5, 58); },
 
     /* ── browse past weeks (read only) ── */
     goWeek(delta){
@@ -911,8 +1011,54 @@ createApp({
       this.viewWeek = null;
       this.cardOpen = false;
       this.selected = this.todayIdx + 1;
+      this.syncDayExtras();
       this.centerOn(this.todayIdx);
       this.toast = '回到本周 · 继续往前走';
+      this.flash();
+    },
+    previewMap(i){
+      this.viewWeek = i + 1;
+      this.cardOpen = false;
+      this.stationOpen = false;
+      this.menuOpen = false;
+      this.selected = 4;
+      this.toast = '翻阅地图 · ' + MAPS[i].city;
+      this.flash();
+      this.$nextTick(() => this.centerAt(PIN_POS[3][0], PIN_POS[3][1]));
+    },
+
+    syncDayExtras(){
+      this.noteDraft = this.notes[this.dayKey] || '';
+      this.checkAIChat();
+    },
+    checkAIChat(){
+      try{
+        const chats = JSON.parse(localStorage.getItem('neumeta-chats-v1') || '[]');
+        const today = new Date().toDateString();
+        this.aiTalked = Array.isArray(chats) && chats.some(c =>
+          (c.msgs || []).some(m => m.from === 'me' && m.time && new Date(m.time).toDateString() === today)
+        );
+      }catch(e){ this.aiTalked = false; }
+    },
+    saveExtra(){
+      try{ localStorage.setItem(EXTRA_KEY, JSON.stringify({ notes: this.notes, noHomework: this.noHomeworkMap })); }catch(e){}
+    },
+    saveNote(){
+      const text = (this.noteDraft || '').trim();
+      const m = {...this.notes};
+      if(text) m[this.dayKey] = text; else delete m[this.dayKey];
+      this.notes = m;
+      this.saveExtra();
+      this.toast = text ? '学习记录已收好 · 今天有学习凭证了' : '学习记录已清空';
+      this.flash();
+    },
+    toggleNoHomework(){
+      const key = this.dayKey;
+      const m = {...this.noHomeworkMap};
+      if(m[key]) delete m[key]; else m[key] = true;
+      this.noHomeworkMap = m;
+      this.saveExtra();
+      this.toast = m[key] ? '今天没有作业 · 自主学习也算打卡' : '已恢复今日作业';
       this.flash();
     },
 
@@ -926,19 +1072,10 @@ createApp({
       this.toast = 'Lucky 吃到了' + item.name + '，开心地蹭了蹭你';
       this.flash();
     },
-    buyTransport(name, price){
-      if(this.points < price){ this.toast = '学识不够，先去打卡攒一点吧'; this.flash(); return; }
-      this.points -= price;
-      this.save();
-      this.stationOpen = false;
-      this.toast = '已用 ' + price + ' 学识换好' + name + '，Lucky 把尾巴收好了';
-      this.flash();
-    },
-
     checkIn(){
       if(this.isArchive) return;
       const d = this.selectedDay;
-      if(!d || d.idx !== this.todayIdx || d.state === 'done' || this.doneTasks < 3) return;
+      if(!d || d.idx !== this.todayIdx || d.state === 'done' || !this.checkinReady) return;
       this.doneDays = [...this.doneDays, d.idx].sort((a,b) => a-b);
       this.streak += 1;
       this.points += 20;
@@ -963,6 +1100,7 @@ createApp({
       this.tasks.forEach(t => t.done = false);
       this.cardOpen = true;
       this.stationOpen = false;
+      this.syncDayExtras();
       this.centerOn(this.todayIdx);
       this.save();
     },
@@ -979,6 +1117,7 @@ createApp({
       this.todayIdx = 0;
       this.selected = 1;
       this.tasks = TASK_POOL.map(t => ({...t, done:false}));
+      this.syncDayExtras();
       this.cardOpen = false;
       this.stationOpen = false;
       this.save();
@@ -1002,6 +1141,7 @@ createApp({
   },
 
   mounted(){
+    this.syncDayExtras();
     this.$nextTick(() => {
       try { this.measureRoute(); } catch(e) {}
       this.centerOn(this.todayIdx, false);
@@ -1011,6 +1151,11 @@ createApp({
       requestAnimationFrame(() => { this.worldReady = true; });
     });
     window.addEventListener('resize', () => this.centerOn(this.todayIdx, false));
+    window.addEventListener('focus', () => this.checkAIChat());
+    window.addEventListener('pageshow', () => this.checkAIChat());
+    document.addEventListener('visibilitychange', () => {
+      if(document.visibilityState === 'visible') this.checkAIChat();
+    });
     // warm the cache so the next weekly map fades in without a blank frame
     MAPS.forEach(m => { const img = new Image(); img.src = m.src; });
     if(this.weekNo === 1 && this.doneDays.length === 6){

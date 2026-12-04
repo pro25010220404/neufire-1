@@ -44,7 +44,7 @@
   .app-header .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
 
   /* ===== 房间场景 ===== */
-  .room{position:relative;height:calc(100vh - 54px);min-height:620px;overflow:hidden;background:#f2e5cb}
+  .room{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#f2e5cb}
   .scene{position:absolute;inset:0}
   .room-art{position:absolute;inset:0;width:100%;height:100%;display:block}
   .grain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.13;mix-blend-mode:multiply;
@@ -190,6 +190,7 @@
     .bubble{display:none}
   }
 </style>
+<link rel="stylesheet" href="assets/nav-shell.css">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
@@ -624,5 +625,6 @@ createApp({
   }
 }).mount('#app');
 </script>
+<script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
