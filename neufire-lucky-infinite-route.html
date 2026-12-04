@@ -536,6 +536,90 @@ const PIN_POS = [[7,62],[19,48],[32,60],[45,43],[58,55],[71,67],[84,50]];
 
 const MAPS = [
   {
+    id:'beijing-axis', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'中轴线上的七站',
+    src:'assets/maps/beijing.jpg',
+    stops:[
+      {name:'天安门', type:'street'},
+      {name:'故宫', type:'daily'},
+      {name:'景山公园', type:'daily'},
+      {name:'天坛公园', type:'daily'},
+      {name:'雍和宫', type:'daily'},
+      {name:'国子监 / 孔庙', type:'cafe'},
+      {name:'南锣鼓巷', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4880,y:34},
+      postmark:{x:5290,y:64},
+      note:{x:3640,y:38,hand:'week 01 · walk the axis',cn:'沿着中轴线，慢慢走完七站。'},
+      tape:{left:'4490px',top:'104px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4070,y:120}
+    }
+  },
+  {
+    id:'beijing-modern', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'老城新景',
+    src:'assets/maps/beijing-modern.jpg',
+    stops:[
+      {name:'什刹海', type:'cafe'},
+      {name:'前门大街', type:'food'},
+      {name:'清华北大', type:'daily'},
+      {name:'奥林匹克公园 · 鸟巢', type:'street'},
+      {name:'奥林匹克公园 · 水立方', type:'daily'},
+      {name:'环球影城', type:'food'},
+      {name:'八达岭长城', type:'street'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:92},
+      postmark:{x:1150,y:82},
+      note:{x:1360,y:220,hand:'week 02 · old & new',cn:'从什刹海，一路走到长城。'},
+      tape:{left:'470px',top:'150px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:180}
+    }
+  },
+  {
+    id:'shanghai-bund', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'海派旧梦',
+    src:'assets/maps/shanghai.jpg?v=2',
+    stops:[
+      {name:'外滩', type:'street'},
+      {name:'南京路步行街', type:'food'},
+      {name:'豫园', type:'daily'},
+      {name:'上海博物馆 · 人民广场', type:'daily'},
+      {name:'新天地', type:'cafe'},
+      {name:'思南公馆', type:'daily'},
+      {name:'武康路', type:'cafe'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:100},
+      postmark:{x:1150,y:90},
+      note:{x:1360,y:228,hand:'week 03 · bund to wukang',cn:'从外滩出发，走进梧桐区。'},
+      tape:{left:'470px',top:'158px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:190}
+    }
+  },
+  {
+    id:'shanghai-future', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'摩登新岸',
+    src:'assets/maps/shanghai-future.jpg',
+    stops:[
+      {name:'陆家嘴三件套', type:'street'},
+      {name:'东方明珠', type:'daily'},
+      {name:'上海迪士尼', type:'food'},
+      {name:'上海科技馆', type:'daily'},
+      {name:'上海天文馆', type:'daily'},
+      {name:'海昌海洋公园', type:'street'},
+      {name:'上海自然博物馆', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:100},
+      postmark:{x:1150,y:90},
+      note:{x:1360,y:228,hand:'week 04 · future shanghai',cn:'从云端，一路玩到海边。'},
+      tape:{left:'470px',top:'158px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:190}
+    }
+  },
+  {
     id:'hk-tram', city:'香港', cn:'香港', en:'HONG KONG', country:'HONG KONG', sub:'叮叮车与旧唐楼',
     src:'assets/map-collage-wide.jpg',
     stops:[
