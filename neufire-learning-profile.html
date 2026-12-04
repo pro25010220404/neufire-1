@@ -136,29 +136,6 @@
   .pf-badge.locked .pf-medal::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:16px;background:rgba(253,247,233,.32)}
   .pf-badge.locked b,.pf-badge.locked>span{color:#ad9c87}
 
-  /* 课程行 */
-  .pf-course{display:flex;align-items:center;gap:10px;padding:8px 11px;border:1.5px solid rgba(43,42,74,.55);border-radius:14px;background:rgba(253,247,233,.8);box-shadow:2px 2px 0 rgba(43,42,74,.09)}
-  .pf-course+.pf-course{margin-top:8px}
-  .pf-course-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none;border:1.5px solid var(--ink)}
-  .pf-course-main{flex:1;min-width:0}
-  .pf-course-name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--ink)}
-  .pf-tag{font-size:9.5px;padding:1px 7px;border-radius:999px;font-weight:700;border:1.2px solid rgba(43,42,74,.7)}
-  .pf-tag.mint{background:var(--sage-l);color:#43603c}
-  .pf-tag.blue{background:var(--sky-l);color:#2f6473}
-  .pf-tag.orange{background:var(--clay-l);color:#a5542f}
-  .pf-tag.purple{background:var(--lilac-l);color:#6a5088}
-  .pf-course-meta{font-family:var(--latin);font-size:10px;color:var(--faint);margin-top:3px}
-  .pf-bar-row{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:10px;color:var(--muted)}
-  .pf-bar-row>span{white-space:nowrap}
-  .pf-bar{flex:1;height:8px;background:#efe1c9;border:1.2px solid var(--ink);border-radius:999px;overflow:hidden}
-  .pf-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e8bf6a,#c07b5a)}
-  .pf-bar-row b{font-family:var(--latin);color:var(--coral-2);font-size:10px}
-  .pf-ring{--p:0%;width:50px;height:50px;flex:none;border-radius:50%;position:relative;display:grid;place-items:center;border:1.5px solid var(--ink);background:conic-gradient(var(--sage) 0 var(--p),#efe1c9 var(--p) 100%)}
-  .pf-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--paper-3)}
-  .pf-ring span{position:relative;display:grid;justify-items:center;gap:1px}
-  .pf-ring b{font-family:var(--latin);font-size:11px;line-height:1;color:#43603c}
-  .pf-ring small{font-size:7px;line-height:1;color:#a0907a}
-
   /* 徽章弹窗 */
   .pf-modal-mask{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(43,42,74,.42);backdrop-filter:blur(3px)}
   .pf-modal{position:relative;width:min(360px,92vw);padding:20px 20px 18px;border-radius:18px;border:1.8px solid var(--ink);background:linear-gradient(175deg,#fffaf0,#f7ecd6);box-shadow:8px 9px 0 rgba(43,42,74,.22),0 26px 50px rgba(40,30,20,.28);text-align:center}
@@ -279,34 +256,6 @@
             </button>
           </div>
         </section>
-
-        <section class="pf-card">
-          <div class="pf-card-head">
-            <h3>课程情况</h3>
-            <span>完成任务率 · 课程掌握度</span>
-          </div>
-          <div class="pf-tabs">
-            <button v-for="name in tabNames" :key="'c-'+name" class="pf-tab"
-              :class="{active:profileCourse===name}" @click="profileCourse=name">{{ tabLabel(name) }}</button>
-          </div>
-          <div>
-            <article class="pf-course" v-for="c in courseRows" :key="c.name">
-              <div class="pf-course-ico" :style="{background:icoBg[c.name]}">{{ icons[c.name] || '📘' }}</div>
-              <div class="pf-course-main">
-                <div class="pf-course-name">{{ c.name }}<em class="pf-tag" :class="toneOf(c.name)">{{ masteryTag(c.mastery) }}</em></div>
-                <div class="pf-course-meta">均分 {{ c.avg }} · 已完成 {{ c.tasks }} 个任务</div>
-                <div class="pf-bar-row">
-                  <span>完成任务率</span>
-                  <div class="pf-bar"><i :style="{width:rateOf(c)+'%'}"></i></div>
-                  <b>{{ rateOf(c) }}%</b>
-                </div>
-              </div>
-              <div class="pf-ring" :style="{'--p':c.mastery+'%'}">
-                <span><b>{{ c.mastery }}%</b><small>掌握</small></span>
-              </div>
-            </article>
-          </div>
-        </section>
       </section>
     </div>
   </div>
@@ -357,9 +306,6 @@ const SHORT = {
 };
 
 const TAB_LABEL = { '全部课程':'全部', '人工智能导论':'人工智能' };
-const ICONS = { '数据结构':'🧩', '学术英语':'📖', '研究方法':'🔬', '人工智能导论':'🏰' };
-const TONES = ['mint','blue','orange','purple'];
-const ICO_BG = { mint:'#dce7d3', blue:'#d9e4ea', orange:'#f4dfd2', purple:'#e5ddef' };
 
 const FEATURES = [
   { emoji:'🌙', tone:'o', title:'专注高峰', text:'19:00 – 22:00 效率最高，适合攻克难题' },
@@ -389,8 +335,6 @@ Vue.createApp({
       profileCourse:'全部课程',
       features:FEATURES,
       badges:BADGES,
-      icons:ICONS,
-      icoBg:ICO_BG,
       modalBadge:null
     };
   },
@@ -404,23 +348,10 @@ Vue.createApp({
     weakDim(){
       const sorted=[...this.currentMastery].sort((a,b)=>b[1]-a[1]);
       return sorted.slice(-2).map(([name,value])=>`${name} ${value}%`).join('、');
-    },
-    courseRows(){
-      return COURSE_STATS.filter(c=>this.profileCourse==='全部课程'||c.name===this.profileCourse);
     }
   },
   methods:{
     tabLabel(name){ return TAB_LABEL[name] || name },
-    toneOf(name){ return TONES[COURSE_STATS.findIndex(c=>c.name===name) % TONES.length] },
-    rateOf(c){
-      const [done,total]=c.tasks.split('/').map(Number);
-      return Math.round(done/total*100);
-    },
-    masteryTag(value){
-      if(value>=90) return '掌握优秀';
-      if(value>=80) return '掌握良好';
-      return '稳步提升';
-    },
     openBadge(b){ this.modalBadge=b },
     radarSvg(items){
       const n=items.length, cx=105, cy=100, R=58;
