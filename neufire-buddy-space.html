@@ -130,7 +130,16 @@
   .ls-top span{font-family:var(--latin);font-size:7px;color:var(--faint)}
   .ls-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:6.8px;color:var(--faint)}
   .ls-foot button{height:24px;padding:0 9px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
-  .unbind-link{display:block;width:100%;margin-top:9px;font-size:7px;color:var(--coral-2);text-decoration:underline;text-align:center}
+  .unbind-link{display:block;margin:9px auto 0;font-size:7px;color:var(--faint);text-decoration:underline;text-align:center}
+  .unbind-link:hover{color:var(--coral-2)}
+  .ls-satiety{display:flex;align-items:flex-end;gap:7px;margin-top:4px}
+  .ls-bar-wrap{flex:1;min-width:0}
+  .ls-bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:7px;color:var(--muted);margin-bottom:3px}
+  .ls-bar-label b{font-family:var(--latin);font-size:7.5px;color:var(--coral-2)}
+  .ls-feed{flex:0 0 auto;height:24px;padding:0 10px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
+  .ls-feed:hover{transform:translateY(-1px)}
+  .ls-note{font-size:6.6px;color:var(--faint);line-height:1.5;margin:5px 0 0}
+  .ls-gap{margin-top:10px;padding-top:9px;border-top:1.4px dashed rgba(43,42,74,.14)}
   .empty{font-size:9px;color:var(--muted);text-align:center;padding:34px 12px;line-height:1.8}
 
   /* ===== 中间的 Lucky 与垫子 ===== */
@@ -458,7 +467,7 @@
         <span class="buddy-ava" v-html="avatars[b.animal]"></span>
         <div class="buddy-meta">
           <b>{{ b.name }}</b>
-          <small>学号 {{ b.id }} · {{ statusLabel(b) }}</small>
+          <small>{{ statusLabel(b) }}</small>
           <div class="stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(b)}">★</span></div>
         </div>
         <span class="buddy-dot" :class="b.status"></span>
@@ -474,6 +483,7 @@
       <button class="bind-cancel" v-if="showBind" @click="showBind=false;bindMsg=''">收起</button>
       <div class="bind-msg" v-if="bindMsg">{{ bindMsg }}</div>
       <div class="bind-tip">按学号绑定 · 可绑定多个 · 不会重复</div>
+      <button class="unbind-link" v-if="selected" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
     </div>
   </aside>
 
@@ -488,14 +498,13 @@
         <span class="info-ava" v-html="avatars[selected.animal]"></span>
         <div class="info-main">
           <b>{{ selected.name }} <i>{{ animalLabel(selected.animal) }}</i></b>
-          <small>学号 {{ selected.id }}</small>
           <div class="stars info-stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(selected)}">★</span></div>
         </div>
         <div class="heart-chip">❤<b>{{ buddyHearts(selected) }}</b></div>
       </div>
 
       <div class="section">
-        <div class="sec-label">好感度 <span>Lv.{{ buddyLevel(selected) }}</span></div>
+        <div class="sec-label">好感度 <span>与 {{ selected.name }} 的关系 · Lv.{{ buddyLevel(selected) }}</span></div>
         <div class="bar"><i :style="{width:buddyProgress(selected)+'%'}"></i></div>
         <div class="sec-meta"><span>再陪伴 {{ 100-buddyProgress(selected) }} 点到下一级</span><b>{{ buddyProgress(selected) }}%</b></div>
       </div>
@@ -520,14 +529,23 @@
       </div>
 
       <div class="lucky-strip">
-        <div class="ls-top"><b>Lucky 成长</b><span>Lv.{{ level }}</span></div>
+        <div class="ls-top"><b>Lucky 状态</b><span>宠物自身</span></div>
+        <div class="ls-satiety">
+          <div class="ls-bar-wrap">
+            <div class="ls-bar-label"><span>🍚 饱食度</span><b>{{ pet.satiety }}%</b></div>
+            <div class="bar"><i :style="{width:pet.satiety+'%'}"></i></div>
+          </div>
+          <button class="ls-feed" @click="feed" :title="'喂食，消耗 1 份食物（库存 '+pet.food+' 份）'">喂食</button>
+        </div>
+        <p class="ls-note">食物库存 {{ pet.food }} 份 · 每喂一次饱食度 +25</p>
+
+        <div class="ls-top ls-gap"><b>Lucky 成长</b><span>与好感度独立 · Lv.{{ level }}</span></div>
         <div class="bar"><i :style="{width:growthPct+'%'}"></i></div>
         <div class="ls-foot">
           <span>还需 {{ needMore }} 学识</span>
           <button @click="upgrade">升级 Lucky</button>
         </div>
       </div>
-      <button class="unbind-link" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
     </template>
     <div class="empty" v-else>还没有搭子<br>在左边绑定一位同学吧</div>
   </aside>
@@ -579,7 +597,9 @@ createApp({
   data(){
     let saved={};
     try{saved=JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){}
-    const pet=saved.pet&&typeof saved.pet==='object'?{food:saved.pet.food??2,mood:saved.pet.mood??72}:{food:2,mood:72};
+    const pet=saved.pet&&typeof saved.pet==='object'
+      ?{food:Number.isFinite(saved.pet.food)?saved.pet.food:2,mood:Number.isFinite(saved.pet.mood)?saved.pet.mood:72,satiety:Number.isFinite(saved.pet.satiety)?saved.pet.satiety:60}
+      :{food:2,mood:72,satiety:60};
     let savedBuddies=null;
     try{savedBuddies=JSON.parse(localStorage.getItem('lucky-bound-buddies')||'null')}catch(e){}
     const defaults=[
@@ -645,9 +665,12 @@ createApp({
     persistSelected(){try{localStorage.setItem('lucky-selected-buddy',this.selectedId)}catch(e){}},
     petLucky(){this.toast='Lucky 蹭了蹭你的手，打了个小呼噜';this.flash();this.pulse()},
     feed(){
-      if(this.points<10){this.toast='学识不够啦，先去地图打卡赚一点吧';this.flash();return}
-      this.points-=10;this.pet.food+=1;this.pet.mood=Math.min(100,this.pet.mood+6);this.save();
-      this.toast='Lucky 吃到了小饭团，饱腹值和心情都涨了一点';this.flash();this.pulse();
+      if(this.pet.food<=0){this.toast='食物不够啦，点顶部「食物」看看怎么获取';this.flash();return}
+      this.pet.food-=1;
+      this.pet.satiety=Math.min(100,(this.pet.satiety||0)+25);
+      this.pet.mood=Math.min(100,this.pet.mood+6);
+      this.save();
+      this.toast='Lucky 吃到了小饭团 · 饱食度 +25，心情也变好了';this.flash();this.pulse();
     },
     dress(){this.toast='Lucky 试了一件小披风，在垫子上转了两圈';this.flash();this.pulse()},
     openBook(){this.toast='图鉴里已经收集了 7 个小故事';this.flash()},
