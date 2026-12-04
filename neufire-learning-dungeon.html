@@ -289,6 +289,7 @@
     .island-sign small{display:none}
   }
 </style>
+<link rel="stylesheet" href="assets/nav-shell.css">
 </head>
 <body>
 
@@ -1144,7 +1145,7 @@ createApp({
         minX=Math.min(minX,o.x-e);maxX=Math.max(maxX,o.x+e);
         minY=Math.min(minY,o.y-e);maxY=Math.max(maxY,o.y+e+18);
       });
-      const vw=innerWidth,vh=innerHeight-54;
+      const vw=innerWidth,vh=innerHeight;
       const padL=24,padR=24,padT=24,padB=124;
       const aw=Math.max(200,vw-padL-padR), ah=Math.max(160,vh-padT-padB);
       const bw=Math.max(1,maxX-minX), bh=Math.max(1,maxY-minY);
@@ -1158,7 +1159,7 @@ createApp({
       this.fitS=this.cam.s;
     },
     clampCam(){
-      const vw=innerWidth,vh=innerHeight-54,s=this.cam.s;
+      const vw=innerWidth,vh=innerHeight,s=this.cam.s;
       const w=WORLD_W*s,h=WORLD_H*s;
       if(w>vw){this.cam.tx=Math.min(40,Math.max(vw-w-40,this.cam.tx));}
       if(h>vh){this.cam.ty=Math.min(40,Math.max(vh-h-40,this.cam.ty));}
@@ -1168,7 +1169,7 @@ createApp({
       if(!o)return;
       this.focusId=id;this.selected=id;
       if(!keep){this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;}
-      const vw=innerWidth,vh=innerHeight-54;
+      const vw=innerWidth,vh=innerHeight;
       let cx,target,cy;
       if(vw<=860){
         cx=vw/2;cy=vh*.37;
@@ -1381,5 +1382,6 @@ createApp({
   }
 }).mount('#app');
 </script>
+<script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
