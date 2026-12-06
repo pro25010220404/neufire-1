@@ -77,12 +77,12 @@
   }
   .map-viewport{position:absolute;inset:0;z-index:1;overflow:hidden;background:#e7dcc6;cursor:grab;touch-action:none;user-select:none}
   .map-viewport:active{cursor:grabbing}
-  .map-world{position:absolute;left:0;top:0;width:6144px;height:623px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  .map-world{position:absolute;left:0;top:0;width:6144px;height:1024px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
   .map-world.no-anim{transition:none}
   .map-world.dragging{transition:none}
 
   /* ── background sheet: a complete hand-made collage map per week ── */
-  .bg-sheet{position:absolute;inset:0;width:6144px;height:623px;overflow:hidden;background:#e9dcc2}
+  .bg-sheet{position:absolute;inset:0;width:6144px;height:1024px;overflow:hidden;background:#e9dcc2}
   .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .bg-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
   .bg-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(96,72,42,.30),inset 0 0 44px rgba(96,72,42,.14);mix-blend-mode:multiply}
@@ -115,7 +115,7 @@
   .week-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(150,52,44,.4);border-radius:50%}
 
   /* ── walking route: yellow dashed only, no road surface ── */
-  .route-layer{position:absolute;inset:0;width:6144px;height:623px;z-index:4;pointer-events:none;overflow:visible}
+  .route-layer{position:absolute;inset:0;width:6144px;height:1024px;z-index:4;pointer-events:none;overflow:visible}
   .route-under{fill:none;stroke:rgba(92,60,20,.52);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:5 7}
   .route-pending{fill:none;stroke:#d28a1f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.9))}
   .route-done-under{fill:none;stroke:rgba(118,34,22,.58);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
@@ -506,7 +506,7 @@
       <div class="route-start" style="left:92px;top:392px"><span></span>START</div>
 
       <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin" :class="[d.state,{selected:selected===d.n}]"
-              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*623)+'px'}" @click="selectDay(d.n)" :title="d.place">
+              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
         <span class="pin-tail"></span>
         <span class="pin-disc">
           <svg v-if="d.state==='done'" viewBox="0 0 24 24" class="pin-ico"><use href="#i-check"/></svg>
@@ -515,7 +515,7 @@
         <span class="pin-tag">D{{ d.n }}</span>
       </button>
 
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*623-14)+'px'}">
+      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
         <img src="assets/lucky-sticker.png" alt="Lucky">
         <span class="cat-tag">LUCKY</span>
       </div>
@@ -1217,7 +1217,7 @@ createApp({
       noHomeworkMap: extra.noHomework || {},
       noteDraft: '',
       aiTalked: false,
-      cam: {s:Math.max(innerWidth/6144, innerHeight/623), tx:0, ty:0},
+      cam: (()=>{const vw=innerWidth,vh=innerHeight;return {s:Math.max(vw/6144, vh/1024), tx:0, ty:0};})(),
       worldReady: false,
       dragging: false,
       dragStart: null,
@@ -1389,23 +1389,32 @@ createApp({
     },
 
     /* ── camera ── */
-    baseScale(){ const vw = innerWidth, vh = innerHeight; return Math.max(vw/6144, vh/623); },
-    centerOn(idx, animate){
+    baseScale(){
+      const vw = innerWidth, vh = innerHeight;
+      // 铺满全屏：按高度铺满，左右可以拖动看长卷的其余部分
+      return Math.max(vw / 6144, vh / 1024);
+    },
+    clampCam(){
+      const vw = innerWidth, vh = innerHeight, c = this.cam;
+      const w = 6144 * c.s, h = 1024 * c.s;
+      if(w <= vw) c.tx = (vw - w) / 2;
+      else c.tx = Math.min(0, Math.max(vw - w, c.tx));
+      if(h <= vh) c.ty = (vh - h) / 2;
+      else c.ty = Math.min(0, Math.max(vh - h, c.ty));
+    },
+    centerOn(idx){
       const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const s = Math.max(base, this.cam.s || base);
-      const x = PIN_POS[idx][0]/100*6144, y = PIN_POS[idx][1]/100*623;
-      let tx = vw/2 - s*x, ty = vh/2 - s*y;
-      tx = Math.min(0, Math.max(vw - s*6144, tx));
-      ty = Math.min(0, Math.max(vh - s*623, ty));
-      this.cam = {s, tx, ty};
+      const pos = (this.currentMap.pins && this.currentMap.pins[idx]) || PIN_POS[idx];
+      const x = pos[0]/100*6144, y = pos[1]/100*1024;
+      this.cam = {s, tx: vw/2 - s*x, ty: vh/2 - s*y};
+      this.clampCam();
     },
     centerAt(leftPct, topPct){
       const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const sc = Math.max(base, this.cam.s || base);
-      let tx = vw/2 - sc*(leftPct/100*6144), ty = vh/2 - sc*(topPct/100*623);
-      tx = Math.min(0, Math.max(vw - sc*6144, tx));
-      ty = Math.min(0, Math.max(vh - sc*623, ty));
-      this.cam = {s:sc, tx, ty};
+      this.cam = {s:sc, tx: vw/2 - sc*(leftPct/100*6144), ty: vh/2 - sc*(topPct/100*1024)};
+      this.clampCam();
     },
     startDrag(e){
       if(e.button !== 0) return;
@@ -1416,24 +1425,20 @@ createApp({
     },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
-      const vw = innerWidth, vh = innerHeight, s = this.cam.s || this.baseScale();
       this.cam.tx = this.dragStart.tx + (e.clientX - this.dragStart.x);
       this.cam.ty = this.dragStart.ty + (e.clientY - this.dragStart.y);
-      this.cam.tx = Math.min(0, Math.max(vw - s*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - s*623, this.cam.ty));
+      this.clampCam();
     },
     endDrag(){ this.dragging = false; this.dragStart = null; },
     onWheel(e){
       const base = this.baseScale(), old = this.cam.s || base;
       const ns = Math.min(2.4, Math.max(base, old * Math.exp(-e.deltaY * 0.0012)));
       if(Math.abs(ns - old) < 0.0001) return;
-      const mx = e.clientX, my = e.clientY - 54;
+      const mx = e.clientX, my = e.clientY;
       this.cam.tx = mx - (mx - this.cam.tx) * (ns/old);
       this.cam.ty = my - (my - this.cam.ty) * (ns/old);
       this.cam.s = ns;
-      const vw = innerWidth, vh = innerHeight;
-      this.cam.tx = Math.min(0, Math.max(vw - ns*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - ns*623, this.cam.ty));
+      this.clampCam();
     },
 
     /* ── interaction ── */
@@ -1610,7 +1615,8 @@ createApp({
       try { this.measureRoute(); } catch(e) {}
       this.centerOn(this.todayIdx, false);
       // show a little more of the road behind today's pin on first load
-      this.cam.tx = Math.min(0, this.cam.tx + innerWidth * 0.14);
+      this.cam.tx += innerWidth * 0.14;
+      this.clampCam();
       // enable the pan/zoom transition only after the first frame is placed
       requestAnimationFrame(() => { this.worldReady = true; });
     });
