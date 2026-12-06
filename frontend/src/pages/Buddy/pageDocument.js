@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -338,6 +338,45 @@
   .room-tabs button.on{background:var(--ink);color:#fff8e9;border-color:var(--ink)}
   .room-tabs button:hover{background:rgba(223,166,62,.2)}
   @media (max-width:680px){.room-tabs{top:78px;max-width:calc(100vw - 18px)}.room-tabs button{height:23px;font-size:10px;padding:0 8px}}
+  /* ===== 船坞入口 ===== */
+  .boat-gate{background:linear-gradient(180deg,#fbf4e4 0%,#f8ecd5 58%,#dceee9 100%)}
+  .boat-sea{position:absolute;z-index:0;left:0;right:0;bottom:0;height:24%;pointer-events:none;
+    background:linear-gradient(180deg,rgba(220,238,233,0),#a9d8d5 42%,#6fb9be 100%);opacity:.72}
+  .boat-sea::after{content:"";position:absolute;inset:0;opacity:.45;
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 2px,transparent 2px 13px)}
+  .boat-stage{position:absolute;z-index:2;left:50%;top:45%;transform:translate(-50%,-50%);
+    width:min(920px,78vw);display:flex;align-items:flex-end;justify-content:center;
+    animation:boatFloat 7s ease-in-out infinite;pointer-events:none}
+  .boat-photo{display:block;max-width:100%;max-height:64vh;width:auto;height:auto;
+    filter:saturate(.96);user-select:none;-webkit-user-drag:none}
+  .boat-shadow{position:absolute;z-index:-1;left:14%;bottom:3%;width:72%;height:7%;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(47,111,120,.3),transparent 72%);filter:blur(9px)}
+  .boat-tier-rail{position:absolute;z-index:6;left:50%;bottom:114px;transform:translateX(-50%);
+    display:flex;gap:7px;padding:6px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;
+    background:rgba(253,247,233,.84);border:1.4px solid rgba(43,42,74,.26);border-radius:14px;
+    box-shadow:3px 4px 0 rgba(43,42,74,.1);backdrop-filter:blur(4px)}
+  .boat-tier-rail::-webkit-scrollbar{display:none}
+  .boat-tier{flex:0 0 auto;width:112px;padding:5px 4px;border:1.4px solid transparent;border-radius:9px;text-align:center}
+  .boat-tier img{display:block;width:100%;height:46px;object-fit:contain;filter:saturate(.9)}
+  .boat-tier b{display:block;font-family:var(--kai);font-size:10px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .boat-tier small{display:block;margin-top:1px;font-size:7px;color:var(--muted);white-space:nowrap}
+  .boat-tier.on{background:#f6e9c8;border-color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.14)}
+  .boat-tier.locked img{opacity:.42;filter:grayscale(.65)}
+  .boat-tier.locked b,.boat-tier.locked small{color:var(--faint)}
+  .boat-progress{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(43,42,74,.16)}
+  .boat-progress .bar{height:7px;border-radius:99px;background:#e7d6b8;border:1.2px solid #d3bc96;overflow:hidden}
+  .boat-progress .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#dfa63e,#b23a33);transition:width .4s}
+  .boat-progress small{display:flex;justify-content:space-between;margin-top:4px;font-size:7.5px;color:var(--muted)}
+  @keyframes boatFloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 8px))}}
+  @media (max-width:680px){
+    .boat-stage{width:92vw;top:42%}
+    .boat-photo{max-height:44vh}
+    .boat-tier-rail{bottom:84px;gap:4px;padding:5px}
+    .boat-tier{width:78px}
+    .boat-tier img{height:34px}
+    .boat-tier b{font-size:8px}
+    .boat-tier small{font-size:6px}
+  }
 </style>
 <link rel="stylesheet" href="assets/nav-shell.css">
 </head>
@@ -362,24 +401,36 @@
 
 <div id="app" v-cloak>
 <transition name="villa-fade">
-  <section class="villa-gate" v-if="!entered" @click="enterVilla" @keydown.enter="enterVilla" role="button" tabindex="0" aria-label="点击别墅，进入搭子空间">
-    <picture>
-      <source srcset="assets/villa/villa-gate.webp?v=3" type="image/webp">
-      <img class="villa-photo" src="assets/villa/villa-gate.png?v=3" alt="海景别墅">
-    </picture>
-    <div class="villa-brand">
-      <small>LUCKY'S SEASIDE VILLA</small>
-      <h1>海景别墅</h1>
-      <p>你的搭子们住在这里 · <i>先看看别墅，再进去学习</i></p>
+  <section class="villa-gate boat-gate" v-if="!entered" @click="enterVilla" @keydown.enter="enterVilla" role="button" tabindex="0" aria-label="点击船，进入船舱">
+    <div class="boat-sea"></div>
+    <div class="boat-stage">
+      <div class="boat-shadow"></div>
+      <img class="boat-photo" :src="boat.src" :alt="boat.name">
+    </div>
+    <div class="villa-brand boat-brand">
+      <small>LUCKY'S SHIPYARD</small>
+      <h1>Lucky 的船</h1>
+      <p>{{ boat.name }} · <i>{{ boat.desc }}</i></p>
+      <div class="boat-progress">
+        <div class="bar"><i :style="{width:boatProgress+'%'}"></i></div>
+        <small><span>{{ boatTier===3 ? '已是最高等级' : '距离 '+nextBoat.name+' 还需 '+boatNeed+' 学识' }}</span><b>{{ Math.min(points, boatTier===3?points:nextBoat.min) }}</b></small>
+      </div>
+    </div>
+    <div class="boat-tier-rail">
+      <div v-for="(t,i) in boatTiers" :key="t.name" class="boat-tier" :class="{on:i===boatTier,locked:i>boatTier}">
+        <img :src="t.src" :alt="t.name">
+        <b>{{ t.name }}</b>
+        <small>{{ i===boatTier ? '当前' : (i>boatTier ? t.min+' 学识' : '已解锁') }}</small>
+      </div>
     </div>
     <div class="villa-hint">
-      <span class="villa-pill">点击别墅，进入搭子空间 <b>→</b></span>
-      <span class="villa-sub">CLICK THE VILLA TO ENTER</span>
+      <span class="villa-pill">点击船，进入船舱 <b>→</b></span>
+      <span class="villa-sub">CLICK THE SHIP TO ENTER</span>
     </div>
   </section>
 </transition>
 <main class="room plan-mode" :class="{dragging,decorating:decorMode}" v-show="entered">
-  <button class="villa-back" type="button" @click="leaveVilla">← 别墅外观</button>
+  <button class="villa-back" type="button" @click="leaveVilla">← 回到船坞</button>
   <div class="scene plan-scene" ref="scene" @pointerdown="startDrag" @pointercancel="endDrag">
     <div class="plan-world" :style="worldStyle">
       <svg class="plan-svg" viewBox="0 0 4200 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -537,12 +588,12 @@
   </g>
 </svg>
 
-            <div class="plan-label" style="left:300px;top:300px">玄关</div>
+            <div class="plan-label" style="left:300px;top:300px">登船口</div>
       <div class="plan-label" style="left:950px;top:300px">厨房 · 餐厅</div>
-      <div class="plan-label" style="left:2100px;top:300px">客厅</div>
-      <div class="plan-label" style="left:3200px;top:300px">客卧</div>
-      <div class="plan-label" style="left:3675px;top:300px">卫生间</div>
-      <div class="plan-label" style="left:4025px;top:300px">露台</div>
+      <div class="plan-label" style="left:2100px;top:300px">休息舱</div>
+      <div class="plan-label" style="left:3200px;top:300px">客舱</div>
+      <div class="plan-label" style="left:3675px;top:300px">洗手间</div>
+      <div class="plan-label" style="left:4025px;top:300px">甲板</div>
 
       <div class="decor-item" v-for="item in decor" :key="item.id"
            :class="{active:dragDecor&&dragDecor.id===item.id,movable:decorMode}"
@@ -568,7 +619,7 @@
       <button class="coin coin-food" type="button" @click="showFood=true" title="查看获取食物的途径"><i>🍚</i>食物 <b>{{ pet.food }}</b></button>
       <span class="coin"><i>💛</i>心情 <b>{{ pet.mood }}%</b></span>
     </div>
-    <div class="floor-chip">1F · 生活层</div>
+    <div class="floor-chip">DECK 1 · 主甲板</div>
     <div class="room-tabs" @pointerdown.stop>
       <button v-for="r in rooms" :key="r.name" :class="{on:activeRoom===r.name}" @pointerdown.stop @click.stop="focusRoom(r)">{{ r.name }}</button>
     </div>
@@ -714,10 +765,10 @@ function loadDecor(){
   return [{id:'pet',type:'pet',x:1920,y:650,w:360,h:400}];
 }
 const avatars={
-  bear:`<svg viewBox="0 0 40 40"><circle cx="10" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="30" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="10" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="30" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="20" cy="22" r="11.5" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="26" rx="6.2" ry="4.8" fill="#f0dcc2"/><circle cx="16" cy="20" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="20" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="24.4" rx="2" ry="1.3" fill="#5f4630"/><path d="M17 28c1.8 1.4 4.2 1.4 6 0" stroke="#5f4630" stroke-width="1.2" fill="none"/></svg>`,
-  cat:`<svg viewBox="0 0 40 40"><path d="M9 17L8 7l9 6M31 17l1-10-9 6" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="20" cy="23" r="11.5" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="27" rx="6" ry="4.4" fill="#f7e5cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><path d="M17.6 25.4h4.8l-2.4 2z" fill="#c97a72"/></svg>`,
-  rabbit:`<svg viewBox="0 0 40 40"><ellipse cx="14" cy="10" rx="5" ry="10" fill="#c9c2b5" stroke="#2b2a4a" stroke-width="1.5" transform="rotate(-14 14 10)"/><ellipse cx="26" cy="10" rx="5" ry="10" fill="#c9c2b5" stroke="#2b2a4a" stroke-width="1.5" transform="rotate(14 26 10)"/><ellipse cx="14" cy="10" rx="2" ry="6" fill="#e8b2ac" transform="rotate(-14 14 10)"/><ellipse cx="26" cy="10" rx="2" ry="6" fill="#e8b2ac" transform="rotate(14 26 10)"/><circle cx="20" cy="24" r="11" fill="#d8d1c4" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="16" cy="22" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="22" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="26.5" rx="1.7" ry="1.2" fill="#c97a72"/></svg>`,
-  fox:`<svg viewBox="0 0 40 40"><path d="M5 6l9 8-4 4zM35 6l-9 8 4 4z" fill="#d9824f" stroke="#2b2a4a" stroke-width="1.4"/><path d="M5 6l6 6-3 2zM35 6l-6 6 3 2z" fill="#f0c7a0"/><circle cx="20" cy="23" r="11.5" fill="#d9824f" stroke="#2b2a4a" stroke-width="1.5"/><path d="M9 20c4-3 8-3 11-1 3-2 7-2 11 1-3 8-7 12-11 12S12 28 9 20z" fill="#f8e6cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="26" rx="2" ry="1.4" fill="#3a2a1a"/></svg>`
+  bear:\`<svg viewBox="0 0 40 40"><circle cx="10" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="30" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="10" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="30" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="20" cy="22" r="11.5" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="26" rx="6.2" ry="4.8" fill="#f0dcc2"/><circle cx="16" cy="20" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="20" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="24.4" rx="2" ry="1.3" fill="#5f4630"/><path d="M17 28c1.8 1.4 4.2 1.4 6 0" stroke="#5f4630" stroke-width="1.2" fill="none"/></svg>\`,
+  cat:\`<svg viewBox="0 0 40 40"><path d="M9 17L8 7l9 6M31 17l1-10-9 6" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="20" cy="23" r="11.5" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="27" rx="6" ry="4.4" fill="#f7e5cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><path d="M17.6 25.4h4.8l-2.4 2z" fill="#c97a72"/></svg>\`,
+  rabbit:\`<svg viewBox="0 0 40 40"><ellipse cx="14" cy="10" rx="5" ry="10" fill="#c9c2b5" stroke="#2b2a4a" stroke-width="1.5" transform="rotate(-14 14 10)"/><ellipse cx="26" cy="10" rx="5" ry="10" fill="#c9c2b5" stroke="#2b2a4a" stroke-width="1.5" transform="rotate(14 26 10)"/><ellipse cx="14" cy="10" rx="2" ry="6" fill="#e8b2ac" transform="rotate(-14 14 10)"/><ellipse cx="26" cy="10" rx="2" ry="6" fill="#e8b2ac" transform="rotate(14 26 10)"/><circle cx="20" cy="24" r="11" fill="#d8d1c4" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="16" cy="22" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="22" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="26.5" rx="1.7" ry="1.2" fill="#c97a72"/></svg>\`,
+  fox:\`<svg viewBox="0 0 40 40"><path d="M5 6l9 8-4 4zM35 6l-9 8 4 4z" fill="#d9824f" stroke="#2b2a4a" stroke-width="1.4"/><path d="M5 6l6 6-3 2zM35 6l-6 6 3 2z" fill="#f0c7a0"/><circle cx="20" cy="23" r="11.5" fill="#d9824f" stroke="#2b2a4a" stroke-width="1.5"/><path d="M9 20c4-3 8-3 11-1 3-2 7-2 11 1-3 8-7 12-11 12S12 28 9 20z" fill="#f8e6cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="26" rx="2" ry="1.4" fill="#3a2a1a"/></svg>\`
 };
 const pool={
   '20240105':{name:'小满',animal:'rabbit',note:'在图书馆自习',status:'studying',stars:4,hearts:132,mood:78,days:11,streak:4,hours:33},
@@ -750,7 +801,13 @@ createApp({
       panX:0, panY:0, scale:.55, planW:4200, planH:1200,
       dragging:false, dragMoved:false, hasDragged:false,
       startX:0, startY:0, baseX:0, baseY:0,
-      activeRoom:'客厅', rooms:[{name:'玄关',x:300},{name:'厨房',x:950},{name:'客厅',x:2100},{name:'客卧',x:3200},{name:'卫生间',x:3675},{name:'露台',x:4025}],
+      activeRoom:'休息舱', rooms:[{name:'登船口',x:300},{name:'厨房',x:950},{name:'休息舱',x:2100},{name:'客舱',x:3200},{name:'洗手间',x:3675},{name:'甲板',x:4025}],
+      boatTiers:[
+        {name:'小破船',min:0,desc:'补丁和旧帆，但能出发',src:'assets/boats/boat-1.webp'},
+        {name:'小帆船',min:300,desc:'有帆有风，开始像样了',src:'assets/boats/boat-2.webp'},
+        {name:'白色游艇',min:800,desc:'有甲板、泳池和暖光',src:'assets/boats/boat-3.webp'},
+        {name:'豪华邮轮',min:1500,desc:'整片海都是你的客厅',src:'assets/boats/boat-4.webp'}
+      ],
       decorMode:false, dragDecor:null, decorStartX:0, decorStartY:0, decorBaseX:0, decorBaseY:0,
       decor:loadDecor(),
       bindId:'', bindMsg:'', showBind:false,
@@ -760,7 +817,13 @@ createApp({
     };
   },
   computed:{
-    worldStyle(){return {transform:`translate3d(${this.panX}px,${this.panY}px,0) scale(${this.scale})`}},
+    worldStyle(){return {transform:\`translate3d(\${this.panX}px,\${this.panY}px,0) scale(\${this.scale})\`}},
+    boatTier(){let idx=0;this.boatTiers.forEach((t,i)=>{if(this.points>=t.min)idx=i});return idx},
+    boat(){return this.boatTiers[this.boatTier]},
+    nextBoat(){return this.boatTiers[Math.min(this.boatTiers.length-1,this.boatTier+1)]},
+    boatNeed(){return this.boatTier>=this.boatTiers.length-1?0:Math.max(0,this.nextBoat.min-this.points)},
+    boatProgress(){if(this.boatTier>=this.boatTiers.length-1)return 100;const cur=this.boat.min,next=this.nextBoat.min;return Math.max(0,Math.min(100,Math.round((this.points-cur)/(next-cur)*100)))},
+
     selected(){return this.boundBuddies.find(b=>b.id===this.selectedId)||this.boundBuddies[0]||null},
     nextNeed(){return 400},
     growthPct(){return Math.min(100,Math.round(this.points/this.nextNeed*100))},
@@ -864,7 +927,7 @@ createApp({
     openBind(){this.showBind=true;this.bindMsg='';this.$nextTick(()=>this.$refs.bindInput&&this.$refs.bindInput.focus())},
     bindBuddy(){
       const id=this.bindId.trim();
-      if(!/^\d{6,12}$/.test(id)){this.bindMsg='请输入 6–12 位学号';return}
+      if(!/^\\d{6,12}$/.test(id)){this.bindMsg='请输入 6–12 位学号';return}
       if(this.boundBuddies.some(b=>b.id===id)){this.bindMsg='这个学号已经绑定啦';return}
       const info=this.buddyPool[id]||{name:'同学'+id.slice(-2),animal:['bear','cat','rabbit','fox'][this.boundBuddies.length%4],note:'新绑定的学习搭子',status:'pending'};
       this.boundBuddies.push({id,...info});
@@ -913,3 +976,4 @@ createApp({
 <script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
+`;

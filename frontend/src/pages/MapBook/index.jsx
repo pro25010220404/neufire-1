@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function MapBookPage() {
-  return <LegacyFrame src="/neufire-map-book.html" title="地图绘本" />
+  return <PageDocument doc={doc} title="地图绘本" />;
 }

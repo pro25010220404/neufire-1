@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -261,64 +261,64 @@ const nextBtn = document.getElementById('next');
 
 /* ───────────────────────── 生成页面 ───────────────────────── */
 function introHTML(){
-  return `<div class="page intro-page">
+  return \`<div class="page intro-page">
     <div class="intro-kicker">LUCKY'S AFTER SCHOOL ATLAS</div>
     <div class="intro-title">放学<br>地图绘本</div>
     <div class="intro-line"></div>
-    <div class="intro-sub">一学期 · ${N} 座城市 · 翻翻乐</div>
+    <div class="intro-sub">一学期 · \${N} 座城市 · 翻翻乐</div>
     <div class="intro-hint">点击右侧翻页，慢慢翻 ✈︎</div>
-  </div>`;
+  </div>\`;
 }
 function postmarkSVG(m){
-  return `<svg class="postmark" width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+  return \`<svg class="postmark" width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
     <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
     <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
-    <text x="50" y="47" text-anchor="middle" font-family="KaiTi,serif" font-size="15" fill="currentColor">${m.cn}</text>
-    <text x="50" y="63" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7" letter-spacing="1.5" fill="currentColor">${m.en}</text>
-  </svg>`;
+    <text x="50" y="47" text-anchor="middle" font-family="KaiTi,serif" font-size="15" fill="currentColor">\${m.cn}</text>
+    <text x="50" y="63" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7" letter-spacing="1.5" fill="currentColor">\${m.en}</text>
+  </svg>\`;
 }
 function mapPageHTML(m, i){
-  return `<div class="page map-page">
+  return \`<div class="page map-page">
     <div class="map-top">
-      <div class="wk-text">WEEK ${pad(i+1)} · 打卡</div>
-      <div class="stamp">打卡<br><b>${pad(i+1)}</b></div>
+      <div class="wk-text">WEEK \${pad(i+1)} · 打卡</div>
+      <div class="stamp">打卡<br><b>\${pad(i+1)}</b></div>
     </div>
     <div class="map-journal">
       <span class="tape tl"></span><span class="tape tr"></span>
-      <img class="map-img" src="${m.src}" alt="${m.city} 打卡地图">
+      <img class="map-img" src="\${m.src}" alt="\${m.city} 打卡地图">
     </div>
     <div class="map-info">
-      <div class="cn">${m.cn}</div>
-      <div class="en">${m.en}</div>
-      <div class="sub">${m.country} · ${m.sub}</div>
+      <div class="cn">\${m.cn}</div>
+      <div class="en">\${m.en}</div>
+      <div class="sub">\${m.country} · \${m.sub}</div>
     </div>
-  </div>`;
+  </div>\`;
 }
 function notePageHTML(m, i){
-  return `<div class="page note-page">
+  return \`<div class="page note-page">
     <div class="note-top">
-      <div class="note-wk">WEEK ${pad(i+1)} · NOTE</div>
-      ${postmarkSVG(m)}
+      <div class="note-wk">WEEK \${pad(i+1)} · NOTE</div>
+      \${postmarkSVG(m)}
     </div>
-    <div class="note-city">${m.cn}</div>
-    <div class="note-en">${m.en} · ${m.country}</div>
+    <div class="note-city">\${m.cn}</div>
+    <div class="note-en">\${m.en} · \${m.country}</div>
     <div class="note-rule"></div>
-    <div class="note-hand">${m.note}</div>
-    <div class="note-sub">${m.sub}</div>
-  </div>`;
+    <div class="note-hand">\${m.note}</div>
+    <div class="note-sub">\${m.sub}</div>
+  </div>\`;
 }
 function backCoverHTML(){
-  return `<div class="page backcover">
+  return \`<div class="page backcover">
     <div class="bc-cn">放学地图绘本</div>
     <div class="bc-en">THE SEMESTER IS A JOURNEY</div>
-    <div class="bc-s">— ${N} 座城市，慢慢翻完 —</div>
-  </div>`;
+    <div class="bc-s">— \${N} 座城市，慢慢翻完 —</div>
+  </div>\`;
 }
 
 const el = html => { const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; };
 
 /* base left intro page */
-book.appendChild(el(`<div class="base-left">${introHTML()}</div>`));
+book.appendChild(el(\`<div class="base-left">\${introHTML()}</div>\`));
 
 /* sheets: front = 地图页(i)，back = 下一座城市的笔记页(i+1) */
 const sheets = [];
@@ -327,7 +327,7 @@ for(let i=0;i<N;i++){
   const nextM = MAPS[i+1];
   const front = mapPageHTML(m, i);
   const back = nextM ? notePageHTML(nextM, i+1) : backCoverHTML();
-  const s = el(`<div class="leaf"><div class="face front">${front}</div><div class="face back">${back}</div></div>`);
+  const s = el(\`<div class="leaf"><div class="face front">\${front}</div><div class="face back">\${back}</div></div>\`);
   book.appendChild(s);
   sheets.push(s);
 }
@@ -342,7 +342,7 @@ function layout(){
     if(i < cur){ s.classList.add('turned'); s.style.zIndex = i+1; }
     else{ s.classList.remove('turned'); s.style.zIndex = 1000 + (N - i); }
   });
-  counterEl.innerHTML = `<b>${pad(cur+1)}</b> / ${pad(N)} · ${MAPS[cur].cn}`;
+  counterEl.innerHTML = \`<b>\${pad(cur+1)}</b> / \${pad(N)} · \${MAPS[cur].cn}\`;
   prevBtn.disabled = cur <= 0;
   nextBtn.disabled = cur >= N-1;
 }
@@ -386,7 +386,7 @@ window.addEventListener('keydown', e => {
 });
 
 /* 支持 ?p=页码 直接跳页（便于分享/预览） */
-const pm = (location.search.match(/[?&]p=(\d+)/) || [])[1];
+const pm = (location.search.match(/[?&]p=(\\d+)/) || [])[1];
 if(pm){
   cur = Math.max(0, Math.min(N-1, parseInt(pm,10) - 1));
   document.body.classList.add('noanim');
@@ -398,3 +398,4 @@ if(pm){
 </script>
 </body>
 </html>
+`;

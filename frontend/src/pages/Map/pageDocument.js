@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+export default `﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -694,7 +694,7 @@
 /* ─────────────────────────────────────────────────────────────
    Lucky 的手账地图 · weekly atlas
    The route geometry below is the SAME path as the original page.
-   Only `.bg-sheet` changes when a 7-day week is completed.
+   Only \`.bg-sheet\` changes when a 7-day week is completed.
    ───────────────────────────────────────────────────────────── */
 const ROUTE_PATH = 'M92,645 C300,700 700,500 1167,492 S1500,660 1966,614 S2300,450 2765,440 S3200,620 3564,563 S4000,720 4362,686 S4900,540 5161,512 S5600,610 5868,594';
 const PIN_POS = [[7,62],[19,48],[32,60],[45,43],[58,55],[71,67],[84,50]];
@@ -1381,7 +1381,7 @@ createApp({
       if(this.doneTasks > 0) return 'AI 对话 + 任务 · 打卡 +20';
       return 'AI 对话完成 · 打卡 +20';
     },
-    worldTransform(){ const c = this.cam; return `translate3d(${c.tx}px,${c.ty}px,0) scale(${c.s})`; },
+    worldTransform(){ const c = this.cam; return \`translate3d(\${c.tx}px,\${c.ty}px,0) scale(\${c.s})\`; },
 
     cardLayout(){
       const vw = innerWidth, vh = innerHeight;
@@ -1732,3 +1732,4 @@ createApp({
 </script>
 </body>
 </html>
+`;

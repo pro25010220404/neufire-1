@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -415,3 +415,4 @@ createApp({
 </script>
 </body>
 </html>
+`;

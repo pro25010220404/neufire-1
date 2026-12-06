@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -226,8 +226,8 @@ function Backdrop() {
     { left: "26%", top: "80%", size: 9 },  { left: "70%", top: "86%", size: 7 }
   ];
   const dots = Array.from({ length: 8 }, (_, i) => ({
-    left: `${(i * 79 + 13) % 94}%`, top: `${(i * 41 + 17) % 86}%`,
-    size: 3 + (i % 3) * 2, delay: `${(i % 5) * 0.6}s`, dur: `${5 + (i % 4)}s`,
+    left: \`\${(i * 79 + 13) % 94}%\`, top: \`\${(i * 41 + 17) % 86}%\`,
+    size: 3 + (i % 3) * 2, delay: \`\${(i % 5) * 0.6}s\`, dur: \`\${5 + (i % 4)}s\`,
     color: i % 3 === 0 ? "#dfa63e" : i % 3 === 1 ? "#c97b5a" : "#e2d3b8"
   }));
   return (
@@ -236,12 +236,12 @@ function Backdrop() {
       <div className="absolute right-0 top-1/4 w-[360px] h-36 rounded-full bg-[#c97b5a]/15 blur-3xl" />
       <div className="absolute left-1/3 bottom-0 w-[420px] h-40 rounded-full bg-[#8fa47a]/15 blur-3xl" />
       {stars.map((s, i) => (
-        <span key={i} className="star" style={{ left: s.left, top: s.top, fontSize: s.size, animationDelay: `${i * 0.45}s` }}>✦</span>
+        <span key={i} className="star" style={{ left: s.left, top: s.top, fontSize: s.size, animationDelay: \`\${i * 0.45}s\` }}>✦</span>
       ))}
       {dots.map((p, i) => (
         <span key={i} className="pt-dot" style={{
           left: p.left, top: p.top, width: p.size, height: p.size,
-          background: p.color, boxShadow: `0 0 ${p.size * 2.5}px ${p.color}`,
+          background: p.color, boxShadow: \`0 0 \${p.size * 2.5}px \${p.color}\`,
           animationDelay: p.delay, animationDuration: p.dur
         }} />
       ))}
@@ -251,13 +251,13 @@ function Backdrop() {
 
 function HudCode({ children, className = "" }) {
   return (
-    <span className={`pointer-events-none absolute font-hud text-[10px] tracking-[0.16em] text-[#a79c86]/90 ${className}`}>{children}</span>
+    <span className={\`pointer-events-none absolute font-hud text-[10px] tracking-[0.16em] text-[#a79c86]/90 \${className}\`}>{children}</span>
   );
 }
 
 function SectionDivider({ label, className = "" }) {
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={\`flex items-center gap-2 \${className}\`}>
       <span className="w-1 h-3.5 rounded-full bg-[#dfa63e] shadow-[0_0_6px_rgba(223,166,62,.5)]" />
       <span className="font-hud text-[10.5px] font-bold tracking-[0.22em] text-[#8f2c27]">{label}</span>
       <span className="flex-1 h-px bg-[rgba(43,42,74,0.18)]" />
@@ -277,7 +277,7 @@ function StatusBar({ emoji, label, value, gradient }) {
       <div className="mt-1.5 h-2.5 rounded-full bg-[#e9d9bf] overflow-hidden border border-[#d8c4a4]">
         <div
           className="h-full rounded-full transition-all duration-700 ease-out"
-          style={{ width: `${value}%`, background: gradient }}
+          style={{ width: \`\${value}%\`, background: gradient }}
         />
       </div>
     </div>
@@ -344,11 +344,11 @@ function SkinSwitch({ skinKey, onPick }) {
           <button
             key={s.id}
             onClick={() => onPick(s.id)}
-            className={`flex flex-col items-center gap-1 rounded-xl p-2.5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 border ${
+            className={\`flex flex-col items-center gap-1 rounded-xl p-2.5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 border \${
               active
                 ? "bg-[linear-gradient(135deg,#f8e9c8,#f4dfb7)] border-[#2b2a4a] shadow-[2px_2px_0_rgba(43,42,74,.15)]"
                 : "bg-[rgba(253,247,233,.55)] border-[#e2d3b8] hover:shadow-[2px_3px_0_rgba(43,42,74,.12)]"
-            }`}
+            }\`}
           >
             <span className="w-full h-[70px] flex items-center justify-center rounded-lg bg-[#fdf7e9] border border-[#d9c6a8] p-1.5 overflow-hidden">
               <img src={s.img} alt={s.name} className="h-full w-full object-contain" />
@@ -356,7 +356,7 @@ function SkinSwitch({ skinKey, onPick }) {
             <span className="text-[11.5px] font-extrabold text-[#45436b]">
               {s.name}{active && <span className="text-[#8f2c27]"> ✓</span>}
             </span>
-            <span className={`px-1.5 py-[2px] rounded-sm font-hud text-[9.5px] font-bold tag-chip ${s.rarityCls}`}>{s.rarity}</span>
+            <span className={\`px-1.5 py-[2px] rounded-sm font-hud text-[9.5px] font-bold tag-chip \${s.rarityCls}\`}>{s.rarity}</span>
           </button>
         );
       })}
@@ -378,20 +378,20 @@ function aiReply(q, game, skin) {
     { k: ["任务", "悬赏"], r: () => {
         const left = 3 - game.done.length;
         return left > 0
-          ? `还有 ${left} 个悬赏没领取哦。完成一单，我就有零食吃啦～`
+          ? \`还有 \${left} 个悬赏没领取哦。完成一单，我就有零食吃啦～\`
           : "今日悬赏全部清空！你就是传说中的任务收割机 🏆";
       } },
     { k: ["状态", "心情", "饱腹", "饿"], r: () =>
-        `当前心情 ${game.mood}%、饱腹 ${game.satiety}%。` +
+        \`当前心情 \${game.mood}%、饱腹 \${game.satiety}%。\` +
         (game.satiety < 50 ? "肚子有点饿…食盒里的元气便当不错哦。" : "状态不错，继续保持！") },
     { k: ["加油", "鼓励"], r: () => "你可以的！星星都为你亮起来了 ✦" },
     { k: ["夸", "厉害", "喜欢", "爱你"], r: () => "(害羞捂脸) 突、突然这样夸我……我会不好意思的啦 (*/ω＼*)" },
     { k: ["你是谁", "名字", "介绍"], r: () =>
-        `我是 ${skin.name} · ${skin.en}，${skin.rarity.replace("⭐ ", "")} 陪伴助手，已经陪你 12 天啦。` },
+        \`我是 \${skin.name} · \${skin.en}，\${skin.rarity.replace("⭐ ", "")} 陪伴助手，已经陪你 12 天啦。\` },
     { k: ["形象", "皮肤", "糖糖"], r: () => "左侧就能切换形象哦，想看看糖糖（传说 SR）吗？" },
     { k: ["喂", "吃", "食盒"], r: () => game.satiety < 60 ? "好耶！打开食盒，我想吃元气便当 🍱" : "现在还很饱，等饿了再投喂吧～" },
     { k: ["签到"], r: () => "今天已经签过啦，明天的 +1 我先帮你存着～" },
-    { k: ["时间", "几点"], r: () => `现在是 ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}，按课表看，别走神哦。` }
+    { k: ["时间", "几点"], r: () => \`现在是 \${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}，按课表看，别走神哦。\` }
   ];
   const hit = rules.find(r => r.k.some(k => q.includes(k)));
   return hit ? hit.r() : GENERIC_REPLIES[Math.floor(Math.random() * GENERIC_REPLIES.length)];
@@ -428,7 +428,7 @@ function fmtChatTime(t) {
   if (d.toDateString() === now.toDateString()) {
     return d.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
   }
-  return `${d.getMonth() + 1}月${d.getDate()}日`;
+  return \`\${d.getMonth() + 1}月\${d.getDate()}日\`;
 }
 
 function ChatSessions({ chats, activeId, onOpen, onDelete }) {
@@ -443,11 +443,11 @@ function ChatSessions({ chats, activeId, onOpen, onDelete }) {
         <div key={c.id} className="group flex items-center gap-1">
           <button
             onClick={() => onOpen(c.id)}
-            className={`flex-1 min-w-0 text-left px-2.5 py-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+            className={\`flex-1 min-w-0 text-left px-2.5 py-2 rounded-xl border transition-all duration-200 cursor-pointer \${
               c.id === activeId
                 ? "bg-[linear-gradient(135deg,#f8e9c8,#f4dfb7)] border-[#2b2a4a] shadow-[2px_2px_0_rgba(43,42,74,.15)]"
                 : "bg-[rgba(253,247,233,.55)] border-transparent hover:bg-[rgba(255,250,240,.85)]"
-            }`}
+            }\`}
           >
             <p className="text-[11.5px] font-black text-[#45436b] truncate">{c.title}</p>
             <p className="text-[11px] text-[#7c7460] font-bold mt-0.5">{fmtChatTime(c.time)} · {c.msgs.length} 条</p>
@@ -529,7 +529,7 @@ function ChatConsole({ game, skin, msgs, typing, onSend, onToast, onRegenerate }
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === "Enter" && send(input)}
-          placeholder={`给 ${skin.name} 发送消息`}
+          placeholder={\`给 \${skin.name} 发送消息\`}
           className="flex-1 h-14 pt-1 pr-12 bg-transparent outline-none text-[13px] font-semibold text-[#2b2a4a] placeholder:text-[#a79c86]"
         />
       </div>
@@ -547,11 +547,11 @@ function ChatConsole({ game, skin, msgs, typing, onSend, onToast, onRegenerate }
           onClick={() => setPlusOpen(o => !o)}
           title="添加能力"
           aria-label="添加能力"
-          className={`w-7 h-7 rounded-full grid place-items-center text-[15px] font-black cursor-pointer shrink-0 transition-all duration-200 border text-[#45436b] ${
+          className={\`w-7 h-7 rounded-full grid place-items-center text-[15px] font-black cursor-pointer shrink-0 transition-all duration-200 border text-[#45436b] \${
             plusOpen
               ? "bg-[#f6d58a] border-[#2b2a4a] rotate-45"
               : "bg-[#fdf7e9] border-[#2b2a4a] hover:bg-[#f6d58a]"
-          }`}
+          }\`}
         >＋</button>
         <button
           onClick={startVoice}
@@ -564,7 +564,7 @@ function ChatConsole({ game, skin, msgs, typing, onSend, onToast, onRegenerate }
           return (
             <span key={id} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f8e9c8] border border-[#2b2a4a] text-[9.5px] font-bold text-[#45436b]">
               {k.icon} {k.name}
-              <button onClick={() => toggleKb(id)} className="ml-0.5 text-[#b23a33] hover:text-[#8f2c27]" aria-label={`移除 ${k.name}`}>✕</button>
+              <button onClick={() => toggleKb(id)} className="ml-0.5 text-[#b23a33] hover:text-[#8f2c27]" aria-label={\`移除 \${k.name}\`}>✕</button>
             </span>
           );
         })}
@@ -619,8 +619,8 @@ function ChatConsole({ game, skin, msgs, typing, onSend, onToast, onRegenerate }
                   <p className="text-[11.5px] font-extrabold text-[#45436b] leading-tight">联网搜索</p>
                   <p className="text-[9.5px] text-[#7c7460] font-bold">回答时参考最新网络信息</p>
                 </span>
-                <span className={`ml-auto w-8 h-[18px] rounded-full relative shrink-0 transition-all duration-200 border ${webOn ? "bg-[#dfa63e] border-[#2b2a4a]" : "bg-[#e2d3b8] border-[#d9bf88]"}`}>
-                  <span className={`absolute top-[2px] w-[14px] h-[14px] rounded-full bg-white shadow transition-all duration-200 ${webOn ? "left-[16px]" : "left-[2px]"}`} />
+                <span className={\`ml-auto w-8 h-[18px] rounded-full relative shrink-0 transition-all duration-200 border \${webOn ? "bg-[#dfa63e] border-[#2b2a4a]" : "bg-[#e2d3b8] border-[#d9bf88]"}\`}>
+                  <span className={\`absolute top-[2px] w-[14px] h-[14px] rounded-full bg-white shadow transition-all duration-200 \${webOn ? "left-[16px]" : "left-[2px]"}\`} />
                 </span>
               </div>
             </div>
@@ -637,22 +637,22 @@ function ChatConsole({ game, skin, msgs, typing, onSend, onToast, onRegenerate }
                 <button
                   key={k.id}
                   onClick={() => toggleKb(k.id)}
-                  className={`flex items-center gap-2.5 w-full px-2 py-1.5 rounded-xl text-left transition-all duration-200 cursor-pointer border ${
+                  className={\`flex items-center gap-2.5 w-full px-2 py-1.5 rounded-xl text-left transition-all duration-200 cursor-pointer border \${
                     kbSel.includes(k.id)
                       ? "bg-[#f8e9c8] border-[#2b2a4a]"
                       : "bg-transparent border-transparent hover:bg-[rgba(255,250,240,.7)]"
-                  }`}
+                  }\`}
                 >
                   <span className="w-7 h-7 rounded-lg bg-[#f6e9c8] border border-[#d9bf88] grid place-items-center text-[13px] shrink-0">{k.icon}</span>
                   <span className="min-w-0">
                     <p className="text-[11.5px] font-extrabold text-[#45436b] leading-tight truncate">{k.name}</p>
                     <p className="text-[9.5px] text-[#7c7460] font-bold">{k.desc}</p>
                   </span>
-                  <span className={`ml-auto w-5 h-5 rounded-full border grid place-items-center text-[10px] font-black shrink-0 ${
+                  <span className={\`ml-auto w-5 h-5 rounded-full border grid place-items-center text-[10px] font-black shrink-0 \${
                     kbSel.includes(k.id)
                       ? "bg-[#dfa63e] border-[#2b2a4a] text-[#2b2a4a]"
                       : "border-[#d9c6a8] text-transparent"
-                  }`}>✓</span>
+                  }\`}>✓</span>
                 </button>
               ))}
               {KNOWLEDGE_BASES.filter(k => k.name.includes(kbSearch.trim())).length === 0 && (
@@ -722,9 +722,9 @@ function ChatConsole({ game, skin, msgs, typing, onSend, onToast, onRegenerate }
                       <span className="flex-1 h-px bg-[rgba(43,42,74,.18)]" />
                     </div>
                   )}
-                  <div className={`group flex items-start gap-1.5 ${m.from === "me" ? "justify-end" : "justify-start"}`}>
+                  <div className={\`group flex items-start gap-1.5 \${m.from === "me" ? "justify-end" : "justify-start"}\`}>
                     <div className="flex flex-col max-w-[80%]">
-                      <div className={`px-3 py-2 text-[12px] font-semibold leading-relaxed ${m.from === "me" ? "bubble-me" : "bubble-ai text-[#2b2a4a]"}`}>
+                      <div className={\`px-3 py-2 text-[12px] font-semibold leading-relaxed \${m.from === "me" ? "bubble-me" : "bubble-ai text-[#2b2a4a]"}\`}>
                         {m.from === "ai" && <span className="font-hud text-[9px] text-[#8f2c27] block mb-0.5 tracking-[0.14em]">{skin.name} ▸</span>}
                         {m.text}
                       </div>
@@ -791,7 +791,7 @@ function App() {
   const pickSkin = k => {
     setSkinKey(k);
     setSkinPickerOpen(false);
-    showToast(`✨ 形象已切换为「${SKINS[k].name}」`);
+    showToast(\`✨ 形象已切换为「\${SKINS[k].name}」\`);
   };
 
   const sendChat = raw => {
@@ -972,3 +972,4 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 <script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
+`;

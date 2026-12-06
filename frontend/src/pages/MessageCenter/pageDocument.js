@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -782,38 +782,38 @@ function countFor(id){
 
 /* ---------------- render ---------------- */
 function renderTabs(){
-  $('#tabs').innerHTML = TABS.map(t => `
-    <button class="tab ${state.tab === t.id ? 'active' : ''}" type="button" role="tab"
-      aria-selected="${state.tab === t.id}" data-tab="${t.id}">
-      ${t.label}<span class="n">${countFor(t.id)}</span>
-    </button>`).join('');
+  $('#tabs').innerHTML = TABS.map(t => \`
+    <button class="tab \${state.tab === t.id ? 'active' : ''}" type="button" role="tab"
+      aria-selected="\${state.tab === t.id}" data-tab="\${t.id}">
+      \${t.label}<span class="n">\${countFor(t.id)}</span>
+    </button>\`).join('');
 }
 
 function msgHTML(m){
   const c = CATS[m.cat];
   const unread = !m.read;
   const chip = m.reward
-    ? `<span class="reward-chip"><svg><use href="#ic-gift"/></svg>${isClaimed(m) ? '奖励已领取' : '含小礼物'}</span>`
+    ? \`<span class="reward-chip"><svg><use href="#ic-gift"/></svg>\${isClaimed(m) ? '奖励已领取' : '含小礼物'}</span>\`
     : '';
-  return `
-    <li class="msg-item ${unread ? 'is-unread' : 'is-read'} ${state.selected === m.id ? 'is-active' : ''}">
-      <button class="msg-btn" type="button" data-id="${m.id}" aria-label="${m.title}">
-        <span class="msg-avatar ${c.avatar}"><svg><use href="#${c.icon}"/></svg></span>
+  return \`
+    <li class="msg-item \${unread ? 'is-unread' : 'is-read'} \${state.selected === m.id ? 'is-active' : ''}">
+      <button class="msg-btn" type="button" data-id="\${m.id}" aria-label="\${m.title}">
+        <span class="msg-avatar \${c.avatar}"><svg><use href="#\${c.icon}"/></svg></span>
         <span class="msg-main">
           <span class="msg-top">
-            <span class="msg-from">${m.from}</span>
-            <span class="msg-time">${m.time}</span>
+            <span class="msg-from">\${m.from}</span>
+            <span class="msg-time">\${m.time}</span>
           </span>
-          <span class="msg-title">${m.title}</span>
-          <span class="msg-preview">${m.preview}</span>
+          <span class="msg-title">\${m.title}</span>
+          <span class="msg-preview">\${m.preview}</span>
           <span class="msg-meta">
-            <span class="pill ${m.cat}">${c.label}</span>
-            ${chip}
+            <span class="pill \${m.cat}">\${c.label}</span>
+            \${chip}
           </span>
         </span>
         <span class="unread-dot" aria-hidden="true"></span>
       </button>
-    </li>`;
+    </li>\`;
 }
 
 function renderList(){
@@ -822,77 +822,77 @@ function renderList(){
   if(!visible.length){
     const title = state.query ? '没有捞到相关的信' : (state.tab === 'unread' ? '未读信都读完啦' : '这个分类暂时没有信');
     const tip = state.query ? '换个关键词试试，或者把信箱翻个底朝天～' : '小猫已经蜷成一团睡着了，去岛上玩一会儿吧。';
-    box.innerHTML = `
+    box.innerHTML = \`
       <div class="empty-list">
         <div class="empty-cat"><svg><use href="#ic-cat"/></svg></div>
-        <b>${title}</b>
-        <span>${tip}</span>
-      </div>`;
+        <b>\${title}</b>
+        <span>\${tip}</span>
+      </div>\`;
     return;
   }
   const groups = ['今天','昨天','更早'];
   box.innerHTML = groups.map(g => {
     const arr = visible.filter(m => m.group === g);
     if(!arr.length) return '';
-    return `
+    return \`
       <div class="msg-group">
-        <div class="group-head"><span>${g}</span><i></i><small>${arr.length} 封</small></div>
-        <ul class="msg-list">${arr.map(msgHTML).join('')}</ul>
-      </div>`;
+        <div class="group-head"><span>\${g}</span><i></i><small>\${arr.length} 封</small></div>
+        <ul class="msg-list">\${arr.map(msgHTML).join('')}</ul>
+      </div>\`;
   }).join('');
 }
 
 function detailHTML(m){
   const c = CATS[m.cat];
   const claimed = isClaimed(m);
-  const rewardBox = m.reward ? `
-    <div class="reward-box ${claimed ? 'is-claimed' : ''}">
+  const rewardBox = m.reward ? \`
+    <div class="reward-box \${claimed ? 'is-claimed' : ''}">
       <div class="reward-icon"><svg><use href="#ic-gift"/></svg></div>
       <div class="reward-copy">
         <small>随信附赠</small>
-        <b>${m.reward.label}</b>
+        <b>\${m.reward.label}</b>
       </div>
-      ${claimed
-        ? `<span class="claimed-tag"><svg><use href="#ic-check"/></svg>已领取</span>`
-        : `<button class="btn primary small" id="claimBtn" type="button">拆开</button>`}
-    </div>` : '';
+      \${claimed
+        ? \`<span class="claimed-tag"><svg><use href="#ic-check"/></svg>已领取</span>\`
+        : \`<button class="btn primary small" id="claimBtn" type="button">拆开</button>\`}
+    </div>\` : '';
 
-  return `
+  return \`
     <div class="detail-top">
-      <span class="pill ${m.cat}">${c.label}</span>
-      <span class="detail-time">${m.time}</span>
+      <span class="pill \${m.cat}">\${c.label}</span>
+      <span class="detail-time">\${m.time}</span>
     </div>
-    <div class="detail-art bg-${m.cat}">
+    <div class="detail-art bg-\${m.cat}">
       <span class="tape" aria-hidden="true"></span>
-      <svg class="art" viewBox="0 0 220 150" aria-hidden="true"><use href="#${m.art}"/></svg>
+      <svg class="art" viewBox="0 0 220 150" aria-hidden="true"><use href="#\${m.art}"/></svg>
       <div class="post-stamp" aria-hidden="true"><span>MOCHI</span><b>8</b><span>POST</span></div>
     </div>
-    <h2 class="detail-title">${m.title}</h2>
+    <h2 class="detail-title">\${m.title}</h2>
     <div class="sender">
-      <span class="sender-avatar ${c.avatar}">${m.from.slice(0,1)}</span>
+      <span class="sender-avatar \${c.avatar}">\${m.from.slice(0,1)}</span>
       <div class="sender-copy">
-        <b>${m.from}</b>
-        <small>${m.roleLine}</small>
+        <b>\${m.from}</b>
+        <small>\${m.roleLine}</small>
       </div>
     </div>
-    <div class="detail-body">${m.body.map(p => `<p>${p}</p>`).join('')}</div>
-    ${rewardBox}
+    <div class="detail-body">\${m.body.map(p => \`<p>\${p}</p>\`).join('')}</div>
+    \${rewardBox}
     <div class="detail-actions">
-      <button class="btn primary" type="button" data-act="cta">${m.cta}</button>
+      <button class="btn primary" type="button" data-act="cta">\${m.cta}</button>
       <button class="btn ghost" type="button" data-act="unread">标记未读</button>
-    </div>`;
+    </div>\`;
 }
 
 function renderDetail(){
   const panel = $('#detailPanel');
   const m = MESSAGES.find(x => x.id === state.selected);
   if(!m){
-    panel.innerHTML = `
+    panel.innerHTML = \`
       <div class="detail-empty">
         <div class="empty-art"><svg><use href="#ic-cat"/></svg><span class="zzz">z z z</span></div>
         <b>还没有选中信件</b>
         <p>从左边挑一封，小心别把小猫吵醒～</p>
-      </div>`;
+      </div>\`;
     return;
   }
   panel.innerHTML = detailHTML(m);
@@ -904,7 +904,7 @@ function renderDetail(){
 function updateChrome(){
   const n = unreadCount();
   $('#heroSub').innerHTML = n > 0
-    ? `<b>${n}</b> 封未读信正躺在门口，别让它们等太久呀 ～`
+    ? \`<b>\${n}</b> 封未读信正躺在门口，别让它们等太久呀 ～\`
     : '信箱空空的，今天也辛苦啦，去岛上玩一会儿吧 ～';
 }
 
@@ -963,7 +963,7 @@ function claimReward(){
   renderTabs();
   renderList();
   renderDetail();
-  toast(`收到 ${m.reward.coins} 颗松果，奖励已经塞进背包啦！`);
+  toast(\`收到 \${m.reward.coins} 颗松果，奖励已经塞进背包啦！\`);
 }
 
 function markAllRead(){
@@ -971,7 +971,7 @@ function markAllRead(){
   if(!unread.length){ toast('信箱早就空空的啦，小猫都睡着咯'); return; }
   unread.forEach(m => m.read = true);
   renderAll();
-  toast(`读完 ${unread.length} 封信，信箱清爽多啦！`);
+  toast(\`读完 \${unread.length} 封信，信箱清爽多啦！\`);
 }
 
 document.addEventListener('click', (e) => {
@@ -996,7 +996,7 @@ document.addEventListener('click', (e) => {
       renderAll();
       toast('已把信重新塞回信封，稍后再看～');
     } else {
-      toast(`小猫邮差正在带路：${m.cta}`);
+      toast(\`小猫邮差正在带路：\${m.cta}\`);
     }
     return;
   }
@@ -1016,3 +1016,4 @@ renderAll();
 <script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
+`;

@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function LearningDungeonPage() {
-  return <LegacyFrame src="/neufire-learning-dungeon.html" title="学习副本" />
+  return <PageDocument doc={doc} title="学习副本" />;
 }

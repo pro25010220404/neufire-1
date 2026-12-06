@@ -17,7 +17,7 @@ body,
 body {
   overflow: hidden;
   background: #f4e8d2;
-  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
 }
 
 .legacy-frame {
