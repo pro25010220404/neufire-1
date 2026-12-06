@@ -37,12 +37,9 @@ export default function PortRegion({
         <span className="port-stat">{totalDone}/{totalTasks}</span>
       </div>
 
-      <img
-        className="port-isle"
-        src={ISLAND_ART[index % ISLAND_ART.length].src}
-        alt=""
-        aria-hidden="true"
-      />
+      <span className="port-isle" aria-hidden="true">
+        <img src={ISLAND_ART[index % ISLAND_ART.length].src} alt="" />
+      </span>
 
       <svg className="port-harbor" viewBox="-450 -400 900 800" aria-hidden="true">
         {spots.map(([spotX, spotY], spotIndex) => (
