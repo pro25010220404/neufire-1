@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import NavShell from "../../components/layout/NavShell";
 import "./styles.css";
 
 const CTX_KEY = "lucky-task-ctx";
@@ -160,7 +159,6 @@ export default function TaskDetailPage() {
 
   return (
     <>
-      <NavShell />
       <main className="td-shell">
         <div className="td-topbar">
           <Link className="td-back" to={dungeonHref}>
