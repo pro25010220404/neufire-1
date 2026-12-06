@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Wireframe</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% 0%, #f7f9fc, transparent 60%),
+      radial-gradient(1000px 600px at 90% 100%, #eef2f8, transparent 60%),
+      linear-gradient(160deg,#f2f5f9,#e9eef5);
+    color:#22324e;overflow:hidden;
+  }
+  .page{height:100vh;padding:26px 40px 40px;display:flex;flex-direction:column;gap:26px}
+
+  /* 通用占位条 */
+  .ph{background:#dbe1e9;border-radius:6px}
+  .ph.dark{background:#c6cfdb}
+  .ph.light{background:#e6ebf1}
+
+  /* 磨砂玻璃卡 */
+  .glass{
+    background:rgba(255,255,255,.5);
+    border:none;
+    -webkit-backdrop-filter:blur(20px) saturate(1.15);
+    backdrop-filter:blur(20px) saturate(1.15);
+    border-radius:22px;
+    box-shadow:0 16px 40px rgba(30,45,70,.09);
+  }
+
+  /* ── 顶部 6 个图标按钮 ── */
+  .topnav{display:flex;justify-content:center;align-items:center;gap:20px}
+  .navbtn{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    box-shadow:0 8px 20px rgba(30,45,70,.10),inset 0 1px 0 rgba(255,255,255,.7);
+    color:#2b3a52;
+  }
+  .navbtn svg{width:22px;height:22px;fill:none;stroke:#2b3a52;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ── 卡片区（左右上角） ── */
+  .content{flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .card{padding:20px}
+  .info{width:310px;display:flex;flex-direction:column}
+  .tasks{width:340px;display:flex;flex-direction:column}
+
+  /* 左卡占位 */
+  .quote{height:11px;width:100%;border-radius:7px}
+  .city{height:17px;width:132px;border-radius:7px;margin-top:16px}
+  .big{height:74px;width:158px;border-radius:18px;background:#cbd4df;margin-top:12px}
+  .week{height:11px;width:96px;border-radius:7px;margin-top:14px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .tile{
+    background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);
+    border-radius:14px;padding:12px 12px 13px;box-shadow:0 4px 12px rgba(30,45,70,.05)
+  }
+  .tile .lbl{height:8px;width:44px;border-radius:5px}
+  .tile .val{height:15px;width:66px;border-radius:6px;margin-top:8px}
+  .barline{height:9px;border-radius:6px;background:#e4e9f0;margin-top:14px;overflow:hidden}
+  .barline > i{display:block;height:100%;width:58%;border-radius:6px;background:#c4ceda}
+
+  /* 宠物小卡 */
+  .pet{
+    margin-top:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);
+    border-radius:16px;padding:12px;box-shadow:0 4px 12px rgba(30,45,70,.05)
+  }
+  .pet .row{display:flex;align-items:center;gap:12px}
+  .pet .avatar{
+    width:46px;height:46px;border-radius:50%;flex:0 0 auto;
+    background:#d8dfe8;border:1px solid #cfd8e3;box-shadow:inset 0 0 0 5px #e8edf3
+  }
+  .pet .txt{flex:1;min-width:0}
+  .pet .l1{height:11px;width:78px;border-radius:6px}
+  .pet .l2{height:8px;width:120px;border-radius:5px;margin-top:8px}
+  .pet .pbar{height:6px;border-radius:6px;background:#e4e9f0;margin-top:12px;overflow:hidden}
+  .pet .pbar > i{display:block;height:100%;width:55%;border-radius:6px;background:#c4ceda}
+
+  /* 右卡：今日任务 */
+  .ttl{height:15px;width:104px;border-radius:7px}
+  .list{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+  .task{display:flex;align-items:center;gap:12px}
+  .cb{width:22px;height:22px;border-radius:50%;border:2px solid #c9d2dd;flex:0 0 auto;background:rgba(255,255,255,.5)}
+  .task .tx{flex:1;min-width:0}
+  .task .n1{height:11px;width:70%;border-radius:6px}
+  .task .n2{height:8px;width:46%;border-radius:5px;margin-top:8px}
+  .tag{width:46px;height:20px;border-radius:10px;background:#e7ecf3;border:1px solid #dbe2ec;flex:0 0 auto}
+
+  /* 主按钮 */
+  .cta{
+    margin-top:24px;height:44px;border-radius:13px;background:#22324e;
+    box-shadow:0 10px 22px rgba(34,50,78,.28);display:grid;place-items:center
+  }
+  .cta .t{width:74px;height:11px;border-radius:6px;background:rgba(255,255,255,.85)}
+
+  @media (max-width:900px){
+    .page{padding:18px}
+    .content{flex-direction:column;align-items:stretch;gap:18px}
+    .info,.tasks{width:100%}
+    .topnav{gap:12px}
+    .navbtn{width:46px;height:46px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部 6 个图标按钮（无文字） -->
+  <div class="topnav" aria-hidden="true">
+    <div class="navbtn">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20.5 20.5"/></svg>
+    </div>
+    <div class="navbtn">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </div>
+    <div class="navbtn">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="11" height="13" rx="2"/><path d="M8 3.5h11a1.5 1.5 0 0 1 1.5 1.5v11"/></svg>
+    </div>
+    <div class="navbtn">
+      <svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></svg>
+    </div>
+    <div class="navbtn">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.4a3 3 0 0 1 0 5.2"/><path d="M18 19.5a5.6 5.6 0 0 0-2.6-4.5"/></svg>
+    </div>
+    <div class="navbtn">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.2"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>
+    </div>
+  </div>
+
+  <!-- 左右卡片 -->
+  <div class="content">
+
+    <!-- 左：信息卡（纯占位） -->
+    <section class="card info glass" aria-hidden="true">
+      <div class="ph light quote"></div>
+      <div class="ph dark city"></div>
+      <div class="big"></div>
+      <div class="ph week"></div>
+
+      <div class="tiles">
+        <div class="tile"><div class="ph lbl"></div><div class="ph dark val"></div></div>
+        <div class="tile"><div class="ph lbl"></div><div class="ph dark val"></div></div>
+      </div>
+
+      <div class="barline"><i></i></div>
+
+      <div class="pet">
+        <div class="row">
+          <div class="avatar"></div>
+          <div class="txt"><div class="ph dark l1"></div><div class="ph l2"></div></div>
+        </div>
+        <div class="pbar"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 右：今日任务卡（纯占位） -->
+    <section class="card tasks glass" aria-hidden="true">
+      <div class="ph dark ttl"></div>
+
+      <div class="list">
+        <div class="task"><span class="cb"></span><div class="tx"><div class="ph dark n1"></div><div class="ph n2"></div></div><span class="tag"></span></div>
+        <div class="task"><span class="cb"></span><div class="tx"><div class="ph dark n1"></div><div class="ph n2"></div></div><span class="tag"></span></div>
+        <div class="task"><span class="cb"></span><div class="tx"><div class="ph dark n1"></div><div class="ph n2"></div></div><span class="tag"></span></div>
+      </div>
+
+      <div class="cta"><span class="t"></span></div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

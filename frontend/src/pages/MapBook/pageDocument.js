@@ -1,219 +1,303 @@
-export default `<!DOCTYPE html>
+export default `﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Lucky 的放学地图绘本 · 翻翻乐</title>
+<title>学习地图绘本 · 翻翻乐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6ecd8; --paper2:#efdfc2; --paper3:#fdf7e9;
-    --ink:#2b2a4a; --ink2:#45436b; --muted:#7c7460; --faint:#a79c86;
-    --coral:#b23a33; --coral2:#8f2c27; --mustard:#dfa63e; --olive:#6f8f5f;
+    --paper:#fbf5e6; --paper2:#f3e8d1;
+    --ink:#2b2a4a; --ink2:#4a4768; --muted:#7c7460;
+    --coral:#b23a33; --mustard:#dda63e;
     --latin:'Segoe UI','Inter',sans-serif;
-    --hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+    --hand:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;
     --kai:'KaiTi','STKaiti','Songti SC','SimSun',serif;
-    --dur:.9s;
+    --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+    --serif-cn:'Noto Serif SC','Songti SC','SimSun',serif;
+    --dur:880ms;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
     font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;
-    color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased;
-    background:
-      radial-gradient(closest-side at 50% 38%, #f0e5d0 0%, #e3d3b8 55%, #cdb896 100%);
-    user-select:none;
+    color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;
+    background:radial-gradient(120% 92% at 50% 36%, #ddc49c 0%, #cfb080 46%, #b08b57 100%);
   }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.20;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 220px rgba(74,52,24,.32),inset 0 0 56px rgba(74,52,24,.16)}
+
+  /* 嵌入到打卡回顾（毛玻璃）里：桌面透明，只留书 */
+  body.embed{background:transparent}
+  body.embed::before,body.embed::after{display:none}
+  body.embed .stamp,body.embed .hand-title,body.embed .backlink{display:none}
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
-  /* ── top chip ── */
-  .topbar{position:fixed;top:16px;left:0;right:0;display:flex;justify-content:center;z-index:60;pointer-events:none}
-  .chip{
-    display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
-    background:rgba(43,42,74,.9);color:#fff8e9;border:1px solid rgba(255,255,255,.18);
-    font-family:var(--latin);font-size:11px;font-weight:800;letter-spacing:.6px;
-    box-shadow:0 6px 18px rgba(30,20,40,.28);
-  }
-  .chip i{width:7px;height:7px;border-radius:50%;background:var(--mustard)}
-  .backlink{
-    position:fixed;top:16px;left:16px;z-index:60;pointer-events:auto;text-decoration:none;
-    font-size:12px;font-weight:700;color:var(--ink);background:rgba(253,247,233,.85);
-    border:1.5px solid rgba(43,42,74,.28);border-radius:999px;padding:7px 12px;
-    box-shadow:0 4px 12px rgba(60,40,20,.14);
-  }
-  .backlink:hover{background:#fff6df}
+  /* ── 桌面印章 & 手写标题 ── */
+  .stamp{position:fixed;top:20px;left:24px;width:clamp(88px,12.5vh,118px);height:clamp(88px,12.5vh,118px);
+    color:#6b5436;opacity:.78;transform:rotate(-12deg);pointer-events:none;z-index:70}
+  .stamp svg{width:100%;height:100%;display:block}
 
-  /* ── stage ── */
+  .hand-title{position:fixed;top:22px;right:30px;text-align:right;pointer-events:none;z-index:70;
+    transform:rotate(-2deg);font-family:var(--hand);color:#5b452e;line-height:1.16;
+    text-shadow:0 1px 0 rgba(255,246,226,.4)}
+  .hand-title span{display:block;font-size:clamp(19px,3.2vh,29px);font-weight:700}
+  .hand-title span + span{font-size:clamp(17px,2.9vh,26px)}
+  .hand-title small{display:block;margin-top:8px;font-family:var(--kai);font-size:clamp(11px,1.6vh,13px);
+    letter-spacing:3px;color:#7a6141}
+
+  /* ── 舞台 ── */
   .stage{
+    --bw:min(84vw, 940px, calc((100vh - 176px) * 1.52));
     position:fixed;inset:0;display:grid;place-items:center;
-    perspective:2600px;perspective-origin:50% 42%;
+    perspective:2600px;perspective-origin:50% 38%;
   }
-  .desk-shadow{
-    position:absolute;left:50%;top:50%;width:70%;height:38%;
-    transform:translate(-50%,64%) rotateX(72deg);
-    background:radial-gradient(closest-side, rgba(40,28,16,.42), rgba(40,28,16,0) 72%);
-    filter:blur(6px);pointer-events:none;
-  }
+  .book-shadow{position:absolute;left:50%;top:50%;width:calc(var(--bw) * .96);height:40px;
+    transform:translate(-54%, calc(var(--bw) * .33 + 20px));
+    background:radial-gradient(closest-side, rgba(52,34,14,.4), rgba(52,34,14,0) 78%);
+    filter:blur(7px);pointer-events:none;transition:width .72s ease,transform .72s ease}
+  .stage.closed .book-shadow{width:calc(var(--bw) * .54);transform:translate(-50%, calc(var(--bw) * .33 + 20px))}
 
   .book{
-    --bookW:min(94vw, 1160px, calc((100vh - 150px) * 1.9));
-    position:relative;
-    width:var(--bookW);
-    height:calc(var(--bookW) / 1.9);
-    transform-style:preserve-3d;
-    transform:rotateX(7deg);
+    position:relative;width:var(--bw);height:calc(var(--bw) / 1.52);
+    transform:translateX(-4%) rotateX(4deg);transform-style:preserve-3d;
+    transition:transform .72s cubic-bezier(.45,.05,.2,1);
   }
-  /* page edge stack (thickness) */
-  .book::before{
-    content:"";position:absolute;right:-7px;top:6px;bottom:-4px;width:14px;border-radius:0 5px 5px 0;
-    background:repeating-linear-gradient(90deg,#e7d6b8 0 2px,#d8c5a3 2px 3px);
-    transform:translateZ(-1px);box-shadow:2px 2px 6px rgba(60,40,20,.25);
-  }
-  /* faint spine crease */
-  .book::after{
-    content:"";position:absolute;left:50%;top:0;width:36px;height:100%;
-    transform:translateX(-50%);pointer-events:none;z-index:3000;
-    background:linear-gradient(90deg, rgba(60,40,20,0), rgba(60,40,20,.16) 42%, rgba(60,40,20,.16) 58%, rgba(60,40,20,0));
-    opacity:.7;
-  }
+  .stage.closed .book{transform:translateX(-25%) rotateX(4deg)}
+  /* 右侧纸页厚度 */
+  .book::before{content:"";position:absolute;right:-7px;top:4px;bottom:-5px;width:13px;border-radius:0 5px 5px 0;
+    background:repeating-linear-gradient(90deg,#f0e2c4 0 2px,#dcc8a4 2px 3px);
+    transform:translateZ(-2px);box-shadow:2px 2px 6px rgba(60,40,20,.24)}
 
-  /* base left page (intro) */
-  .base-left{
-    position:absolute;left:0;top:0;width:50%;height:100%;z-index:0;
-    border-radius:10px 0 0 10px;overflow:hidden;
-  }
-
-  .leaf{
-    position:absolute;left:50%;top:0;width:50%;height:100%;
+  .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;
     transform-origin:left center;transform-style:preserve-3d;
-    transition:transform var(--dur) cubic-bezier(.45,.05,.2,1);
-    will-change:transform;
-  }
+    transition:transform var(--dur) cubic-bezier(.45,.05,.2,1);will-change:transform}
   .leaf.turned{transform:rotateY(-180deg)}
-
-  .face{
-    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    overflow:hidden;border-radius:0 10px 10px 0;
-    background:var(--paper3);
-    box-shadow:0 10px 24px rgba(50,32,14,.22);
-  }
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    overflow:hidden;border-radius:0 10px 10px 0;background:var(--paper);
+    box-shadow:14px 16px 30px rgba(60,40,20,.26)}
   .face.back{transform:rotateY(180deg);border-radius:10px 0 0 10px}
-  .face.front{box-shadow:inset 14px 0 20px -14px rgba(60,40,20,.35), 0 10px 24px rgba(50,32,14,.2)}
-  .face.back{box-shadow:inset -14px 0 20px -14px rgba(60,40,20,.35), 0 10px 24px rgba(50,32,14,.2)}
+  .stage.closed .leaf:not(.turned) .face{box-shadow:0 18px 34px rgba(60,40,20,.3)}
 
-  /* paper texture on pages */
-  .page{position:absolute;inset:0;background:var(--paper3);overflow:hidden}
-  .page::before{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-  }
+  /* ── 页面通用 ── */
+  .page{position:absolute;inset:0;overflow:hidden;
+    background:linear-gradient(155deg,#fdf8eb,#f4e9d3)}
+  .page::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 
-  /* ── map page (right) ── */
-  .map-page{display:flex;flex-direction:column;justify-content:center;padding:5% 7%;gap:3.4%}
-  .map-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:0 0 auto}
-  .map-journal{position:relative;transform:rotate(-1.3deg);flex:0 0 auto}
-  .map-img{
-    width:100%;display:block;border-radius:3px;background:#fff;
-    border:6px solid #fffdf6;box-shadow:0 12px 24px rgba(60,40,20,.28);
-  }
-  .tape{position:absolute;width:20%;height:22px;background:rgba(223,166,62,.5);
-    border:1px dashed rgba(120,90,30,.4);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-  .tape.tl{left:8%;top:-11px;transform:rotate(-7deg)}
-  .tape.tr{right:8%;top:-11px;transform:rotate(6deg)}
-  .map-info{line-height:1.05;flex:0 0 auto}
-  .wk-text{font-family:var(--latin);font-size:clamp(10px,1.6vh,13px);font-weight:800;letter-spacing:2px;color:var(--coral);white-space:nowrap}
-  .map-info .cn{font-family:var(--kai);font-size:clamp(20px,4.2vh,42px);font-weight:700;color:var(--ink);margin-top:2px}
-  .map-info .en{font-family:var(--latin);font-size:clamp(10px,1.5vh,13px);font-weight:800;letter-spacing:3px;color:var(--ink2);margin-top:3px}
-  .map-info .sub{font-size:clamp(10px,1.5vh,13px);color:var(--muted);margin-top:6px}
-  .stamp{
-    transform:rotate(-10deg);flex:0 0 auto;
-    width:clamp(44px,6.6vh,66px);height:clamp(44px,6.6vh,66px);border-radius:50%;
-    border:2.5px solid rgba(178,58,51,.7);color:rgba(178,58,51,.8);
-    display:grid;place-items:center;text-align:center;font-family:var(--kai);
-    font-size:clamp(10px,1.5vh,13px);font-weight:700;line-height:1.05;
-    box-shadow:inset 0 0 0 3px rgba(178,58,51,.12);
-  }
-  .stamp b{font-family:var(--latin);font-size:clamp(12px,1.9vh,16px)}
+  /* 跨页地图带（左右各取一半，拼成完整长卷） */
+  .map-half{position:absolute;left:0;top:18%;width:200%;height:47%;display:block;
+    object-fit:cover;object-position:50% 58%;
+    pointer-events:none;filter:saturate(.97) contrast(1.01)}
+  .page-right .map-half{left:-100%}
 
-  /* ── note page (left) ── */
-  .note-page{padding:6% 8%;display:flex;flex-direction:column;
-    background:
-      repeating-linear-gradient(transparent 0 calc(3.4vh - 1px), rgba(43,42,74,.07) calc(3.4vh - 1px) 3.4vh),
-      var(--paper3);
-  }
-  .note-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:0 0 auto}
-  .note-wk{font-family:var(--latin);font-size:12px;font-weight:800;letter-spacing:2px;color:var(--coral)}
-  .note-city{font-family:var(--kai);font-size:clamp(28px,7vh,72px);font-weight:700;color:var(--ink);margin-top:6px;line-height:1}
-  .note-en{font-family:var(--latin);font-size:clamp(10px,1.5vh,13px);font-weight:800;letter-spacing:2.5px;color:var(--ink2);margin-top:8px}
-  .note-hand{font-family:var(--hand);font-size:clamp(13px,2.1vh,19px);color:var(--ink2);line-height:1.75;margin-top:auto;margin-bottom:auto}
-  .note-sub{font-size:clamp(11px,1.6vh,14px);color:var(--muted)}
-  .note-rule{height:1.5px;background:rgba(43,42,74,.18);margin:14px 0 10px;border-radius:2px}
-  .postmark{transform:rotate(9deg);opacity:.55;color:var(--coral);flex:0 0 auto;width:clamp(46px,8.5vh,92px);height:clamp(46px,8.5vh,92px)}
+  /* 左侧页面：标题 + 下方信息 */
+  .pl-top{position:absolute;left:9.5%;top:7%;font-family:var(--serif);font-size:7.5px;
+    font-weight:700;font-style:italic;letter-spacing:2.6px;color:#9d8b69}
+  .pl-cap{position:absolute;left:9.5%;right:9.5%;bottom:7%}
+  .pl-cap .k{font-family:var(--serif);font-style:italic;font-size:clamp(9px,1.5vh,11px);font-weight:700;
+    letter-spacing:2.2px;color:var(--coral)}
+  .pl-cap b{display:block;font-family:var(--serif-cn);font-size:clamp(25px,4.5vh,39px);
+    font-weight:700;line-height:1.08;margin-top:5px;color:var(--ink)}
+  .pl-cap i{display:block;font-style:normal;font-family:var(--serif);
+    font-size:clamp(9px,1.5vh,11px);font-weight:700;letter-spacing:2.2px;color:var(--ink2);margin-top:4px}
+  .pl-cap small{display:block;font-family:var(--serif-cn);font-size:clamp(10px,1.5vh,12px);
+    color:var(--muted);margin-top:3px}
+  .pl-cap p{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(120,100,70,.35);
+    font-family:var(--serif-cn);font-size:clamp(11px,1.8vh,14px);line-height:1.7;color:#5d4a30}
 
-  /* ── intro page ── */
-  .intro-page{
-    display:flex;flex-direction:column;justify-content:center;padding:9% 9%;gap:14px;
-    background:
-      radial-gradient(closest-side at 30% 20%, rgba(223,166,62,.16), transparent 70%),
-      var(--paper3);
-  }
-  .intro-kicker{font-family:var(--latin);font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--coral)}
-  .intro-title{font-family:var(--kai);font-size:clamp(28px,7.4vh,74px);font-weight:700;line-height:1.05;color:var(--ink)}
-  .intro-line{width:64px;height:3px;background:var(--mustard);border-radius:3px;margin:2px 0}
-  .intro-sub{font-size:clamp(12px,1.8vh,16px);color:var(--muted)}
-  .intro-hint{font-family:var(--hand);font-size:clamp(12px,1.8vh,16px);color:var(--ink2);margin-top:8px}
+  /* 右侧页面：印章 + 页码 */
+  .pr-stamp{position:absolute;top:8%;right:10%;width:clamp(44px,6.6vh,56px);height:clamp(44px,6.6vh,56px);
+    border:2px solid rgba(178,58,51,.68);border-radius:50%;display:grid;place-items:center;text-align:center;
+    font-family:var(--kai);font-size:clamp(9px,1.4vh,11px);line-height:1.1;color:rgba(178,58,51,.82);
+    transform:rotate(-9deg);box-shadow:inset 0 0 0 3px rgba(178,58,51,.10)}
+  .pr-stamp b{display:block;font-family:var(--serif);font-size:clamp(11px,1.8vh,14px)}
+  .pr-foot{position:absolute;right:10%;bottom:8%;font-family:var(--serif);font-size:7.5px;
+    font-style:italic;letter-spacing:2.2px;color:#a08a68}
 
-  /* ── back cover (last note back) ── */
-  .backcover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;
-    background:linear-gradient(160deg,#2b2a4a,#3a3862);color:#fff8e9}
-  .backcover .bc-en{font-family:var(--latin);font-size:12px;letter-spacing:3px;font-weight:800;color:#ffebc7}
-  .backcover .bc-cn{font-family:var(--kai);font-size:clamp(30px,5vh,50px);font-weight:700}
-  .backcover .bc-s{font-size:11px;color:rgba(255,248,233,.7);letter-spacing:1px}
+  /* 封面页 */
+  .cover-page{padding:0;background:#b99a72}
+  .cover-page img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover-page::after{content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 44px rgba(60,40,20,.16),inset 0 0 2px rgba(60,40,20,.3)}
 
-  /* ── HUD ── */
-  .hud{position:fixed;left:0;right:0;bottom:20px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:60}
-  .navbtn{
-    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(253,247,233,.92);border:1.5px solid rgba(43,42,74,.25);
-    color:var(--ink);box-shadow:0 6px 16px rgba(40,28,16,.2);transition:.15s;
+  /* 封底页 */
+  .end-page{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9%}
+  .end-page .en{font-family:var(--serif);font-size:10px;font-weight:700;font-style:italic;
+    letter-spacing:3px;color:var(--coral)}
+  .end-page .cn{font-family:var(--serif-cn);font-size:clamp(26px,4.8vh,42px);font-weight:700;margin-top:10px}
+  .end-page .sub{font-family:var(--serif-cn);font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:1px}
+  .end-page .sign{font-family:var(--hand);font-size:clamp(13px,1.9vh,16px);color:#5d4a30;margin-top:16px}
+  .end-page .es{margin-top:14px;font-family:var(--serif);font-size:8px;font-style:italic;
+    letter-spacing:2.2px;color:#a08a68}
+
+  .blank-page{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8%;
+    background:linear-gradient(155deg,#fbf4e3,#f1e5cc)}
+  .blank-page .bk{font-family:var(--serif);font-style:italic;font-size:7px;letter-spacing:3px;color:#bdae92}
+
+  /* ── 夹在书里的明信片（邮票花边） ── */
+  .postcard{
+    --r:5px;--g:2px;
+    position:absolute;left:100%;top:50%;width:clamp(188px,22vw,286px);z-index:1;cursor:pointer;
+    background:#fffdf6;padding:11px 11px 8px;
+    transform:translate(-70px,-42%) rotate(3deg);
+    transition:transform .5s cubic-bezier(.2,.8,.3,1), box-shadow .3s;
+    box-shadow:0 10px 22px rgba(50,32,14,.26);
+    -webkit-mask:
+      radial-gradient(circle var(--r) at 50% 0, #0000 97%, #000) 0 0/calc(2*var(--r) + var(--g)) 100% repeat-x,
+      radial-gradient(circle var(--r) at 50% 100%, #0000 97%, #000) 0 0/calc(2*var(--r) + var(--g)) 100% repeat-x,
+      radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) 0 0/100% calc(2*var(--r) + var(--g)) repeat-y,
+      radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) 0 0/100% calc(2*var(--r) + var(--g)) repeat-y;
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--r) at 50% 0, #0000 97%, #000) 0 0/calc(2*var(--r) + var(--g)) 100% repeat-x,
+      radial-gradient(circle var(--r) at 50% 100%, #0000 97%, #000) 0 0/calc(2*var(--r) + var(--g)) 100% repeat-x,
+      radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) 0 0/100% calc(2*var(--r) + var(--g)) repeat-y,
+      radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) 0 0/100% calc(2*var(--r) + var(--g)) repeat-y;
+    mask-composite: intersect;
   }
-  .navbtn:hover{background:#fff6df;transform:translateY(-1px)}
-  .navbtn:disabled{opacity:.35;cursor:default;transform:none}
-  .navbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .counter{
-    font-family:var(--latin);font-size:12px;font-weight:800;letter-spacing:1px;color:var(--ink2);
-    background:rgba(253,247,233,.75);border:1px solid rgba(43,42,74,.16);border-radius:999px;
-    padding:7px 14px;min-width:112px;text-align:center;
-  }
+  .postcard.out{transform:translate(20px,-48%) rotate(6deg);box-shadow:0 16px 30px rgba(50,32,14,.3)}
+  .pc-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e8dfcc}
+  .pc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+  .pc-stamp{position:absolute;top:6px;right:6px;width:40px;height:40px;padding:3px;background:#fffdf6;
+    box-shadow:0 2px 5px rgba(0,0,0,.18);transform:rotate(3deg)}
+  .pc-stamp img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc-stamp::after{content:"";position:absolute;inset:0;border:1.4px dashed rgba(90,70,45,.45)}
+  .pc-cap{display:block;margin-top:7px;text-align:center;font-family:var(--serif-cn);
+    font-size:12px;letter-spacing:.5px;color:#5b452e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    opacity:0;transition:opacity .28s ease .08s}
+  .postcard.out .pc-cap{opacity:1}
+
+  /* ── 单独查看地图 ── */
+  .mapview{position:fixed;inset:0;z-index:95;display:none;background:rgba(34,24,12,.34);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .mapview.open{display:flex;align-items:center;justify-content:flex-start;padding-left:6vw;
+    animation:mvIn .22s ease}
+  @keyframes mvIn{from{opacity:0}to{opacity:1}}
+  .mapview-card{position:relative;width:min(56vw,640px);background:#fffdf6;padding:16px 16px 18px;
+    border-radius:2px;box-shadow:0 28px 54px rgba(30,20,8,.42);transform:rotate(-2deg);
+    animation:cardIn .26s cubic-bezier(.2,.8,.3,1)}
+  @keyframes cardIn{from{transform:rotate(-2deg) scale(.94);opacity:.4}
+    to{transform:rotate(-2deg) scale(1);opacity:1}}
+  .mv-photo{background:#eee;border:1px solid rgba(120,100,70,.16);position:relative}
+  .mv-photo img{width:100%;display:block}
+  .mv-photo::after{content:"打卡";position:absolute;right:12px;bottom:10px;width:34px;height:34px;
+    border-radius:50%;border:2px solid rgba(178,58,51,.72);color:rgba(178,58,51,.85);
+    display:grid;place-items:center;font-family:var(--kai);font-size:10px;font-weight:700;
+    transform:rotate(-9deg);background:rgba(255,253,246,.32)}
+  .mv-cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px}
+  .mv-cap b{font-family:var(--serif);font-size:10px;font-weight:700;font-style:italic;
+    letter-spacing:2.2px;color:var(--coral)}
+  .mv-cap span{font-family:var(--serif-cn);font-size:13px;color:#5b452e}
+  .mv-note{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(120,100,70,.32);
+    font-family:var(--serif-cn);font-size:13px;line-height:1.65;color:#5d4a30}
+  .mv-x{position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;
+    background:#fffdf6;color:#5b452e;font-size:17px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+  .mv-hint{margin-top:8px;text-align:center;font-size:8.5px;letter-spacing:1px;color:#a08a68}
+
+  /* ── 控制条 ── */
+  .hud{position:fixed;left:0;right:0;bottom:18px;display:flex;align-items:center;justify-content:center;
+    gap:12px;z-index:60}
+  .hud-pill{display:flex;align-items:center;gap:4px;padding:6px;
+    background:rgba(253,247,233,.9);border:1.5px solid rgba(43,42,74,.22);border-radius:999px;
+    box-shadow:0 8px 20px rgba(40,28,16,.22)}
+  .navbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:.15s}
+  .navbtn:hover{background:rgba(223,166,62,.22)}
+  .navbtn:disabled{opacity:.3;cursor:default;background:none}
+  .navbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .counter{min-width:138px;text-align:center;font-family:var(--serif);font-size:11.5px;font-weight:700;
+    font-style:italic;letter-spacing:.8px;color:var(--ink2);padding:0 6px}
   .counter b{color:var(--coral)}
+  .playbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(43,42,74,.92);color:#fff6e4;box-shadow:0 8px 20px rgba(30,20,40,.26);transition:.15s}
+  .playbtn:hover{background:#3a3862}
+  .playbtn svg{width:16px;height:16px;fill:currentColor}
+  .playbtn .i-play{display:none}
+  .playbtn.paused .i-play{display:block}
+  .playbtn.paused .i-pause{display:none}
 
-  @media (max-width:560px){
-    .map-page{padding:5% 6%}
-    .book{--bookW:min(96vw, calc((100vh - 132px) * 1.62));height:calc(var(--bookW)/1.62)}
-    .backlink{font-size:11px;padding:6px 10px}
+  .backlink{position:fixed;left:24px;bottom:20px;z-index:60;text-decoration:none;
+    font-size:11.5px;font-weight:700;color:#5c4730;background:rgba(253,247,233,.82);
+    border:1.5px solid rgba(120,95,60,.35);border-radius:999px;padding:7px 12px;
+    box-shadow:0 4px 12px rgba(60,40,20,.16)}
+  .backlink:hover{background:#fff6df}
+
+  @media (max-width:860px){
+    .stage{--bw:min(92vw, calc((100vh - 176px) * 1.3))}
+    .mapview.open{justify-content:center;padding-left:0}
+    .mapview-card{width:86vw}
+    .hand-title{top:14px;right:14px}
+    .hand-title span{font-size:16px}
+    .hand-title span + span{font-size:14px}
+    .hand-title small{display:none}
+    .stamp{top:10px;left:12px;width:72px;height:72px}
+    .backlink{bottom:14px;left:12px;font-size:10px;padding:6px 9px}
+    .counter{min-width:100px;font-size:10px}
   }
-  .noanim .leaf{transition:none!important}
+
+  .noanim .leaf,.noanim .book,.noanim .book-shadow,.noanim .postcard{transition:none!important}
   @media (prefers-reduced-motion:reduce){ .leaf{transition-duration:.001s} }
 </style>
 </head>
 <body>
 
-<a class="backlink" href="neufire-lucky-infinite-route.html" title="返回放学地图">← 放学地图</a>
-<div class="topbar"><div class="chip"><i></i>LUCKY'S AFTER SCHOOL ATLAS · 翻翻乐</div></div>
+<div class="stamp" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+    <defs><path id="stArc" d="M60,60 m-40,0 a40,40 0 1,1 80,0"/></defs>
+    <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 3"/>
+    <text font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700" letter-spacing="2" fill="currentColor">
+      <textPath href="#stArc" startOffset="50%" text-anchor="middle">LUCKY · STUDY ATLAS</textPath>
+    </text>
+    <path d="M44 64 l30 -12 -10 28 -6 -11 -9 2 3 -7 z" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="60" y="94" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7"
+      font-weight="700" letter-spacing="2.4" fill="currentColor">ATLAS</text>
+  </svg>
+</div>
 
-<div class="stage">
-  <div class="desk-shadow"></div>
+<div class="hand-title">
+  <span>Lucky's</span>
+  <span>Study Atlas</span>
+  <small>学习地图</small>
+</div>
+
+<div class="stage closed" id="stage">
+  <div class="book-shadow"></div>
   <div class="book" id="book"></div>
 </div>
 
+<div class="mapview" id="mapview" aria-hidden="true">
+  <div class="mapview-card" id="mapcard">
+    <button class="mv-x" id="mvclose" aria-label="关闭">×</button>
+    <div class="mv-photo"><img id="mvimg" src="assets/maps/维也纳.jpg" alt="打卡地图"></div>
+    <div class="mv-cap"><b id="mvwk">WEEK 01 · 打卡</b><span id="mvcity">雅典 · ATHENS</span></div>
+    <div class="mv-note" id="mvnote">卫城的石柱把影子拉得很长。</div>
+    <div class="mv-hint">点击任意处关闭</div>
+  </div>
+</div>
+
 <div class="hud">
-  <button class="navbtn" id="prev" aria-label="上一页">
-    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-  </button>
-  <div class="counter" id="counter">— / —</div>
-  <button class="navbtn" id="next" aria-label="下一页">
-    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+  <div class="hud-pill">
+    <button class="navbtn" id="prev" aria-label="上一页">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="counter" id="counter">封面</div>
+    <button class="navbtn" id="next" aria-label="下一页">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <button class="playbtn" id="play" aria-label="播放/暂停">
+    <svg class="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
   </button>
 </div>
+
+<a class="backlink" href="neufire-lucky-infinite-route.html">← 返回学习地图</a>
 
 <script>
 /* ───────────────────────── 数据：一学期 16 个打卡地图 ───────────────────────── */
@@ -253,147 +337,278 @@ const MAPS = [
 ];
 
 const N = MAPS.length;
+const TOTAL = N + 3;             // 闭合封面 + 扉页 + 16 个打卡跨页 + 封底
+const DAY = 5200;
+const DUR = 880;
+
 const pad = n => String(n).padStart(2,'0');
 const book = document.getElementById('book');
+const stage = document.getElementById('stage');
 const counterEl = document.getElementById('counter');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
+const playBtn = document.getElementById('play');
+const mapview = document.getElementById('mapview');
+const mapcard = document.getElementById('mapcard');
+const mvimg = document.getElementById('mvimg');
+const mvwk = document.getElementById('mvwk');
+const mvcity = document.getElementById('mvcity');
+const mvnote = document.getElementById('mvnote');
 
-/* ───────────────────────── 生成页面 ───────────────────────── */
-function introHTML(){
-  return \`<div class="page intro-page">
-    <div class="intro-kicker">LUCKY'S AFTER SCHOOL ATLAS</div>
-    <div class="intro-title">放学<br>地图绘本</div>
-    <div class="intro-line"></div>
-    <div class="intro-sub">一学期 · \${N} 座城市 · 翻翻乐</div>
-    <div class="intro-hint">点击右侧翻页，慢慢翻 ✈︎</div>
+/* ───────────────────────── 页面模板 ───────────────────────── */
+function coverHTML(){
+  return \`<div class="page cover-page">
+    <img src="assets/ui/book-cover.jpg" alt="学习地图封面">
   </div>\`;
 }
-function postmarkSVG(m){
-  return \`<svg class="postmark" width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
-    <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
-    <text x="50" y="47" text-anchor="middle" font-family="KaiTi,serif" font-size="15" fill="currentColor">\${m.cn}</text>
-    <text x="50" y="63" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7" letter-spacing="1.5" fill="currentColor">\${m.en}</text>
-  </svg>\`;
-}
-function mapPageHTML(m, i){
-  return \`<div class="page map-page">
-    <div class="map-top">
-      <div class="wk-text">WEEK \${pad(i+1)} · 打卡</div>
-      <div class="stamp">打卡<br><b>\${pad(i+1)}</b></div>
-    </div>
-    <div class="map-journal">
-      <span class="tape tl"></span><span class="tape tr"></span>
-      <img class="map-img" src="\${m.src}" alt="\${m.city} 打卡地图">
-    </div>
-    <div class="map-info">
-      <div class="cn">\${m.cn}</div>
-      <div class="en">\${m.en}</div>
-      <div class="sub">\${m.country} · \${m.sub}</div>
+function weekLeftHTML(m, i){
+  return \`<div class="page page-left">
+    <img class="map-half" src="\${m.src}" alt="\${m.city} 地图">
+    <div class="pl-top">LUCKY'S STUDY ATLAS</div>
+    <div class="pl-cap">
+      <div class="k">WEEK \${pad(i+1)} · 打卡</div>
+      <b>\${m.cn}</b>
+      <i>\${m.en} · \${m.country}</i>
+      <small>\${m.sub}</small>
+      <p>\${m.note}</p>
     </div>
   </div>\`;
 }
-function notePageHTML(m, i){
-  return \`<div class="page note-page">
-    <div class="note-top">
-      <div class="note-wk">WEEK \${pad(i+1)} · NOTE</div>
-      \${postmarkSVG(m)}
-    </div>
-    <div class="note-city">\${m.cn}</div>
-    <div class="note-en">\${m.en} · \${m.country}</div>
-    <div class="note-rule"></div>
-    <div class="note-hand">\${m.note}</div>
-    <div class="note-sub">\${m.sub}</div>
+function weekRightHTML(m, i){
+  return \`<div class="page page-right">
+    <img class="map-half" src="\${m.src}" alt="\${m.city} 地图">
+    <div class="pr-stamp">打卡<b>\${pad(i+1)}</b></div>
+    <div class="pr-foot">\${pad(i+1)} / \${pad(N)} · \${m.en}</div>
   </div>\`;
 }
-function backCoverHTML(){
-  return \`<div class="page backcover">
-    <div class="bc-cn">放学地图绘本</div>
-    <div class="bc-en">THE SEMESTER IS A JOURNEY</div>
-    <div class="bc-s">— \${N} 座城市，慢慢翻完 —</div>
+function endLeftHTML(){
+  return \`<div class="page end-page">
+    <div class="en">THE SEMESTER IS A JOURNEY</div>
+    <div class="cn">学习地图</div>
+    <div class="sub">— \${N} 座城市，慢慢翻完 —</div>
+    <div class="sign">see you next term ✈︎</div>
   </div>\`;
 }
-
-const el = html => { const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; };
-
-/* base left intro page */
-book.appendChild(el(\`<div class="base-left">\${introHTML()}</div>\`));
-
-/* sheets: front = 地图页(i)，back = 下一座城市的笔记页(i+1) */
-const sheets = [];
-for(let i=0;i<N;i++){
-  const m = MAPS[i];
-  const nextM = MAPS[i+1];
-  const front = mapPageHTML(m, i);
-  const back = nextM ? notePageHTML(nextM, i+1) : backCoverHTML();
-  const s = el(\`<div class="leaf"><div class="face front">\${front}</div><div class="face back">\${back}</div></div>\`);
-  book.appendChild(s);
-  sheets.push(s);
+function endRightHTML(){
+  return \`<div class="page end-page">
+    <div class="en">THANKS FOR WALKING WITH ME</div>
+    <div class="cn">下一站见</div>
+    <div class="es">LUCKY'S STUDY ATLAS</div>
+  </div>\`;
+}
+function blankHTML(){
+  return \`<div class="page blank-page"><span class="bk">LUCKY'S STUDY ATLAS</span></div>\`;
 }
 
-/* ───────────────────────── 翻页逻辑 ───────────────────────── */
-let cur = 0;          // 当前右页 = 第 cur 张 sheet
+/* ───────────────────────── 组装书页 ───────────────────────── */
+const leaves = [];
+function addLeaf(front, back){
+  const d = document.createElement('div');
+  d.className = 'leaf';
+  d.innerHTML = '<div class="face front">' + front + '</div><div class="face back">' + back + '</div>';
+  book.appendChild(d);
+  leaves.push(d);
+}
+addLeaf(coverHTML(), weekLeftHTML(MAPS[14], 14));
+addLeaf(weekRightHTML(MAPS[14], 14), weekLeftHTML(MAPS[0], 0));
+for(let i = 0; i < N; i++){
+  const back = i < N - 1 ? weekLeftHTML(MAPS[i+1], i+1) : endLeftHTML();
+  addLeaf(weekRightHTML(MAPS[i], i), back);
+}
+addLeaf(endRightHTML(), blankHTML());
+
+/* 明信片：夹在书里 */
+const postcard = document.createElement('div');
+postcard.className = 'postcard';
+postcard.id = 'postcard';
+postcard.title = '点击取出明信片';
+postcard.innerHTML = \`<div class="pc-photo">
+    <img id="pcimg" src="assets/maps/维也纳.jpg" alt="打卡地图">
+    <span class="pc-stamp"><img id="pcstamp" src="assets/maps/维也纳.jpg" alt="地图邮票"></span>
+  </div>
+  <span class="pc-cap" id="pccap">WEEK 01 · 雅典</span>\`;
+book.appendChild(postcard);
+
+const pcimg = document.getElementById('pcimg');
+const pcstamp = document.getElementById('pcstamp');
+const pccap = document.getElementById('pccap');
+
+/* ───────────────────────── 状态 ───────────────────────── */
+let cur = 0;
 let flipping = false;
-const DUR = 900;
+let auto = true;
+let timer = null;
+let mapOpen = false;
+let cardOut = false;
+
+function currentMapIndex(){
+  if(cur === 0) return 0;
+  if(cur === 1) return 14;
+  if(cur >= N + 2) return N - 1;
+  return cur - 2;
+}
+
+function label(){
+  if(cur === 0) return '封面 · COVER';
+  if(cur === 1) return '维也纳 · VIENNA';
+  if(cur >= N + 2) return '封底 · END';
+  return pad(cur - 1) + ' / ' + pad(N) + ' · ' + MAPS[cur-2].cn;
+}
+
+function syncPostcard(){
+  const i = currentMapIndex();
+  const m = MAPS[i];
+  pcimg.src = m.src;
+  pcstamp.src = m.src;
+  pccap.textContent = 'WEEK ' + pad(i+1) + ' · ' + m.cn;
+  if(mapOpen){
+    mvimg.src = m.src;
+    mvwk.textContent = 'WEEK ' + pad(i+1) + ' · 打卡';
+    mvcity.textContent = m.cn + ' · ' + m.en;
+    mvnote.textContent = m.note;
+  }
+}
 
 function layout(){
-  sheets.forEach((s,i)=>{
-    if(i < cur){ s.classList.add('turned'); s.style.zIndex = i+1; }
-    else{ s.classList.remove('turned'); s.style.zIndex = 1000 + (N - i); }
+  leaves.forEach((l,i)=>{
+    const turned = i < cur;
+    l.classList.toggle('turned', turned);
+    l.style.zIndex = turned ? 100 + i : 2000 - i;
   });
-  counterEl.innerHTML = \`<b>\${pad(cur+1)}</b> / \${pad(N)} · \${MAPS[cur].cn}\`;
+  stage.classList.toggle('closed', cur === 0);
+  if(cur === 0 && cardOut){
+    cardOut = false;
+    postcard.classList.remove('out');
+  }
+  counterEl.textContent = label();
   prevBtn.disabled = cur <= 0;
-  nextBtn.disabled = cur >= N-1;
+  nextBtn.disabled = cur >= TOTAL - 1;
+  syncPostcard();
+}
+
+function schedule(){
+  clearTimeout(timer);
+  if(!auto || mapOpen) return;
+  timer = setTimeout(()=>{
+    clearTimeout(timer);
+    if(cur >= TOTAL - 1){ jump(0); }
+    else next();
+  }, DAY);
 }
 
 function next(){
-  if(flipping || cur >= N-1) return;
+  if(flipping || cur >= TOTAL - 1) return;
   flipping = true;
-  const s = sheets[cur];
-  s.style.zIndex = 5000;
-  s.classList.add('turned');
-  setTimeout(()=>{ cur++; layout(); flipping = false; }, DUR);
+  const lf = leaves[cur];
+  lf.style.zIndex = 5000;
+  lf.classList.add('turned');
+  setTimeout(()=>{
+    cur++;
+    flipping = false;
+    layout();
+    schedule();
+  }, DUR);
 }
+
 function prev(){
   if(flipping || cur <= 0) return;
   flipping = true;
   cur--;
-  const s = sheets[cur];
-  s.style.zIndex = 5000;
-  s.classList.remove('turned');
-  setTimeout(()=>{ layout(); flipping = false; }, DUR);
+  const lf = leaves[cur];
+  lf.style.zIndex = 5000;
+  lf.classList.remove('turned');
+  setTimeout(()=>{
+    flipping = false;
+    layout();
+    schedule();
+  }, DUR);
 }
 
+function jump(n){
+  clearTimeout(timer);
+  document.body.classList.add('noanim');
+  cur = n;
+  layout();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.body.classList.remove('noanim');
+    schedule();
+  }));
+}
+
+/* ───────────────────────── 明信片 / 大图 ───────────────────────── */
+postcard.addEventListener('pointerdown', e => e.stopPropagation());
+postcard.addEventListener('pointerup', e => e.stopPropagation());
+postcard.addEventListener('click', e => {
+  e.stopPropagation();
+  if(!cardOut){
+    cardOut = true;
+    postcard.classList.add('out');
+    postcard.title = '再看一次地图';
+    return;
+  }
+  openMap();
+});
+
+function openMap(){
+  if(mapOpen) return;
+  mapOpen = true;
+  clearTimeout(timer);
+  syncPostcard();
+  mapview.classList.add('open');
+  mapview.setAttribute('aria-hidden','false');
+}
+function closeMap(){
+  if(!mapOpen) return;
+  mapOpen = false;
+  mapview.classList.remove('open');
+  mapview.setAttribute('aria-hidden','true');
+  schedule();
+}
+mapview.addEventListener('click', closeMap);
+mapcard.addEventListener('click', e => e.stopPropagation());
+document.getElementById('mvclose').addEventListener('click', closeMap);
+
+/* ───────────────────────── 交互 ───────────────────────── */
 nextBtn.addEventListener('click', next);
 prevBtn.addEventListener('click', prev);
+playBtn.addEventListener('click', ()=>{
+  auto = !auto;
+  playBtn.classList.toggle('paused', !auto);
+  if(auto) schedule(); else clearTimeout(timer);
+});
 
-/* 点击左右半边 / 轻触 */
-let downX=0, downY=0, downT=0;
-book.addEventListener('pointerdown', e => { downX=e.clientX; downY=e.clientY; downT=Date.now(); });
-book.addEventListener('pointerup', e => {
-  const dx=e.clientX-downX, dy=e.clientY-downY, dt=Date.now()-downT;
+stage.addEventListener('pointerenter', ()=>clearTimeout(timer));
+stage.addEventListener('pointerleave', ()=>{ if(auto) schedule(); });
+
+let downX = 0, downY = 0, downT = 0;
+stage.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; downT = Date.now(); });
+stage.addEventListener('pointerup', e => {
+  const dx = e.clientX - downX, dy = e.clientY - downY, dt = Date.now() - downT;
   if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)){ dx < 0 ? next() : prev(); return; }
-  if(Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 420){
-    const r = book.getBoundingClientRect();
-    (e.clientX > r.left + r.width/2) ? next() : prev();
+  if(Math.abs(dx) < 8 && Math.abs(dy) < 8 && dt < 420 && !mapOpen){
+    (e.clientX > window.innerWidth / 2) ? next() : prev();
   }
 });
 
 window.addEventListener('keydown', e => {
-  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){ e.preventDefault(); next(); }
-  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+  if(e.key === 'Escape' && mapOpen){ closeMap(); return; }
+  if(mapOpen) return;
+  if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+  else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
 });
 
-/* 支持 ?p=页码 直接跳页（便于分享/预览） */
-const pm = (location.search.match(/[?&]p=(\\d+)/) || [])[1];
+/* ───────────────────────── 初始化（支持 ?p= 页码） ───────────────────────── */
+let qs = location.search;
+try{ if(!qs && parent && parent.location && parent.location.search) qs = parent.location.search; }catch(e){}
+const pm = (qs.match(/[?&]p=(\\d+)/) || [])[1];
 if(pm){
-  cur = Math.max(0, Math.min(N-1, parseInt(pm,10) - 1));
+  jump(Math.max(0, Math.min(N, parseInt(pm,10) - 1)) + 2);
+}else{
   document.body.classList.add('noanim');
   layout();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('noanim')));
-}else{
-  layout();
+  schedule();
 }
 </script>
 </body>
