@@ -68,11 +68,13 @@ export default function NavShell() {
   const openRef = useRef(open);
   openRef.current = open;
 
-  // 展开后若一段时间无操作，自动收起
+  // 展开后若一段时间无操作，自动收起；指针停留在导航面板上时保持展开
   function bumpIdle() {
     window.clearTimeout(idleTimer.current);
     if (!openRef.current) return;
-    idleTimer.current = window.setTimeout(() => setOpen(false), 600);
+    const dock = dockRef.current;
+    if (dock && dock.matches(":hover")) return;
+    idleTimer.current = window.setTimeout(() => setOpen(false), 1200);
   }
 
   // 展开后的“保持展开”范围：面板左侧留 80px、上下留 40px
@@ -87,10 +89,6 @@ export default function NavShell() {
       y <= rect.bottom + 40
     );
   }
-
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     if (open) bumpIdle();
@@ -170,6 +168,7 @@ export default function NavShell() {
     dock
       .querySelectorAll(".ndk-item")
       .forEach((item) => item.style.setProperty("--sc", "1"));
+    bumpIdle();
   }
 
   return (
@@ -228,7 +227,6 @@ export default function NavShell() {
               to={page.href}
               tabIndex={open ? undefined : -1}
               title={page.label}
-              onClick={() => setOpen(false)}
             >
               <svg
                 className="ndk-ico"
