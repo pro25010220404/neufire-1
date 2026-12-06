@@ -77,12 +77,12 @@
   }
   .map-viewport{position:absolute;inset:0;z-index:1;overflow:hidden;background:#e7dcc6;cursor:grab;touch-action:none;user-select:none}
   .map-viewport:active{cursor:grabbing}
-  .map-world{position:absolute;left:0;top:0;width:6144px;height:623px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  .map-world{position:absolute;left:0;top:0;width:6144px;height:1024px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
   .map-world.no-anim{transition:none}
   .map-world.dragging{transition:none}
 
   /* ── background sheet: a complete hand-made collage map per week ── */
-  .bg-sheet{position:absolute;inset:0;width:6144px;height:623px;overflow:hidden;background:#e9dcc2}
+  .bg-sheet{position:absolute;inset:0;width:6144px;height:1024px;overflow:hidden;background:#e9dcc2}
   .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .bg-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
   .bg-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(96,72,42,.30),inset 0 0 44px rgba(96,72,42,.14);mix-blend-mode:multiply}
@@ -115,7 +115,7 @@
   .week-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(150,52,44,.4);border-radius:50%}
 
   /* ── walking route: yellow dashed only, no road surface ── */
-  .route-layer{position:absolute;inset:0;width:6144px;height:623px;z-index:4;pointer-events:none;overflow:visible}
+  .route-layer{position:absolute;inset:0;width:6144px;height:1024px;z-index:4;pointer-events:none;overflow:visible}
   .route-under{fill:none;stroke:rgba(92,60,20,.52);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:5 7}
   .route-pending{fill:none;stroke:#d28a1f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.9))}
   .route-done-under{fill:none;stroke:rgba(118,34,22,.58);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
@@ -271,6 +271,9 @@
   .week-title .city{font-family:var(--hand);font-size:10px;color:#8a6420;letter-spacing:.4px}
   .dock-spacer{flex:1}
   .dock-points{font-family:var(--latin);font-size:7px;font-weight:800;letter-spacing:.5px;background:#f6e9c8;border:1px solid #d9bf88;color:#8a6420;border-radius:999px;padding:3px 7px;white-space:nowrap}
+  .atlas-btn{font-family:var(--latin);font-size:7px;font-weight:800;letter-spacing:.4px;background:rgba(255,250,240,.7);border:1.5px solid rgba(43,42,74,.3);border-radius:999px;padding:3px 7px;color:var(--ink-2);white-space:nowrap}
+  .atlas-btn:hover{background:#fff6df;border-color:var(--ink)}
+  .mobile-atlas{display:none}
   .today-pill{font-size:7.5px;font-weight:800;color:var(--ink);background:var(--mustard);border:1.5px solid var(--ink);border-radius:5px;padding:4px 8px;white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.16)}
   .day-tabs{display:flex;align-items:stretch;gap:2px;padding-top:6px}
   .day-tab{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 3px;border-radius:6px;border:1.5px solid transparent;transition:.16s}
@@ -330,6 +333,26 @@
   .wo-progress i{display:block;height:100%;background:linear-gradient(90deg,#b23a33,#dfa63e);width:0;animation:woBar 2.8s linear forwards}
   @keyframes woBar{to{width:100%}}
 
+  /* ── atlas collection ── */
+  .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}
+  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
+  .atlas-card::-webkit-scrollbar{width:6px}
+  .atlas-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
+  .atlas-title{font-family:var(--kai);font-size:30px;font-weight:700;margin-top:4px}
+  .atlas-sub{font-size:9px;color:var(--muted);margin-top:5px;line-height:1.6}
+  .atlas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .atlas-item{position:relative;border:1.5px solid rgba(43,42,74,.22);border-radius:8px;overflow:hidden;background:#fffaf0;padding:0;text-align:left;transition:.15s}
+  .atlas-item:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ink)}
+  .atlas-item img{width:100%;height:92px;object-fit:cover;display:block}
+  .atlas-item .ai-name{display:block;padding:6px 8px 3px;font-family:var(--kai);font-size:14px;font-weight:700;line-height:1.2}
+  .atlas-item .ai-name small{display:block;font-family:var(--latin);font-size:6.5px;letter-spacing:1px;color:var(--muted);margin-top:1px}
+  .atlas-item .ai-state{position:absolute;right:6px;top:6px;font-family:var(--latin);font-size:6.5px;font-weight:800;padding:2px 5px;border-radius:3px;background:rgba(253,247,233,.92);color:var(--muted)}
+  .atlas-item.done .ai-state{background:var(--olive);color:#fff8e9}
+  .atlas-item.current .ai-state{background:var(--coral);color:#fff8e9}
+  .atlas-item.current{outline:2px solid var(--coral);outline-offset:1px}
+  .atlas-item.locked{opacity:.62}
+  .atlas-item.locked img{filter:grayscale(.7) sepia(.25)}
+
   .toast{position:fixed;z-index:90;left:50%;bottom:132px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:10px;padding:9px 16px;font-size:11px;font-weight:700;box-shadow:0 12px 30px rgba(10,10,40,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .toast b{color:var(--mustard)}
@@ -346,6 +369,9 @@
     .map-note{display:none}
   }
   @media (max-width:760px){
+    .atlas-grid{grid-template-columns:repeat(2,1fr)}
+    .atlas-card{padding:18px 16px 16px}
+    .atlas-title{font-size:24px}
     .pet-card{width:150px;padding:8px}
     .task-cta{bottom:84px;height:50px;padding:0 12px 0 8px;gap:7px}
     .tc-ico{width:30px;height:30px;font-size:15px}
@@ -357,8 +383,17 @@
     .pet-cat img{width:38px}
     .day-card{left:10px!important;right:10px;top:auto!important;bottom:118px;width:auto;max-height:46vh}
     .route-dock{width:calc(100vw - 20px);left:10px;right:auto;bottom:10px;transform:none}
-    .dock-top{gap:5px}
+    .dock-top{gap:5px;flex-wrap:nowrap}
+    .dock-points{display:none}
+    .atlas-btn{display:none}
     .week-title b{font-size:10px}
+    .week-title .city{display:none}
+    .week-title .kicker{font-size:5.4px;letter-spacing:.8px}
+    .day-tabs{overflow-x:auto;padding-bottom:2px;gap:0;scrollbar-width:none}
+    .day-tabs::-webkit-scrollbar{display:none}
+    .day-tab{flex:0 0 42px;padding:4px 0 3px}
+    .day-tab .date{font-size:9.5px}
+    .mobile-atlas{display:flex;align-items:center;gap:4px;position:absolute;right:12px;top:12px;z-index:40;background:rgba(253,247,233,.92);border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-size:9px;font-weight:800;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.14)}
     .journey-nav,.map-cap{display:none}
     .deco-title .en{font-size:38px}
   }
@@ -394,11 +429,13 @@
     </div>
     <div class="nd-sec">页面导航</div>
     <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>放学地图</a>
+    <a class="nd-link" href="neufire-map-book.html"><i></i>地图绘本 · 翻翻乐</a>
     <a class="nd-link" href="neufire-learning-dungeon.html"><i></i>学习副本</a>
     <a class="nd-link" href="neufire-buddy-space.html"><i></i>我的搭子</a>
     <a class="nd-link" href="neufire-learning-profile.html"><i></i>学习画像</a>
     <a class="nd-link" href="neufire-message-center.html"><i></i>消息中心</a>
     <a class="nd-link" href="neufire-assistant.html"><i></i>AI 助手</a>
+    <a class="nd-link" href="neufire-profile-center.html"><i></i>个人中心</a>
   </aside>
   <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag" @wheel.prevent="onWheel">
     <div class="map-world" :class="{dragging,'no-anim':!worldReady}" :style="{transform:worldTransform}">
@@ -471,7 +508,7 @@
       <div class="route-start" style="left:92px;top:392px"><span></span>START</div>
 
       <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin" :class="[d.state,{selected:selected===d.n}]"
-              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*623)+'px'}" @click="selectDay(d.n)" :title="d.place">
+              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
         <span class="pin-tail"></span>
         <span class="pin-disc">
           <svg v-if="d.state==='done'" viewBox="0 0 24 24" class="pin-ico"><use href="#i-check"/></svg>
@@ -480,7 +517,7 @@
         <span class="pin-tag">D{{ d.n }}</span>
       </button>
 
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*623-14)+'px'}">
+      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
         <img src="assets/lucky-sticker.png" alt="Lucky">
         <span class="cat-tag">LUCKY</span>
       </div>
@@ -577,7 +614,7 @@
         </div>
       </template>
       <div v-else-if="selectedDay.state==='done'" class="done-line">✓ 已打卡 · 暖句和火花的零食都在这里</div>
-      <div v-else class="locked-line">还没走到这里 · 先完成前面的路</div>
+      <div v-else-if="!previewMode" class="locked-line">还没走到这里 · 先完成前面的路</div>
 
       <div v-if="selectedDay.state==='done'" class="shop">
         <div class="shop-title">给 Lucky 带点吃的？</div>
@@ -610,14 +647,34 @@
     </div>
   </transition>
 
+  <transition name="card">
+    <div class="atlas-overlay" v-if="atlasOpen" @click.self="atlasOpen=false">
+      <div class="atlas-card">
+        <button class="sc-close" @click="atlasOpen=false">×</button>
+        <div class="wo-kicker">MY TRAVEL ATLAS</div>
+        <h2 class="atlas-title">地图册 · {{ collectedCount }}/{{ maps.length }}</h2>
+        <p class="atlas-sub">走过的地方会留在这里。点开可以回看，也可以预览还没走到的地图。</p>
+        <div class="atlas-grid">
+          <button v-for="(m,i) in maps" :key="'atlas-'+m.id" class="atlas-item" :class="mapStatus(i)"
+                  @click="openMapWeek(i)">
+            <img :src="m.src" :alt="m.city">
+            <span class="ai-name">{{ m.cn }}<small>{{ m.en }} · {{ m.sub }}</small></span>
+            <span class="ai-state">{{ mapStatusLabel(i) }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </transition>
+
   <section class="route-dock">
     <div class="dock-top">
       <button class="week-arrow" :disabled="!canPrev" :title="canPrev?'上一周':'已经是最早的一周'" @click="goWeek(-1)">‹</button>
-      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
+      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em><em v-else-if="previewMode" class="arch">· 预览</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
       <button class="week-arrow" :disabled="!canNext" :title="canNext?'下一周':'这是本周'" @click="goWeek(1)">›</button>
       <div class="dock-spacer"></div>
       <span class="dock-points">✦ {{ points }} 学识</span>
-      <button v-if="isArchive" class="today-pill" @click="backToLive">回到本周</button>
+      <button class="atlas-btn" @click="atlasOpen=true">地图册</button>
+      <button v-if="isArchive || previewMode" class="today-pill" @click="backToLive">回到本周</button>
       <button v-else class="today-pill" @click="goToday">回到今天</button>
     </div>
     <div class="day-tabs">
@@ -643,6 +700,51 @@ const ROUTE_PATH = 'M92,645 C300,700 700,500 1167,492 S1500,660 1966,614 S2300,4
 const PIN_POS = [[7,62],[19,48],[32,60],[45,43],[58,55],[71,67],[84,50]];
 
 const MAPS = [
+  {
+    id:'vienna', city:'维也纳', cn:'维也纳', en:'VIENNA', country:'AUSTRIA', sub:'夜色、马车与圆舞曲',
+    src:'assets/maps/维也纳.jpg',
+    route:'M92,850 C400,858 900,866 1167,862 C1500,858 1750,838 1966,844 C2250,852 2550,866 2765,862 C3050,858 3350,838 3564,844 C3850,852 4150,870 4362,866 C4650,862 4950,842 5161,846 C5450,850 5700,864 5868,858',
+    pins:[[7,83],[19,85],[32,83],[45,85],[58,83],[71,85],[84,83]],
+    start:{x:92,y:850}, end:{x:5868,y:858},
+    stops:[
+      {name:'国家歌剧院', type:'daily'},
+      {name:'克恩顿大街', type:'street'},
+      {name:'马车巡游', type:'street'},
+      {name:'圣斯特凡大教堂', type:'daily'},
+      {name:'霍夫堡', type:'daily'},
+      {name:'中央咖啡馆', type:'cafe'},
+      {name:'美泉宫', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 16 · vienna by night',cn:'夜晚的环城大道，像一首圆舞曲。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'shanghai-bund', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'海派旧梦',
+    src:'assets/maps/shanghai.jpg?v=2',
+    stops:[
+      {name:'外滩', type:'street'},
+      {name:'南京路步行街', type:'food'},
+      {name:'豫园', type:'daily'},
+      {name:'上海博物馆 · 人民广场', type:'daily'},
+      {name:'新天地', type:'cafe'},
+      {name:'思南公馆', type:'daily'},
+      {name:'武康路', type:'cafe'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:100},
+      postmark:{x:1150,y:90},
+      note:{x:1360,y:228,hand:'week 19 · bund to wukang',cn:'从外滩出发，走进梧桐区。'},
+      tape:{left:'470px',top:'158px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:190}
+    }
+  },
   {
     id:'xiuxian', city:'修仙界', cn:'修仙', en:'IMMORTAL REALM', country:'云海', sub:'山门与丹霞',
     src:'assets/maps/修仙.png',
@@ -726,13 +828,409 @@ const MAPS = [
       tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
       stamp:{x:5730,y:230}
     }
+  },
+  {
+    id:'paris', city:'巴黎', cn:'巴黎', en:'PARIS', country:'FRANCE', sub:'塞纳河与左岸手账',
+    src:'assets/maps/巴黎.jpg',
+    route:'M92,700 C400,720 900,732 1167,727 C1500,722 1750,700 1966,707 C2250,716 2550,724 2765,717 C3050,708 3350,700 3564,707 C3850,716 4150,732 4362,727 C4650,721 4950,703 5161,707 C5450,712 5700,694 5868,700',
+    pins:[[7,70],[19,71],[32,69],[45,70],[58,69],[71,71],[84,69]],
+    start:{x:92,y:700}, end:{x:5868,y:700},
+    stops:[
+      {name:'塞纳河畔', type:'street'},
+      {name:'埃菲尔铁塔', type:'daily'},
+      {name:'卢浮宫金字塔', type:'daily'},
+      {name:'杜乐丽花园', type:'cafe'},
+      {name:'协和广场', type:'street'},
+      {name:'香榭丽舍', type:'street'},
+      {name:'凯旋门', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 06 · along the seine',cn:'沿着塞纳河，走到灯亮起来。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'chuanxi', city:'川西', cn:'川西', en:'WEST SICHUAN', country:'CHINA', sub:'雪山海子与彩林',
+    src:'assets/maps/川西.jpg',
+    route:'M92,760 C400,745 900,735 1167,730 C1500,724 1750,745 1966,750 C2250,756 2550,726 2765,720 C3050,714 3350,736 3564,740 C3850,745 4150,762 4362,760 C4650,758 4950,736 5161,730 C5450,724 5700,744 5868,750',
+    pins:[[7,74],[19,71],[32,73],[45,70],[58,72],[71,74],[84,71]],
+    start:{x:92,y:760}, end:{x:5868,y:750},
+    stops:[
+      {name:'雪山垭口', type:'daily'},
+      {name:'高山海子', type:'daily'},
+      {name:'草甸木桥', type:'street'},
+      {name:'河湾', type:'street'},
+      {name:'彩林', type:'daily'},
+      {name:'松林营地', type:'cafe'},
+      {name:'藏寨客栈', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 07 · into the mountains',cn:'山风很轻，把心事吹远一点。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'london', city:'伦敦', cn:'伦敦', en:'LONDON', country:'UK', sub:'红色巴士与泰晤士河',
+    src:'assets/maps/伦敦.jpg',
+    route:'M92,790 C400,775 900,762 1167,760 C1500,758 1750,772 1966,775 C2250,778 2550,754 2765,750 C3050,746 3350,776 3564,780 C3850,784 4150,766 4362,760 C4650,754 4950,780 5161,785 C5450,790 5700,780 5868,780',
+    pins:[[7,77],[19,74],[32,76],[45,73],[58,76],[71,74],[84,77]],
+    start:{x:92,y:790}, end:{x:5868,y:780},
+    stops:[
+      {name:'塔桥', type:'daily'},
+      {name:'大本钟', type:'daily'},
+      {name:'威斯敏斯特教堂', type:'daily'},
+      {name:'伦敦眼', type:'cafe'},
+      {name:'红色电话亭', type:'street'},
+      {name:'双层巴士', type:'street'},
+      {name:'中国城牌楼', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 08 · mind the gap',cn:'雨停之前，先钻进红色电话亭。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'sydney', city:'悉尼', cn:'悉尼', en:'SYDNEY', country:'AUSTRALIA', sub:'歌剧院与海港风',
+    src:'assets/maps/悉尼.jpg',
+    route:'M92,800 C400,785 900,772 1167,770 C1500,768 1750,786 1966,790 C2250,794 2550,764 2765,760 C3050,756 3350,790 3564,795 C3850,800 4150,776 4362,770 C4650,764 4950,796 5161,800 C5450,804 5700,792 5868,790',
+    pins:[[7,78],[19,75],[32,77],[45,74],[58,78],[71,75],[84,78]],
+    start:{x:92,y:800}, end:{x:5868,y:790},
+    stops:[
+      {name:'歌剧院', type:'daily'},
+      {name:'海港大桥', type:'daily'},
+      {name:'环形码头', type:'cafe'},
+      {name:'岩石区', type:'street'},
+      {name:'天际线', type:'street'},
+      {name:'邦迪海滩', type:'daily'},
+      {name:'情人港', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 09 · by the harbour',cn:'海风把头发吹乱，也把心情吹亮。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'iceland', city:'冰岛', cn:'冰岛', en:'ICELAND', country:'ICELAND', sub:'冰湖与极光',
+    src:'assets/maps/冰岛.jpg',
+    route:'M92,720 C400,735 900,742 1167,738 C1500,734 1750,712 1966,718 C2250,726 2550,742 2765,738 C3050,734 3350,712 3564,718 C3850,726 4150,748 4362,744 C4650,740 4950,718 5161,722 C5450,726 5700,742 5868,736',
+    pins:[[7,71],[19,72],[32,70],[45,72],[58,70],[71,73],[84,70]],
+    start:{x:92,y:720}, end:{x:5868,y:736},
+    stops:[
+      {name:'冰川泻湖', type:'daily'},
+      {name:'浮冰滩', type:'street'},
+      {name:'雪中小镇', type:'daily'},
+      {name:'红顶教堂', type:'daily'},
+      {name:'雪山公路', type:'street'},
+      {name:'冰瀑', type:'daily'},
+      {name:'极光营地', type:'cafe'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 10 · under the aurora',cn:'雪落在冰湖上，极光慢慢亮起来。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'sanfrancisco', city:'旧金山', cn:'旧金山', en:'SAN FRANCISCO', country:'USA', sub:'金门大桥与叮叮车',
+    src:'assets/maps/旧金山.jpg',
+    route:'M92,750 C400,762 900,772 1167,768 C1500,764 1750,740 1966,746 C2250,754 2550,772 2765,768 C3050,764 3350,740 3564,746 C3850,754 4150,778 4362,774 C4650,770 4950,746 5161,750 C5450,754 5700,772 5868,766',
+    pins:[[7,73],[19,75],[32,73],[45,75],[58,73],[71,75],[84,73]],
+    start:{x:92,y:750}, end:{x:5868,y:766},
+    stops:[
+      {name:'金门大桥', type:'daily'},
+      {name:'渔人码头', type:'food'},
+      {name:'叮叮车', type:'street'},
+      {name:'九曲花街', type:'street'},
+      {name:'彩绘女士', type:'daily'},
+      {name:'联合广场', type:'cafe'},
+      {name:'双子峰', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 11 · golden hour',cn:'金门大桥的日落，值得多站一会儿。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'qingdao', city:'青岛', cn:'青岛', en:'QINGDAO', country:'CHINA', sub:'红瓦绿树与海风',
+    src:'assets/maps/青岛.jpg',
+    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
+    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
+    start:{x:92,y:790}, end:{x:5868,y:800},
+    stops:[
+      {name:'栈桥', type:'daily'},
+      {name:'天主教堂', type:'daily'},
+      {name:'八大关', type:'street'},
+      {name:'五四广场', type:'daily'},
+      {name:'奥帆中心', type:'street'},
+      {name:'海水浴场', type:'cafe'},
+      {name:'崂山脚下', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 12 · red roofs & sea',cn:'红瓦绿树，海风把夏天吹回来。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'weihai', city:'威海', cn:'威海', en:'WEIHAI', country:'CHINA', sub:'雪后灯塔与海',
+    src:'assets/maps/威海.jpg',
+    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
+    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
+    start:{x:92,y:820}, end:{x:5868,y:830},
+    stops:[
+      {name:'灯塔', type:'daily'},
+      {name:'幸福门', type:'daily'},
+      {name:'海边公路', type:'street'},
+      {name:'雪后老街', type:'street'},
+      {name:'环翠楼', type:'daily'},
+      {name:'码头', type:'cafe'},
+      {name:'海草房', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 13 · snow by the sea',cn:'雪落在灯塔上，海面很安静。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'hawaii', city:'夏威夷', cn:'夏威夷', en:'HAWAII', country:'USA', sub:'威基基落日与海湾',
+    src:'assets/maps/夏威夷.jpg',
+    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
+    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
+    start:{x:92,y:790}, end:{x:5868,y:800},
+    stops:[
+      {name:'威基基海滩', type:'daily'},
+      {name:'棕榈大道', type:'street'},
+      {name:'钻石头山', type:'daily'},
+      {name:'恐龙湾', type:'street'},
+      {name:'火山岩洞', type:'daily'},
+      {name:'海滩日落', type:'cafe'},
+      {name:'港口码头', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 14 · aloha sunset',cn:'在海边等到日落，什么都不用想。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'amusement', city:'游乐园', cn:'游乐园', en:'AMUSEMENT PARK', country:'DREAMLAND', sub:'城堡、木马与烟花',
+    src:'assets/maps/游乐园.jpg',
+    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
+    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
+    start:{x:92,y:820}, end:{x:5868,y:830},
+    stops:[
+      {name:'城堡大门', type:'daily'},
+      {name:'花园喷泉', type:'street'},
+      {name:'摩天轮', type:'daily'},
+      {name:'旋转木马', type:'daily'},
+      {name:'过山车', type:'street'},
+      {name:'游戏摊位', type:'cafe'},
+      {name:'烟花广场', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 15 · castle & fireworks',cn:'木马转一圈，烟花就亮了。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+
+  {
+    id:'florence', city:'佛罗伦萨', cn:'佛罗伦萨', en:'FLORENCE', country:'ITALY', sub:'红顶、钟楼与落日',
+    src:'assets/maps/佛罗伦萨.jpg',
+    route:'M92,830 C400,840 900,848 1167,844 C1500,840 1750,818 1966,824 C2250,832 2550,846 2765,842 C3050,838 3350,818 3564,824 C3850,832 4150,852 4362,848 C4650,844 4950,822 5161,826 C5450,830 5700,846 5868,840',
+    pins:[[7,81],[19,83],[32,81],[45,83],[58,81],[71,83],[84,81]],
+    start:{x:92,y:830}, end:{x:5868,y:840},
+    stops:[
+      {name:'老桥', type:'daily'},
+      {name:'阿诺河畔', type:'street'},
+      {name:'圣母百花大教堂', type:'daily'},
+      {name:'乔托钟楼', type:'daily'},
+      {name:'领主广场', type:'street'},
+      {name:'米开朗基罗广场', type:'cafe'},
+      {name:'托斯卡纳山丘', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 17 · tuscan sunset',cn:'红顶被落日染亮，钟声刚好响起。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'beijing-axis', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'中轴线上的七站',
+    src:'assets/maps/beijing.jpg',
+    stops:[
+      {name:'天安门', type:'street'},
+      {name:'故宫', type:'daily'},
+      {name:'景山公园', type:'daily'},
+      {name:'天坛公园', type:'daily'},
+      {name:'雍和宫', type:'daily'},
+      {name:'国子监 / 孔庙', type:'cafe'},
+      {name:'南锣鼓巷', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:92},
+      postmark:{x:1150,y:82},
+      note:{x:1360,y:220,hand:'week 17 · walk the axis',cn:'沿着中轴线，慢慢走完七站。'},
+      tape:{left:'470px',top:'150px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:180}
+    }
+  },
+  {
+    id:'beijing-modern', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'老城新景',
+    src:'assets/maps/beijing-modern.jpg',
+    stops:[
+      {name:'什刹海', type:'cafe'},
+      {name:'前门大街', type:'food'},
+      {name:'清华北大', type:'daily'},
+      {name:'奥林匹克公园 · 鸟巢', type:'street'},
+      {name:'奥林匹克公园 · 水立方', type:'daily'},
+      {name:'环球影城', type:'food'},
+      {name:'八达岭长城', type:'street'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:92},
+      postmark:{x:1150,y:82},
+      note:{x:1360,y:220,hand:'week 18 · old & new',cn:'从什刹海，一路走到长城。'},
+      tape:{left:'470px',top:'150px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:180}
+    }
+  },
+
+  {
+    id:'shanghai-future', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'摩登新岸',
+    src:'assets/maps/shanghai-future.jpg',
+    stops:[
+      {name:'陆家嘴三件套', type:'street'},
+      {name:'东方明珠', type:'daily'},
+      {name:'上海迪士尼', type:'food'},
+      {name:'上海科技馆', type:'daily'},
+      {name:'上海天文馆', type:'daily'},
+      {name:'海昌海洋公园', type:'street'},
+      {name:'上海自然博物馆', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:680,y:100},
+      postmark:{x:1150,y:90},
+      note:{x:1360,y:228,hand:'week 20 · future shanghai',cn:'从云端，一路玩到海边。'},
+      tape:{left:'470px',top:'158px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:1620,y:190}
+    }
   }
 ];
+
+/* ── 每张地图的车站 / 机场（用于车票、机票交互） ── */
+const STATION_DEFAULT = {
+  name:'青城山站 / 天府机场', icon:'🚄',
+  desc:'走到这里，可以选择用学识换一张车票或机票，带 Lucky 去更远的地方。路线不会变，窗外的地图会。',
+  transport:[
+    {icon:'🚄', name:'高铁票', desc:'青城山站 · 约 20 分钟', price:30},
+    {icon:'✈️', name:'机票', desc:'天府机场 · 约 1 小时', price:80}
+  ]
+};
+const STATIONS = {
+  'hk-tram':{name:'西九龙站 / 香港机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'西九龙站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'香港机场 · 约 1 小时',price:80}]},
+  nantong:{name:'南通站 / 兴东机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'南通站 · 约 15 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'兴东机场 · 约 40 分钟',price:80}]},
+  'hk-collage':{name:'西九龙站 / 香港机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'西九龙站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'香港机场 · 约 1 小时',price:80}]},
+  budapest:{name:'东站 / 李斯特机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'东站 · 约 25 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'李斯特机场 · 约 50 分钟',price:80}]},
+  moscow:{name:'白俄罗斯站 / 谢列梅捷沃机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'白俄罗斯站 · 约 30 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'谢列梅捷沃机场 · 约 1 小时',price:80}]},
+  paris:{name:'巴黎北站 / 戴高乐机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'巴黎北站 · 约 25 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'戴高乐机场 · 约 50 分钟',price:80}]},
+  chuanxi:{name:'青城山站 / 天府机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'青城山站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'天府机场 · 约 1 小时',price:80}]},
+  london:{name:'国王十字车站 / 希思罗机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'国王十字车站 · 约 30 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'希思罗机场 · 约 1 小时',price:80}]},
+  sydney:{name:'中央车站 / 悉尼机场', icon:'🚆', transport:[
+    {icon:'🚆',name:'城铁票',desc:'中央车站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'悉尼机场 · 约 30 分钟',price:80}]},
+  iceland:{name:'雷克雅未克车站 / 凯夫拉维克机场', icon:'🚌', transport:[
+    {icon:'🚌',name:'大巴票',desc:'雷克雅未克车站 · 约 45 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'凯夫拉维克机场 · 约 50 分钟',price:80}]},
+  sanfrancisco:{name:'联合广场站 / 旧金山机场', icon:'🚋', transport:[
+    {icon:'🚋',name:'叮叮车票',desc:'联合广场 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'旧金山机场 · 约 40 分钟',price:80}]},
+  qingdao:{name:'青岛站 / 胶东机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'青岛站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'胶东机场 · 约 1 小时',price:80}]},
+  weihai:{name:'威海站 / 大水泊机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'威海站 · 约 15 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'大水泊机场 · 约 50 分钟',price:80}]},
+  hawaii:{name:'威基基站 / 檀香山机场', icon:'🚌', transport:[
+    {icon:'🚌',name:'巴士票',desc:'威基基 · 约 30 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'檀香山机场 · 约 25 分钟',price:80}]},
+  amusement:{name:'乐园正门站 / 星光车站', icon:'🎠', transport:[
+    {icon:'🎠',name:'小火车票',desc:'乐园正门 · 约 10 分钟',price:30},
+    {icon:'✨',name:'星光快线',desc:'星光车站 · 约 20 分钟',price:80}]},
+  vienna:{name:'中央车站 / 维也纳机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'中央车站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'维也纳机场 · 约 40 分钟',price:80}]},
+  florence:{name:'新圣母玛利亚车站 / 佛罗伦萨机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'新圣母玛利亚车站 · 约 15 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'佛罗伦萨机场 · 约 35 分钟',price:80}]}
+};
+MAPS.forEach(m => {
+  m.station = Object.assign({}, STATION_DEFAULT, STATIONS[m.id] || {});
+});
 
 const WEEK_CN = ['周一','周二','周三','周四','周五','周六','周日'];
 const EN_WEEK = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const WEEK0 = new Date(2026,10,30); // Monday 11/30/2026
 const LS_KEY = 'lucky-weekly-atlas-v1';
+const ATLAS_VERSION = 2;
 const EXTRA_KEY = 'lucky-daily-extra-v1';
 const QUOTES = [
   '新的一天，从慢慢走开始。','路边的风有点凉，记得把外套拉好。','今天不用很快，走到这里就很好。','如果有点累，就看看树影晃一晃。',
@@ -773,22 +1271,23 @@ createApp({
     let extra = {};
     try{extra = JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}')}catch(e){}
 
-    let weekNo = Number.isInteger(saved.weekNo) && saved.weekNo >= 1 ? saved.weekNo : 1;
-    let doneDays = Array.isArray(saved.doneDays)
+    const freshStart = saved.v !== ATLAS_VERSION;
+    let weekNo = freshStart ? 1 : (Number.isInteger(saved.weekNo) && saved.weekNo >= 1 ? saved.weekNo : 1);
+    let doneDays = freshStart ? [] : (Array.isArray(saved.doneDays)
       ? saved.doneDays.filter(i => Number.isInteger(i) && i >= 0 && i < 7)
-      : (weekNo === 1 ? [0,1,2,3,4,5] : []);
-    let todayIdx = Number.isInteger(saved.todayIdx) ? Math.min(6, Math.max(0, saved.todayIdx)) : (weekNo === 1 ? 6 : 0);
+      : []);
+    let todayIdx = freshStart ? 0 : (Number.isInteger(saved.todayIdx) ? Math.min(6, Math.max(0, saved.todayIdx)) : 0);
     if(doneDays.length >= 7){ weekNo += 1; doneDays = []; todayIdx = 0; }
 
     const points = Number.isFinite(saved.points) ? saved.points : 236;
-    const streak = Number.isFinite(saved.streak) ? saved.streak : 6;
+    const streak = freshStart ? 0 : (Number.isFinite(saved.streak) ? saved.streak : 0);
     const pet = saved.pet && typeof saved.pet === 'object'
       ? {food: saved.pet.food ?? 2, mood: saved.pet.mood ?? 72}
       : {food: 2, mood: 72};
 
     return {
       maps: MAPS,
-      routePath: ROUTE_PATH,
+      freshStart,
       weekNo,
       doneDays,
       todayIdx,
@@ -799,6 +1298,8 @@ createApp({
       cardOpen: false,
       menuOpen: false,
       stationOpen: false,
+      atlasOpen: false,
+      previewMode: false,
       weekComplete: false,
       viewWeek: null,
       toast: '',
@@ -807,7 +1308,7 @@ createApp({
       noHomeworkMap: extra.noHomework || {},
       noteDraft: '',
       aiTalked: false,
-      cam: {s:Math.max(innerWidth/6144, innerHeight/623), tx:0, ty:0},
+      cam: (()=>{const vw=innerWidth,vh=innerHeight;return {s:Math.max(vw/6144, vh/1024), tx:0, ty:0};})(),
       worldReady: false,
       dragging: false,
       dragStart: null,
@@ -817,17 +1318,20 @@ createApp({
   },
 
   computed:{
+    routePath(){ return this.currentMap.route || ROUTE_PATH; },
     shownWeek(){ return this.viewWeek || this.weekNo; },
-    isArchive(){ return this.viewWeek !== null && this.viewWeek !== this.weekNo; },
+    isArchive(){ return this.viewWeek !== null && this.viewWeek !== this.weekNo && !this.previewMode; },
     canPrev(){ return this.shownWeek > 1; },
     canNext(){ return this.shownWeek < this.weekNo; },
     currentMap(){ return MAPS[(this.shownWeek - 1) % MAPS.length]; },
     nextMap(){ return MAPS[this.shownWeek % MAPS.length]; },
     mapNo(){ return ((this.shownWeek - 1) % MAPS.length) + 1; },
+    collectedCount(){ return this.maps.reduce((n,m,i) => n + (this.mapStatus(i) === 'locked' ? 0 : 1), 0); },
 
     /* red dashed segment: from the start to the furthest completed node */
     donePath(){
       if(!this.routeLen || !this.pinLens.length) return '';
+      if(this.previewMode) return '';
       if(this.isArchive) return this.buildPath(this.routeLen);
       const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
       const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
@@ -846,12 +1350,13 @@ createApp({
       const wk = this.shownWeek;
       return map.stops.map((stop, i) => {
         const dt = dateFor(wk, i);
-        const isDone = this.isArchive ? true : this.doneDays.includes(i);
+        const isDone = this.previewMode ? false : (this.isArchive ? true : this.doneDays.includes(i));
         const state = isDone ? 'done' : (i === this.todayIdx ? 'current' : 'locked');
+        const pos = (map.pins && map.pins[i]) || PIN_POS[i];
         return {
           n: i + 1, idx: i, week: wk,
           place: stop.name, shopType: stop.type,
-          left: PIN_POS[i][0], top: PIN_POS[i][1],
+          left: pos[0], top: pos[1],
           md: dt.md, dow: dt.dow, en: dt.en,
           state, isToday: !this.isArchive && i === this.todayIdx,
           quote: QUOTES[(dayOffset(wk, i)) % QUOTES.length]
@@ -861,7 +1366,7 @@ createApp({
 
     selectedDay(){ return this.weekDays[this.selected - 1] || this.weekDays[0]; },
     weekRange(){ return dateFor(this.shownWeek, 0).md + ' — ' + dateFor(this.shownWeek, 6).md; },
-    stateLabel(){ const d = this.selectedDay; return d.state === 'done' ? 'DONE' : d.state === 'current' ? 'TODAY' : 'LOCKED'; },
+    stateLabel(){ if(this.previewMode) return 'PREVIEW'; const d = this.selectedDay; return d.state === 'done' ? 'DONE' : d.state === 'current' ? 'TODAY' : 'LOCKED'; },
     shopItems(){ return SHOPS[this.selectedDay.shopType] || SHOPS.daily; },
     petMood(){ return this.pet.mood >= 80 ? '今天心情超好' : this.pet.mood >= 50 ? '暖乎乎地跟着你' : '有点饿了，想吃饭团'; },
     doneTasks(){ return this.tasks.filter(t => t.done).length; },
@@ -895,8 +1400,54 @@ createApp({
     cardFlipped(){ return this.cardLayout.flipped; }
   },
 
+  watch:{
+    shownWeek(){
+      this.syncHeader();
+      this.$nextTick(() => { try{ this.measureRoute(); }catch(e){} });
+    },
+    todayIdx(){ this.syncHeader(); }
+  },
+
   methods:{
     pad,
+
+    /* ── atlas / 地图册 ── */
+    mapStatus(i){
+      const len = this.maps.length;
+      if(this.weekNo > len){
+        const cur = (this.weekNo - 1) % len;
+        return i === cur ? 'current' : 'done';
+      }
+      const w = i + 1;
+      if(w < this.weekNo) return 'done';
+      if(w === this.weekNo) return 'current';
+      return 'locked';
+    },
+    mapStatusLabel(i){
+      const s = this.mapStatus(i);
+      return s === 'done' ? '已走过' : s === 'current' ? '本周' : '预览';
+    },
+    openMapWeek(i){
+      const st = this.mapStatus(i);
+      this.atlasOpen = false;
+      if(st === 'current'){ this.backToLive(); return; }
+      this.previewMode = st === 'locked';
+      this.viewWeek = i + 1;
+      this.cardOpen = false;
+      this.stationOpen = false;
+      this.selected = 1;
+      const m = this.maps[i];
+      this.toast = this.previewMode ? ('预览 · ' + m.city + ' · ' + m.sub) : ('翻阅第 ' + (i + 1) + ' 周的手账');
+      this.flash();
+      this.$nextTick(() => {
+        try{ this.measureRoute(); }catch(e){}
+        this.centerOn(0);
+      });
+    },
+    syncHeader(){
+      const el = document.getElementById('hdrWeek');
+      if(el) el.textContent = '第 ' + this.shownWeek + ' 周 · ' + (this.isArchive ? '回顾' : WEEK_CN[this.todayIdx]);
+    },
 
     /* ── route progress ── */
     measureRoute(){
@@ -905,7 +1456,8 @@ createApp({
       const L = el.getTotalLength();
       const N = 900, pts = [];
       for(let i = 0; i <= N; i++) pts.push(el.getPointAtLength(L * i / N));
-      this.pinLens = PIN_POS.map(([px, py]) => {
+      const pins = (this.currentMap && this.currentMap.pins) || PIN_POS;
+      this.pinLens = pins.map(([px, py]) => {
         const tx = px/100*6144, ty = py/100*1024;
         let best = 0, bd = Infinity;
         pts.forEach((p, i) => {
@@ -928,23 +1480,32 @@ createApp({
     },
 
     /* ── camera ── */
-    baseScale(){ const vw = innerWidth, vh = innerHeight; return Math.max(vw/6144, vh/623); },
-    centerOn(idx, animate){
+    baseScale(){
+      const vw = innerWidth, vh = innerHeight;
+      // 铺满全屏：按高度铺满，左右可以拖动看长卷的其余部分
+      return Math.max(vw / 6144, vh / 1024);
+    },
+    clampCam(){
+      const vw = innerWidth, vh = innerHeight, c = this.cam;
+      const w = 6144 * c.s, h = 1024 * c.s;
+      if(w <= vw) c.tx = (vw - w) / 2;
+      else c.tx = Math.min(0, Math.max(vw - w, c.tx));
+      if(h <= vh) c.ty = (vh - h) / 2;
+      else c.ty = Math.min(0, Math.max(vh - h, c.ty));
+    },
+    centerOn(idx){
       const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const s = Math.max(base, this.cam.s || base);
-      const x = PIN_POS[idx][0]/100*6144, y = PIN_POS[idx][1]/100*623;
-      let tx = vw/2 - s*x, ty = vh/2 - s*y;
-      tx = Math.min(0, Math.max(vw - s*6144, tx));
-      ty = Math.min(0, Math.max(vh - s*623, ty));
-      this.cam = {s, tx, ty};
+      const pos = (this.currentMap.pins && this.currentMap.pins[idx]) || PIN_POS[idx];
+      const x = pos[0]/100*6144, y = pos[1]/100*1024;
+      this.cam = {s, tx: vw/2 - s*x, ty: vh/2 - s*y};
+      this.clampCam();
     },
     centerAt(leftPct, topPct){
       const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const sc = Math.max(base, this.cam.s || base);
-      let tx = vw/2 - sc*(leftPct/100*6144), ty = vh/2 - sc*(topPct/100*623);
-      tx = Math.min(0, Math.max(vw - sc*6144, tx));
-      ty = Math.min(0, Math.max(vh - sc*623, ty));
-      this.cam = {s:sc, tx, ty};
+      this.cam = {s:sc, tx: vw/2 - sc*(leftPct/100*6144), ty: vh/2 - sc*(topPct/100*1024)};
+      this.clampCam();
     },
     startDrag(e){
       if(e.button !== 0) return;
@@ -955,24 +1516,20 @@ createApp({
     },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
-      const vw = innerWidth, vh = innerHeight, s = this.cam.s || this.baseScale();
       this.cam.tx = this.dragStart.tx + (e.clientX - this.dragStart.x);
       this.cam.ty = this.dragStart.ty + (e.clientY - this.dragStart.y);
-      this.cam.tx = Math.min(0, Math.max(vw - s*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - s*623, this.cam.ty));
+      this.clampCam();
     },
     endDrag(){ this.dragging = false; this.dragStart = null; },
     onWheel(e){
       const base = this.baseScale(), old = this.cam.s || base;
       const ns = Math.min(2.4, Math.max(base, old * Math.exp(-e.deltaY * 0.0012)));
       if(Math.abs(ns - old) < 0.0001) return;
-      const mx = e.clientX, my = e.clientY - 54;
+      const mx = e.clientX, my = e.clientY;
       this.cam.tx = mx - (mx - this.cam.tx) * (ns/old);
       this.cam.ty = my - (my - this.cam.ty) * (ns/old);
       this.cam.s = ns;
-      const vw = innerWidth, vh = innerHeight;
-      this.cam.tx = Math.min(0, Math.max(vw - ns*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - ns*623, this.cam.ty));
+      this.clampCam();
     },
 
     /* ── interaction ── */
@@ -1002,6 +1559,7 @@ createApp({
       if(target === this.shownWeek) return;
       this.cardOpen = false;
       this.stationOpen = false;
+      this.previewMode = false;
       this.viewWeek = target === this.weekNo ? null : target;
       this.selected = this.viewWeek === null ? this.todayIdx + 1 : 4;
       this.toast = this.viewWeek === null ? '回到本周 · 继续往前走' : '翻阅第 ' + this.viewWeek + ' 周的手账';
@@ -1009,6 +1567,7 @@ createApp({
     },
     backToLive(){
       this.viewWeek = null;
+      this.previewMode = false;
       this.cardOpen = false;
       this.selected = this.todayIdx + 1;
       this.syncDayExtras();
@@ -1112,6 +1671,7 @@ createApp({
       if(!this.weekComplete) return;
       const target = this.nextMap;
       this.weekComplete = false;
+      this.previewMode = false;
       this.weekNo += 1;
       this.doneDays = [];
       this.todayIdx = 0;
@@ -1133,7 +1693,7 @@ createApp({
     save(){
       try{
         localStorage.setItem(LS_KEY, JSON.stringify({
-          weekNo:this.weekNo, doneDays:this.doneDays, todayIdx:this.todayIdx,
+          v:ATLAS_VERSION, weekNo:this.weekNo, doneDays:this.doneDays, todayIdx:this.todayIdx,
           streak:this.streak, points:this.points, pet:this.pet
         }));
       }catch(e){}
@@ -1146,7 +1706,8 @@ createApp({
       try { this.measureRoute(); } catch(e) {}
       this.centerOn(this.todayIdx, false);
       // show a little more of the road behind today's pin on first load
-      this.cam.tx = Math.min(0, this.cam.tx + innerWidth * 0.14);
+      this.cam.tx += innerWidth * 0.14;
+      this.clampCam();
       // enable the pan/zoom transition only after the first frame is placed
       requestAnimationFrame(() => { this.worldReady = true; });
     });
@@ -1158,6 +1719,10 @@ createApp({
     });
     // warm the cache so the next weekly map fades in without a blank frame
     MAPS.forEach(m => { const img = new Image(); img.src = m.src; });
+    if(this.freshStart){
+      this.toast = '打卡从维也纳开始 · 第 1 天';
+      this.flash(4200);
+    }
     if(this.weekNo === 1 && this.doneDays.length === 6){
       this.toast = '本周最后一天 · 打卡后手账会翻到下一张地图';
       this.flash(4600);

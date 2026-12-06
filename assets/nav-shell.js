@@ -5,7 +5,8 @@
     { href: 'neufire-buddy-space.html', label: '我的搭子' },
     { href: 'neufire-learning-profile.html', label: '学习画像' },
     { href: 'neufire-message-center.html', label: '消息中心' },
-    { href: 'neufire-assistant.html', label: 'AI 助手' }
+    { href: 'neufire-assistant.html', label: 'AI 助手' },
+    { href: 'neufire-profile-center.html', label: '个人中心' }
   ];
   var current = decodeURIComponent((location.pathname.split('/').pop() || 'neufire-lucky-infinite-route.html'));
 

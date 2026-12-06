@@ -68,8 +68,9 @@
   .island:hover{transform:translate(-50%,-50%) scale(1.025)}
   .island-float{position:relative;width:100%;height:100%;animation:islandFloat 6.5s ease-in-out infinite}
   @keyframes islandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .island-float svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.13));transition:filter .2s ease}
-  .island.selected .island-float svg{filter:drop-shadow(0 12px 16px rgba(43,42,74,.13)) drop-shadow(0 0 14px rgba(223,166,62,.55))}
+  .island-float svg,.island-img{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.13));transition:filter .2s ease}
+  .island-img{object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+  .island.selected .island-float svg,.island.selected .island-img{filter:drop-shadow(0 12px 16px rgba(43,42,74,.13)) drop-shadow(0 0 14px rgba(223,166,62,.55))}
   .island-tag{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(2deg);background:var(--ink);color:#fff8e9;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.18);z-index:6;pointer-events:none}
   .island-sign{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(175deg,#fdf7e9,#f0e2c6);border:2px solid var(--ink);border-radius:6px;padding:4px 11px 5px;text-align:center;box-shadow:2.5px 3px 0 rgba(43,42,74,.18);white-space:nowrap;z-index:6;pointer-events:none;transition:transform .18s ease,box-shadow .18s ease}
   .island:hover .island-sign{transform:translateX(-50%) rotate(-.5deg) translateY(-2px);box-shadow:3px 4px 0 rgba(43,42,74,.2)}
@@ -77,7 +78,7 @@
   .island-sign b{display:block;font-family:var(--kai);font-size:14px;line-height:1.25;letter-spacing:.3px}
   .island-sign small{display:block;font-size:6.5px;color:var(--muted);line-height:1.3;letter-spacing:.2px}
   .island.selected .island-sign{box-shadow:3px 4px 0 rgba(43,42,74,.2),0 0 0 4px rgba(223,166,62,.34)}
-  .home-cat{position:absolute;left:50%;top:46%;width:31%;transform:translate(-50%,-68%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(43,42,74,.18))}
+  .home-cat{position:absolute;left:50%;top:64%;width:25%;transform:translate(-50%,-68%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(43,42,74,.18))}
   .home.island .island-sign b{font-size:15px}
 
   /* focus mode: dim the rest of the sea */
@@ -89,10 +90,11 @@
   .island-sign,.island-tag{transition:opacity .3s ease}
   .island.focused .island-sign,.island.focused .island-tag{opacity:0}
 
-  /* task route inside a focused island */
+  /* task route inside a focused island（更接近休闲游戏关卡地图的粗路径 + 关卡圆点） */
   .island-route{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
-  .island-route .route-cream{fill:none;stroke:#fdf7e9;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
-  .island-route .route-dash{fill:none;stroke:#5b4d3a;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 5;opacity:.55}
+  .island-route .route-edge{fill:none;stroke:#2b2a4a;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
+  .island-route .route-cream{fill:none;stroke:#fdf3d8;stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+  .island-route .route-dash{fill:none;stroke:#b08a52;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 7;opacity:.7}
   .route-stop{position:absolute;z-index:8;width:15px;height:15px;transform:translate(-50%,-50%);border-radius:50%;border:1.6px solid var(--stop,#b23a33);background:#fdf7e9;color:var(--stop,#b23a33);display:grid;place-items:center;font-family:var(--latin);font-size:8px;font-weight:800;box-shadow:1.5px 2px 0 rgba(43,42,74,.18);transition:transform .15s,box-shadow .15s;animation:stopIn .45s ease both}
   .route-stop.done{background:var(--stop,#6f8f5f);border-color:var(--stop,#6f8f5f);color:#fff8e9}
   .route-stop.active{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 5px rgba(223,166,62,.42),1.5px 2px 0 rgba(43,42,74,.18)}
@@ -106,22 +108,27 @@
   .rs-label{opacity:0;visibility:hidden;transition:opacity .15s ease}
   .route-stop:hover .rs-label,.route-stop.active .rs-label{opacity:1;visibility:visible}
   .island.dense .route-stop{width:14px;height:14px;font-size:7px;border-width:1.4px}
-  .island-route.dense .route-cream{stroke-width:3}
-  .island-route.dense .route-dash{stroke-width:1.05;stroke-dasharray:1 4.5}
+  .island-route.dense .route-edge{stroke-width:6}
+  .island-route.dense .route-cream{stroke-width:4.4}
+  .island-route.dense .route-dash{stroke-width:1.35;stroke-dasharray:2 6}
 
-  .chapter-node{position:absolute;z-index:8;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--c,#b23a33);background:#fdf7e9;color:var(--c,#b23a33);display:grid;place-items:center;font-family:var(--latin);font-size:9px;font-weight:800;box-shadow:1.5px 2px 0 rgba(43,42,74,.2);transition:transform .15s,box-shadow .15s;animation:stopIn .45s ease both}
+  .chapter-node{position:absolute;z-index:8;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;border:2.4px solid #fdf7e9;background:var(--c,#b23a33);color:#fff8e9;display:grid;place-items:center;font-family:var(--latin);font-size:11px;font-weight:800;box-shadow:0 3px 0 rgba(43,42,74,.3),0 0 0 1.5px var(--c,#b23a33);transition:transform .15s,box-shadow .15s;animation:stopIn .45s ease both;cursor:pointer}
+  .chapter-node::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.2px dashed rgba(255,248,233,.55);pointer-events:none}
+  .chapter-node:hover{transform:translate(-50%,-50%) scale(1.12)}
   .chapter-node.done{background:var(--c,#6f8f5f);color:#fff8e9}
-  .chapter-node.active{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 5px rgba(223,166,62,.35),1.5px 2px 0 rgba(43,42,74,.2)}
-  .chapter-node svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-  .cn-tag{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;background:rgba(253,247,233,.97);border:1.5px solid rgba(43,42,74,.5);border-radius:5px;padding:2px 6px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.12);pointer-events:none}
-  .chapter-node.side-r .cn-tag{left:calc(100% + 7px)}
-  .chapter-node.side-l .cn-tag{right:calc(100% + 7px)}
-  .cn-tag b{font-family:var(--kai);font-size:7.5px;font-weight:700;color:var(--ink)}
-  .cn-tag small{font-family:var(--latin);font-size:6.5px;font-weight:800;color:var(--muted)}
+  .chapter-node.active{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 6px rgba(223,166,62,.4),0 3px 0 rgba(43,42,74,.3)}
+  .chapter-node svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .cn-tag{position:absolute;top:50%;transform:translateY(-50%) rotate(-1.2deg);display:flex;align-items:center;gap:5px;background:#fffdf4;border:1.6px solid rgba(43,42,74,.55);border-radius:7px;padding:3px 7px;white-space:nowrap;box-shadow:2px 2.5px 0 rgba(43,42,74,.16);pointer-events:none}
+  .chapter-node.side-r .cn-tag{left:calc(100% + 8px)}
+  .chapter-node.side-l .cn-tag{right:calc(100% + 8px)}
+  .cn-tag b{font-family:var(--kai);font-size:8.5px;font-weight:700;color:var(--ink)}
+  .cn-tag small{font-family:var(--latin);font-size:7px;font-weight:800;color:var(--muted)}
   .cn-tag .pending{color:#9b8f7c;font-weight:700}
   .cn-now{font-style:normal;font-family:var(--latin);font-size:5.5px;font-weight:800;color:#8a6420;background:#f6e9c8;border:1px solid #d9bf88;border-radius:99px;padding:1px 4px}
-  .chapter-node.current:not(.active){box-shadow:0 0 0 4px rgba(223,166,62,.28),1.5px 2px 0 rgba(43,42,74,.2)}
-  .chapter-node.empty{border-style:dashed;opacity:.72}
+  .chapter-node.current:not(.active){animation:levelBob 2.2s ease-in-out infinite}
+  @keyframes levelBob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+  .chapter-node.empty{background:#fdf7e9;color:#9b8f7c;border-style:dashed;border-color:#b8a888;box-shadow:0 2px 0 rgba(43,42,74,.15);opacity:.85}
+  .chapter-node.empty::after{border-color:rgba(43,42,74,.2)}
 
   .chapter-pop{width:356px;max-height:calc(100% - 140px);overflow:auto}
   .task-desc{display:block;font-size:7px;line-height:1.45;color:#6b5e4a;margin-top:2px}
@@ -131,17 +138,25 @@
   .add-task-btn{width:100%;margin-top:10px;height:32px;border-radius:7px;border:1.5px dashed rgba(43,42,74,.4);background:rgba(255,250,240,.55);font-size:8.5px;font-weight:800;color:var(--ink-2)}
   .add-task-btn:hover{background:#fff6df}
 
-  /* ---------- sea info card ---------- */
-  .sea-card{position:absolute;z-index:36;left:16px;top:16px;width:246px;padding:12px 14px 11px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:9px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.12);transform:rotate(-.6deg)}
-  .sea-kicker{font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1.4px;color:var(--coral)}
-  .sea-title{font-family:var(--kai);font-size:19px;font-weight:700;letter-spacing:.4px;margin-top:2px}
-  .sea-desc{font-size:8px;line-height:1.6;color:var(--muted);margin-top:5px}
-  .sea-stats{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .sea-stat{background:rgba(255,250,240,.72);border:1px solid rgba(43,42,74,.18);border-radius:6px;padding:3px 7px;font-size:8px;color:var(--muted)}
-  .sea-stat b{color:var(--ink-2);font-weight:800}
-  .sea-stat.gold{background:#f6e9c8;border-color:#d9bf88;color:#8a6420}
-  .sea-legend{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:6.5px;color:var(--muted);letter-spacing:.3px}
-  .sea-legend i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ink);background:var(--mustard);transform:rotate(-4deg)}
+  /* ---------- entrance gate ---------- */
+  .gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer;overflow:hidden;
+    background:
+      radial-gradient(760px 560px at 50% 38%,#fbf6e6 0%,rgba(251,246,230,0) 70%),
+      radial-gradient(rgba(84,108,90,.16) 1px,transparent 1.3px) 0 0/26px 26px,
+      linear-gradient(180deg,#efe8d4 0%,#e3e9dd 100%)}
+  .gate-card{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 20px;text-align:center}
+  .gate-box{background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border-radius:10px;box-shadow:4px 5px 0 rgba(43,42,74,.12),0 18px 36px rgba(58,40,20,.14);padding:10px 18px;opacity:0;animation:gateIn .62s cubic-bezier(.2,.9,.3,1.18) both}
+  .gate-welcome{font-family:var(--kai);font-size:16px;font-weight:700;letter-spacing:2px;animation-delay:.2s}
+  .gate-chapter{font-family:var(--kai);font-size:24px;font-weight:700;letter-spacing:2px;padding:8px 24px;color:var(--ink);animation-delay:.62s}
+  .gate-title{display:flex;gap:8px;margin-top:4px}
+  .gate-char{font-family:var(--kai);font-size:clamp(52px,9vw,96px);font-weight:700;line-height:1.1;color:var(--coral-2);text-shadow:4px 5px 0 rgba(43,42,74,.12);opacity:0;animation:gatePop .7s cubic-bezier(.2,1.35,.35,1) both}
+  .gate-hint{font-family:var(--latin);font-size:9px;letter-spacing:2px;color:var(--faint);opacity:0;animation:gateFade .6s ease 1.9s both}
+  @keyframes gateIn{from{opacity:0;transform:translateY(26px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes gatePop{0%{opacity:0;transform:translateY(46px) scale(.45) rotate(-10deg)}55%{opacity:1;transform:translateY(-14px) scale(1.14) rotate(4deg)}80%{transform:translateY(3px) scale(.97) rotate(-1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+  @keyframes gateFade{from{opacity:0}to{opacity:.85}}
+  .gate-fade-leave-active{transition:opacity .6s ease}
+  .gate-fade-leave-to{opacity:0}
+
 
   /* ---------- course / home card ---------- */
   /* chapter legend in focus */
@@ -168,7 +183,11 @@
   .dc-sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:13px;padding-top:10px;border-top:1.5px dashed rgba(43,42,74,.18)}
   .dc-sec h3{font-family:var(--kai);font-size:15px;font-weight:700}
   .dc-sec b{font-family:var(--latin);font-size:8px;color:var(--coral)}
-  .dc-task{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(43,42,74,.10)}
+  .dc-task{display:flex;gap:9px;align-items:flex-start;padding:7px 5px;margin:0 -5px;border-bottom:1px dashed rgba(43,42,74,.10);cursor:pointer;border-radius:7px;transition:background .15s}
+  .dc-task:hover{background:rgba(223,166,62,.14)}
+  .dc-task:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+  .dc-task-go{flex:0 0 auto;align-self:center;font-size:7px;font-weight:800;color:var(--faint);white-space:nowrap}
+  .dc-task:hover .dc-task-go{color:var(--coral-2)}
   .dc-task:last-of-type{border-bottom:0}
   .dc-check{width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(43,42,74,.28);background:rgba(255,250,240,.75);color:#fff;display:grid;place-items:center;flex:0 0 auto;margin-top:1px;transition:.15s}
   .dc-check:hover{border-color:var(--olive)}
@@ -177,20 +196,27 @@
   .dc-task-main b{display:block;font-size:9.5px;font-weight:700;color:#4c3e2c;line-height:1.35}
   .dc-task-main small{display:block;font-size:7px;color:var(--muted);margin-top:1px}
   .dc-task-main.done b{text-decoration:line-through;color:#9b8f7c}
+  .dc-filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .dc-filter{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;border:1.4px solid rgba(43,42,74,.28);background:rgba(255,250,240,.7);font-size:8px;font-weight:800;color:var(--ink-2);transition:.15s}
+  .dc-filter span{font-family:var(--latin);font-size:7px;color:var(--muted)}
+  .dc-filter:hover{border-color:var(--ink)}
+  .dc-filter.on{background:var(--ink);border-color:var(--ink);color:#fff8e9}
+  .dc-filter.on span{color:#f3d79a}
+  .dc-group-head{display:flex;align-items:center;gap:6px;margin:11px 0 1px;font-size:8px;font-weight:800;color:var(--ink-2)}
+  .dc-group-head i{flex:1;border-top:1.4px dashed rgba(43,42,74,.18)}
+  .dc-group-head small{font-family:var(--latin);font-size:6.5px;font-weight:700;color:var(--faint);letter-spacing:.2px}
+  .dc-reward{display:inline-block;margin-top:3px;font-size:6.8px;font-weight:800;color:#8a6420;background:#f8ecc9;border:1px solid #dcbf82;border-radius:99px;padding:1px 6px;white-space:nowrap}
+  .dc-reward.got{color:#4d6a41;background:rgba(111,143,95,.16);border-color:rgba(111,143,95,.45)}
+  .dc-empty{margin-top:10px;padding:14px 8px;border:1.4px dashed rgba(43,42,74,.22);border-radius:8px;text-align:center;font-size:8.5px;color:var(--muted)}
   .dc-pass{margin-top:11px;padding:8px 10px;background:rgba(111,143,95,.15);border:1.5px dashed rgba(111,143,95,.55);border-radius:7px;font-size:9px;font-weight:800;color:#4d6a41;text-align:center}
   .dc-foot{margin-top:10px;font-size:7.5px;color:var(--muted);line-height:1.5;text-align:center}
 
   .task-pop{position:absolute;z-index:46;right:22px;top:76px;width:312px;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:11px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 22px 44px rgba(58,40,20,.2);padding:15px 16px;transform:rotate(.3deg)}
   .tp-kicker{font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
   .tp-title{font-family:var(--kai);font-size:22px;font-weight:700;line-height:1.25;margin:6px 0 3px}
-  .tp-stage{font-size:8.5px;color:var(--muted)}
-  .tp-tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
   .tp-type{font-size:7.5px;font-weight:800;color:var(--coral-2);background:rgba(178,58,51,.08);border:1px solid rgba(178,58,51,.35);border-radius:4px;padding:2px 6px}
   .tp-est{font-size:7.5px;font-weight:800;color:#6d6652;background:rgba(43,42,74,.06);border:1px solid rgba(43,42,74,.2);border-radius:4px;padding:2px 6px}
-  .tp-desc{margin-top:9px;font-size:8.5px;line-height:1.6;color:#5a4d3a}
-  .tp-due{display:inline-block;margin-top:9px;font-size:8px;font-weight:800;color:var(--coral-2);background:rgba(178,58,51,.08);border:1px dashed rgba(178,58,51,.4);border-radius:4px;padding:3px 7px}
-  .tp-done-btn{width:100%;margin-top:12px;height:40px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:10.5px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.16)}
-  .tp-done-btn.on{background:#6f8f5f;color:#fff8e9;border-color:#4d6a41}
+  .tp-due{display:inline-block;font-size:8px;font-weight:800;color:var(--coral-2);background:rgba(178,58,51,.08);border:1px dashed rgba(178,58,51,.4);border-radius:4px;padding:3px 7px}
   .tp-nav{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:8px;color:var(--muted);font-family:var(--latin);font-weight:700}
   .tp-nav button{height:26px;padding:0 10px;border-radius:6px;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);font-size:8px;font-weight:800;color:var(--ink-2)}
   .tp-nav button:disabled{opacity:.35;cursor:default}
@@ -257,7 +283,7 @@
   .enter-title{font-family:var(--kai);font-size:25px;font-weight:700;margin:5px 0 2px}
   .enter-sub{font-size:8px;color:var(--muted)}
   .enter-island{width:126px;height:126px;margin:8px auto 2px;animation:enterBob 1.6s ease-in-out infinite}
-  .enter-island svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.18))}
+  .enter-island svg,.enter-island img{width:100%;height:100%;object-fit:contain;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.18))}
   .enter-bar{height:6px;border-radius:99px;background:#e4d3b4;border:1px solid rgba(43,42,74,.18);overflow:hidden;margin-top:10px}
   .enter-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dfa63e,#b23a33);animation:enterFill .95s ease forwards}
   .enter-text{font-family:var(--latin);font-size:6.5px;letter-spacing:1.4px;color:var(--muted);margin-top:7px}
@@ -268,7 +294,6 @@
 
   @media (max-width:1080px){
     .app-nav{display:none}
-    .sea-card{display:none}
     .chapter-card{width:154px}
     .d-card,.task-pop{width:340px;right:14px}
     .island-dock{width:calc(100vw - 20px);gap:8px}
@@ -308,6 +333,7 @@
     <a href="neufire-learning-profile.html">学习画像</a>
     <a href="neufire-message-center.html">消息中心</a>
     <a href="neufire-assistant.html">AI助手</a>
+    <a href="neufire-profile-center.html">个人中心</a>
   </nav>
   <div class="header-right">
     <span class="week-chip">第 10 周 · 周四</span>
@@ -374,7 +400,7 @@
       <!-- home island -->
       <div class="island home" :class="{selected:selected==='home'}" data-island="home" :style="pos(home)">
         <div class="island-float" style="animation-delay:-1.2s">
-          <svg viewBox="0 0 200 200" v-html="home.svg"></svg>
+          <img class="island-img" :src="home.art.src" alt="">
           <img class="home-cat" src="assets/lucky-sticker.png" alt="Lucky">
           <div class="island-tag" :style="{background:homeChecked?'#6f8f5f':'#b23a33'}">
             {{ homeChecked ? '✓ 今日已打卡' : '✦ 今日待打卡' }}
@@ -390,16 +416,12 @@
            :class="{selected:selected===o.course.id, focused:focusId===o.course.id, many:o.course.tasks.length>4, dense:o.course.tasks.length>8}"
            :data-island="o.course.id" :style="pos(o)">
         <div class="island-float" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}">
-          <svg viewBox="0 0 200 200" v-html="focusId===o.course.id ? o.svgDetail : o.svgClean"></svg>
+          <img class="island-img" :src="focusId===o.course.id ? o.art.route.src : o.art.src" alt="">
           <div class="island-tag" :style="{background:o.course.color}">
             {{ courseDone(o.course) }}/{{ o.course.tasks.length }} 任务
           </div>
 
           <template v-if="focusId===o.course.id">
-            <svg class="island-route" viewBox="0 0 200 200" aria-hidden="true">
-              <path :d="o.routeD" class="route-cream"/>
-              <path :d="o.routeD" class="route-dash"/>
-            </svg>
             <button v-for="(g,k) in o.chapterNodes" :key="'cn'+g.stage" class="chapter-node"
                     :class="[g.side==='left'?'side-l':'side-r', activeChapterName===g.stage?'active':'', g.current?'current':'', phaseTotal(o.course,g.stage)===0?'empty':'', phaseTotal(o.course,g.stage)>0&&phaseDone(o.course,g.stage)===phaseTotal(o.course,g.stage)?'done':'']"
                     :style="{left:g.left+'%',top:g.top+'%','--c':g.color}"
@@ -409,7 +431,6 @@
               <span class="cn-tag">
                 <b>{{ g.short }}</b>
                 <small v-if="phaseTotal(o.course,g.stage)>0">{{ phaseDone(o.course,g.stage) }}/{{ phaseTotal(o.course,g.stage) }}</small>
-                <small v-else class="pending">待布置</small>
                 <i v-if="g.current" class="cn-now">当前</i>
               </span>
             </button>
@@ -424,19 +445,6 @@
     </div>
   </div>
 
-  <!-- intro / legend -->
-  <aside class="sea-card" v-show="!focusId">
-    <div class="sea-kicker">LEARNING DUNGEON</div>
-    <div class="sea-title">学习副本 · 学期海域</div>
-    <p class="sea-desc">一门课是一座岛。岛中间一条小路串起学期阶段；老师陆续布置的任务会按周自动落进对应阶段，不用等一次布置完。</p>
-    <div class="sea-stats">
-      <span class="sea-stat"><b>{{ courses.length }}</b> 座课程岛</span>
-      <span class="sea-stat"><b>{{ totalDone }}</b>/{{ totalTasks }} 任务</span>
-      <span class="sea-stat gold">✦ <b>{{ points }}</b> 学识</span>
-    </div>
-    <div class="sea-legend"><i></i>拖动看海 · 滚轮缩放 · 点岛上岸</div>
-  </aside>
-
   <!-- course card -->
   <transition name="pop">
     <section class="d-card" v-if="cardOpen && selectedCourse" :key="selectedCourse.id">
@@ -450,18 +458,32 @@
       <div class="dc-meta">{{ selectedCourse.schedule }} · {{ selectedCourse.teacher }}</div>
       <div class="dc-bar"><i :style="{width:progressOf(selectedCourse)+'%',background:selectedCourse.color}"></i></div>
 
-      <div class="dc-sec"><h3>任务路标</h3><b>{{ courseDone(selectedCourse) }} / {{ selectedCourse.tasks.length }}</b></div>
-      <div class="dc-task" v-for="t in selectedCourse.tasks" :key="t.id">
-        <button class="dc-check" :class="{on:t.done}" @click="toggleTask(selectedCourse,t)">
-          <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+      <div class="dc-sec"><h3>任务清单</h3><b>{{ courseDone(selectedCourse) }} / {{ selectedCourse.tasks.length }}</b></div>
+      <div class="dc-filters">
+        <button v-for="f in taskFilters" :key="f.id" class="dc-filter" :class="{on:taskFilter===f.id}" @click="taskFilter=f.id">
+          {{ f.label }}<span>{{ taskFilterCount(f.id) }}</span>
         </button>
-        <div class="dc-task-main" :class="{done:t.done}">
-          <b>{{ t.title }}</b>
-          <small>{{ t.type }} · {{ t.due }}<template v-if="t.done"> · 已完成</template></small>
-        </div>
       </div>
+      <template v-for="g in taskGroups">
+        <div class="dc-group-head" v-if="g.tasks.length">
+          <span>{{ g.label }}</span><i></i><small>{{ g.note }}</small>
+        </div>
+        <div class="dc-task" v-for="t in g.tasks" :key="t.id" role="button" tabindex="0"
+             @click="openTask(selectedCourse.id,t.id)" @keyup.enter="openTask(selectedCourse.id,t.id)">
+          <button class="dc-check" :class="{on:t.done}" @click.stop="toggleTask(selectedCourse,t)" :aria-label="t.done?'标记未完成':'标记完成'">
+            <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+          </button>
+          <div class="dc-task-main" :class="{done:t.done}">
+            <b>{{ t.title }}</b>
+            <small>截止 {{ t.due }} · 预计 {{ t.est }}</small>
+            <span class="dc-reward" :class="{got:t.done}">{{ t.done ? '✓ 已获得 +10 学识' : '完成可得 +10 学识' }}</span>
+          </div>
+          <span class="dc-task-go" aria-hidden="true">详情 ›</span>
+        </div>
+      </template>
+      <div class="dc-empty" v-if="!selectedTasks.length">这个分类里暂时没有任务</div>
       <div class="dc-pass" v-if="progressOf(selectedCourse)===100">🎉 副本通关 · 这门课圆满了</div>
-      <div class="dc-foot">每点亮一个路标 +10 学识 · Lucky 也会开心一点</div>
+      <div class="dc-foot">{{ courseDone(selectedCourse) }} 项已完成 · 已获得 {{ courseEarned(selectedCourse) }} 学识 · 还剩 {{ selectedCourse.tasks.length-courseDone(selectedCourse) }} 项可拿奖励</div>
     </section>
   </transition>
 
@@ -485,67 +507,47 @@
     </section>
   </transition>
 
-  <!-- task stop popover -->
-  <transition name="pop">
-    <section class="task-pop" v-if="activeTask">
-      <button class="dc-close" @click="activeTaskId=''" aria-label="关闭">×</button>
-      <div class="tp-kicker">{{ activeTask.course.name }} · STOP {{ activeTask.index+1 }}/{{ activeTask.course.tasks.length }}</div>
-      <h2 class="tp-title">{{ activeTask.task.title }}</h2>
-      <div class="tp-stage">{{ activeTask.task.stage }}</div>
-      <div class="tp-tags">
-        <span class="tp-type">{{ activeTask.task.type }}</span>
-        <span class="tp-est">{{ activeTask.task.est }}</span>
-      </div>
-      <p class="tp-desc">{{ activeTask.task.desc }}</p>
-      <div class="tp-due">截止 {{ activeTask.task.due }}</div>
-      <button class="tp-done-btn" :class="{on:activeTask.task.done}" @click="toggleActiveTask">
-        {{ activeTask.task.done ? '✓ 已完成 · 点击撤销' : '完成这一站 · +10 学识' }}
-      </button>
-      <div class="tp-nav">
-        <button :disabled="activeTask.index<=0" @click="gotoTask(-1)">← 上一站</button>
-        <span>STOP {{ activeTask.index+1 }} / {{ activeTask.course.tasks.length }}</span>
-        <button :disabled="activeTask.index>=activeTask.course.tasks.length-1" @click="gotoTask(1)">下一站 →</button>
-      </div>
-    </section>
-  </transition>
-
   <!-- chapter popover -->
   <transition name="pop">
     <section class="task-pop chapter-pop" v-if="activeChapter">
       <button class="dc-close" @click="activeChapterName=''" aria-label="关闭">×</button>
-      <div class="tp-kicker">{{ activeChapter.course.name }} · PHASE {{ activeChapter.index+1 }}/{{ activeChapter.total }}</div>
+      <div class="tp-kicker">{{ activeChapter.course.name }} · CHAPTER {{ activeChapter.index+1 }}/{{ activeChapter.total }}</div>
       <h2 class="tp-title">{{ activeChapter.group.label }}</h2>
-      <div class="dc-meta">{{ activeChapter.group.short }}<template v-if="activeChapter.group.total"> · {{ activeChapter.group.done }}/{{ activeChapter.group.total }} 已完成</template><template v-else> · 老师还没布置任务</template></div>
+      <div class="dc-meta">{{ activeChapter.course.teacher }} 布置<template v-if="activeChapter.group.total"> · {{ activeChapter.group.done }}/{{ activeChapter.group.total }} 已完成</template><template v-else> · 老师还没布置任务</template></div>
       <div class="dc-bar"><i :style="{width:(activeChapter.group.total?activeChapter.group.done/activeChapter.group.total*100:0)+'%',background:activeChapter.group.color}"></i></div>
 
-      <div class="dc-sec"><h3>本阶段任务</h3><b>{{ activeChapter.group.done }} / {{ activeChapter.group.total }}</b></div>
-      <div class="dc-task" v-for="t in activeChapter.tasks" :key="t.id">
-        <button class="dc-check" :class="{on:t.done}" @click="toggleTask(activeChapter.course,t)">
+      <div class="dc-sec"><h3>本章任务</h3><b>{{ activeChapter.group.done }} / {{ activeChapter.group.total }}</b></div>
+      <div class="dc-task" v-for="t in activeChapter.tasks" :key="t.id" role="button" tabindex="0"
+           @click="openTask(activeChapter.course.id,t.id)" @keyup.enter="openTask(activeChapter.course.id,t.id)">
+        <button class="dc-check" :class="{on:t.done}" @click.stop="toggleTask(activeChapter.course,t)" :aria-label="t.done?'标记未完成':'标记完成'">
           <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
         </button>
         <div class="dc-task-main" :class="{done:t.done}">
           <b>{{ t.title }}</b>
-          <small>{{ t.type }} · {{ t.est }} · {{ t.due }}</small>
-          <small class="task-desc">{{ t.desc }}</small>
+          <small>{{ t.type }} · 截止 {{ t.due }} · 预计 {{ t.est }}</small>
+          <span class="dc-reward" :class="{got:t.done}">{{ t.done ? '✓ 已获得 +10 学识' : '完成可得 +10 学识' }}</span>
         </div>
+        <span class="dc-task-go" aria-hidden="true">详情 ›</span>
       </div>
 
       <div class="phase-empty" v-if="activeChapter.tasks.length===0">
-        <b>{{ activeChapter.group.current ? '这一阶段暂时没有任务' : '老师还没布置这一阶段的任务' }}</b>
+        <b>{{ activeChapter.group.current ? '这一章暂时没有任务' : '老师还没布置这一章的任务' }}</b>
         <small>任务会随着老师布置自动出现在这里</small>
       </div>
 
       <button class="add-task-btn" @click="addDemoTask">＋ 模拟老师刚布置一个任务</button>
 
       <div class="tp-nav">
-        <button :disabled="activeChapter.index<=0" @click="goChapter(-1)">← 上一阶段</button>
-        <span>PHASE {{ activeChapter.index+1 }} / {{ activeChapter.total }}</span>
-        <button :disabled="activeChapter.index>=activeChapter.total-1" @click="goChapter(1)">下一阶段 →</button>
+        <button :disabled="activeChapter.index<=0" @click="goChapter(-1)">← 上一章</button>
+        <span>CHAPTER {{ activeChapter.index+1 }} / {{ activeChapter.total }}</span>
+        <button :disabled="activeChapter.index>=activeChapter.total-1" @click="goChapter(1)">下一章 →</button>
       </div>
     </section>
   </transition>
 
   <div class="map-note" v-show="!focusId"><b>THE SEMESTER SEA</b><br>ONE COURSE · ONE ISLAND</div>
+
+  <!-- dock -->
 
   <!-- dock -->
   <section class="island-dock">
@@ -565,9 +567,9 @@
         </button>
       </div>
       <div class="dock-tools">
-        <span class="demo-label">示例</span>
-        <button class="demo-btn" :class="{active:dataset===6}" @click="setDataset(6)">6 门</button>
-        <button class="demo-btn" :class="{active:dataset===12}" @click="setDataset(12)">12 门</button>
+        <span class="demo-label">学期</span>
+        <button class="demo-btn" :class="{active:semester===1}" @click="setSemester(1)">大一上</button>
+        <button class="demo-btn" :class="{active:semester===2}" @click="setSemester(2)">大一下</button>
         <button class="fit-btn" @click="applyFit()">全图</button>
       </div>
     </template>
@@ -576,7 +578,7 @@
       <div class="dock-focus-info">
         <span class="cdot" :style="{background:focusCourse.color}"></span>
         <b>{{ focusCourse.name }}</b>
-        <small>{{ focusChapters.length }} 个阶段 · {{ focusCourse.tasks.length }} 个任务 · 点阶段看任务</small>
+        <small>{{ focusChapters.length }} 个章节 · {{ focusCourse.tasks.length }} 个任务 · 点章节看任务</small>
       </div>
       <div class="dock-flex"></div>
       <span class="dock-progress">{{ courseDone(focusCourse) }}/{{ focusCourse.tasks.length }} 任务</span>
@@ -589,13 +591,27 @@
       <div class="enter-kicker">ENTERING DUNGEON</div>
       <h2 class="enter-title">{{ enter.name }}</h2>
       <div class="enter-sub">{{ enter.count }} 个任务 · 正在登岛</div>
-      <div class="enter-island"><svg viewBox="0 0 200 200" v-html="enter.svg"></svg></div>
+      <div class="enter-island"><img :src="enter.art.src" alt=""></div>
       <div class="enter-bar"><i></i></div>
       <div class="enter-text">LOADING ISLAND...</div>
     </div>
   </div>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
+
+  <!-- full-screen entrance -->
+  <transition name="gate-fade" appear>
+    <div class="gate" v-if="gateShow" @click="closeGate">
+      <div class="gate-card">
+        <div class="gate-box gate-welcome">欢迎进入学习副本</div>
+        <div class="gate-box gate-chapter">{{ semesterInfo.chapter }}·{{ semesterInfo.term }}</div>
+        <div class="gate-title">
+          <span v-for="(ch,i) in gateChars" :key="i" class="gate-char" :style="{animationDelay:(.95+i*.13).toFixed(2)+'s'}">{{ ch }}</span>
+        </div>
+        <div class="gate-hint">点击任意处进入</div>
+      </div>
+    </div>
+  </transition>
 </main>
 
 <script>
@@ -603,7 +619,7 @@ const {createApp} = Vue;
 
 const WORLD_W=2700, WORLD_H=2100;
 const LS_KEY='lucky-checkin-cafe-v1';
-const DU_KEY='lucky-dungeon-v1';
+const DU_KEY='lucky-dungeon-v2';
 
 const COLORS=['#b23a33','#6f8f5f','#dfa63e','#4f7d8c','#8f6a9e','#c4704f','#5d8a7a','#a8752e','#7b6a8f','#4d6a8a','#9a6b4f','#6b7f4a'];
 const CHAPTER_COLORS=['#b23a33','#c98a2e','#4f7d8c','#7b6a8f','#6f8f5f','#c4704f'];
@@ -632,46 +648,38 @@ const KINDS=[
 const DAYS=['周一','周三','周五','周日'];
 const CURRENT_WEEK=10;
 const PHASES=[
-  {short:'第 1-4 周',label:'开学阶段'},
-  {short:'第 5-8 周',label:'上半学期'},
-  {short:'第 9-12 周',label:'期中阶段'},
-  {short:'第 13-16 周',label:'期末阶段'}
+  {short:'待布置',label:'老师布置 · 第一批'},
+  {short:'待布置',label:'老师布置 · 第二批'},
+  {short:'待布置',label:'老师布置 · 第三批'},
+  {short:'待布置',label:'老师布置 · 第四批'}
 ];
 function phaseOfWeek(w){
   if(!Number.isFinite(w))return Math.min(3,Math.floor((CURRENT_WEEK-1)/4));
   return Math.max(0,Math.min(3,Math.floor((w-1)/4)));
 }
 function genTasks(prefix,chapters){
+  /* 老师只会陆续布置：已讲完的章节各 2 个任务，当前章节 2 个，未讲到的章节留白（待布置） */
   const rnd=mulberry32(hashStr(prefix+'-plan'));
-  const weeks=[];
-  for(let w=1;w<=12;w++){
-    const r=rnd();
-    let n=1;
-    if(r<0.28)n=0;
-    else if(r>0.7)n=2;
-    weeks.push(n);
-  }
-  let total=weeks.reduce((a,b)=>a+b,0);
-  while(total<16){ weeks[Math.floor(rnd()*12)]++; total++; }
+  const off=Math.floor(rnd()*KINDS.length);
+  const curPhase=phaseOfWeek(CURRENT_WEEK);
   const out=[];
-  let idx=0;
-  weeks.forEach(function(n,w){
-    const week=w+1;
-    const chapterIdx=Math.min(chapters.length-1,Math.floor((week-1)/4));
-    for(let j=0;j<n;j++){
-      const kind=KINDS[(idx+j)%KINDS.length];
+  chapters.forEach(function(ch,ci){
+    if(ci>curPhase)return;
+    for(let j=0;j<2;j++){
+      const idx=out.length;
+      const kind=KINDS[(idx+off)%KINDS.length];
+      const week=Math.min(CURRENT_WEEK,ci*4+2+j);
       out.push({
-        id:prefix+'-'+(idx+j+1),
-        title:'第 '+week+' 周 · '+chapters[chapterIdx]+' · '+kind.name,
-        stage:chapters[chapterIdx],
+        id:prefix+'-'+(idx+1),
+        title:ch+' · '+kind.name,
+        stage:ch,
         type:kind.type,
         est:kind.est,
         week:week,
-        due:'第 '+week+' 周 · '+DAYS[(idx+j)%4],
-        desc:'完成「'+chapters[chapterIdx]+'」的'+kind.name+'，按老师要求提交。'
+        due:DAYS[(idx+off)%4]+' 23:59 前',
+        desc:'完成「'+ch+'」的'+kind.name+'，按老师要求提交。'
       });
     }
-    idx+=n;
   });
   return out;
 }
@@ -705,8 +713,29 @@ const EXTRA6=[
     tasks:genTasks('pol',['第一章','第二章','第三章','复习'])}
 ];
 
-const ALL12=BASE6.concat(EXTRA6);
-const DATASETS={6:BASE6,12:ALL12};
+const SEMESTERS=[
+  {id:1,term:'大一上',chapter:'第一章',title:'初出茅庐',courses:BASE6},
+  {id:2,term:'大一下',chapter:'第二章',title:'渐入佳境',courses:EXTRA6}
+];
+
+/* ---------- island artwork (transparent PNG) ---------- */
+const HOME_ART={src:'assets/island/clean/home.png',w:775,h:745};
+const ISLAND_ART=[
+  {src:'assets/island/clean/code.png',w:815,h:520,
+   route:{src:'assets/rout-map/clean/route-code.png',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},
+  {src:'assets/island/clean/art.png',w:820,h:641,
+   route:{src:'assets/rout-map/clean/route-art.png',w:446,h:424,pts:[[23,85],[48,57],[66,25],[82,54]]}},
+  {src:'assets/island/clean/city.png',w:729,h:694,
+   route:{src:'assets/rout-map/clean/route-city.png',w:645,h:423,pts:[[34,70],[43,52],[57,32],[64,72]]}},
+  {src:'assets/island/clean/campus.png',w:735,h:545,
+   route:{src:'assets/rout-map/clean/route-campus.png',w:591,h:395,pts:[[20,56],[45,31],[72,45],[70,72]]}},
+  {src:'assets/island/clean/mountain.png',w:773,h:654,
+   route:{src:'assets/rout-map/clean/route-mountain.png',w:489,h:394,pts:[[27,51],[47,36],[69,25],[82,71]]}},
+  {src:'assets/island/clean/ruins.png',w:781,h:566,
+   route:{src:'assets/rout-map/clean/route-ruins.png',w:572,h:403,pts:[[33,52],[42,36],[62,24],[77,72]]}},
+  {src:'assets/island/clean/observatory.png',w:775,h:588,
+   route:{src:'assets/rout-map/clean/route-observatory.png',w:529,h:407,pts:[[26,59],[46,48],[70,32],[66,76]]}}
+];
 
 /* ---------- tiny helpers ---------- */
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -1010,10 +1039,13 @@ createApp({
       ? {food:shared.pet.food??2,mood:shared.pet.mood??72}
       : {food:2,mood:72};
     return {
-      dataset: (dun.dataset===6||dun.dataset===12)?dun.dataset:6,
+      semester: (dun.semester===2||dun.dataset===12)?2:1,
       courses:[], islands:[], routes:[],
-      home:{id:'home',x:WORLD_W/2,y:WORLD_H/2,r:230,svg:islandSvg('home','#b23a33','garden',true)},
+      home:{id:'home',x:WORLD_W/2,y:WORLD_H/2,r:230,art:HOME_ART},
       selected:'home', cardOpen:false, focusId:'', activeTaskId:'', activeChapterName:'', enter:null,
+      gateShow:true,
+      taskFilter:'all',
+      taskFilters:[{id:'all',label:'全部'},{id:'todo',label:'未完成'},{id:'done',label:'已完成'}],
       cam:{s:.5,tx:0,ty:0}, fitS:.5,
       dragging:false, dragStart:null, moved:0, pressTarget:null,
       points, pet,
@@ -1030,20 +1062,38 @@ createApp({
     worldTransform(){const c=this.cam;return 'translate3d('+c.tx+'px,'+c.ty+'px,0) scale('+c.s+')';},
     selectedCourse(){return this.courses.find(c=>c.id===this.selected)||null;},
     focusCourse(){return this.courses.find(c=>c.id===this.focusId)||null;},
+    semesterInfo(){return SEMESTERS[this.semester-1];},
+    gateChars(){return this.semesterInfo.title.split('');},
+    selectedTasks(){
+      const c=this.selectedCourse;
+      if(!c)return [];
+      let arr=c.tasks.slice();
+      if(this.taskFilter==='todo')arr=arr.filter(t=>!t.done);
+      if(this.taskFilter==='done')arr=arr.filter(t=>t.done);
+      if(this.taskFilter==='done')arr.sort((a,b)=>(b.week||0)-(a.week||0));
+      else arr.sort((a,b)=>(a.week||0)-(b.week||0));
+      return arr;
+    },
+    taskGroups(){
+      const c=this.selectedCourse;
+      if(!c)return [];
+      if(this.taskFilter==='todo')return [{label:'待完成',note:'按截止时间从近到远',tasks:this.selectedTasks}];
+      if(this.taskFilter==='done')return [{label:'已完成',note:'最近截止在前',tasks:this.selectedTasks}];
+      const todo=c.tasks.filter(t=>!t.done).sort((a,b)=>(a.week||0)-(b.week||0));
+      const done=c.tasks.filter(t=>t.done).sort((a,b)=>(b.week||0)-(a.week||0));
+      return [
+        {label:'待完成',note:'按截止时间从近到远',tasks:todo},
+        {label:'已完成',note:'最近截止在前',tasks:done}
+      ].filter(g=>g.tasks.length);
+    },
     focusChapters(){
       const c=this.focusCourse;
       if(!c)return [];
       const current=Math.floor((CURRENT_WEEK-1)/4);
       return PHASES.map((p,i)=>{
         const tasks=c.tasks.filter(t=>phaseOfWeek(t.week)===i);
-        return {name:'p'+i,short:p.short,label:p.label,color:CHAPTER_COLORS[i%CHAPTER_COLORS.length],tasks:tasks,done:tasks.filter(t=>t.done).length,total:tasks.length,current:i===current};
+        return {name:'p'+i,short:this.phaseShort(c,i),label:this.phaseLabel(c,i),color:CHAPTER_COLORS[i%CHAPTER_COLORS.length],tasks:tasks,done:tasks.filter(t=>t.done).length,total:tasks.length,current:i===current};
       });
-    },
-    activeTask(){
-      const c=this.selectedCourse;
-      if(!this.activeTaskId||!c)return null;
-      const i=c.tasks.findIndex(t=>t.id===this.activeTaskId);
-      return i<0?null:{course:c,task:c.tasks[i],index:i};
     },
     activeChapter(){
       const c=this.focusCourse;
@@ -1065,15 +1115,19 @@ createApp({
     this.applyFit(false);
   },
   mounted(){
+    this._gateT=setTimeout(()=>{this.gateShow=false;},4000);
     window.addEventListener('resize',()=>{
       if(this.focusId)this.focusIsland(this.focusId,true);
       else this.applyFit(false);
     });
+    const back=new URLSearchParams(location.search).get('course');
+    if(back && this.courses.some(c=>c.id===back)){
+      this.$nextTick(()=>this.focusIsland(back,true));
+    }
     window.addEventListener('keydown',(e)=>{
       if(e.key!=='Escape')return;
       if(this.enter)this.cancelEnter();
       else if(this.activeChapterName)this.activeChapterName='';
-      else if(this.activeTaskId)this.activeTaskId='';
       else if(this.focusId)this.exitFocus();
       else this.cardOpen=false;
     });
@@ -1081,7 +1135,7 @@ createApp({
   methods:{
     hash(s){return hashStr(s)/4294967295;},
     buildCourses(){
-      const raw=DATASETS[this.dataset]||DATASETS[6];
+      const raw=SEMESTERS[this.semester-1].courses;
       this.courses=raw.map(c=>{
         const base=c.tasks.map(t=>({id:t.id,title:t.title,stage:t.stage,type:t.type,est:t.est,week:t.week,due:t.due,desc:t.desc,done:!!this.savedTasks[t.id]}));
         const extra=(this.extras[c.id]||[]).map(t=>({id:t.id,title:t.title,stage:t.stage,type:t.type,est:t.est,week:t.week,due:t.due,desc:t.desc,done:!!this.savedTasks[t.id]}));
@@ -1090,7 +1144,7 @@ createApp({
     },
     layoutIslands(){
       const cx=WORLD_W/2, cy=WORLD_H/2;
-      this.home={id:'home',x:cx,y:cy,r:230,svg:islandSvg('home','#b23a33','garden',true)};
+      this.home={id:'home',x:cx,y:cy,r:230,art:HOME_ART};
       const n=this.courses.length;
       const innerCount=n<=6?n:Math.ceil(n/2);
       const outerCount=n<=6?0:n-innerCount;
@@ -1111,14 +1165,17 @@ createApp({
         rad+=(this.hash(c.id+'r')-.5)*40;
         const x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad;
         const r=182+Math.min(c.tasks.length,6)*5;
-        const nodes=sampleRoute(ROUTE_CENTER,PHASES.length,.12,.88).map(function(p,i){
-          return {left:p.left,top:p.top,side:i%2===0?'right':'left',stage:'p'+i,short:PHASES[i].short,color:CHAPTER_COLORS[i%CHAPTER_COLORS.length],current:i===Math.floor((CURRENT_WEEK-1)/4)};
+        const undone=c.tasks.filter(t=>!t.done);
+        const cur=undone.length?Math.min.apply(null,undone.map(t=>phaseOfWeek(t.week))):PHASES.length-1;
+        const art=ISLAND_ART[i%ISLAND_ART.length];
+        const pts=art.route.pts;
+        const nodes=PHASES.map((p,k)=>{
+          const pt=pts[k%pts.length];
+          return {left:pt[0],top:pt[1],side:pt[0]>54?'left':'right',stage:'p'+k,short:this.phaseShort(c,k),color:CHAPTER_COLORS[k%CHAPTER_COLORS.length],current:k===cur};
         });
         list.push({
           course:c,x:x,y:y,r:r,
-          svgClean:islandSvg(c.id,c.color,c.biome,false),
-          svgDetail:islandSvg(c.id,c.color,c.biome,true),
-          routeD:CENTER_D,
+          art:art,
           chapterNodes:nodes
         });
       });
@@ -1134,8 +1191,19 @@ createApp({
       });
       this.islands=list;
     },
-    pos(o){return {left:o.x+'px',top:o.y+'px',width:(o.r*2)+'px',height:(o.r*2)+'px'};},
+    pos(o){
+      const art=(o.course&&this.focusId===o.course.id)?o.art.route:o.art;
+      return {left:o.x+'px',top:o.y+'px',width:(o.r*2)+'px',height:(o.r*2*art.h/art.w)+'px'};
+    },
     courseDone(c){return c.tasks.filter(t=>t.done).length;},
+    courseEarned(c){return c.tasks.filter(t=>t.done&&this.rewarded[t.id]).length*10;},
+    taskFilterCount(id){
+      const c=this.selectedCourse;
+      if(!c)return 0;
+      if(id==='todo')return c.tasks.filter(t=>!t.done).length;
+      if(id==='done')return c.tasks.filter(t=>t.done).length;
+      return c.tasks.length;
+    },
     progressOf(c){return c.tasks.length?Math.round(this.courseDone(c)/c.tasks.length*100):0;},
     computeFit(){
       const items=[this.home].concat(this.islands);
@@ -1168,7 +1236,7 @@ createApp({
       const o=this.islands.find(i=>i.course.id===id);
       if(!o)return;
       this.focusId=id;this.selected=id;
-      if(!keep){this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;}
+      if(!keep){this.activeChapterName='';this.cardOpen=false;}
       const vw=innerWidth,vh=innerHeight;
       let cx,target,cy;
       if(vw<=860){
@@ -1184,12 +1252,12 @@ createApp({
       this.cam={s:s,tx:cx-s*o.x,ty:cy-s*o.y};
     },
     exitFocus(){
-      this.focusId='';this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;
+      this.focusId='';this.activeChapterName='';this.cardOpen=false;
       this.$nextTick(()=>this.applyFit());
     },
     handleIslandClick(id){
       if(id==='home'){
-        this.focusId='';this.activeTaskId='';this.activeChapterName='';this.selected='home';this.cardOpen=true;
+        this.focusId='';this.activeChapterName='';this.selected='home';this.cardOpen=true;
         return;
       }
       if(this.focusId===id)return;
@@ -1199,8 +1267,8 @@ createApp({
       if(this.enter)return;
       const o=this.islands.find(i=>i.course.id===id);
       if(!o)return;
-      this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;
-      this.enter={name:o.course.name,color:o.course.color,count:o.course.tasks.length,svg:o.svgDetail};
+      this.activeChapterName='';this.cardOpen=false;
+      this.enter={name:o.course.name,color:o.course.color,count:o.course.tasks.length,art:o.art};
       clearTimeout(this._enterT);
       this._enterT=setTimeout(()=>{
         this.focusIsland(id,false);
@@ -1212,12 +1280,22 @@ createApp({
       this.enter=null;
     },
     openTask(courseId,taskId){
-      this.focusId=courseId;this.selected=courseId;
-      this.activeTaskId=taskId;this.cardOpen=false;this.activeChapterName='';
+      const c=this.courses.find(x=>x.id===courseId);
+      if(!c)return;
+      const i=c.tasks.findIndex(t=>t.id===taskId);
+      if(i<0)return;
+      try{
+        sessionStorage.setItem('lucky-task-ctx',JSON.stringify({
+          course:{id:c.id,name:c.name},
+          index:i,
+          tasks:c.tasks.map(t=>({id:t.id,title:t.title,stage:t.stage,type:t.type,est:t.est,due:t.due,desc:t.desc,done:!!t.done}))
+        }));
+      }catch(e){}
+      location.href='neufire-task-detail.html';
     },
     openChapter(courseId,stage){
       this.focusId=courseId;this.selected=courseId;
-      this.activeChapterName=stage;this.activeTaskId='';this.cardOpen=false;
+      this.activeChapterName=stage;this.cardOpen=false;
     },
     goChapter(dir){
       const list=this.focusChapters;
@@ -1229,21 +1307,30 @@ createApp({
     phaseIndex(key){return Number(String(key).slice(1));},
     phaseTotal(c,key){const i=this.phaseIndex(key);return c.tasks.filter(t=>phaseOfWeek(t.week)===i).length;},
     phaseDone(c,key){const i=this.phaseIndex(key);return c.tasks.filter(t=>phaseOfWeek(t.week)===i&&t.done).length;},
+    phaseLabel(c,i){const t=c.tasks.find(x=>phaseOfWeek(x.week)===i);return t?t.stage:'待布置';},
+    phaseShort(c,i){
+      const t=c.tasks.find(x=>phaseOfWeek(x.week)===i);
+      if(!t)return '待布置';
+      const s=t.stage.replace(/^第[一二三四五六七八九十0-9]+章\s*/,'').trim();
+      return s||t.stage;
+    },
     addDemoTask(){
       const ac=this.activeChapter;
       if(!ac)return;
       const c=ac.course,phaseIdx=ac.index;
       const week=Math.min(16,phaseIdx*4+1+Math.floor(Math.random()*4));
+      const stage=this.phaseLabel(c,phaseIdx);
+      const chapterName=stage==='待布置'?'老师新布置':stage;
       const kinds=[['随堂测','随堂','课堂 15 分钟'],['课后习题','作业','约 40 分钟'],['实验报告','实验','约 1 小时'],['阶段小测','测试','约 45 分钟']];
       const k=kinds[c.tasks.length%kinds.length];
       const task={
         id:c.id+'-new-'+Date.now()+'-'+Math.floor(Math.random()*999),
-        title:'第 '+week+' 周 · '+k[0],
-        stage:'第 '+week+' 周',
+        title:chapterName+' · '+k[0],
+        stage:chapterName,
         type:k[1],
         est:k[2],
         week:week,
-        due:'第 '+week+' 周 · 周五',
+        due:'周五 23:59 前',
         desc:'老师刚布置的任务，记得先看要求再安排时间。',
         done:false
       };
@@ -1251,21 +1338,12 @@ createApp({
       this.extras[c.id].push(task);
       c.tasks.push(task);
       this.saveDungeon();
-      this.toastMsg('老师刚布置了 1 个任务 · 已放进「'+PHASES[phaseIdx].label+'」');
-    },
-    gotoTask(dir){
-      const at=this.activeTask;if(!at)return;
-      const n=at.index+dir;
-      if(n<0||n>=at.course.tasks.length)return;
-      this.activeTaskId=at.course.tasks[n].id;
-    },
-    toggleActiveTask(){
-      if(this.activeTask)this.toggleTask(this.activeTask.course,this.activeTask.task);
+      this.toastMsg('老师刚布置了 1 个任务 · 已放进「'+chapterName+'」');
     },
     openCourseCard(){
       if(!this.focusCourse)return;
       this.selected=this.focusCourse.id;
-      this.cardOpen=true;this.activeTaskId='';this.activeChapterName='';
+      this.cardOpen=true;this.activeChapterName='';this.taskFilter='all';
     },
     selectChip(id){
       if(id==='home')this.handleIslandClick('home');
@@ -1343,11 +1421,15 @@ createApp({
       this.saveShared();this.saveDungeon();
       this.toastMsg('在小岛打卡成功 · +20 学识');
     },
-    setDataset(n){
-      if(n===this.dataset)return;
-      this.dataset=n;
+    closeGate(){
+      clearTimeout(this._gateT);
+      this.gateShow=false;
+    },
+    setSemester(n){
+      if(n===this.semester)return;
+      this.semester=n;
       this.cancelEnter();
-      this.focusId='';this.activeTaskId='';this.activeChapterName='';
+      this.focusId='';this.activeChapterName='';
       this.buildCourses();
       this.layoutIslands();
       this.selected='home';
@@ -1361,7 +1443,7 @@ createApp({
       this.savedTasks=tasks;
       try{
         localStorage.setItem(DU_KEY,JSON.stringify({
-          dataset:this.dataset,tasks:tasks,rewarded:this.rewarded,homeCheckin:this.homeCheckin,extras:this.extras
+          semester:this.semester,tasks:tasks,rewarded:this.rewarded,homeCheckin:this.homeCheckin,extras:this.extras
         }));
       }catch(e){}
     },
