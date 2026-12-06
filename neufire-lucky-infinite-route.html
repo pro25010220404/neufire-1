@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NeuMeta · Lucky 的手账地图 · 每周换一张</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="_vendor/vue.global.prod.js"></script>
 <style>
   :root{
@@ -397,6 +400,93 @@
     .journey-nav,.map-cap{display:none}
     .deco-title .en{font-size:38px}
   }
+
+  /* ══════════ 首页组件（复刻参考图：磨砂玻璃白卡） ══════════ */
+  .left-stack{position:absolute;z-index:32;left:16px;top:16px;width:214px;display:flex;flex-direction:column;gap:10px}
+  .glass{background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.62);border-radius:16px;
+    -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+    box-shadow:0 12px 30px rgba(24,46,74,.14),inset 0 1px 0 rgba(255,255,255,.5);
+    color:#22324e;font-family:'Quicksand','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+
+  /* 左：城市信息卡 */
+  .info-card{padding:15px 16px 14px}
+  .ic-quote{font-size:10px;font-weight:600;line-height:1.5;color:#5c6a80;letter-spacing:.2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ic-city{margin-top:9px;font-size:19px;font-weight:600;color:#1f2f4a;letter-spacing:.2px}
+  .ic-city small{font-size:9.5px;font-weight:600;letter-spacing:1.6px;color:#8a95a5;margin-left:6px}
+  .ic-big{margin-top:1px;font-size:40px;font-weight:700;line-height:1;letter-spacing:-.5px;color:#1f2f4a}
+  .ic-cond{margin-top:8px;font-size:12.5px;font-weight:600;color:#3c4c66;letter-spacing:.2px}
+  .ic-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .ic-tile{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55);border-radius:11px;padding:8px 10px}
+  .ic-tile span{display:block;font-size:8px;font-weight:600;letter-spacing:.5px;color:#7b8794;text-transform:uppercase}
+  .ic-tile b{display:block;font-size:16px;font-weight:700;color:#1f2f4a;margin-top:2px;line-height:1.1}
+  .ic-tile i{font-style:normal;font-size:8.5px;font-weight:600;color:#8a95a5;margin-left:2px}
+  .ic-wide{display:flex;align-items:center;justify-content:space-between;margin-top:8px;
+    background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55);border-radius:11px;padding:9px 12px}
+  .ic-wide span{font-size:8px;font-weight:600;letter-spacing:.5px;color:#7b8794;text-transform:uppercase}
+  .ic-wide b{font-size:15px;font-weight:700;color:#1f2f4a}
+
+  /* 左下：宠物卡片 */
+  .lucky-glass{display:flex;align-items:center;gap:10px;padding:11px 13px}
+  .lucky-glass img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(24,46,74,.2))}
+  .lucky-glass .pm{flex:1;min-width:0}
+  .lucky-glass .pm b{display:block;font-size:13px;font-weight:700;color:#1f2f4a}
+  .lucky-glass .pm small{display:block;font-size:9.5px;font-weight:500;color:#7b8794;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lucky-glass .pbar{height:5px;border-radius:99px;background:rgba(31,47,74,.14);margin-top:6px;overflow:hidden}
+  .lucky-glass .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#63b3c9,#2f6b8a)}
+
+  /* 右：工具栏 + 今日任务面板 */
+  .side-panel{position:absolute;z-index:32;right:16px;top:16px;width:262px;display:flex;flex-direction:column;gap:10px}
+  .sp-toolbar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;
+    background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.62);
+    -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+    box-shadow:0 10px 26px rgba(24,46,74,.14)}
+  .sp-pill{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;
+    background:#1f2f4a;color:#fff;font-family:'Quicksand','Segoe UI','PingFang SC',sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.2px;white-space:nowrap;box-shadow:0 4px 10px rgba(31,47,74,.28)}
+  .sp-pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sp-ico{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;color:#3c4c66;
+    background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.5);transition:.15s;text-decoration:none;padding:0}
+  .sp-ico:hover{background:rgba(255,255,255,.85);color:#1f2f4a;transform:translateY(-1px)}
+  .sp-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .sp-card{padding:14px 15px 15px;display:flex;flex-direction:column;background:rgba(255,255,255,.78)}
+  .sp-top{display:flex;align-items:flex-start;justify-content:space-between}
+  .sp-top h3{margin:0;font-size:16px;font-weight:700;color:#1f2f4a;letter-spacing:.2px}
+  .sp-x{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.6);border:1px solid rgba(31,47,74,.1);
+    color:#3c4c66;font-size:15px;line-height:1;display:grid;place-items:center}
+  .sp-x:hover{background:#fff}
+  .sp-sec{margin:12px 0 8px;font-size:8px;font-weight:600;letter-spacing:1.4px;color:#8a95a5;text-transform:uppercase}
+  .sp-list{display:flex;flex-direction:column;gap:7px}
+  .sp-row{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.55);border:1px solid rgba(31,47,74,.06);
+    border-radius:11px;padding:9px 10px;transition:.15s}
+  .sp-row:hover{background:rgba(255,255,255,.9)}
+  .sp-ck{width:20px;height:20px;flex:0 0 auto;border-radius:6px;border:1.6px solid rgba(31,47,74,.28);
+    background:rgba(255,255,255,.6);display:grid;place-items:center;padding:0;transition:.15s}
+  .sp-ck svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .sp-ck.on{background:#1f2f4a;border-color:#1f2f4a}
+  .sp-ck.on svg{opacity:1}
+  .sp-tx{min-width:0}
+  .sp-tx b{display:block;font-size:11.5px;font-weight:600;color:#243651;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-tx small{display:block;font-size:9px;font-weight:500;color:#8a95a5;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-row.done .sp-tx b{text-decoration:line-through;color:#aab3c0}
+  .sp-empty{margin-top:4px;padding:12px;border:1px dashed rgba(31,47,74,.2);border-radius:11px;
+    font-size:10px;font-weight:500;color:#7b8794;text-align:center;line-height:1.6}
+  .sp-open{margin-top:11px;height:38px;border-radius:11px;background:#1f2f4a;color:#fff;
+    font-size:11.5px;font-weight:600;letter-spacing:.3px;box-shadow:0 6px 16px rgba(31,47,74,.26);border:none}
+  .sp-open:hover{background:#2a3d5c}
+
+  @media (max-width:760px){
+    .left-stack{width:150px;left:10px;top:10px;gap:8px}
+    .info-card{padding:11px 12px}
+    .ic-big{font-size:30px}
+    .ic-city{font-size:15px}
+    .ic-tiles{gap:6px;margin-top:10px}
+    .lucky-glass img{width:36px;height:36px}
+    .side-panel{width:calc(100vw - 20px);left:10px;right:10px;top:auto;bottom:10px}
+    .sp-card{max-height:40vh}
+    .sp-list{max-height:26vh;overflow:auto}
+  }
 </style>
 </head>
 <body>
@@ -407,14 +497,61 @@
 </svg>
 
 <main id="app" class="map-shell" v-cloak>
-  <button class="house-tab" v-if="!cardOpen" :class="{open:menuOpen}" @click="menuOpen=!menuOpen" aria-label="打开导航">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4.5 15.5L16 5.5l11.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.5 14v12h17V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-    </svg>
-    <span>导航</span>
-  </button>
+  <!-- 左侧：城市信息卡 + 宠物卡片（图二左组件） -->
+  <div class="left-stack" v-if="!cardOpen">
+    <section class="info-card glass" aria-label="今日信息卡">
+      <div class="ic-quote">{{ selectedDay.quote }}</div>
+      <div class="ic-city">{{ currentMap.city }}<small>{{ currentMap.en }}</small></div>
+      <div class="ic-big">{{ selectedDay.md }}</div>
+      <div class="ic-cond">{{ selectedDay.dow }} · {{ selectedDay.en }}</div>
+      <div class="ic-tiles">
+        <div class="ic-tile"><span>拥有的学识</span><b>{{ points }}<i>学识</i></b></div>
+        <div class="ic-tile"><span>Lucky Food</span><b>{{ pet.food }}<i>份</i></b></div>
+      </div>
+      <div class="ic-wide"><span>连续打卡</span><b>{{ streak }} 天</b></div>
+    </section>
+    <section class="lucky-glass glass" aria-label="宠物卡片">
+      <img src="assets/lucky-sticker.png" alt="Lucky">
+      <div class="pm"><b>Lucky</b><small>{{ petMood }}</small>
+        <div class="pbar"><i :style="{width:pet.mood+'%'}"></i></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 右侧：工具栏 + 今日任务面板（图二右组件） -->
+  <aside class="side-panel" v-if="!cardOpen" aria-label="快捷面板">
+    <div class="sp-toolbar">
+      <button class="sp-pill" title="今日任务" @click="panelOpen=true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+        今日任务
+      </button>
+      <a class="sp-ico" href="index.html" title="打卡回顾 · 翻翻乐">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+      </a>
+      <button class="sp-ico" title="地图册" @click="atlasOpen=true">
+        <svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+      </button>
+      <a class="sp-ico" href="neufire-buddy-space.html" title="搭子空间">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M18 20a6 6 0 0 0-3-5.2"/></svg>
+      </a>
+      <a class="sp-ico" href="neufire-profile-center.html" title="个人中心">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      </a>
+    </div>
+    <div class="sp-card glass" v-if="panelOpen">
+      <div class="sp-top"><h3>今日任务</h3><button class="sp-x" @click="panelOpen=false" aria-label="收起">×</button></div>
+      <div class="sp-sec">Today's Tasks · {{ doneTasks }}/{{ tasks.length }}</div>
+      <div class="sp-list" v-if="!noHomework">
+        <div class="sp-row" :class="{done:t.done}" v-for="(t,i) in tasks" :key="'sp'+i">
+          <button class="sp-ck" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+          <div class="sp-tx"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
+        </div>
+      </div>
+      <div v-else class="sp-empty">老师今天没有布置任务<br>去写一句今天的学习心得吧</div>
+      <button class="sp-open" @click="openDayCard">打开今日手账 →</button>
+    </div>
+  </aside>
+
   <div class="nav-mask" v-if="menuOpen" @click="menuOpen=false"></div>
   <aside class="nav-drawer" v-if="menuOpen">
     <div class="nd-head">
@@ -516,11 +653,6 @@
         </span>
         <span class="pin-tag">D{{ d.n }}</span>
       </button>
-
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
-        <img src="assets/lucky-sticker.png" alt="Lucky">
-        <span class="cat-tag">LUCKY</span>
-      </div>
     </div>
   </div>
 
@@ -530,28 +662,6 @@
   <span class="map-cap"><i></i>地图 {{ pad(mapNo) }}/{{ pad(maps.length) }} · {{ currentMap.city }} · {{ currentMap.sub }}</span>
   <span class="map-note">DRAG · WALK · TURN THE PAGE<br>ONE ROAD · A NEW MAP EVERY 7 DAYS</span>
 
-  <button class="task-cta" v-if="!cardOpen" @click="openDayCard">
-    <span class="tc-ico">📌</span>
-    <span class="tc-main">
-      <b>今日任务</b>
-      <small>{{ noHomework ? '无作业 · AI 对话 + 心得' : selectedDay.place + ' · ' + doneTasks + '/' + tasks.length }}</small>
-    </span>
-    <span class="tc-go">查看 →</span>
-  </button>
-
-  <aside class="pet-card">
-    <div class="pc-top"><span class="pc-kicker">TODAY'S LUCKY</span><span class="pc-day">DAY {{ pad(todayIdx+1) }}/7</span></div>
-    <div class="pc-main">
-      <div class="pet-cat"><img src="assets/lucky-sticker.png" alt="Lucky"></div>
-      <div class="pc-name">Lucky<small>{{ petMood }}</small></div>
-    </div>
-    <div class="pc-bars">
-      <div class="pc-bar"><i :style="{width:pet.mood+'%'}"></i></div>
-      <div class="pc-stats"><span>食物 <b>{{ pet.food }}</b></span><span>心情 <b>{{ pet.mood }}</b></span></div>
-    </div>
-    <span class="streak-chip"><i>🔥</i> 连续打卡 {{ streak }} 天</span>
-    <span class="points-chip"><i>✦</i> {{ points }} 学识</span>
-  </aside>
 
   <transition name="card">
     <section class="day-card" :class="{flipped:cardFlipped}" v-if="cardOpen && selectedDay" :key="'card-'+selectedDay.n" :style="postcardStyle">
@@ -666,27 +776,7 @@
     </div>
   </transition>
 
-  <section class="route-dock">
-    <div class="dock-top">
-      <button class="week-arrow" :disabled="!canPrev" :title="canPrev?'上一周':'已经是最早的一周'" @click="goWeek(-1)">‹</button>
-      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em><em v-else-if="previewMode" class="arch">· 预览</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
-      <button class="week-arrow" :disabled="!canNext" :title="canNext?'下一周':'这是本周'" @click="goWeek(1)">›</button>
-      <div class="dock-spacer"></div>
-      <span class="dock-points">✦ {{ points }} 学识</span>
-      <button class="atlas-btn" @click="atlasOpen=true">地图册</button>
-      <button v-if="isArchive || previewMode" class="today-pill" @click="backToLive">回到本周</button>
-      <button v-else class="today-pill" @click="goToday">回到今天</button>
-    </div>
-    <div class="day-tabs">
-      <button v-for="d in weekDays" :key="'tab'+d.n" class="day-tab" :class="{active:selected===d.n,done:d.state==='done',current:d.isToday&&d.state!=='done',locked:d.state==='locked'}" @click="selectDay(d.n)">
-        <span class="dnum">D{{ d.n }}</span><span class="dow">{{ d.dow }}</span><span class="date">{{ d.md }}</span><span class="tab-state"></span>
-      </button>
-    </div>
-  </section>
 
-  <div class="journey-nav">
-    <button @click="goStart">← 起点</button>
-  </div>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
 </main>
@@ -1299,6 +1389,7 @@ createApp({
       menuOpen: false,
       stationOpen: false,
       atlasOpen: false,
+      panelOpen: true,
       previewMode: false,
       weekComplete: false,
       viewWeek: null,
