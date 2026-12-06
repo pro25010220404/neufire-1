@@ -212,57 +212,6 @@
   .tp-nav button{height:26px;padding:0 10px;border-radius:6px;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);font-size:8px;font-weight:800;color:var(--ink-2)}
   .tp-nav button:disabled{opacity:.35;cursor:default}
 
-  /* ---------- task detail modal ---------- */
-  .tm-mask{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:22px;background:rgba(43,42,74,.45);backdrop-filter:blur(3px)}
-  .tm-modal{position:relative;width:min(780px,96vw);max-height:88vh;overflow:auto;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:16px;box-shadow:9px 10px 0 rgba(43,42,74,.2),0 26px 60px rgba(40,30,20,.3);padding:18px 20px 16px}
-  .tm-modal::-webkit-scrollbar{width:6px}
-  .tm-modal::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
-  .tm-close{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(43,42,74,.35);background:rgba(255,250,240,.8);font-size:16px;line-height:1;display:grid;place-items:center;color:var(--ink-2)}
-  .tm-close:hover{background:#fbe8bf}
-  .tm-head{padding-right:40px;padding-bottom:11px;border-bottom:1.5px dashed rgba(43,42,74,.18)}
-  .tm-title{font-family:var(--kai);font-size:26px;font-weight:700;line-height:1.25;margin:5px 0 8px}
-  .tm-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .tm-status{font-size:7.5px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid #d9bf88;background:#f6e9c8;color:#8a6420}
-  .tm-status.on{background:rgba(111,143,95,.18);border-color:rgba(111,143,95,.5);color:#4d6a41}
-  .tm-body{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:13px}
-  .tm-col{min-width:0}
-  .tm-h{font-family:var(--kai);font-size:14px;font-weight:800;color:var(--ink);margin:0 0 6px;display:flex;align-items:center;gap:5px}
-  .tm-h::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--mustard);display:inline-block}
-  .tm-text{font-size:10.5px;line-height:1.7;color:#5a4d3a;margin:0 0 12px}
-  .tm-req{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .tm-req li{position:relative;padding-left:16px;font-size:9.5px;line-height:1.55;color:#5a4d3a}
-  .tm-req li::before{content:"✓";position:absolute;left:0;top:0;font-size:9px;font-weight:900;color:#6f8f5f}
-  .tm-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:16px 12px;border:2px dashed rgba(43,42,74,.35);border-radius:12px;background:rgba(255,250,240,.6);cursor:pointer;text-align:center;transition:.15s}
-  .tm-drop:hover,.tm-drop.over{border-color:var(--coral);background:rgba(178,58,51,.06)}
-  .tm-drop.done{border-style:solid;border-color:rgba(111,143,95,.55);background:rgba(111,143,95,.08)}
-  .tm-drop input{display:none}
-  .tm-drop-ico{font-size:20px;line-height:1}
-  .tm-drop b{font-size:10px;font-weight:800;color:var(--ink-2)}
-  .tm-drop small{font-size:7.5px;color:var(--faint);line-height:1.5}
-  .tm-files{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .tm-files li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1.4px solid rgba(43,42,74,.22);border-radius:8px;background:rgba(255,250,240,.75)}
-  .tm-file-ico{width:24px;height:24px;border-radius:6px;background:#f6e9c8;border:1px solid #d9bf88;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
-  .tm-file-main{flex:1;min-width:0}
-  .tm-file-main b{display:block;font-size:9px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tm-file-main small{display:block;font-size:7px;color:var(--faint);margin-top:1px}
-  .tm-file-del{width:20px;height:20px;border-radius:50%;border:1px solid rgba(43,42,74,.2);background:transparent;color:var(--muted);font-size:12px;line-height:1;display:grid;place-items:center;flex:0 0 auto}
-  .tm-file-del:hover{background:rgba(178,58,51,.1);color:var(--coral-2)}
-  .tm-empty{margin:9px 0 0;padding:9px;border:1.4px dashed rgba(43,42,74,.18);border-radius:8px;text-align:center;font-size:8px;color:var(--faint)}
-  .tm-note{width:100%;margin-top:9px;padding:8px 9px;border:1.4px solid rgba(43,42,74,.25);border-radius:8px;background:rgba(255,250,240,.8);font:inherit;font-size:9px;line-height:1.6;color:var(--ink);resize:vertical;outline:none}
-  .tm-note:focus{border-color:var(--coral)}
-  .tm-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(43,42,74,.18)}
-  .tm-reward{font-size:8px;font-weight:800;color:#8a6420;background:#f8ecc9;border:1px solid #dcbf82;border-radius:99px;padding:2px 8px;white-space:nowrap}
-  .tm-nav{height:30px;padding:0 11px;border-radius:7px;border:1.5px solid rgba(43,42,74,.28);background:rgba(255,250,240,.75);font-size:8.5px;font-weight:800;color:var(--ink-2);margin-left:auto}
-  .tm-nav+.tm-nav{margin-left:0}
-  .tm-nav:disabled{opacity:.35;cursor:default}
-  .tm-done{height:34px;padding:0 14px;border-radius:8px;border:1.6px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:10px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.16)}
-  .tm-done.on{background:#6f8f5f;color:#fff8e9;border-color:#4d6a41}
-  @media (max-width:720px){
-    .tm-body{grid-template-columns:1fr}
-    .tm-title{font-size:22px}
-    .tm-nav{margin-left:0}
-  }
-
   .warm{margin:11px 0 0;padding:11px 12px 10px;background:rgba(223,166,62,.11);border-left:3px solid rgba(178,58,51,.4);font-family:var(--kai);font-size:14px;line-height:1.65;color:#4c3e2c}
   .home-lucky{display:flex;align-items:center;gap:10px;margin-top:11px}
   .home-lucky img{width:54px;height:auto;filter:drop-shadow(0 4px 4px rgba(43,42,74,.16))}
@@ -376,6 +325,7 @@
     <a href="neufire-learning-profile.html">学习画像</a>
     <a href="neufire-message-center.html">消息中心</a>
     <a href="neufire-assistant.html">AI助手</a>
+    <a href="neufire-profile-center.html">个人中心</a>
   </nav>
   <div class="header-right">
     <span class="week-chip">第 10 周 · 周四</span>
@@ -565,74 +515,6 @@
       </button>
       <div class="home-links">去 <a href="neufire-lucky-infinite-route.html">放学地图</a> 走走 · 看看 <a href="neufire-buddy-space.html">我的搭子</a></div>
     </section>
-  </transition>
-
-  <!-- task detail modal -->
-  <transition name="pop">
-    <div class="tm-mask" v-if="activeTask" @click.self="activeTaskId=''">
-      <section class="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
-        <button class="tm-close" @click="activeTaskId=''" aria-label="关闭">×</button>
-
-        <header class="tm-head">
-          <div class="tp-kicker">{{ activeTask.course.name }} · STOP {{ activeTask.index+1 }}/{{ activeTask.course.tasks.length }}</div>
-          <h2 class="tm-title" id="tmTitle">{{ activeTask.task.title }}</h2>
-          <div class="tm-tags">
-            <span class="tp-type">{{ activeTask.task.type }}</span>
-            <span class="tp-est">预计 {{ activeTask.task.est }}</span>
-            <span class="tp-due">截止 {{ activeTask.task.due }}</span>
-            <span class="tm-status" :class="{on:activeTask.task.done}">{{ activeTask.task.done ? '已完成' : '待完成' }}</span>
-          </div>
-        </header>
-
-        <div class="tm-body">
-          <div class="tm-col">
-            <h3 class="tm-h">任务说明</h3>
-            <p class="tm-text">{{ activeTask.task.desc }}</p>
-
-            <h3 class="tm-h">提交要求</h3>
-            <ul class="tm-req">
-              <li>按老师要求完成「{{ activeTask.task.stage }}」相关作业</li>
-              <li>上传作业文件（PDF / Word / 图片均可，单个不超过 20MB）</li>
-              <li>截止前提交，逾期可在留言里向老师说明</li>
-            </ul>
-          </div>
-
-          <div class="tm-col">
-            <h3 class="tm-h">上传作业</h3>
-            <label class="tm-drop" :class="{over:dropActive,done:taskFiles.length}"
-                   @dragover.prevent="dropActive=true" @dragleave.prevent="dropActive=false" @drop.prevent="onDrop">
-              <input type="file" multiple @change="onPickFiles" aria-label="选择要上传的作业文件">
-              <span class="tm-drop-ico">📎</span>
-              <b>{{ taskFiles.length ? '继续添加文件' : '点击或拖拽文件到这里' }}</b>
-              <small>支持 PDF、Word、图片，单个不超过 20MB（演示样式，不会真的上传）</small>
-            </label>
-
-            <ul class="tm-files" v-if="taskFiles.length">
-              <li v-for="(f,i) in taskFiles" :key="f.name+'-'+i">
-                <span class="tm-file-ico">{{ f.icon }}</span>
-                <div class="tm-file-main">
-                  <b>{{ f.name }}</b>
-                  <small>{{ f.size }} · 待提交</small>
-                </div>
-                <button class="tm-file-del" @click="removeTaskFile(i)" aria-label="移除文件">×</button>
-              </li>
-            </ul>
-            <p class="tm-empty" v-else>还没有上传文件</p>
-
-            <textarea class="tm-note" v-model="taskNote" rows="2" placeholder="给老师留言（选填）"></textarea>
-          </div>
-        </div>
-
-        <footer class="tm-foot">
-          <span class="tm-reward">{{ activeTask.task.done ? '✓ 已获得 +10 学识' : '完成任务可得 +10 学识' }}</span>
-          <button class="tm-nav" :disabled="activeTask.index<=0" @click="gotoTask(-1)">← 上一站</button>
-          <button class="tm-nav" :disabled="activeTask.index>=activeTask.course.tasks.length-1" @click="gotoTask(1)">下一站 →</button>
-          <button class="tm-done" :class="{on:activeTask.task.done}" @click="toggleActiveTask">
-            {{ activeTask.task.done ? '✓ 已完成 · 点击撤销' : '完成这一站 · +10 学识' }}
-          </button>
-        </footer>
-      </section>
-    </div>
   </transition>
 
   <!-- chapter popover -->
@@ -1133,10 +1015,9 @@ createApp({
       dataset: (dun.dataset===6||dun.dataset===12)?dun.dataset:6,
       courses:[], islands:[], routes:[],
       home:{id:'home',x:WORLD_W/2,y:WORLD_H/2,r:230,svg:islandSvg('home','#b23a33','garden',true)},
-      selected:'home', cardOpen:false, focusId:'', activeTaskId:'', activeChapterName:'', enter:null,
+      selected:'home', cardOpen:false, focusId:'', activeChapterName:'', enter:null,
       taskFilter:'all',
       taskFilters:[{id:'all',label:'全部'},{id:'todo',label:'未完成'},{id:'done',label:'已完成'}],
-      taskFiles:[], taskNote:'', dropActive:false,
       cam:{s:.5,tx:0,ty:0}, fitS:.5,
       dragging:false, dragStart:null, moved:0, pressTarget:null,
       points, pet,
@@ -1184,12 +1065,6 @@ createApp({
         return {name:'p'+i,short:this.phaseShort(c,i),label:this.phaseLabel(c,i),color:CHAPTER_COLORS[i%CHAPTER_COLORS.length],tasks:tasks,done:tasks.filter(t=>t.done).length,total:tasks.length,current:i===current};
       });
     },
-    activeTask(){
-      const c=this.selectedCourse;
-      if(!this.activeTaskId||!c)return null;
-      const i=c.tasks.findIndex(t=>t.id===this.activeTaskId);
-      return i<0?null:{course:c,task:c.tasks[i],index:i};
-    },
     activeChapter(){
       const c=this.focusCourse;
       const name=this.activeChapterName;
@@ -1214,11 +1089,14 @@ createApp({
       if(this.focusId)this.focusIsland(this.focusId,true);
       else this.applyFit(false);
     });
+    const back=new URLSearchParams(location.search).get('course');
+    if(back && this.courses.some(c=>c.id===back)){
+      this.$nextTick(()=>this.focusIsland(back,true));
+    }
     window.addEventListener('keydown',(e)=>{
       if(e.key!=='Escape')return;
       if(this.enter)this.cancelEnter();
       else if(this.activeChapterName)this.activeChapterName='';
-      else if(this.activeTaskId)this.activeTaskId='';
       else if(this.focusId)this.exitFocus();
       else this.cardOpen=false;
     });
@@ -1323,7 +1201,7 @@ createApp({
       const o=this.islands.find(i=>i.course.id===id);
       if(!o)return;
       this.focusId=id;this.selected=id;
-      if(!keep){this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;}
+      if(!keep){this.activeChapterName='';this.cardOpen=false;}
       const vw=innerWidth,vh=innerHeight;
       let cx,target,cy;
       if(vw<=860){
@@ -1339,12 +1217,12 @@ createApp({
       this.cam={s:s,tx:cx-s*o.x,ty:cy-s*o.y};
     },
     exitFocus(){
-      this.focusId='';this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;
+      this.focusId='';this.activeChapterName='';this.cardOpen=false;
       this.$nextTick(()=>this.applyFit());
     },
     handleIslandClick(id){
       if(id==='home'){
-        this.focusId='';this.activeTaskId='';this.activeChapterName='';this.selected='home';this.cardOpen=true;
+        this.focusId='';this.activeChapterName='';this.selected='home';this.cardOpen=true;
         return;
       }
       if(this.focusId===id)return;
@@ -1354,7 +1232,7 @@ createApp({
       if(this.enter)return;
       const o=this.islands.find(i=>i.course.id===id);
       if(!o)return;
-      this.activeTaskId='';this.activeChapterName='';this.cardOpen=false;
+      this.activeChapterName='';this.cardOpen=false;
       this.enter={name:o.course.name,color:o.course.color,count:o.course.tasks.length,svg:o.svgDetail};
       clearTimeout(this._enterT);
       this._enterT=setTimeout(()=>{
@@ -1367,36 +1245,22 @@ createApp({
       this.enter=null;
     },
     openTask(courseId,taskId){
-      this.focusId=courseId;this.selected=courseId;
-      this.activeTaskId=taskId;this.cardOpen=false;this.activeChapterName='';
-      this.taskFiles=[];this.taskNote='';this.dropActive=false;
-    },
-    onPickFiles(e){
-      this.addTaskFiles(e.target.files);
-      e.target.value='';
-    },
-    onDrop(e){
-      this.dropActive=false;
-      this.addTaskFiles(e.dataTransfer.files);
-    },
-    addTaskFiles(list){
-      if(!list)return;
-      Array.prototype.forEach.call(list, f=>{
-        const ext=(f.name.split('.').pop()||'').toLowerCase();
-        const icon=/pdf/.test(ext)?'📕':/docx?/.test(ext)?'📄':/xlsx?|csv/.test(ext)?'📊':/png|jpe?g|gif|webp/.test(ext)?'🖼️':/zip|rar|7z/.test(ext)?'🗂️':'📎';
-        this.taskFiles.push({name:f.name,size:this.fmtSize(f.size),icon:icon});
-      });
-    },
-    removeTaskFile(i){this.taskFiles.splice(i,1);},
-    fmtSize(n){
-      if(!Number.isFinite(n))return '';
-      if(n<1024)return n+' B';
-      if(n<1024*1024)return (n/1024).toFixed(0)+' KB';
-      return (n/1024/1024).toFixed(1)+' MB';
+      const c=this.courses.find(x=>x.id===courseId);
+      if(!c)return;
+      const i=c.tasks.findIndex(t=>t.id===taskId);
+      if(i<0)return;
+      try{
+        sessionStorage.setItem('lucky-task-ctx',JSON.stringify({
+          course:{id:c.id,name:c.name},
+          index:i,
+          tasks:c.tasks.map(t=>({id:t.id,title:t.title,stage:t.stage,type:t.type,est:t.est,due:t.due,desc:t.desc,done:!!t.done}))
+        }));
+      }catch(e){}
+      location.href='neufire-task-detail.html';
     },
     openChapter(courseId,stage){
       this.focusId=courseId;this.selected=courseId;
-      this.activeChapterName=stage;this.activeTaskId='';this.cardOpen=false;
+      this.activeChapterName=stage;this.cardOpen=false;
     },
     goChapter(dir){
       const list=this.focusChapters;
@@ -1441,20 +1305,10 @@ createApp({
       this.saveDungeon();
       this.toastMsg('老师刚布置了 1 个任务 · 已放进「'+chapterName+'」');
     },
-    gotoTask(dir){
-      const at=this.activeTask;if(!at)return;
-      const n=at.index+dir;
-      if(n<0||n>=at.course.tasks.length)return;
-      this.activeTaskId=at.course.tasks[n].id;
-      this.taskFiles=[];this.taskNote='';this.dropActive=false;
-    },
-    toggleActiveTask(){
-      if(this.activeTask)this.toggleTask(this.activeTask.course,this.activeTask.task);
-    },
     openCourseCard(){
       if(!this.focusCourse)return;
       this.selected=this.focusCourse.id;
-      this.cardOpen=true;this.activeTaskId='';this.activeChapterName='';this.taskFilter='all';
+      this.cardOpen=true;this.activeChapterName='';this.taskFilter='all';
     },
     selectChip(id){
       if(id==='home')this.handleIslandClick('home');
@@ -1536,7 +1390,7 @@ createApp({
       if(n===this.dataset)return;
       this.dataset=n;
       this.cancelEnter();
-      this.focusId='';this.activeTaskId='';this.activeChapterName='';
+      this.focusId='';this.activeChapterName='';
       this.buildCourses();
       this.layoutIslands();
       this.selected='home';
