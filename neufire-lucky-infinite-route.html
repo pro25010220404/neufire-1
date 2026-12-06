@@ -42,15 +42,47 @@
   .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
 
   /* ── map stage ── */
-  .map-shell{position:relative;height:calc(100vh - 54px);overflow:hidden;background:#e9dcc4}
+  .map-shell{position:relative;height:100vh;overflow:hidden;background:#e9dcc4}
+
+  /* ===== floating house menu ===== */
+  .house-tab{position:fixed;z-index:96;right:0;top:50%;left:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:38px;padding:8px 3px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-right:0;border-radius:10px 0 0 10px;box-shadow:-3px 4px 0 rgba(43,42,74,.16);font-family:var(--kai);font-size:8px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s}
+  .house-tab svg{width:18px;height:18px;flex:0 0 auto}
+  .house-tab:hover{background:#fff6df;transform:translateY(-50%) translateX(-2px)}
+  .house-tab.open{background:var(--ink);color:#fff8e9}
+  .nav-mask{position:fixed;inset:0;z-index:90;background:rgba(20,18,40,.38);backdrop-filter:blur(2px);animation:maskIn .2s ease}
+  .nav-drawer{position:fixed;z-index:100;right:0;left:auto;top:0;bottom:0;width:336px;padding:20px 18px 24px;background:linear-gradient(175deg,#fdf8ec,#f0e2c8);border-left:2px solid var(--ink);border-right:0;box-shadow:-12px 0 34px rgba(20,18,40,.28);overflow:auto;animation:drawerInRight .26s cubic-bezier(.2,.8,.3,1)}
+  @keyframes drawerInRight{from{transform:translateX(104%)}to{transform:translateX(0)}}
+  @keyframes maskIn{from{opacity:0}to{opacity:1}}
+  .nd-head{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1.5px dashed rgba(43,42,74,.2)}
+  .nd-logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid var(--ink);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg)}
+  .nd-brand b{display:block;font-family:var(--latin);font-size:18px;letter-spacing:-.3px}
+  .nd-brand small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+  .nd-close{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);background:rgba(255,250,240,.7);font-size:18px;line-height:1;color:var(--ink-2)}
+  .nd-user{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 11px;background:rgba(255,250,240,.55);border:1.5px solid rgba(43,42,74,.16);border-radius:9px}
+  .nd-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#f2a17a,#d45a55);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+  .nd-user b{display:block;font-size:12.5px}
+  .nd-user small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+  .nd-points{margin-left:auto;font-family:var(--latin);font-size:9.5px;font-weight:800;color:#8a6420;background:#f6e9c8;border:1px solid #d9bf88;border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .nd-sec{font-family:var(--latin);font-size:8.5px;font-weight:800;letter-spacing:1.3px;color:var(--coral);margin:18px 0 8px}
+  .nd-link{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:8px;font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none;border:1.5px solid transparent;transition:.15s}
+  .nd-link:hover{background:rgba(255,250,240,.75);border-color:rgba(43,42,74,.18)}
+  .nd-link.active{background:var(--ink);border-color:var(--ink);color:#fff8e9;box-shadow:2px 2px 0 rgba(43,42,74,.18)}
+  .nd-link i{width:8px;height:8px;border-radius:50%;background:var(--mustard);border:1px solid rgba(43,42,74,.35);flex:0 0 auto}
+  .nd-link.active i{border-color:rgba(255,255,255,.5)}
+  @media (max-width:760px){
+    .house-tab{width:34px;font-size:7.5px;padding:7px 3px}
+    .house-tab svg{width:17px;height:17px}
+    .nav-drawer{width:min(336px,90vw);padding:16px 13px 20px}
+    .nd-link{font-size:13px;padding:10px 11px}
+  }
   .map-viewport{position:absolute;inset:0;z-index:1;overflow:hidden;background:#e7dcc6;cursor:grab;touch-action:none;user-select:none}
   .map-viewport:active{cursor:grabbing}
-  .map-world{position:absolute;left:0;top:0;width:6144px;height:1024px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  .map-world{position:absolute;left:0;top:0;width:6144px;height:623px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
   .map-world.no-anim{transition:none}
   .map-world.dragging{transition:none}
 
   /* ── background sheet: a complete hand-made collage map per week ── */
-  .bg-sheet{position:absolute;inset:0;width:6144px;height:1024px;overflow:hidden;background:#e9dcc2}
+  .bg-sheet{position:absolute;inset:0;width:6144px;height:623px;overflow:hidden;background:#e9dcc2}
   .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .bg-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
   .bg-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(96,72,42,.30),inset 0 0 44px rgba(96,72,42,.14);mix-blend-mode:multiply}
@@ -83,14 +115,12 @@
   .week-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(150,52,44,.4);border-radius:50%}
 
   /* ── walking route: yellow dashed only, no road surface ── */
-  .route-layer{position:absolute;inset:0;width:6144px;height:1024px;z-index:4;pointer-events:none;overflow:visible}
-  .route-under{fill:none;stroke:rgba(92,60,20,.42);stroke-width:5.8;stroke-linecap:round;stroke-dasharray:3.4 7}
-  .route-pending{fill:none;stroke:#f6c95e;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.4 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.6))}
-  .route-done-under{fill:none;stroke:rgba(118,34,22,.45);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:3.4 7}
-  .route-done-halo{fill:none;stroke:rgba(236,106,76,.34);stroke-width:15;stroke-linecap:round;stroke-dasharray:3.4 7;filter:blur(4px)}
-  .route-done{fill:none;stroke:#ef6c4a;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.4 7;filter:drop-shadow(0 0 7px rgba(239,108,74,.85))}
-  .route-glow{fill:none;stroke:rgba(255,190,130,.45);stroke-width:5;stroke-linecap:round;stroke-dasharray:14 26;animation:routeMarch 2.4s linear infinite}
-  @keyframes routeMarch{to{stroke-dashoffset:-38}}
+  .route-layer{position:absolute;inset:0;width:6144px;height:623px;z-index:4;pointer-events:none;overflow:visible}
+  .route-under{fill:none;stroke:rgba(92,60,20,.52);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:5 7}
+  .route-pending{fill:none;stroke:#d28a1f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.9))}
+  .route-done-under{fill:none;stroke:rgba(118,34,22,.58);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
+  .route-done-halo{fill:none;stroke:rgba(255,246,225,.75);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;filter:blur(2px)}
+  .route-done{fill:none;stroke:#d84a32;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(216,74,50,.9))}
   .route-dot-halo{fill:rgba(241,197,106,.22)}
   .route-dot{fill:#ffcf6d;stroke:#fff8e6;stroke-width:1.8;filter:drop-shadow(0 0 8px rgba(255,190,90,.9))}
 
@@ -146,51 +176,84 @@
   .points-chip i{font-style:normal;color:var(--coral)}
 
   /* ── postcard day card ── */
-  .day-card{position:absolute;z-index:45;width:368px;max-height:calc(100% - 128px);overflow:auto;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:11px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 20px 40px rgba(58,40,20,.2);padding:15px 17px;transform:rotate(.3deg);transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1),opacity .25s}
+  .day-card{position:absolute;z-index:45;width:430px;max-height:calc(100% - 112px);overflow:auto;background:linear-gradient(175deg,#fffdf6,#fbf3e2);border:2px solid var(--ink);border-radius:7px;box-shadow:7px 8px 0 rgba(43,42,74,.16),0 20px 40px rgba(58,40,20,.2);padding:18px 20px 22px;transform:rotate(.3deg);transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1),opacity .25s}
+  .day-card::after{content:"";position:absolute;left:50%;top:-10px;width:94px;height:20px;transform:translateX(-50%) rotate(-2deg);background:rgba(228,203,152,.68);border-left:1px dashed rgba(120,95,55,.3);border-right:1px dashed rgba(120,95,55,.3);box-shadow:0 1px 2px rgba(80,60,35,.1);pointer-events:none}
+  .polaroid-photo{margin:-2px -4px 14px;background:#fffef9;padding:10px 10px 0;border:1.5px solid rgba(43,42,74,.18);box-shadow:0 4px 10px rgba(58,40,20,.12);transform:rotate(-1deg)}
+  .polaroid-photo img{display:block;width:100%;height:140px;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+  .photo-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 3px 10px;font-family:var(--hand);font-size:12.5px;color:#5c4a33}
+  .photo-cap small{font-family:var(--latin);font-size:8px;color:var(--muted);letter-spacing:.4px;white-space:nowrap}
   .day-card::-webkit-scrollbar{width:6px}
   .day-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
-  .day-card::before{content:"";position:absolute;left:-11px;top:var(--arrow-y,38px);width:18px;height:18px;background:#f3e5cb;border-left:1.5px solid rgba(43,42,74,.3);border-bottom:1.5px solid rgba(43,42,74,.3);transform:rotate(45deg)}
+  .day-card::before{display:none}
   .day-card.flipped::before{left:auto;right:-11px;border-left:0;border-bottom:0;border-right:1.5px solid rgba(43,42,74,.3);border-top:1.5px solid rgba(43,42,74,.3)}
-  .dc-close{position:absolute;right:9px;top:9px;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);display:grid;place-items:center;background:rgba(255,250,240,.7);font-size:14px;line-height:1;color:var(--ink-2)}
-  .dc-kicker{font-family:var(--latin);font-size:7px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
-  .dc-state{font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:.8px;border:1.5px dashed currentColor;border-radius:4px;padding:2px 5px;color:var(--olive);transform:rotate(-2deg);display:inline-block;margin-left:6px}
+  .dc-close{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(43,42,74,.3);display:grid;place-items:center;background:rgba(255,250,240,.82);font-size:16px;line-height:1;color:var(--ink-2);z-index:2}
+  .dc-kicker{font-family:var(--latin);font-size:9px;font-weight:800;letter-spacing:1.3px;color:var(--coral)}
+  .dc-state{font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.8px;border:1.5px dashed currentColor;border-radius:4px;padding:2px 6px;color:var(--olive);transform:rotate(-2deg);display:inline-block;margin-left:6px}
   .dc-state.current{color:var(--coral)}
   .dc-state.locked{color:#8b806b}
-  .dc-title{font-family:var(--kai);font-size:27px;font-weight:700;line-height:1.15;margin:5px 0 1px;letter-spacing:.2px}
-  .dc-date{font-size:8.5px;color:var(--muted);letter-spacing:.3px}
-  .warm{margin:12px 0 0;padding:12px 12px 11px;background:rgba(223,166,62,.11);border-left:3px solid rgba(178,58,51,.4);font-family:var(--kai);font-size:15px;line-height:1.7;color:#4c3e2c;transform:rotate(-.2deg)}
+  .dc-title{font-family:var(--kai);font-size:32px;font-weight:700;line-height:1.15;margin:6px 0 3px;letter-spacing:.2px}
+  .dc-date{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+  .warm{margin:14px 0 0;padding:13px 14px 12px;background:rgba(223,166,62,.11);border-left:3px solid rgba(178,58,51,.4);font-family:var(--kai);font-size:17px;line-height:1.7;color:#4c3e2c;transform:rotate(-.2deg)}
   .warm.teaser{color:#7b6140;background:rgba(223,166,62,.06);border-left-color:rgba(43,42,74,.18);font-size:13px}
   .checkin-row{margin-top:12px;display:flex;align-items:center;gap:10px}
-  .checkin-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);color:var(--ink);font-size:12px;font-weight:800;box-shadow:3px 4px 0 rgba(43,42,74,.16);transition:.15s}
+  .checkin-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);color:var(--ink);font-size:14px;font-weight:800;box-shadow:3px 4px 0 rgba(43,42,74,.16);transition:.15s;white-space:nowrap}
   .checkin-btn:hover:not(:disabled){transform:translateY(-1px)}
   .checkin-btn:disabled{opacity:.5;cursor:not-allowed}
   .checkin-btn b{color:var(--coral);font-weight:900}
-  .checkin-hint{font-size:8px;color:var(--muted);line-height:1.5}
-  .done-line,.locked-line{margin-top:12px;font-size:10px;font-weight:800;color:var(--olive);letter-spacing:.2px}
+  .checkin-hint{font-size:9.5px;color:var(--muted);line-height:1.5}
+  .no-hw-tip{margin-top:10px;padding:10px 12px;border:1.5px dashed rgba(43,42,74,.28);border-radius:7px;background:rgba(255,250,240,.5);font-size:11px;line-height:1.5;color:var(--muted)}
+  .ai-required{display:flex;align-items:center;gap:9px;margin:12px 0 6px;padding:10px 12px;border:1.5px solid rgba(178,58,51,.45);border-radius:9px;background:linear-gradient(135deg,rgba(223,166,62,.15),rgba(178,58,51,.06));box-shadow:2px 3px 0 rgba(43,42,74,.08)}
+  .ai-required.done{border-color:rgba(111,143,95,.55);background:rgba(111,143,95,.1)}
+  .ai-ico{width:28px;height:28px;border-radius:50%;background:#f6e9c8;border:1px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .ai-main{flex:1;min-width:0}
+  .ai-main b{display:block;font-size:12px;color:var(--ink)}
+  .ai-main small{display:block;font-size:9px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .learn-extra{margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(43,42,74,.18)}
+  .le-row{display:flex;align-items:center;gap:9px;padding:6px 0}
+  .le-ico{width:28px;height:28px;border-radius:50%;background:#f6e9c8;border:1px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .le-main{flex:1;min-width:0}
+  .le-main b{display:block;font-size:11.5px;color:var(--ink-2)}
+  .le-main small{display:block;font-size:9px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .le-btn{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;border:1.5px solid var(--ink);background:var(--paper-3);font-size:9px;font-weight:800;color:var(--ink-2);text-decoration:none;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.14);white-space:nowrap}
+  .le-btn:hover{background:#fff6df}
+  .note-box{display:flex;gap:7px;margin-top:6px}
+  .note-box input{flex:1;min-width:0;height:34px;border-radius:6px;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.75);padding:0 10px;font:inherit;font-size:10px;color:var(--ink)}
+  .note-box input:focus{outline:none;border-color:var(--coral)}
+  .note-box button{height:34px;padding:0 11px;border-radius:6px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:9.5px;font-weight:800;color:var(--ink);box-shadow:1.5px 1.5px 0 rgba(43,42,74,.14)}
+  .no-hw-toggle{display:block;margin-top:10px;font-size:9px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .no-hw-toggle:hover{color:var(--coral-2)}
+  .card-cta{position:sticky;bottom:0;z-index:3;margin:10px -8px -8px;padding:10px 8px 4px;background:linear-gradient(180deg,rgba(255,253,246,0) 0%,#fdf8ec 28%,#fdf8ec 100%)}
+  .task-cta{position:absolute;z-index:40;left:50%;bottom:98px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:56px;padding:0 16px 0 10px;background:linear-gradient(135deg,#d84a32,#b23a33);color:#fff8e9;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 6px 0 rgba(43,42,74,.22),0 14px 26px rgba(120,35,25,.25);cursor:pointer;transition:.15s;white-space:nowrap}
+  .task-cta:hover{transform:translateX(-50%) translateY(-2px);box-shadow:5px 8px 0 rgba(43,42,74,.22),0 18px 30px rgba(120,35,25,.28)}
+  .tc-ico{width:36px;height:36px;border-radius:50%;background:rgba(255,248,233,.2);border:1.5px solid rgba(255,248,233,.5);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+  .tc-main b{display:block;font-family:var(--kai);font-size:16px;line-height:1.15}
+  .tc-main small{display:block;font-size:9px;color:rgba(255,248,233,.82);margin-top:2px}
+  .tc-go{font-family:var(--latin);font-size:9px;font-weight:800;background:var(--paper-3);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px;margin-left:4px}
+  .done-line,.locked-line{margin-top:12px;font-size:11.5px;font-weight:800;color:var(--olive);letter-spacing:.2px}
   .locked-line{color:#8b806b;font-weight:600}
-  .pt-title{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-family:var(--kai);font-size:14px;font-weight:700}
-  .pt-title b{font-family:var(--latin);font-size:8px;color:var(--coral)}
-  .pt-row{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed rgba(43,42,74,.10)}
+  .pt-title{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-family:var(--kai);font-size:17px;font-weight:700}
+  .pt-title b{font-family:var(--latin);font-size:10px;color:var(--coral)}
+  .pt-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(43,42,74,.10)}
   .pt-row:last-child{border-bottom:0}
-  .pt-check{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);color:#fff;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+  .pt-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(43,42,74,.25);background:rgba(255,250,240,.7);color:#fff;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
   .pt-check.on{background:var(--olive);border-color:var(--olive)}
-  .pt-check svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  .pt-text b{display:block;font-size:9px;font-weight:700;color:#4c3e2c;line-height:1.3}
-  .pt-text small{display:block;font-size:6.8px;color:var(--muted);margin-top:1px}
+  .pt-check svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .pt-text b{display:block;font-size:11.5px;font-weight:700;color:#4c3e2c;line-height:1.35}
+  .pt-text small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
   .pt-text.done b{text-decoration:line-through;color:#9b8f7c}
   .shop{margin-top:13px;border-top:1.5px dashed rgba(43,42,74,.18);padding-top:11px}
-  .shop-title{font-family:var(--kai);font-size:16px;font-weight:700}
-  .shop-sub{font-size:8.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .shop-title{font-family:var(--kai);font-size:18px;font-weight:700}
+  .shop-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
   .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
-  .shop-item{display:flex;align-items:center;gap:7px;padding:7px 8px;text-align:left;background:rgba(255,250,240,.72);border:1.5px solid rgba(43,42,74,.2);border-radius:7px;transition:.15s;min-height:46px}
+  .shop-item{display:flex;align-items:center;gap:8px;padding:8px 9px;text-align:left;background:rgba(255,250,240,.72);border:1.5px solid rgba(43,42,74,.2);border-radius:7px;transition:.15s;min-height:50px}
   .shop-item:hover:not(:disabled){background:#fff6df;transform:translateY(-1px);border-color:rgba(43,42,74,.4)}
   .shop-item:disabled{opacity:.42;cursor:not-allowed}
-  .si-emoji{font-size:18px;line-height:1}
-  .si-name{flex:1;font-size:10px;font-weight:800;line-height:1.25}
-  .si-price{font-family:var(--latin);font-size:7px;font-weight:800;color:var(--coral);white-space:nowrap;align-self:flex-end}
-  .shop-foot{margin-top:8px;font-size:8px;color:var(--muted);display:flex;justify-content:space-between}
+  .si-emoji{font-size:20px;line-height:1}
+  .si-name{flex:1;font-size:11.5px;font-weight:800;line-height:1.25}
+  .si-price{font-family:var(--latin);font-size:8.5px;font-weight:800;color:var(--coral);white-space:nowrap;align-self:flex-end}
+  .shop-foot{margin-top:9px;font-size:9.5px;color:var(--muted);display:flex;justify-content:space-between}
   .shop-foot b{color:var(--ink-2)}
-  .forward-btn{width:100%;margin-top:10px;height:38px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF7E4,#F1CF83);font-size:10px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.15)}
+  .forward-btn{width:100%;margin-top:12px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF7E4,#F1CF83);font-size:12px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.15)}
 
   /* ── bottom route dock (same structure as the reference) ── */
   .route-dock{position:absolute;z-index:35;left:50%;bottom:14px;transform:translateX(-50%) rotate(-.2deg);width:min(860px,calc(100vw - 520px));background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:9px;padding:7px 12px 8px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.16)}
@@ -208,6 +271,9 @@
   .week-title .city{font-family:var(--hand);font-size:10px;color:#8a6420;letter-spacing:.4px}
   .dock-spacer{flex:1}
   .dock-points{font-family:var(--latin);font-size:7px;font-weight:800;letter-spacing:.5px;background:#f6e9c8;border:1px solid #d9bf88;color:#8a6420;border-radius:999px;padding:3px 7px;white-space:nowrap}
+  .atlas-btn{font-family:var(--latin);font-size:7px;font-weight:800;letter-spacing:.4px;background:rgba(255,250,240,.7);border:1.5px solid rgba(43,42,74,.3);border-radius:999px;padding:3px 7px;color:var(--ink-2);white-space:nowrap}
+  .atlas-btn:hover{background:#fff6df;border-color:var(--ink)}
+  .mobile-atlas{display:none}
   .today-pill{font-size:7.5px;font-weight:800;color:var(--ink);background:var(--mustard);border:1.5px solid var(--ink);border-radius:5px;padding:4px 8px;white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.16)}
   .day-tabs{display:flex;align-items:stretch;gap:2px;padding-top:6px}
   .day-tab{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 3px;border-radius:6px;border:1.5px solid transparent;transition:.16s}
@@ -267,6 +333,26 @@
   .wo-progress i{display:block;height:100%;background:linear-gradient(90deg,#b23a33,#dfa63e);width:0;animation:woBar 2.8s linear forwards}
   @keyframes woBar{to{width:100%}}
 
+  /* ── atlas collection ── */
+  .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}
+  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
+  .atlas-card::-webkit-scrollbar{width:6px}
+  .atlas-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
+  .atlas-title{font-family:var(--kai);font-size:30px;font-weight:700;margin-top:4px}
+  .atlas-sub{font-size:9px;color:var(--muted);margin-top:5px;line-height:1.6}
+  .atlas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .atlas-item{position:relative;border:1.5px solid rgba(43,42,74,.22);border-radius:8px;overflow:hidden;background:#fffaf0;padding:0;text-align:left;transition:.15s}
+  .atlas-item:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ink)}
+  .atlas-item img{width:100%;height:92px;object-fit:cover;display:block}
+  .atlas-item .ai-name{display:block;padding:6px 8px 3px;font-family:var(--kai);font-size:14px;font-weight:700;line-height:1.2}
+  .atlas-item .ai-name small{display:block;font-family:var(--latin);font-size:6.5px;letter-spacing:1px;color:var(--muted);margin-top:1px}
+  .atlas-item .ai-state{position:absolute;right:6px;top:6px;font-family:var(--latin);font-size:6.5px;font-weight:800;padding:2px 5px;border-radius:3px;background:rgba(253,247,233,.92);color:var(--muted)}
+  .atlas-item.done .ai-state{background:var(--olive);color:#fff8e9}
+  .atlas-item.current .ai-state{background:var(--coral);color:#fff8e9}
+  .atlas-item.current{outline:2px solid var(--coral);outline-offset:1px}
+  .atlas-item.locked{opacity:.62}
+  .atlas-item.locked img{filter:grayscale(.7) sepia(.25)}
+
   .toast{position:fixed;z-index:90;left:50%;bottom:132px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:10px;padding:9px 16px;font-size:11px;font-weight:700;box-shadow:0 12px 30px rgba(10,10,40,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .toast b{color:var(--mustard)}
@@ -277,20 +363,37 @@
   @media (max-width:1100px){
     .app-nav{display:none}
     .journey-nav{display:none}
-    .day-card{width:330px}
+    .day-card{width:380px}
     .route-dock{width:calc(100vw - 250px);left:auto;right:12px;transform:rotate(-.2deg)}
     .pet-card{width:190px;left:12px;top:12px}
     .map-note{display:none}
   }
   @media (max-width:760px){
+    .atlas-grid{grid-template-columns:repeat(2,1fr)}
+    .atlas-card{padding:18px 16px 16px}
+    .atlas-title{font-size:24px}
     .pet-card{width:150px;padding:8px}
+    .task-cta{bottom:84px;height:50px;padding:0 12px 0 8px;gap:7px}
+    .tc-ico{width:30px;height:30px;font-size:15px}
+    .tc-main b{font-size:14px}
+    .tc-main small{font-size:8px}
+    .tc-go{display:none}
     .pc-name{font-size:16px}
     .pet-cat{width:38px;height:46px}
     .pet-cat img{width:38px}
     .day-card{left:10px!important;right:10px;top:auto!important;bottom:118px;width:auto;max-height:46vh}
     .route-dock{width:calc(100vw - 20px);left:10px;right:auto;bottom:10px;transform:none}
-    .dock-top{gap:5px}
+    .dock-top{gap:5px;flex-wrap:nowrap}
+    .dock-points{display:none}
+    .atlas-btn{display:none}
     .week-title b{font-size:10px}
+    .week-title .city{display:none}
+    .week-title .kicker{font-size:5.4px;letter-spacing:.8px}
+    .day-tabs{overflow-x:auto;padding-bottom:2px;gap:0;scrollbar-width:none}
+    .day-tabs::-webkit-scrollbar{display:none}
+    .day-tab{flex:0 0 42px;padding:4px 0 3px}
+    .day-tab .date{font-size:9.5px}
+    .mobile-atlas{display:flex;align-items:center;gap:4px;position:absolute;right:12px;top:12px;z-index:40;background:rgba(253,247,233,.92);border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-size:9px;font-weight:800;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.14)}
     .journey-nav,.map-cap{display:none}
     .deco-title .en{font-size:38px}
   }
@@ -303,20 +406,35 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
 </svg>
 
-<header class="app-header">
-  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
-  <nav class="app-nav">
-    <a class="active" href="#">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a href="neufire-buddy-space.html">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a>
-  </nav>
-  <div class="header-right">
-    <span class="week-chip">第 10 周 · 周日</span>
-    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
-    <button class="round-btn" title="通知"><svg class="ico"><use href="#i-bell"/></svg><span class="dot"></span></button>
-    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
-  </div>
-</header>
-
 <main id="app" class="map-shell" v-cloak>
+  <button class="house-tab" v-if="!cardOpen" :class="{open:menuOpen}" @click="menuOpen=!menuOpen" aria-label="打开导航">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4.5 15.5L16 5.5l11.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.5 14v12h17V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+    <span>导航</span>
+  </button>
+  <div class="nav-mask" v-if="menuOpen" @click="menuOpen=false"></div>
+  <aside class="nav-drawer" v-if="menuOpen">
+    <div class="nd-head">
+      <div class="nd-logo">N</div>
+      <div class="nd-brand"><b>NeuMeta</b><small>WITH LUCKY · 手账地图</small></div>
+      <button class="nd-close" @click="menuOpen=false" aria-label="关闭">×</button>
+    </div>
+    <div class="nd-user">
+      <div class="nd-avatar">王</div>
+      <div><b>王小雨</b><small>数据结构 2401 班 · 第 {{ weekNo }} 周</small></div>
+      <span class="nd-points">✦ {{ points }}</span>
+    </div>
+    <div class="nd-sec">页面导航</div>
+    <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>放学地图</a>
+    <a class="nd-link" href="neufire-learning-dungeon.html"><i></i>学习副本</a>
+    <a class="nd-link" href="neufire-buddy-space.html"><i></i>我的搭子</a>
+    <a class="nd-link" href="neufire-learning-profile.html"><i></i>学习画像</a>
+    <a class="nd-link" href="neufire-message-center.html"><i></i>消息中心</a>
+    <a class="nd-link" href="neufire-assistant.html"><i></i>AI 助手</a>
+  </aside>
   <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag" @wheel.prevent="onWheel">
     <div class="map-world" :class="{dragging,'no-anim':!worldReady}" :style="{transform:worldTransform}">
 
@@ -375,7 +493,6 @@
         <path ref="routeBase" id="routeBase" class="route-pending" :d="routePath"/>
         <path v-if="donePath" class="route-done-under" :d="donePath"/>
         <path v-if="donePath" class="route-done-halo" :d="donePath"/>
-        <path v-if="donePath" class="route-glow" :d="donePath"/>
         <path v-if="donePath" class="route-done" :d="donePath"/>
         <g class="route-walker">
           <circle class="route-dot-halo" r="12"/>
@@ -386,10 +503,10 @@
         </g>
       </svg>
 
-      <div class="route-start" style="left:92px;top:645px"><span></span>START</div>
+      <div class="route-start" style="left:92px;top:392px"><span></span>START</div>
 
       <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin" :class="[d.state,{selected:selected===d.n}]"
-              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
+              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*623)+'px'}" @click="selectDay(d.n)" :title="d.place">
         <span class="pin-tail"></span>
         <span class="pin-disc">
           <svg v-if="d.state==='done'" viewBox="0 0 24 24" class="pin-ico"><use href="#i-check"/></svg>
@@ -398,11 +515,7 @@
         <span class="pin-tag">D{{ d.n }}</span>
       </button>
 
-      <button class="station-marker" style="left:5868px;top:594px" @click="openStation">
-        <span class="sm-ico">🚄</span><b>青城山站 / 机场</b>
-      </button>
-
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
+      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*623-14)+'px'}">
         <img src="assets/lucky-sticker.png" alt="Lucky">
         <span class="cat-tag">LUCKY</span>
       </div>
@@ -414,6 +527,15 @@
 
   <span class="map-cap"><i></i>地图 {{ pad(mapNo) }}/{{ pad(maps.length) }} · {{ currentMap.city }} · {{ currentMap.sub }}</span>
   <span class="map-note">DRAG · WALK · TURN THE PAGE<br>ONE ROAD · A NEW MAP EVERY 7 DAYS</span>
+
+  <button class="task-cta" v-if="!cardOpen" @click="openDayCard">
+    <span class="tc-ico">📌</span>
+    <span class="tc-main">
+      <b>今日任务</b>
+      <small>{{ noHomework ? '无作业 · AI 对话 + 心得' : selectedDay.place + ' · ' + doneTasks + '/' + tasks.length }}</small>
+    </span>
+    <span class="tc-go">查看 →</span>
+  </button>
 
   <aside class="pet-card">
     <div class="pc-top"><span class="pc-kicker">TODAY'S LUCKY</span><span class="pc-day">DAY {{ pad(todayIdx+1) }}/7</span></div>
@@ -432,6 +554,10 @@
   <transition name="card">
     <section class="day-card" :class="{flipped:cardFlipped}" v-if="cardOpen && selectedDay" :key="'card-'+selectedDay.n" :style="postcardStyle">
       <button class="dc-close" @click="cardOpen=false" aria-label="关闭">×</button>
+      <div class="polaroid-photo">
+        <img :src="currentMap.src" :alt="selectedDay.place" :style="{objectPosition:selectedDay.left+'% 45%'}">
+        <div class="photo-cap"><span>{{ selectedDay.place }}</span><small>DAY {{ pad(selectedDay.n) }} · {{ selectedDay.md }}</small></div>
+      </div>
       <div>
         <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.en }} · WEEK {{ pad(shownWeek) }}</span>
         <span class="dc-state" :class="selectedDay.state">{{ stateLabel }}</span>
@@ -442,20 +568,51 @@
       <p class="warm teaser" v-else-if="selectedDay.isToday">“先在这里停一下，收下今天想对你说的话。”</p>
       <p class="warm teaser" v-else>“还没走到这里，先把前面的路走完吧。”</p>
 
-      <div v-if="!isArchive" class="pt-title">今日任务 <b>{{ doneTasks }}/3</b></div>
-      <template v-if="!isArchive">
-        <div class="pt-row" v-for="(t,i) in tasks" :key="i">
-          <button class="pt-check" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
-          <div class="pt-text" :class="{done:t.done}"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
+      <div v-if="selectedDay.isToday && selectedDay.state!=='done' && !isArchive" class="ai-required" :class="{done:aiTalked}">
+        <span class="ai-ico">🤖</span>
+        <div class="ai-main">
+          <b>今日对话任务 · 必做</b>
+          <small>{{ aiTalked ? '已完成 AI 学习对话' : '去 AI 助手创建一次学习对话，回来才能打卡' }}</small>
         </div>
+        <a class="le-btn" href="neufire-assistant.html">{{ aiTalked ? '已完成' : '去创建对话' }}</a>
+      </div>
+
+      <div v-if="!isArchive" class="pt-title">{{ noHomework ? '今日无作业' : '今日任务' }} <b v-if="!noHomework">{{ doneTasks }}/{{ tasks.length }}</b></div>
+      <template v-if="!isArchive">
+        <template v-if="!noHomework">
+          <div class="pt-row" v-for="(t,i) in tasks" :key="i">
+            <button class="pt-check" :class="{on:t.done}" @click="toggleTask(t)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+            <div class="pt-text" :class="{done:t.done}"><b>{{ t.title }}</b><small>{{ t.meta }}</small></div>
+          </div>
+        </template>
+        <div v-else class="no-hw-tip">老师今天没有布置任务 · 在下面写下今天的学习心得</div>
       </template>
 
-      <div v-if="selectedDay.isToday && selectedDay.state!=='done'" class="checkin-row">
-        <button class="checkin-btn" :disabled="doneTasks<3" @click="checkIn">完成任务，在这里打卡 <b>+20</b></button>
-        <span class="checkin-hint">收下今天的暖句<br>顺便看看火花想吃什么</span>
-      </div>
+      <template v-if="selectedDay.isToday && selectedDay.state!=='done' && !isArchive">
+        <div class="learn-extra">
+          <div class="le-row">
+            <span class="le-ico">✎</span>
+            <div class="le-main">
+              <b>{{ noHomework ? '今日学习心得（必填）' : '今天的学习心得（选填）' }}</b>
+              <small>{{ noteSaved ? '已记录' : (noHomework ? '没有作业的日子，写一句今天学到什么' : '可以写一句今天学到什么') }}</small>
+            </div>
+          </div>
+          <div class="note-box">
+            <input v-model="noteDraft" :placeholder="noHomework ? '今天没有作业，写下你的学习心得…' : '比如：和 AI 聊了进程调度…'" @keyup.enter="saveNote">
+            <button @click="saveNote">记下</button>
+          </div>
+        </div>
+
+        <div class="card-cta">
+          <div class="checkin-row">
+            <button class="checkin-btn" :disabled="!checkinReady" @click="checkIn">{{ checkinLabel }}</button>
+            <span class="checkin-hint">必须先完成 AI 学习对话<br>{{ noHomework ? '无作业日再写一句学习心得' : '作业完成与否都可以打卡' }}</span>
+          </div>
+          <button class="no-hw-toggle" @click="toggleNoHomework">{{ noHomework ? '今天其实有作业' : '老师今天没布置作业' }}</button>
+        </div>
+      </template>
       <div v-else-if="selectedDay.state==='done'" class="done-line">✓ 已打卡 · 暖句和火花的零食都在这里</div>
-      <div v-else class="locked-line">还没走到这里 · 先完成前面的路</div>
+      <div v-else-if="!previewMode" class="locked-line">还没走到这里 · 先完成前面的路</div>
 
       <div v-if="selectedDay.state==='done'" class="shop">
         <div class="shop-title">给 Lucky 带点吃的？</div>
@@ -468,19 +625,6 @@
         <div class="shop-foot"><span>学识 <b>{{ points }}</b></span><span>Lucky 食物 <b>{{ pet.food }}</b></span></div>
       </div>
       <button v-if="selectedDay.state==='done' && !isArchive" class="forward-btn" @click="advance">继续往前走 →</button>
-    </section>
-  </transition>
-
-  <transition name="card">
-    <section class="station-card" v-if="stationOpen">
-      <button class="sc-close" @click="stationOpen=false">×</button>
-      <div class="sc-title">青城山站 / 天府机场</div>
-      <p class="sc-sub">走到这里，可以选择用学识换一张车票或机票，带 Lucky 去更远的地方。路线不会变，窗外的地图会。</p>
-      <div class="transport-row">
-        <button class="transport-item" @click="buyTransport('高铁票',30)"><b>🚄 高铁票</b><span>青城山站 · 约 20 分钟</span><em>30 学识</em></button>
-        <button class="transport-item" @click="buyTransport('机票',80)"><b>✈️ 机票</b><span>天府机场 · 约 1 小时</span><em>80 学识</em></button>
-      </div>
-      <div class="transport-foot"><span>学识 <b>{{ points }}</b></span><span>Lucky 食物 <b>{{ pet.food }}</b></span></div>
     </section>
   </transition>
 
@@ -501,14 +645,34 @@
     </div>
   </transition>
 
+  <transition name="card">
+    <div class="atlas-overlay" v-if="atlasOpen" @click.self="atlasOpen=false">
+      <div class="atlas-card">
+        <button class="sc-close" @click="atlasOpen=false">×</button>
+        <div class="wo-kicker">MY TRAVEL ATLAS</div>
+        <h2 class="atlas-title">地图册 · {{ collectedCount }}/{{ maps.length }}</h2>
+        <p class="atlas-sub">走过的地方会留在这里。点开可以回看，也可以预览还没走到的地图。</p>
+        <div class="atlas-grid">
+          <button v-for="(m,i) in maps" :key="'atlas-'+m.id" class="atlas-item" :class="mapStatus(i)"
+                  @click="openMapWeek(i)">
+            <img :src="m.src" :alt="m.city">
+            <span class="ai-name">{{ m.cn }}<small>{{ m.en }} · {{ m.sub }}</small></span>
+            <span class="ai-state">{{ mapStatusLabel(i) }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </transition>
+
   <section class="route-dock">
     <div class="dock-top">
       <button class="week-arrow" :disabled="!canPrev" :title="canPrev?'上一周':'已经是最早的一周'" @click="goWeek(-1)">‹</button>
-      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
+      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em><em v-else-if="previewMode" class="arch">· 预览</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
       <button class="week-arrow" :disabled="!canNext" :title="canNext?'下一周':'这是本周'" @click="goWeek(1)">›</button>
       <div class="dock-spacer"></div>
       <span class="dock-points">✦ {{ points }} 学识</span>
-      <button v-if="isArchive" class="today-pill" @click="backToLive">回到本周</button>
+      <button class="atlas-btn" @click="atlasOpen=true">地图册</button>
+      <button v-if="isArchive || previewMode" class="today-pill" @click="backToLive">回到本周</button>
       <button v-else class="today-pill" @click="goToday">回到今天</button>
     </div>
     <div class="day-tabs">
@@ -520,7 +684,6 @@
 
   <div class="journey-nav">
     <button @click="goStart">← 起点</button>
-    <button @click="openStation">车站 / 机场 →</button>
   </div>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
@@ -535,6 +698,378 @@ const ROUTE_PATH = 'M92,645 C300,700 700,500 1167,492 S1500,660 1966,614 S2300,4
 const PIN_POS = [[7,62],[19,48],[32,60],[45,43],[58,55],[71,67],[84,50]];
 
 const MAPS = [
+  {
+    id:'xiuxian', city:'修仙界', cn:'修仙', en:'IMMORTAL REALM', country:'云海', sub:'山门与丹霞',
+    src:'assets/maps/修仙.png',
+    stops:[
+      {name:'焚天祭坛', type:'daily'},
+      {name:'莲池仙岛', type:'cafe'},
+      {name:'竹林亭', type:'street'},
+      {name:'云海山门', type:'grocery'},
+      {name:'长桥渡口', type:'food'},
+      {name:'金光天门', type:'daily'},
+      {name:'渡劫台', type:'cafe'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 01 · ascend slowly',cn:'先走完这一段，再问山顶。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
+    }
+  },
+  {
+    id:'magic', city:'魔法界', cn:'魔法', en:'ARCANE REALM', country:'星界', sub:'法师与浮空城',
+    src:'assets/maps/魔法.png',
+    stops:[
+      {name:'暗紫法坛', type:'daily'},
+      {name:'星象法阵', type:'cafe'},
+      {name:'黑曜城堡', type:'street'},
+      {name:'浮空遗迹', type:'grocery'},
+      {name:'水晶圣殿', type:'cafe'},
+      {name:'湖畔法师', type:'food'},
+      {name:'虚空之门', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 02 · read the stars',cn:'咒语还没背熟，先看一会儿星星。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
+    }
+  },
+  {
+    id:'seoul', city:'首尔', cn:'首尔', en:'SEOUL', country:'KOREA', sub:'古宫与汉江',
+    src:'assets/maps/首尔.png',
+    stops:[
+      {name:'景福宫', type:'daily'},
+      {name:'北村韩屋', type:'cafe'},
+      {name:'南山塔', type:'street'},
+      {name:'汉江大桥', type:'grocery'},
+      {name:'现代天际线', type:'cafe'},
+      {name:'弘大夜市', type:'food'},
+      {name:'清溪川', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 03 · walk the old walls',cn:'走过宫墙，再去汉江边吹风。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
+    }
+  },
+  {
+    id:'athens', city:'雅典', cn:'雅典', en:'ATHENS', country:'GREECE', sub:'卫城与爱琴海',
+    src:'assets/maps/雅典.png',
+    stops:[
+      {name:'雅典卫城', type:'daily'},
+      {name:'雅典娜神像', type:'cafe'},
+      {name:'帕特农神庙', type:'street'},
+      {name:'雅典学院', type:'grocery'},
+      {name:'普拉卡老城', type:'cafe'},
+      {name:'比雷埃夫斯港', type:'food'},
+      {name:'海神庙', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:5000,y:24},
+      postmark:{x:5840,y:54},
+      note:{x:5000,y:452,hand:'week 04 · by the aegean',cn:'卫城的风很大，把帽子按好。'},
+      tape:{left:'4580px',top:'72px',width:'150px',height:'28px',transform:'rotate(-7deg)'},
+      stamp:{x:5730,y:230}
+    }
+  },
+  {
+    id:'paris', city:'巴黎', cn:'巴黎', en:'PARIS', country:'FRANCE', sub:'塞纳河与左岸手账',
+    src:'assets/maps/巴黎.jpg',
+    route:'M92,700 C400,720 900,732 1167,727 C1500,722 1750,700 1966,707 C2250,716 2550,724 2765,717 C3050,708 3350,700 3564,707 C3850,716 4150,732 4362,727 C4650,721 4950,703 5161,707 C5450,712 5700,694 5868,700',
+    pins:[[7,70],[19,71],[32,69],[45,70],[58,69],[71,71],[84,69]],
+    start:{x:92,y:700}, end:{x:5868,y:700},
+    stops:[
+      {name:'塞纳河畔', type:'street'},
+      {name:'埃菲尔铁塔', type:'daily'},
+      {name:'卢浮宫金字塔', type:'daily'},
+      {name:'杜乐丽花园', type:'cafe'},
+      {name:'协和广场', type:'street'},
+      {name:'香榭丽舍', type:'street'},
+      {name:'凯旋门', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 06 · along the seine',cn:'沿着塞纳河，走到灯亮起来。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'chuanxi', city:'川西', cn:'川西', en:'WEST SICHUAN', country:'CHINA', sub:'雪山海子与彩林',
+    src:'assets/maps/川西.jpg',
+    route:'M92,760 C400,745 900,735 1167,730 C1500,724 1750,745 1966,750 C2250,756 2550,726 2765,720 C3050,714 3350,736 3564,740 C3850,745 4150,762 4362,760 C4650,758 4950,736 5161,730 C5450,724 5700,744 5868,750',
+    pins:[[7,74],[19,71],[32,73],[45,70],[58,72],[71,74],[84,71]],
+    start:{x:92,y:760}, end:{x:5868,y:750},
+    stops:[
+      {name:'雪山垭口', type:'daily'},
+      {name:'高山海子', type:'daily'},
+      {name:'草甸木桥', type:'street'},
+      {name:'河湾', type:'street'},
+      {name:'彩林', type:'daily'},
+      {name:'松林营地', type:'cafe'},
+      {name:'藏寨客栈', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 07 · into the mountains',cn:'山风很轻，把心事吹远一点。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'london', city:'伦敦', cn:'伦敦', en:'LONDON', country:'UK', sub:'红色巴士与泰晤士河',
+    src:'assets/maps/伦敦.jpg',
+    route:'M92,790 C400,775 900,762 1167,760 C1500,758 1750,772 1966,775 C2250,778 2550,754 2765,750 C3050,746 3350,776 3564,780 C3850,784 4150,766 4362,760 C4650,754 4950,780 5161,785 C5450,790 5700,780 5868,780',
+    pins:[[7,77],[19,74],[32,76],[45,73],[58,76],[71,74],[84,77]],
+    start:{x:92,y:790}, end:{x:5868,y:780},
+    stops:[
+      {name:'塔桥', type:'daily'},
+      {name:'大本钟', type:'daily'},
+      {name:'威斯敏斯特教堂', type:'daily'},
+      {name:'伦敦眼', type:'cafe'},
+      {name:'红色电话亭', type:'street'},
+      {name:'双层巴士', type:'street'},
+      {name:'中国城牌楼', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 08 · mind the gap',cn:'雨停之前，先钻进红色电话亭。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'sydney', city:'悉尼', cn:'悉尼', en:'SYDNEY', country:'AUSTRALIA', sub:'歌剧院与海港风',
+    src:'assets/maps/悉尼.jpg',
+    route:'M92,800 C400,785 900,772 1167,770 C1500,768 1750,786 1966,790 C2250,794 2550,764 2765,760 C3050,756 3350,790 3564,795 C3850,800 4150,776 4362,770 C4650,764 4950,796 5161,800 C5450,804 5700,792 5868,790',
+    pins:[[7,78],[19,75],[32,77],[45,74],[58,78],[71,75],[84,78]],
+    start:{x:92,y:800}, end:{x:5868,y:790},
+    stops:[
+      {name:'歌剧院', type:'daily'},
+      {name:'海港大桥', type:'daily'},
+      {name:'环形码头', type:'cafe'},
+      {name:'岩石区', type:'street'},
+      {name:'天际线', type:'street'},
+      {name:'邦迪海滩', type:'daily'},
+      {name:'情人港', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 09 · by the harbour',cn:'海风把头发吹乱，也把心情吹亮。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'iceland', city:'冰岛', cn:'冰岛', en:'ICELAND', country:'ICELAND', sub:'冰湖与极光',
+    src:'assets/maps/冰岛.jpg',
+    route:'M92,720 C400,735 900,742 1167,738 C1500,734 1750,712 1966,718 C2250,726 2550,742 2765,738 C3050,734 3350,712 3564,718 C3850,726 4150,748 4362,744 C4650,740 4950,718 5161,722 C5450,726 5700,742 5868,736',
+    pins:[[7,71],[19,72],[32,70],[45,72],[58,70],[71,73],[84,70]],
+    start:{x:92,y:720}, end:{x:5868,y:736},
+    stops:[
+      {name:'冰川泻湖', type:'daily'},
+      {name:'浮冰滩', type:'street'},
+      {name:'雪中小镇', type:'daily'},
+      {name:'红顶教堂', type:'daily'},
+      {name:'雪山公路', type:'street'},
+      {name:'冰瀑', type:'daily'},
+      {name:'极光营地', type:'cafe'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 10 · under the aurora',cn:'雪落在冰湖上，极光慢慢亮起来。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'sanfrancisco', city:'旧金山', cn:'旧金山', en:'SAN FRANCISCO', country:'USA', sub:'金门大桥与叮叮车',
+    src:'assets/maps/旧金山.jpg',
+    route:'M92,750 C400,762 900,772 1167,768 C1500,764 1750,740 1966,746 C2250,754 2550,772 2765,768 C3050,764 3350,740 3564,746 C3850,754 4150,778 4362,774 C4650,770 4950,746 5161,750 C5450,754 5700,772 5868,766',
+    pins:[[7,73],[19,75],[32,73],[45,75],[58,73],[71,75],[84,73]],
+    start:{x:92,y:750}, end:{x:5868,y:766},
+    stops:[
+      {name:'金门大桥', type:'daily'},
+      {name:'渔人码头', type:'food'},
+      {name:'叮叮车', type:'street'},
+      {name:'九曲花街', type:'street'},
+      {name:'彩绘女士', type:'daily'},
+      {name:'联合广场', type:'cafe'},
+      {name:'双子峰', type:'daily'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 11 · golden hour',cn:'金门大桥的日落，值得多站一会儿。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'qingdao', city:'青岛', cn:'青岛', en:'QINGDAO', country:'CHINA', sub:'红瓦绿树与海风',
+    src:'assets/maps/青岛.jpg',
+    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
+    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
+    start:{x:92,y:790}, end:{x:5868,y:800},
+    stops:[
+      {name:'栈桥', type:'daily'},
+      {name:'天主教堂', type:'daily'},
+      {name:'八大关', type:'street'},
+      {name:'五四广场', type:'daily'},
+      {name:'奥帆中心', type:'street'},
+      {name:'海水浴场', type:'cafe'},
+      {name:'崂山脚下', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 12 · red roofs & sea',cn:'红瓦绿树，海风把夏天吹回来。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'weihai', city:'威海', cn:'威海', en:'WEIHAI', country:'CHINA', sub:'雪后灯塔与海',
+    src:'assets/maps/威海.jpg',
+    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
+    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
+    start:{x:92,y:820}, end:{x:5868,y:830},
+    stops:[
+      {name:'灯塔', type:'daily'},
+      {name:'幸福门', type:'daily'},
+      {name:'海边公路', type:'street'},
+      {name:'雪后老街', type:'street'},
+      {name:'环翠楼', type:'daily'},
+      {name:'码头', type:'cafe'},
+      {name:'海草房', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 13 · snow by the sea',cn:'雪落在灯塔上，海面很安静。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'hawaii', city:'夏威夷', cn:'夏威夷', en:'HAWAII', country:'USA', sub:'威基基落日与海湾',
+    src:'assets/maps/夏威夷.jpg',
+    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
+    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
+    start:{x:92,y:790}, end:{x:5868,y:800},
+    stops:[
+      {name:'威基基海滩', type:'daily'},
+      {name:'棕榈大道', type:'street'},
+      {name:'钻石头山', type:'daily'},
+      {name:'恐龙湾', type:'street'},
+      {name:'火山岩洞', type:'daily'},
+      {name:'海滩日落', type:'cafe'},
+      {name:'港口码头', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 14 · aloha sunset',cn:'在海边等到日落，什么都不用想。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'amusement', city:'游乐园', cn:'游乐园', en:'AMUSEMENT PARK', country:'DREAMLAND', sub:'城堡、木马与烟花',
+    src:'assets/maps/游乐园.jpg',
+    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
+    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
+    start:{x:92,y:820}, end:{x:5868,y:830},
+    stops:[
+      {name:'城堡大门', type:'daily'},
+      {name:'花园喷泉', type:'street'},
+      {name:'摩天轮', type:'daily'},
+      {name:'旋转木马', type:'daily'},
+      {name:'过山车', type:'street'},
+      {name:'游戏摊位', type:'cafe'},
+      {name:'烟花广场', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 15 · castle & fireworks',cn:'木马转一圈，烟花就亮了。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'vienna', city:'维也纳', cn:'维也纳', en:'VIENNA', country:'AUSTRIA', sub:'夜色、马车与圆舞曲',
+    src:'assets/maps/维也纳.jpg',
+    route:'M92,850 C400,858 900,866 1167,862 C1500,858 1750,838 1966,844 C2250,852 2550,866 2765,862 C3050,858 3350,838 3564,844 C3850,852 4150,870 4362,866 C4650,862 4950,842 5161,846 C5450,850 5700,864 5868,858',
+    pins:[[7,83],[19,85],[32,83],[45,85],[58,83],[71,85],[84,83]],
+    start:{x:92,y:850}, end:{x:5868,y:858},
+    stops:[
+      {name:'国家歌剧院', type:'daily'},
+      {name:'克恩顿大街', type:'street'},
+      {name:'马车巡游', type:'street'},
+      {name:'圣斯特凡大教堂', type:'daily'},
+      {name:'霍夫堡', type:'daily'},
+      {name:'中央咖啡馆', type:'cafe'},
+      {name:'美泉宫', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 16 · vienna by night',cn:'夜晚的环城大道，像一首圆舞曲。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
+  {
+    id:'florence', city:'佛罗伦萨', cn:'佛罗伦萨', en:'FLORENCE', country:'ITALY', sub:'红顶、钟楼与落日',
+    src:'assets/maps/佛罗伦萨.jpg',
+    route:'M92,830 C400,840 900,848 1167,844 C1500,840 1750,818 1966,824 C2250,832 2550,846 2765,842 C3050,838 3350,818 3564,824 C3850,832 4150,852 4362,848 C4650,844 4950,822 5161,826 C5450,830 5700,846 5868,840',
+    pins:[[7,81],[19,83],[32,81],[45,83],[58,81],[71,83],[84,81]],
+    start:{x:92,y:830}, end:{x:5868,y:840},
+    stops:[
+      {name:'老桥', type:'daily'},
+      {name:'阿诺河畔', type:'street'},
+      {name:'圣母百花大教堂', type:'daily'},
+      {name:'乔托钟楼', type:'daily'},
+      {name:'领主广场', type:'street'},
+      {name:'米开朗基罗广场', type:'cafe'},
+      {name:'托斯卡纳山丘', type:'food'}
+    ],
+    photos:[],
+    deco:{
+      title:{x:4780,y:34},
+      postmark:{x:5280,y:70},
+      note:{x:4790,y:430,hand:'week 17 · tuscan sunset',cn:'红顶被落日染亮，钟声刚好响起。'},
+      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
+      stamp:{x:4740,y:250}
+    }
+  },
   {
     id:'beijing-axis', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'中轴线上的七站',
     src:'assets/maps/beijing.jpg',
@@ -551,7 +1086,7 @@ const MAPS = [
     deco:{
       title:{x:4880,y:34},
       postmark:{x:5290,y:64},
-      note:{x:3640,y:38,hand:'week 01 · walk the axis',cn:'沿着中轴线，慢慢走完七站。'},
+      note:{x:3640,y:38,hand:'week 17 · walk the axis',cn:'沿着中轴线，慢慢走完七站。'},
       tape:{left:'4490px',top:'104px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
       stamp:{x:4070,y:120}
     }
@@ -572,7 +1107,7 @@ const MAPS = [
     deco:{
       title:{x:680,y:92},
       postmark:{x:1150,y:82},
-      note:{x:1360,y:220,hand:'week 02 · old & new',cn:'从什刹海，一路走到长城。'},
+      note:{x:1360,y:220,hand:'week 18 · old & new',cn:'从什刹海，一路走到长城。'},
       tape:{left:'470px',top:'150px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
       stamp:{x:1620,y:180}
     }
@@ -593,7 +1128,7 @@ const MAPS = [
     deco:{
       title:{x:680,y:100},
       postmark:{x:1150,y:90},
-      note:{x:1360,y:228,hand:'week 03 · bund to wukang',cn:'从外滩出发，走进梧桐区。'},
+      note:{x:1360,y:228,hand:'week 19 · bund to wukang',cn:'从外滩出发，走进梧桐区。'},
       tape:{left:'470px',top:'158px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
       stamp:{x:1620,y:190}
     }
@@ -614,122 +1149,84 @@ const MAPS = [
     deco:{
       title:{x:680,y:100},
       postmark:{x:1150,y:90},
-      note:{x:1360,y:228,hand:'week 04 · future shanghai',cn:'从云端，一路玩到海边。'},
+      note:{x:1360,y:228,hand:'week 20 · future shanghai',cn:'从云端，一路玩到海边。'},
       tape:{left:'470px',top:'158px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
       stamp:{x:1620,y:190}
     }
-  },
-  {
-    id:'hk-tram', city:'香港', cn:'香港', en:'HONG KONG', country:'HONG KONG', sub:'叮叮车与旧唐楼',
-    src:'assets/map-collage-wide.jpg',
-    stops:[
-      {name:'转角杂货店', type:'grocery'},
-      {name:'叮叮车站', type:'cafe'},
-      {name:'街市', type:'street'},
-      {name:'石阶上的猫', type:'daily'},
-      {name:'电车轨', type:'street'},
-      {name:'旧九龙', type:'daily'},
-      {name:'渡口', type:'food'}
-    ],
-    photos:[],
-    deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 01 · walk slowly',cn:'叮叮车会等你，不用跑。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
-    }
-  },
-  {
-    id:'nantong', city:'南通', cn:'南通', en:'NANTONG', country:'CHINA', sub:'钟楼与濠河',
-    src:'assets/maps/nantong.jpg',
-    stops:[
-      {name:'钟楼下的报亭', type:'grocery'},
-      {name:'濠河书报亭', type:'cafe'},
-      {name:'蓝印花布店', type:'street'},
-      {name:'石桥上的猫', type:'daily'},
-      {name:'老码头', type:'street'},
-      {name:'巷口面店', type:'food'},
-      {name:'濠西书苑', type:'daily'}
-    ],
-    photos:[],
-    deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 02 · go slowly',cn:'过了桥，就去吃一碗面。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
-    }
-  },
-  {
-    id:'hk-collage', city:'香港', cn:'香港', en:'HONG KONG', country:'HONG KONG', sub:'港岛街景拼贴',
-    src:'assets/maps/hongkong-collage.jpg',
-    stops:[
-      {name:'茶餐厅', type:'cafe'},
-      {name:'唱片铺', type:'daily'},
-      {name:'果栏', type:'street'},
-      {name:'天星小轮', type:'cafe'},
-      {name:'庙街夜市', type:'food'},
-      {name:'电车总站', type:'street'},
-      {name:'山顶缆车', type:'daily'}
-    ],
-    photos:[],
-    deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 03 · neon & rain',cn:'雨停之前，先喝一杯冻柠茶。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
-    }
-  },
-  {
-    id:'budapest', city:'布达佩斯', cn:'布达佩斯', en:'BUDAPEST', country:'HUNGARY', sub:'多瑙河手绘旅行页',
-    src:'assets/maps/budapest.jpg',
-    stops:[
-      {name:'国会大厦', type:'daily'},
-      {name:'链子桥', type:'cafe'},
-      {name:'中央市场', type:'street'},
-      {name:'多瑙河岸', type:'daily'},
-      {name:'电车 2 号线', type:'street'},
-      {name:'纽约咖啡馆', type:'cafe'},
-      {name:'渔人堡', type:'food'}
-    ],
-    photos:[],
-    deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 04 · by the river',cn:'多瑙河的风，把话吹软了。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
-    }
-  },
-  {
-    id:'moscow', city:'莫斯科', cn:'莫斯科', en:'MOSCOW', country:'RUSSIA', sub:'红场拼贴',
-    src:'assets/maps/moscow.jpg',
-    stops:[
-      {name:'红场', type:'daily'},
-      {name:'圣瓦西里', type:'daily'},
-      {name:'古姆百货', type:'grocery'},
-      {name:'地铁站', type:'cafe'},
-      {name:'麻雀山', type:'street'},
-      {name:'阿尔巴特街', type:'street'},
-      {name:'克里姆林宫', type:'food'}
-    ],
-    photos:[],
-    deco:{
-      title:{x:4780,y:34},
-      postmark:{x:5280,y:70},
-      note:{x:4790,y:430,hand:'week 05 · red square',cn:'雪落下来之前，先走完这条路。'},
-      tape:{left:'4540px',top:'100px',width:'150px',height:'30px',transform:'rotate(-8deg)'},
-      stamp:{x:4740,y:250}
-    }
   }
 ];
+
+/* ── 每张地图的车站 / 机场（用于车票、机票交互） ── */
+const STATION_DEFAULT = {
+  name:'青城山站 / 天府机场', icon:'🚄',
+  desc:'走到这里，可以选择用学识换一张车票或机票，带 Lucky 去更远的地方。路线不会变，窗外的地图会。',
+  transport:[
+    {icon:'🚄', name:'高铁票', desc:'青城山站 · 约 20 分钟', price:30},
+    {icon:'✈️', name:'机票', desc:'天府机场 · 约 1 小时', price:80}
+  ]
+};
+const STATIONS = {
+  'hk-tram':{name:'西九龙站 / 香港机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'西九龙站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'香港机场 · 约 1 小时',price:80}]},
+  nantong:{name:'南通站 / 兴东机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'南通站 · 约 15 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'兴东机场 · 约 40 分钟',price:80}]},
+  'hk-collage':{name:'西九龙站 / 香港机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'西九龙站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'香港机场 · 约 1 小时',price:80}]},
+  budapest:{name:'东站 / 李斯特机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'东站 · 约 25 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'李斯特机场 · 约 50 分钟',price:80}]},
+  moscow:{name:'白俄罗斯站 / 谢列梅捷沃机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'白俄罗斯站 · 约 30 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'谢列梅捷沃机场 · 约 1 小时',price:80}]},
+  paris:{name:'巴黎北站 / 戴高乐机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'巴黎北站 · 约 25 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'戴高乐机场 · 约 50 分钟',price:80}]},
+  chuanxi:{name:'青城山站 / 天府机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'青城山站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'天府机场 · 约 1 小时',price:80}]},
+  london:{name:'国王十字车站 / 希思罗机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'国王十字车站 · 约 30 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'希思罗机场 · 约 1 小时',price:80}]},
+  sydney:{name:'中央车站 / 悉尼机场', icon:'🚆', transport:[
+    {icon:'🚆',name:'城铁票',desc:'中央车站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'悉尼机场 · 约 30 分钟',price:80}]},
+  iceland:{name:'雷克雅未克车站 / 凯夫拉维克机场', icon:'🚌', transport:[
+    {icon:'🚌',name:'大巴票',desc:'雷克雅未克车站 · 约 45 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'凯夫拉维克机场 · 约 50 分钟',price:80}]},
+  sanfrancisco:{name:'联合广场站 / 旧金山机场', icon:'🚋', transport:[
+    {icon:'🚋',name:'叮叮车票',desc:'联合广场 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'旧金山机场 · 约 40 分钟',price:80}]},
+  qingdao:{name:'青岛站 / 胶东机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'青岛站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'胶东机场 · 约 1 小时',price:80}]},
+  weihai:{name:'威海站 / 大水泊机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'威海站 · 约 15 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'大水泊机场 · 约 50 分钟',price:80}]},
+  hawaii:{name:'威基基站 / 檀香山机场', icon:'🚌', transport:[
+    {icon:'🚌',name:'巴士票',desc:'威基基 · 约 30 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'檀香山机场 · 约 25 分钟',price:80}]},
+  amusement:{name:'乐园正门站 / 星光车站', icon:'🎠', transport:[
+    {icon:'🎠',name:'小火车票',desc:'乐园正门 · 约 10 分钟',price:30},
+    {icon:'✨',name:'星光快线',desc:'星光车站 · 约 20 分钟',price:80}]},
+  vienna:{name:'中央车站 / 维也纳机场', icon:'🚇', transport:[
+    {icon:'🚇',name:'地铁票',desc:'中央车站 · 约 20 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'维也纳机场 · 约 40 分钟',price:80}]},
+  florence:{name:'新圣母玛利亚车站 / 佛罗伦萨机场', icon:'🚄', transport:[
+    {icon:'🚄',name:'高铁票',desc:'新圣母玛利亚车站 · 约 15 分钟',price:30},
+    {icon:'✈️',name:'机票',desc:'佛罗伦萨机场 · 约 35 分钟',price:80}]}
+};
+MAPS.forEach(m => {
+  m.station = Object.assign({}, STATION_DEFAULT, STATIONS[m.id] || {});
+});
 
 const WEEK_CN = ['周一','周二','周三','周四','周五','周六','周日'];
 const EN_WEEK = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const WEEK0 = new Date(2026,10,30); // Monday 11/30/2026
 const LS_KEY = 'lucky-weekly-atlas-v1';
+const EXTRA_KEY = 'lucky-daily-extra-v1';
 const QUOTES = [
   '新的一天，从慢慢走开始。','路边的风有点凉，记得把外套拉好。','今天不用很快，走到这里就很好。','如果有点累，就看看树影晃一晃。',
   '超市的灯亮着，像在说：进来看看吧。','给自己买点甜的，日子会软一点。','街角的晚风，今天也很温柔。','湖面很安静，你也可以安静一会儿。',
@@ -766,6 +1263,8 @@ createApp({
   data(){
     let saved = {};
     try{saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}')}catch(e){}
+    let extra = {};
+    try{extra = JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}')}catch(e){}
 
     let weekNo = Number.isInteger(saved.weekNo) && saved.weekNo >= 1 ? saved.weekNo : 1;
     let doneDays = Array.isArray(saved.doneDays)
@@ -782,7 +1281,6 @@ createApp({
 
     return {
       maps: MAPS,
-      routePath: ROUTE_PATH,
       weekNo,
       doneDays,
       todayIdx,
@@ -791,12 +1289,19 @@ createApp({
       points,
       pet,
       cardOpen: false,
+      menuOpen: false,
       stationOpen: false,
+      atlasOpen: false,
+      previewMode: false,
       weekComplete: false,
       viewWeek: null,
       toast: '',
       tasks: TASK_POOL.map(t => ({...t, done:false})),
-      cam: {s:Math.max(innerWidth/6144, (innerHeight-54)/1024), tx:0, ty:0},
+      notes: extra.notes || {},
+      noHomeworkMap: extra.noHomework || {},
+      noteDraft: '',
+      aiTalked: false,
+      cam: {s:Math.max(innerWidth/6144, innerHeight/623), tx:0, ty:0},
       worldReady: false,
       dragging: false,
       dragStart: null,
@@ -806,21 +1311,31 @@ createApp({
   },
 
   computed:{
+    routePath(){ return this.currentMap.route || ROUTE_PATH; },
     shownWeek(){ return this.viewWeek || this.weekNo; },
-    isArchive(){ return this.viewWeek !== null && this.viewWeek !== this.weekNo; },
+    isArchive(){ return this.viewWeek !== null && this.viewWeek !== this.weekNo && !this.previewMode; },
     canPrev(){ return this.shownWeek > 1; },
     canNext(){ return this.shownWeek < this.weekNo; },
     currentMap(){ return MAPS[(this.shownWeek - 1) % MAPS.length]; },
     nextMap(){ return MAPS[this.shownWeek % MAPS.length]; },
     mapNo(){ return ((this.shownWeek - 1) % MAPS.length) + 1; },
+    collectedCount(){ return this.maps.reduce((n,m,i) => n + (this.mapStatus(i) === 'locked' ? 0 : 1), 0); },
 
     /* red dashed segment: from the start to the furthest completed node */
     donePath(){
       if(!this.routeLen || !this.pinLens.length) return '';
+      if(this.previewMode) return '';
       if(this.isArchive) return this.buildPath(this.routeLen);
-      const idx = this.doneDays.length ? Math.max(...this.doneDays) : -1;
+      const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
+      const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
       if(idx < 0) return '';
-      return this.buildPath(this.pinLens[idx]);
+      let d = this.buildPath(this.pinLens[idx]);
+      if(d){
+        const px = PIN_POS[idx][0] / 100 * 6144;
+        const py = PIN_POS[idx][1] / 100 * 1024;
+        d += 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
+      }
+      return d;
     },
 
     weekDays(){
@@ -828,12 +1343,13 @@ createApp({
       const wk = this.shownWeek;
       return map.stops.map((stop, i) => {
         const dt = dateFor(wk, i);
-        const isDone = this.isArchive ? true : this.doneDays.includes(i);
+        const isDone = this.previewMode ? false : (this.isArchive ? true : this.doneDays.includes(i));
         const state = isDone ? 'done' : (i === this.todayIdx ? 'current' : 'locked');
+        const pos = (map.pins && map.pins[i]) || PIN_POS[i];
         return {
           n: i + 1, idx: i, week: wk,
           place: stop.name, shopType: stop.type,
-          left: PIN_POS[i][0], top: PIN_POS[i][1],
+          left: pos[0], top: pos[1],
           md: dt.md, dow: dt.dow, en: dt.en,
           state, isToday: !this.isArchive && i === this.todayIdx,
           quote: QUOTES[(dayOffset(wk, i)) % QUOTES.length]
@@ -843,37 +1359,31 @@ createApp({
 
     selectedDay(){ return this.weekDays[this.selected - 1] || this.weekDays[0]; },
     weekRange(){ return dateFor(this.shownWeek, 0).md + ' — ' + dateFor(this.shownWeek, 6).md; },
-    stateLabel(){ const d = this.selectedDay; return d.state === 'done' ? 'DONE' : d.state === 'current' ? 'TODAY' : 'LOCKED'; },
+    stateLabel(){ if(this.previewMode) return 'PREVIEW'; const d = this.selectedDay; return d.state === 'done' ? 'DONE' : d.state === 'current' ? 'TODAY' : 'LOCKED'; },
     shopItems(){ return SHOPS[this.selectedDay.shopType] || SHOPS.daily; },
     petMood(){ return this.pet.mood >= 80 ? '今天心情超好' : this.pet.mood >= 50 ? '暖乎乎地跟着你' : '有点饿了，想吃饭团'; },
     doneTasks(){ return this.tasks.filter(t => t.done).length; },
+    dayKey(){ return this.weekNo + '-' + this.todayIdx; },
+    noHomework(){ return !!this.noHomeworkMap[this.dayKey]; },
+    noteSaved(){ return !!(this.notes[this.dayKey] || '').trim(); },
+    checkinReady(){ return this.aiTalked && (!this.noHomework || this.noteSaved); },
+    checkinLabel(){
+      if(!this.aiTalked) return '先完成 AI 学习对话';
+      if(this.noHomework && !this.noteSaved) return '再写下今天的学习心得';
+      if(this.noHomework) return 'AI 对话 + 学习心得 · 打卡 +20';
+      if(this.doneTasks > 0) return 'AI 对话 + 任务 · 打卡 +20';
+      return 'AI 对话完成 · 打卡 +20';
+    },
     worldTransform(){ const c = this.cam; return `translate3d(${c.tx}px,${c.ty}px,0) scale(${c.s})`; },
 
     cardLayout(){
-      const d = this.selectedDay;
-      if(!d) return {left:12, top:78, maxH:400, arrowY:38, flipped:false, mobile:false};
-      const vw = innerWidth, vh = innerHeight - 54, s = this.cam.s || 1;
+      const vw = innerWidth, vh = innerHeight;
       const mobile = vw <= 760;
-      const cardW = vw > 1100 ? 370 : 332;
-      const sx = this.cam.tx + s * (d.left/100*6144), sy = this.cam.ty + s * (d.top/100*1024);
-
-      // place the card on whichever side of the pin keeps the pointer attached
-      let left = sx + 62, flipped = false;
-      if(left + cardW > vw - 12){
-        left = sx - 62 - cardW;
-        flipped = true;
-        if(left < 12){
-          left = Math.max(12, Math.min(vw - cardW - 12, left));
-          flipped = left + cardW - 12 < sx - 62;
-        }
-      }
-
-      const minH = Math.min(470, Math.max(320, vh * 0.62));
-      const top = Math.max(78, Math.min(sy - 150, vh - 132 - minH));
-      const maxH = Math.max(280, vh - 132 - top);
-      const arrowY = Math.min(Math.max(26, sy - top - 9), maxH - 44);
-
-      return {left, top, maxH, arrowY, flipped, mobile};
+      const cardW = vw > 1100 ? 430 : 380;
+      const top = 70;
+      const left = Math.max(12, vw - cardW - 26);
+      const maxH = Math.max(360, vh - top - 112);
+      return {left, top, maxH, arrowY:0, flipped:false, mobile};
     },
     postcardStyle(){
       const L = this.cardLayout;
@@ -883,8 +1393,54 @@ createApp({
     cardFlipped(){ return this.cardLayout.flipped; }
   },
 
+  watch:{
+    shownWeek(){
+      this.syncHeader();
+      this.$nextTick(() => { try{ this.measureRoute(); }catch(e){} });
+    },
+    todayIdx(){ this.syncHeader(); }
+  },
+
   methods:{
     pad,
+
+    /* ── atlas / 地图册 ── */
+    mapStatus(i){
+      const len = this.maps.length;
+      if(this.weekNo > len){
+        const cur = (this.weekNo - 1) % len;
+        return i === cur ? 'current' : 'done';
+      }
+      const w = i + 1;
+      if(w < this.weekNo) return 'done';
+      if(w === this.weekNo) return 'current';
+      return 'locked';
+    },
+    mapStatusLabel(i){
+      const s = this.mapStatus(i);
+      return s === 'done' ? '已走过' : s === 'current' ? '本周' : '预览';
+    },
+    openMapWeek(i){
+      const st = this.mapStatus(i);
+      this.atlasOpen = false;
+      if(st === 'current'){ this.backToLive(); return; }
+      this.previewMode = st === 'locked';
+      this.viewWeek = i + 1;
+      this.cardOpen = false;
+      this.stationOpen = false;
+      this.selected = 1;
+      const m = this.maps[i];
+      this.toast = this.previewMode ? ('预览 · ' + m.city + ' · ' + m.sub) : ('翻阅第 ' + (i + 1) + ' 周的手账');
+      this.flash();
+      this.$nextTick(() => {
+        try{ this.measureRoute(); }catch(e){}
+        this.centerOn(0);
+      });
+    },
+    syncHeader(){
+      const el = document.getElementById('hdrWeek');
+      if(el) el.textContent = '第 ' + this.shownWeek + ' 周 · ' + (this.isArchive ? '回顾' : WEEK_CN[this.todayIdx]);
+    },
 
     /* ── route progress ── */
     measureRoute(){
@@ -893,7 +1449,8 @@ createApp({
       const L = el.getTotalLength();
       const N = 900, pts = [];
       for(let i = 0; i <= N; i++) pts.push(el.getPointAtLength(L * i / N));
-      this.pinLens = PIN_POS.map(([px, py]) => {
+      const pins = (this.currentMap && this.currentMap.pins) || PIN_POS;
+      this.pinLens = pins.map(([px, py]) => {
         const tx = px/100*6144, ty = py/100*1024;
         let best = 0, bd = Infinity;
         pts.forEach((p, i) => {
@@ -916,22 +1473,22 @@ createApp({
     },
 
     /* ── camera ── */
-    baseScale(){ const vw = innerWidth, vh = innerHeight - 54; return Math.max(vw/6144, vh/1024); },
+    baseScale(){ const vw = innerWidth, vh = innerHeight; return Math.max(vw/6144, vh/623); },
     centerOn(idx, animate){
-      const vw = innerWidth, vh = innerHeight - 54, base = this.baseScale();
+      const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const s = Math.max(base, this.cam.s || base);
-      const x = PIN_POS[idx][0]/100*6144, y = PIN_POS[idx][1]/100*1024;
+      const x = PIN_POS[idx][0]/100*6144, y = PIN_POS[idx][1]/100*623;
       let tx = vw/2 - s*x, ty = vh/2 - s*y;
       tx = Math.min(0, Math.max(vw - s*6144, tx));
-      ty = Math.min(0, Math.max(vh - s*1024, ty));
+      ty = Math.min(0, Math.max(vh - s*623, ty));
       this.cam = {s, tx, ty};
     },
     centerAt(leftPct, topPct){
-      const vw = innerWidth, vh = innerHeight - 54, base = this.baseScale();
+      const vw = innerWidth, vh = innerHeight, base = this.baseScale();
       const sc = Math.max(base, this.cam.s || base);
-      let tx = vw/2 - sc*(leftPct/100*6144), ty = vh/2 - sc*(topPct/100*1024);
+      let tx = vw/2 - sc*(leftPct/100*6144), ty = vh/2 - sc*(topPct/100*623);
       tx = Math.min(0, Math.max(vw - sc*6144, tx));
-      ty = Math.min(0, Math.max(vh - sc*1024, ty));
+      ty = Math.min(0, Math.max(vh - sc*623, ty));
       this.cam = {s:sc, tx, ty};
     },
     startDrag(e){
@@ -943,11 +1500,11 @@ createApp({
     },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
-      const vw = innerWidth, vh = innerHeight - 54, s = this.cam.s || this.baseScale();
+      const vw = innerWidth, vh = innerHeight, s = this.cam.s || this.baseScale();
       this.cam.tx = this.dragStart.tx + (e.clientX - this.dragStart.x);
       this.cam.ty = this.dragStart.ty + (e.clientY - this.dragStart.y);
       this.cam.tx = Math.min(0, Math.max(vw - s*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - s*1024, this.cam.ty));
+      this.cam.ty = Math.min(0, Math.max(vh - s*623, this.cam.ty));
     },
     endDrag(){ this.dragging = false; this.dragStart = null; },
     onWheel(e){
@@ -958,18 +1515,23 @@ createApp({
       this.cam.tx = mx - (mx - this.cam.tx) * (ns/old);
       this.cam.ty = my - (my - this.cam.ty) * (ns/old);
       this.cam.s = ns;
-      const vw = innerWidth, vh = innerHeight - 54;
+      const vw = innerWidth, vh = innerHeight;
       this.cam.tx = Math.min(0, Math.max(vw - ns*6144, this.cam.tx));
-      this.cam.ty = Math.min(0, Math.max(vh - ns*1024, this.cam.ty));
+      this.cam.ty = Math.min(0, Math.max(vh - ns*623, this.cam.ty));
     },
 
     /* ── interaction ── */
     selectDay(n){
       const d = this.weekDays[n-1]; if(!d) return;
       this.selected = n;
-      this.cardOpen = true;
       this.stationOpen = false;
+      if(d.isToday) this.syncDayExtras();
       this.centerOn(d.idx);
+    },
+    openDayCard(){
+      this.stationOpen = false;
+      this.cardOpen = true;
+      if(this.selectedDay.isToday) this.syncDayExtras();
     },
     goToday(){
       this.selected = this.todayIdx + 1;
@@ -978,7 +1540,6 @@ createApp({
       this.centerOn(this.todayIdx);
     },
     goStart(){ this.cardOpen = false; this.stationOpen = false; this.centerAt(1.5, 63); },
-    openStation(){ this.cardOpen = false; this.stationOpen = true; this.centerAt(95.5, 58); },
 
     /* ── browse past weeks (read only) ── */
     goWeek(delta){
@@ -986,6 +1547,7 @@ createApp({
       if(target === this.shownWeek) return;
       this.cardOpen = false;
       this.stationOpen = false;
+      this.previewMode = false;
       this.viewWeek = target === this.weekNo ? null : target;
       this.selected = this.viewWeek === null ? this.todayIdx + 1 : 4;
       this.toast = this.viewWeek === null ? '回到本周 · 继续往前走' : '翻阅第 ' + this.viewWeek + ' 周的手账';
@@ -993,10 +1555,57 @@ createApp({
     },
     backToLive(){
       this.viewWeek = null;
+      this.previewMode = false;
       this.cardOpen = false;
       this.selected = this.todayIdx + 1;
+      this.syncDayExtras();
       this.centerOn(this.todayIdx);
       this.toast = '回到本周 · 继续往前走';
+      this.flash();
+    },
+    previewMap(i){
+      this.viewWeek = i + 1;
+      this.cardOpen = false;
+      this.stationOpen = false;
+      this.menuOpen = false;
+      this.selected = 4;
+      this.toast = '翻阅地图 · ' + MAPS[i].city;
+      this.flash();
+      this.$nextTick(() => this.centerAt(PIN_POS[3][0], PIN_POS[3][1]));
+    },
+
+    syncDayExtras(){
+      this.noteDraft = this.notes[this.dayKey] || '';
+      this.checkAIChat();
+    },
+    checkAIChat(){
+      try{
+        const chats = JSON.parse(localStorage.getItem('neumeta-chats-v1') || '[]');
+        const today = new Date().toDateString();
+        this.aiTalked = Array.isArray(chats) && chats.some(c =>
+          (c.msgs || []).some(m => m.from === 'me' && m.time && new Date(m.time).toDateString() === today)
+        );
+      }catch(e){ this.aiTalked = false; }
+    },
+    saveExtra(){
+      try{ localStorage.setItem(EXTRA_KEY, JSON.stringify({ notes: this.notes, noHomework: this.noHomeworkMap })); }catch(e){}
+    },
+    saveNote(){
+      const text = (this.noteDraft || '').trim();
+      const m = {...this.notes};
+      if(text) m[this.dayKey] = text; else delete m[this.dayKey];
+      this.notes = m;
+      this.saveExtra();
+      this.toast = text ? '学习记录已收好 · 今天有学习凭证了' : '学习记录已清空';
+      this.flash();
+    },
+    toggleNoHomework(){
+      const key = this.dayKey;
+      const m = {...this.noHomeworkMap};
+      if(m[key]) delete m[key]; else m[key] = true;
+      this.noHomeworkMap = m;
+      this.saveExtra();
+      this.toast = m[key] ? '今天没有作业 · 自主学习也算打卡' : '已恢复今日作业';
       this.flash();
     },
 
@@ -1010,19 +1619,10 @@ createApp({
       this.toast = 'Lucky 吃到了' + item.name + '，开心地蹭了蹭你';
       this.flash();
     },
-    buyTransport(name, price){
-      if(this.points < price){ this.toast = '学识不够，先去打卡攒一点吧'; this.flash(); return; }
-      this.points -= price;
-      this.save();
-      this.stationOpen = false;
-      this.toast = '已用 ' + price + ' 学识换好' + name + '，Lucky 把尾巴收好了';
-      this.flash();
-    },
-
     checkIn(){
       if(this.isArchive) return;
       const d = this.selectedDay;
-      if(!d || d.idx !== this.todayIdx || d.state === 'done' || this.doneTasks < 3) return;
+      if(!d || d.idx !== this.todayIdx || d.state === 'done' || !this.checkinReady) return;
       this.doneDays = [...this.doneDays, d.idx].sort((a,b) => a-b);
       this.streak += 1;
       this.points += 20;
@@ -1047,6 +1647,7 @@ createApp({
       this.tasks.forEach(t => t.done = false);
       this.cardOpen = true;
       this.stationOpen = false;
+      this.syncDayExtras();
       this.centerOn(this.todayIdx);
       this.save();
     },
@@ -1058,11 +1659,13 @@ createApp({
       if(!this.weekComplete) return;
       const target = this.nextMap;
       this.weekComplete = false;
+      this.previewMode = false;
       this.weekNo += 1;
       this.doneDays = [];
       this.todayIdx = 0;
       this.selected = 1;
       this.tasks = TASK_POOL.map(t => ({...t, done:false}));
+      this.syncDayExtras();
       this.cardOpen = false;
       this.stationOpen = false;
       this.save();
@@ -1086,6 +1689,7 @@ createApp({
   },
 
   mounted(){
+    this.syncDayExtras();
     this.$nextTick(() => {
       try { this.measureRoute(); } catch(e) {}
       this.centerOn(this.todayIdx, false);
@@ -1095,6 +1699,11 @@ createApp({
       requestAnimationFrame(() => { this.worldReady = true; });
     });
     window.addEventListener('resize', () => this.centerOn(this.todayIdx, false));
+    window.addEventListener('focus', () => this.checkAIChat());
+    window.addEventListener('pageshow', () => this.checkAIChat());
+    document.addEventListener('visibilitychange', () => {
+      if(document.visibilityState === 'visible') this.checkAIChat();
+    });
     // warm the cache so the next weekly map fades in without a blank frame
     MAPS.forEach(m => { const img = new Image(); img.src = m.src; });
     if(this.weekNo === 1 && this.doneDays.length === 6){

@@ -44,7 +44,7 @@
   .app-header .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
 
   /* ===== 房间场景 ===== */
-  .room{position:relative;height:calc(100vh - 54px);min-height:620px;overflow:hidden;background:#f2e5cb}
+  .room{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#f2e5cb}
   .scene{position:absolute;inset:0}
   .room-art{position:absolute;inset:0;width:100%;height:100%;display:block}
   .grain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.13;mix-blend-mode:multiply;
@@ -130,7 +130,16 @@
   .ls-top span{font-family:var(--latin);font-size:7px;color:var(--faint)}
   .ls-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:6.8px;color:var(--faint)}
   .ls-foot button{height:24px;padding:0 9px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
-  .unbind-link{display:block;width:100%;margin-top:9px;font-size:7px;color:var(--coral-2);text-decoration:underline;text-align:center}
+  .unbind-link{display:block;margin:9px auto 0;font-size:7px;color:var(--faint);text-decoration:underline;text-align:center}
+  .unbind-link:hover{color:var(--coral-2)}
+  .ls-satiety{display:flex;align-items:flex-end;gap:7px;margin-top:4px}
+  .ls-bar-wrap{flex:1;min-width:0}
+  .ls-bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:7px;color:var(--muted);margin-bottom:3px}
+  .ls-bar-label b{font-family:var(--latin);font-size:7.5px;color:var(--coral-2)}
+  .ls-feed{flex:0 0 auto;height:24px;padding:0 10px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
+  .ls-feed:hover{transform:translateY(-1px)}
+  .ls-note{font-size:6.6px;color:var(--faint);line-height:1.5;margin:5px 0 0}
+  .ls-gap{margin-top:10px;padding-top:9px;border-top:1.4px dashed rgba(43,42,74,.14)}
   .empty{font-size:9px;color:var(--muted);text-align:center;padding:34px 12px;line-height:1.8}
 
   /* ===== 中间的 Lucky 与垫子 ===== */
@@ -167,6 +176,25 @@
   .toast{position:fixed;z-index:90;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:12px;padding:10px 18px;font-size:11px;font-weight:700;box-shadow:0 18px 36px rgba(20,50,80,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ===== 获取食物弹窗 ===== */
+  .coin-food{cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+  .coin-food:hover{transform:translateY(-1px);background:#fff8e6;box-shadow:3px 3px 0 rgba(43,42,74,.16)}
+  .food-mask{position:fixed;inset:0;z-index:80;background:rgba(43,42,74,.42);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px}
+  .food-modal{position:relative;width:min(420px,94vw);background:linear-gradient(175deg,#fdf8ec,#f2e4c9);border:1.6px solid var(--ink);border-radius:14px;box-shadow:6px 7px 0 rgba(43,42,74,.14),0 18px 34px rgba(58,40,20,.16);padding:18px 16px 14px;animation:foodIn .22s ease-out}
+  .food-modal::before{content:"";position:absolute;top:-7px;left:50%;width:76px;height:15px;transform:translateX(-50%) rotate(-2deg);background:rgba(223,166,62,.42);border:1px solid rgba(43,42,74,.18);border-radius:2px;pointer-events:none}
+  @keyframes foodIn{from{opacity:.4;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .food-title{font-family:var(--kai);font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .food-sub{font-size:9.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .food-way{display:flex;align-items:center;gap:9px;background:rgba(255,250,240,.6);border:1.4px solid #e2d3b8;border-radius:10px;padding:8px 9px;margin-bottom:8px}
+  .food-ico{width:30px;height:30px;border-radius:50%;background:#f6e9c8;border:1.2px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .food-copy{flex:1;min-width:0}
+  .food-copy b{display:block;font-size:10.5px;font-weight:800;color:var(--ink-2)}
+  .food-copy small{display:block;font-size:8px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .food-go{flex:0 0 auto;height:28px;display:inline-flex;align-items:center;padding:0 10px;border:1.4px solid var(--ink);border-radius:7px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:8.5px;font-weight:800;color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 rgba(43,42,74,.13);white-space:nowrap}
+  .food-go:hover{transform:translateY(-1px);box-shadow:3px 3px 0 rgba(43,42,74,.16)}
+  .food-close{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;border:1.4px solid #d9c6a8;background:#fdf7e9;color:var(--muted);font-size:14px;line-height:1;display:grid;place-items:center}
+  .food-close:hover{background:#fbe8bf;color:var(--ink)}
+
   @media (max-width:1280px){
     .roster{left:16px;width:232px}
     .info{right:16px;width:266px}
@@ -190,6 +218,7 @@
     .bubble{display:none}
   }
 </style>
+<link rel="stylesheet" href="assets/nav-shell.css">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
@@ -200,12 +229,12 @@
 <header class="app-header">
   <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
   <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a>
+    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a><a href="neufire-message-center.html">消息中心</a><a href="neufire-assistant.html">AI助手</a>
   </nav>
   <div class="header-right">
     <span class="week-chip">第 10 周 · 周三</span>
     <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
-    <button class="round-btn" title="通知"><svg class="ico"><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <button class="round-btn" title="消息中心" onclick="location.href='neufire-message-center.html'"><svg class="ico"><use href="#i-bell"/></svg><span class="dot"></span></button>
     <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
   </div>
 </header>
@@ -394,7 +423,7 @@
 
     <div class="wallet">
       <span class="coin"><i>🪙</i>学识 <b>{{ points }}</b></span>
-      <span class="coin"><i>🍚</i>食物 <b>{{ pet.food }}</b></span>
+      <button class="coin coin-food" type="button" @click="showFood=true" title="查看获取食物的途径"><i>🍚</i>食物 <b>{{ pet.food }}</b></button>
       <span class="coin"><i>💛</i>心情 <b>{{ pet.mood }}%</b></span>
     </div>
 
@@ -439,7 +468,7 @@
         <span class="buddy-ava" v-html="avatars[b.animal]"></span>
         <div class="buddy-meta">
           <b>{{ b.name }}</b>
-          <small>学号 {{ b.id }} · {{ statusLabel(b) }}</small>
+          <small>{{ statusLabel(b) }}</small>
           <div class="stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(b)}">★</span></div>
         </div>
         <span class="buddy-dot" :class="b.status"></span>
@@ -455,6 +484,7 @@
       <button class="bind-cancel" v-if="showBind" @click="showBind=false;bindMsg=''">收起</button>
       <div class="bind-msg" v-if="bindMsg">{{ bindMsg }}</div>
       <div class="bind-tip">按学号绑定 · 可绑定多个 · 不会重复</div>
+      <button class="unbind-link" v-if="selected" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
     </div>
   </aside>
 
@@ -469,14 +499,13 @@
         <span class="info-ava" v-html="avatars[selected.animal]"></span>
         <div class="info-main">
           <b>{{ selected.name }} <i>{{ animalLabel(selected.animal) }}</i></b>
-          <small>学号 {{ selected.id }}</small>
           <div class="stars info-stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(selected)}">★</span></div>
         </div>
         <div class="heart-chip">❤<b>{{ buddyHearts(selected) }}</b></div>
       </div>
 
       <div class="section">
-        <div class="sec-label">好感度 <span>Lv.{{ buddyLevel(selected) }}</span></div>
+        <div class="sec-label">好感度 <span>与 {{ selected.name }} 的关系 · Lv.{{ buddyLevel(selected) }}</span></div>
         <div class="bar"><i :style="{width:buddyProgress(selected)+'%'}"></i></div>
         <div class="sec-meta"><span>再陪伴 {{ 100-buddyProgress(selected) }} 点到下一级</span><b>{{ buddyProgress(selected) }}%</b></div>
       </div>
@@ -501,19 +530,52 @@
       </div>
 
       <div class="lucky-strip">
-        <div class="ls-top"><b>Lucky 成长</b><span>Lv.{{ level }}</span></div>
+        <div class="ls-top"><b>Lucky 状态</b><span>宠物自身</span></div>
+        <div class="ls-satiety">
+          <div class="ls-bar-wrap">
+            <div class="ls-bar-label"><span>🍚 饱食度</span><b>{{ pet.satiety }}%</b></div>
+            <div class="bar"><i :style="{width:pet.satiety+'%'}"></i></div>
+          </div>
+          <button class="ls-feed" @click="feed" :title="'喂食，消耗 1 份食物（库存 '+pet.food+' 份）'">喂食</button>
+        </div>
+        <p class="ls-note">食物库存 {{ pet.food }} 份 · 每喂一次饱食度 +25</p>
+
+        <div class="ls-top ls-gap"><b>Lucky 成长</b><span>与好感度独立 · Lv.{{ level }}</span></div>
         <div class="bar"><i :style="{width:growthPct+'%'}"></i></div>
         <div class="ls-foot">
           <span>还需 {{ needMore }} 学识</span>
           <button @click="upgrade">升级 Lucky</button>
         </div>
       </div>
-      <button class="unbind-link" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
     </template>
     <div class="empty" v-else>还没有搭子<br>在左边绑定一位同学吧</div>
   </aside>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
+
+  <!-- 获取食物弹窗 -->
+  <div class="food-mask" v-if="showFood" @click.self="showFood=false">
+    <div class="food-modal" role="dialog" aria-modal="true" aria-label="获取食物">
+      <button class="food-close" type="button" @click="showFood=false" aria-label="关闭">×</button>
+      <h3 class="food-title">🍚 获取食物</h3>
+      <p class="food-sub">饭盆空空的？完成下面任意一件事，就能给 Lucky 换到食物。</p>
+      <div class="food-way">
+        <span class="food-ico">📅</span>
+        <div class="food-copy"><b>每日打卡</b><small>在地图完成今日任务并打卡，领取食物奖励</small></div>
+        <a class="food-go" href="neufire-lucky-infinite-route.html">去打卡</a>
+      </div>
+      <div class="food-way">
+        <span class="food-ico">📝</span>
+        <div class="food-copy"><b>完成作业</b><small>在学习副本里做完课后习题，结算时掉落食物</small></div>
+        <a class="food-go" href="neufire-learning-dungeon.html">做作业</a>
+      </div>
+      <div class="food-way">
+        <span class="food-ico">🎬</span>
+        <div class="food-copy"><b>观看教学视频</b><small>看完一节课程讲解视频，也能领取食物</small></div>
+        <a class="food-go" href="neufire-learning-dungeon.html">去看课</a>
+      </div>
+    </div>
+  </div>
 </main>
 </div>
 
@@ -536,7 +598,9 @@ createApp({
   data(){
     let saved={};
     try{saved=JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){}
-    const pet=saved.pet&&typeof saved.pet==='object'?{food:saved.pet.food??2,mood:saved.pet.mood??72}:{food:2,mood:72};
+    const pet=saved.pet&&typeof saved.pet==='object'
+      ?{food:Number.isFinite(saved.pet.food)?saved.pet.food:2,mood:Number.isFinite(saved.pet.mood)?saved.pet.mood:72,satiety:Number.isFinite(saved.pet.satiety)?saved.pet.satiety:60}
+      :{food:2,mood:72,satiety:60};
     let savedBuddies=null;
     try{savedBuddies=JSON.parse(localStorage.getItem('lucky-bound-buddies')||'null')}catch(e){}
     const defaults=[
@@ -551,7 +615,7 @@ createApp({
     return {
       avatars, pet,
       points:Number.isFinite(saved.points)?saved.points:236,
-      level:7, petPulse:false, toast:'',
+      level:7, petPulse:false, toast:'', showFood:false,
       bindId:'', bindMsg:'', showBind:false,
       boundBuddies:buddies,
       selectedId:buddies.some(b=>b.id===savedSel)?savedSel:(buddies[0]?buddies[0].id:''),
@@ -602,9 +666,12 @@ createApp({
     persistSelected(){try{localStorage.setItem('lucky-selected-buddy',this.selectedId)}catch(e){}},
     petLucky(){this.toast='Lucky 蹭了蹭你的手，打了个小呼噜';this.flash();this.pulse()},
     feed(){
-      if(this.points<10){this.toast='学识不够啦，先去地图打卡赚一点吧';this.flash();return}
-      this.points-=10;this.pet.food+=1;this.pet.mood=Math.min(100,this.pet.mood+6);this.save();
-      this.toast='Lucky 吃到了小饭团，饱腹值和心情都涨了一点';this.flash();this.pulse();
+      if(this.pet.food<=0){this.toast='食物不够啦，点顶部「食物」看看怎么获取';this.flash();return}
+      this.pet.food-=1;
+      this.pet.satiety=Math.min(100,(this.pet.satiety||0)+25);
+      this.pet.mood=Math.min(100,this.pet.mood+6);
+      this.save();
+      this.toast='Lucky 吃到了小饭团 · 饱食度 +25，心情也变好了';this.flash();this.pulse();
     },
     dress(){this.toast='Lucky 试了一件小披风，在垫子上转了两圈';this.flash();this.pulse()},
     openBook(){this.toast='图鉴里已经收集了 7 个小故事';this.flash()},
@@ -624,5 +691,6 @@ createApp({
   }
 }).mount('#app');
 </script>
+<script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
