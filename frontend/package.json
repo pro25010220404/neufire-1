@@ -1,0 +1,39 @@
+{
+  "name": "neufire-react",
+  "version": "1.0.0",
+  "description": "NeuMeta React shell with legacy pages preserved",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write \"src/**/*.{js,jsx,css}\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pro25010220404/neufire-1.git"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "neufire"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/pro25010220404/neufire-1/issues"
+  },
+  "homepage": "https://github.com/pro25010220404/neufire-1#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1"
+  },
+  "private": true
+}
