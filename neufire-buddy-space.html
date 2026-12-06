@@ -130,7 +130,16 @@
   .ls-top span{font-family:var(--latin);font-size:7px;color:var(--faint)}
   .ls-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:6.8px;color:var(--faint)}
   .ls-foot button{height:24px;padding:0 9px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
-  .unbind-link{display:block;width:100%;margin-top:9px;font-size:7px;color:var(--coral-2);text-decoration:underline;text-align:center}
+  .unbind-link{display:block;margin:9px auto 0;font-size:7px;color:var(--faint);text-decoration:underline;text-align:center}
+  .unbind-link:hover{color:var(--coral-2)}
+  .ls-satiety{display:flex;align-items:flex-end;gap:7px;margin-top:4px}
+  .ls-bar-wrap{flex:1;min-width:0}
+  .ls-bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:7px;color:var(--muted);margin-bottom:3px}
+  .ls-bar-label b{font-family:var(--latin);font-size:7.5px;color:var(--coral-2)}
+  .ls-feed{flex:0 0 auto;height:24px;padding:0 10px;border:1.4px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:7.5px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.13)}
+  .ls-feed:hover{transform:translateY(-1px)}
+  .ls-note{font-size:6.6px;color:var(--faint);line-height:1.5;margin:5px 0 0}
+  .ls-gap{margin-top:10px;padding-top:9px;border-top:1.4px dashed rgba(43,42,74,.14)}
   .empty{font-size:9px;color:var(--muted);text-align:center;padding:34px 12px;line-height:1.8}
 
   /* ===== 中间的 Lucky 与垫子 ===== */
@@ -167,6 +176,25 @@
   .toast{position:fixed;z-index:90;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);background:rgba(43,42,74,.94);color:#fff8e9;border-radius:12px;padding:10px 18px;font-size:11px;font-weight:700;box-shadow:0 18px 36px rgba(20,50,80,.3);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ===== 获取食物弹窗 ===== */
+  .coin-food{cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+  .coin-food:hover{transform:translateY(-1px);background:#fff8e6;box-shadow:3px 3px 0 rgba(43,42,74,.16)}
+  .food-mask{position:fixed;inset:0;z-index:80;background:rgba(43,42,74,.42);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px}
+  .food-modal{position:relative;width:min(420px,94vw);background:linear-gradient(175deg,#fdf8ec,#f2e4c9);border:1.6px solid var(--ink);border-radius:14px;box-shadow:6px 7px 0 rgba(43,42,74,.14),0 18px 34px rgba(58,40,20,.16);padding:18px 16px 14px;animation:foodIn .22s ease-out}
+  .food-modal::before{content:"";position:absolute;top:-7px;left:50%;width:76px;height:15px;transform:translateX(-50%) rotate(-2deg);background:rgba(223,166,62,.42);border:1px solid rgba(43,42,74,.18);border-radius:2px;pointer-events:none}
+  @keyframes foodIn{from{opacity:.4;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .food-title{font-family:var(--kai);font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .food-sub{font-size:9.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .food-way{display:flex;align-items:center;gap:9px;background:rgba(255,250,240,.6);border:1.4px solid #e2d3b8;border-radius:10px;padding:8px 9px;margin-bottom:8px}
+  .food-ico{width:30px;height:30px;border-radius:50%;background:#f6e9c8;border:1.2px solid #d9bf88;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .food-copy{flex:1;min-width:0}
+  .food-copy b{display:block;font-size:10.5px;font-weight:800;color:var(--ink-2)}
+  .food-copy small{display:block;font-size:8px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .food-go{flex:0 0 auto;height:28px;display:inline-flex;align-items:center;padding:0 10px;border:1.4px solid var(--ink);border-radius:7px;background:linear-gradient(135deg,#f6d58a,#dfa63e);font-size:8.5px;font-weight:800;color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 rgba(43,42,74,.13);white-space:nowrap}
+  .food-go:hover{transform:translateY(-1px);box-shadow:3px 3px 0 rgba(43,42,74,.16)}
+  .food-close{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;border:1.4px solid #d9c6a8;background:#fdf7e9;color:var(--muted);font-size:14px;line-height:1;display:grid;place-items:center}
+  .food-close:hover{background:#fbe8bf;color:var(--ink)}
+
   @media (max-width:1280px){
     .roster{left:16px;width:232px}
     .info{right:16px;width:266px}
@@ -189,6 +217,127 @@
     .info{order:3}
     .bubble{display:none}
   }
+  /* ===== 海景别墅入口 ===== */
+  .villa-gate{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer;isolation:isolate;
+    background:radial-gradient(900px 620px at 50% 28%,#fcf3e2 0%,#f4e8d2 52%,#ead8ba 100%)}
+  .villa-gate::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.13;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+  .villa-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;user-select:none;-webkit-user-drag:none}
+  .villa-gate::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(244,232,210,.10) 0%,transparent 28%,transparent 62%,rgba(244,232,210,.84) 100%)}
+  .villa-brand{position:absolute;z-index:6;top:clamp(18px,4vw,52px);left:clamp(18px,4vw,52px);max-width:min(420px,72vw);
+    background:rgba(253,247,233,.88);border:1.6px solid var(--ink);border-radius:14px;padding:13px 18px 14px;
+    box-shadow:5px 6px 0 rgba(43,42,74,.14),0 18px 34px rgba(58,40,20,.12);transform:rotate(-1.2deg);backdrop-filter:blur(3px)}
+  .villa-brand small{display:block;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:1.7px;color:var(--muted)}
+  .villa-brand h1{margin:4px 0 3px;font-family:var(--kai);font-size:clamp(26px,3.2vw,38px);line-height:1.05;letter-spacing:.08em;color:var(--ink)}
+  .villa-brand p{font-size:11px;color:var(--ink-2);letter-spacing:.06em}
+  .villa-brand i{font-style:normal;color:var(--coral-2)}
+  .villa-hint{position:absolute;z-index:6;left:50%;bottom:clamp(24px,5vh,58px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}
+  .villa-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1.8px solid var(--ink);border-radius:999px;
+    background:linear-gradient(175deg,#fff8e9,#f3e3c3);color:var(--ink);font-family:var(--kai);font-size:clamp(14px,1.5vw,18px);font-weight:800;
+    letter-spacing:.06em;box-shadow:4px 5px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.16);animation:villaPulse 2.4s ease-in-out infinite}
+  .villa-pill b{font-family:var(--latin);font-size:.9em;color:var(--coral-2)}
+  .villa-sub{font-size:10px;letter-spacing:.16em;color:var(--muted);text-shadow:0 1px 0 rgba(255,248,233,.7)}
+  .villa-back{position:fixed;z-index:60;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;
+    border:1.5px solid var(--ink);border-radius:999px;background:rgba(253,247,233,.94);color:var(--ink);font-size:10px;font-weight:800;
+    box-shadow:3px 4px 0 rgba(43,42,74,.15);transition:transform .15s ease,background .15s ease}
+  .villa-back:hover{transform:translateY(-2px);background:#fff8e9}
+  .villa-fade-enter-active,.villa-fade-leave-active{transition:opacity .55s ease}
+  .villa-fade-enter-from,.villa-fade-leave-to{opacity:0}
+  @keyframes villaPulse{0%,100%{transform:translateY(0);box-shadow:4px 5px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.16)}50%{transform:translateY(-4px);box-shadow:4px 8px 0 rgba(43,42,74,.13),0 22px 38px rgba(58,40,20,.18)}}
+  @media (prefers-reduced-motion: reduce){
+    .villa-pill{animation:none!important}
+  }
+  @media (max-width:680px){
+    .villa-photo{object-position:52% 50%}
+    .villa-brand{top:16px;left:14px;padding:10px 13px 11px;border-radius:11px}
+    .villa-brand h1{font-size:24px}
+    .villa-brand p{font-size:9px}
+    .villa-hint{bottom:30px;width:100%;padding:0 16px}
+    .villa-pill{padding:11px 18px;font-size:13px}
+    .villa-sub{font-size:9px;letter-spacing:.1em}
+    .villa-back{left:12px;bottom:12px;height:30px;font-size:9px}
+  }
+  /* ===== 一层：空房间 + 可拖动 ===== */
+  .room.floor-mode .room-art{display:none}
+  .room.floor-mode .name-tag,.room.floor-mode .bubble,.room.floor-mode .bowl-btn{display:none}
+  .room.floor-mode .stage{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}
+  .scene{cursor:grab;touch-action:none;user-select:none;overflow:hidden}
+  .room.dragging .scene{cursor:grabbing}
+  .drag-world{position:absolute;z-index:1;left:0;top:0;width:4200px;height:1200px;transform-origin:0 0;will-change:transform}
+  .floor-1f{position:absolute;inset:0;background:#f7eeda;box-shadow:inset 0 0 220px rgba(120,90,50,.10)}
+  .floor-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+  .room-label{position:absolute;z-index:6;top:420px;transform:translateX(-50%) rotate(-1deg);
+    background:rgba(253,247,233,.94);border:1.4px solid var(--ink);border-radius:5px;padding:4px 10px;
+    font-family:var(--kai);font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--ink-2);
+    box-shadow:2px 2px 0 rgba(43,42,74,.13);pointer-events:none;white-space:nowrap}
+  .room-label::before{content:"";position:absolute;top:-5px;left:50%;width:32px;height:8px;transform:translateX(-50%) rotate(2deg);background:rgba(223,166,62,.45);border:1px solid rgba(43,42,74,.15)}
+  .floor-chip{position:absolute;z-index:20;left:50%;top:52px;transform:translateX(-50%) rotate(-.6deg);
+    background:rgba(253,247,233,.94);border:1.5px solid var(--ink);border-radius:999px;padding:5px 13px;
+    font-family:var(--kai);font-size:12px;font-weight:800;color:var(--ink);letter-spacing:.06em;box-shadow:2px 3px 0 rgba(43,42,74,.13)}
+  .drag-hint{position:absolute;z-index:20;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:none;
+    display:flex;align-items:center;gap:7px;background:rgba(253,247,233,.92);border:1.4px solid rgba(43,42,74,.45);
+    border-radius:999px;padding:7px 13px;font-size:10px;font-weight:800;color:var(--ink-2);box-shadow:2px 3px 0 rgba(43,42,74,.1);animation:dragHint 2.4s ease-in-out infinite}
+  .drag-hint i{font-style:normal;font-size:12px}
+  @keyframes dragHint{0%,100%{transform:translateX(-50%) translateY(0);opacity:.78}50%{transform:translateX(-50%) translateY(-3px);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.drag-hint{animation:none!important}}
+  @media (max-width:680px){.floor-chip{top:44px;font-size:11px}.drag-hint{bottom:14px;font-size:9px}}
+  /* ===== 2D 户型图 ===== */
+  .plan-scene{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;background:radial-gradient(900px 700px at 50% 45%,#fbf1dd 0%,#f2e6cf 55%,#e7d4b3 100%)}
+  .room.dragging .plan-scene{cursor:grabbing}
+  .plan-world{position:absolute;left:0;top:0;width:4200px;height:1200px;transform-origin:0 0;will-change:transform}
+  .plan-svg{display:block;width:100%;height:100%}
+  .plan-label{position:absolute;z-index:6;transform:translate(0,-50%) rotate(-1deg);
+    background:rgba(253,247,233,.94);border:1.4px solid var(--ink);border-radius:5px;padding:4px 10px;
+    font-family:var(--kai);font-size:22px;font-weight:800;letter-spacing:.08em;color:var(--ink-2);
+    box-shadow:2px 2px 0 rgba(43,42,74,.13);pointer-events:none;white-space:nowrap}
+  .plan-label::before{content:"";position:absolute;top:-5px;left:50%;width:32px;height:8px;transform:translateX(-50%) rotate(2deg);background:rgba(223,166,62,.45);border:1px solid rgba(43,42,74,.15)}
+
+  .decor-item{position:absolute;z-index:8;pointer-events:auto;touch-action:none}
+  .decor-item.movable{cursor:grab;outline:2px dashed rgba(178,58,51,.55);outline-offset:5px;border-radius:14px}
+  .decor-item.active{outline-color:var(--coral);outline-style:solid}
+  .plan-pet-mat{position:absolute;z-index:1;left:7%;bottom:0;width:86%;height:22%;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 35%,#a9bd90,#7c9168);border:3px solid var(--ink);
+    box-shadow:0 8px 12px rgba(43,42,74,.2)}
+  .plan-pet-cat{position:absolute;z-index:2;left:8%;bottom:12%;width:84%;height:auto;filter:drop-shadow(0 14px 14px rgba(70,50,30,.24))}
+  .plan-name{position:absolute;z-index:3;left:50%;bottom:-8px;transform:translateX(-50%) rotate(-1deg);
+    background:var(--paper-3);border:1.3px solid var(--ink);border-radius:5px;padding:2px 7px;
+    font-family:var(--latin);font-size:16px;font-weight:800;color:var(--ink-2);white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.12)}
+  .plan-plant{position:absolute;inset:0}
+  .plan-plant .pot{position:absolute;left:30%;bottom:0;width:40%;height:34%;background:#c97b5a;border:2.5px solid var(--ink);border-radius:6px 6px 12px 12px}
+  .plan-plant .leaf{position:absolute;width:32%;height:52%;border-radius:50%;background:#6f8f5f;border:2.5px solid #3f4a36;transform-origin:50% 100%}
+  .plan-plant .leaf.a{left:34%;top:2%;transform:rotate(-4deg)}
+  .plan-plant .leaf.b{left:12%;top:18%;transform:rotate(-38deg)}
+  .plan-plant .leaf.c{left:56%;top:18%;transform:rotate(38deg)}
+  .plan-table{position:absolute;inset:0}
+  .plan-table i{position:absolute;left:0;right:0;bottom:26%;height:20%;border-radius:50%;background:#d9c6a8;border:3px solid var(--ink);box-shadow:0 8px 12px rgba(43,42,74,.18)}
+  .plan-table i::after{content:"";position:absolute;left:46%;top:70%;width:8%;height:78%;background:#b89364;border:2px solid var(--ink);border-radius:0 0 4px 4px}
+
+  .plan-tools{position:absolute;z-index:40;right:18px;bottom:18px;display:flex;gap:6px;align-items:center}
+  .plan-tools button{height:32px;min-width:32px;padding:0 9px;border:1.5px solid var(--ink);border-radius:8px;
+    background:rgba(253,247,233,.95);color:var(--ink);font-size:11px;font-weight:800;box-shadow:2px 3px 0 rgba(43,42,74,.13);cursor:pointer}
+  .plan-tools button:hover{background:#fff8e9}
+  .plan-tools .decor-btn.on{background:var(--ink);color:#fff8e9}
+  .decor-palette{position:absolute;z-index:41;right:18px;bottom:58px;display:flex;gap:6px}
+  .decor-palette button{height:28px;padding:0 10px;border:1.3px dashed rgba(43,42,74,.5);border-radius:7px;background:rgba(253,247,233,.92);font-size:10px;font-weight:800;color:var(--ink-2);cursor:pointer}
+  .decor-palette button:hover{background:#fff8e9}
+
+  @media (max-width:680px){
+    .plan-tools{right:10px;bottom:10px}
+    .plan-tools button{height:29px;min-width:29px;font-size:10px;padding:0 7px}
+    .decor-palette{right:10px;bottom:48px}
+    .drag-hint{bottom:52px}
+    .plan-label{font-size:12px;padding:3px 7px}
+  }
+  .room-tabs{position:absolute;z-index:39;left:50%;top:88px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;
+    background:rgba(253,247,233,.94);border:1.4px solid rgba(43,42,74,.38);border-radius:999px;
+    box-shadow:2px 3px 0 rgba(43,42,74,.12);max-width:calc(100vw - 28px);overflow-x:auto;scrollbar-width:none}
+  .room-tabs::-webkit-scrollbar{display:none}
+  .room-tabs button{flex:0 0 auto;height:26px;padding:0 10px;border:1.2px solid transparent;border-radius:999px;
+    background:transparent;font-family:var(--kai);font-size:11px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+  .room-tabs button.on{background:var(--ink);color:#fff8e9;border-color:var(--ink)}
+  .room-tabs button:hover{background:rgba(223,166,62,.2)}
+  @media (max-width:680px){.room-tabs{top:78px;max-width:calc(100vw - 18px)}.room-tabs button{height:23px;font-size:10px;padding:0 8px}}
 </style>
 <link rel="stylesheet" href="assets/nav-shell.css">
 </head>
@@ -201,7 +350,7 @@
 <header class="app-header">
   <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
   <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a><a href="neufire-message-center.html">消息中心</a><a href="neufire-assistant.html">AI助手</a>
+    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a><a href="neufire-message-center.html">消息中心</a><a href="neufire-assistant.html">AI助手</a><a href="neufire-profile-center.html">个人中心</a>
   </nav>
   <div class="header-right">
     <span class="week-chip">第 10 周 · 周三</span>
@@ -212,220 +361,225 @@
 </header>
 
 <div id="app" v-cloak>
-<main class="room">
-  <div class="scene">
-    <svg class="room-art" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#cfe4e6"/><stop offset="1" stop-color="#eef4e4"/>
-        </linearGradient>
-        <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ecd7b0"/><stop offset="1" stop-color="#e0c294"/>
-        </linearGradient>
-        <pattern id="wallpaper" width="56" height="72" patternUnits="userSpaceOnUse">
-          <path d="M28 0v72" stroke="#d2bb96" stroke-width="1.2" opacity=".35"/>
-          <path d="M28 30l6 6-6 6-6-6z" fill="none" stroke="#d2bb96" stroke-width="1" opacity=".28"/>
-        </pattern>
-        <filter id="wobble" x="-2%" y="-2%" width="104%" height="104%">
-          <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="9" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
-        </filter>
-      </defs>
+<transition name="villa-fade">
+  <section class="villa-gate" v-if="!entered" @click="enterVilla" @keydown.enter="enterVilla" role="button" tabindex="0" aria-label="点击别墅，进入搭子空间">
+    <picture>
+      <source srcset="assets/villa/villa-gate.webp?v=3" type="image/webp">
+      <img class="villa-photo" src="assets/villa/villa-gate.png?v=3" alt="海景别墅">
+    </picture>
+    <div class="villa-brand">
+      <small>LUCKY'S SEASIDE VILLA</small>
+      <h1>海景别墅</h1>
+      <p>你的搭子们住在这里 · <i>先看看别墅，再进去学习</i></p>
+    </div>
+    <div class="villa-hint">
+      <span class="villa-pill">点击别墅，进入搭子空间 <b>→</b></span>
+      <span class="villa-sub">CLICK THE VILLA TO ENTER</span>
+    </div>
+  </section>
+</transition>
+<main class="room plan-mode" :class="{dragging,decorating:decorMode}" v-show="entered">
+  <button class="villa-back" type="button" @click="leaveVilla">← 别墅外观</button>
+  <div class="scene plan-scene" ref="scene" @pointerdown="startDrag" @pointercancel="endDrag">
+    <div class="plan-world" :style="worldStyle">
+      <svg class="plan-svg" viewBox="0 0 4200 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <pattern id="wallPanel" width="180" height="504" patternUnits="userSpaceOnUse">
+      <rect width="180" height="504" fill="#f7eeda"/>
+      <path d="M179 0v504" stroke="#e6d3b6" stroke-width="2" opacity=".55"/>
+    </pattern>
+    <pattern id="wood" width="240" height="72" patternUnits="userSpaceOnUse">
+      <rect width="240" height="72" fill="#e6cda6"/>
+      <path d="M0 72h240M0 0v72" stroke="#c9a575" stroke-width="1.5" opacity=".35"/>
+      <path d="M120 0v72" stroke="#c9a575" stroke-width="1" opacity=".18"/>
+    </pattern>
+    <pattern id="tile" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" fill="#eadcc7"/>
+      <path d="M96 0v96M0 96h96" stroke="#cdbb9e" stroke-width="1.5" opacity=".45"/>
+    </pattern>
+    <pattern id="deck" width="120" height="24" patternUnits="userSpaceOnUse">
+      <rect width="120" height="24" fill="#d9b98c"/>
+      <path d="M0 24h120" stroke="#b89364" stroke-width="2" opacity=".4"/>
+    </pattern>
+    <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6e9e9"/><stop offset="1" stop-color="#f7e7ca"/>
+    </linearGradient>
+    <linearGradient id="winSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9e7e7"/><stop offset=".52" stop-color="#8bcbd0"/><stop offset=".56" stop-color="#3f9ba6"/><stop offset="1" stop-color="#2f8795"/>
+    </linearGradient>
+  </defs>
 
-      <!-- 墙 -->
-      <rect width="1440" height="860" fill="#f2e5cb"/>
-      <rect width="1440" height="566" fill="url(#wallpaper)"/>
-      <path d="M0 0h1440v92c-240 22-480 28-720 16S240 76 0 92z" fill="#f7eeda" opacity=".5"/>
+  <rect width="4200" height="504" fill="url(#wallPanel)"/>
+  <rect y="504" width="4200" height="696" fill="url(#wood)"/>
+  <rect x="600" y="504" width="700" height="696" fill="url(#tile)" opacity=".62"/>
+  <rect x="3500" y="504" width="350" height="696" fill="url(#tile)" opacity=".7"/>
+  <rect x="3850" y="504" width="350" height="696" fill="url(#deck)"/>
+  <rect y="492" width="4200" height="14" fill="#d8bc92" stroke="#b99a72" stroke-width="1.5"/>
 
-      <!-- 地板 -->
-      <rect x="0" y="546" width="1440" height="22" fill="#e7d2ae" stroke="#3b3440" stroke-width="2.5"/>
-      <rect x="0" y="568" width="1440" height="292" fill="url(#floorGrad)"/>
-      <g stroke="#c7a575" stroke-width="1.5" opacity=".5">
-        <path d="M0 600h1440M0 642h1440M0 692h1440M0 750h1440M0 816h1440"/>
-        <path d="M90 568v292M230 568v292M390 568v292M560 568v292M740 568v292M930 568v292M1120 568v292M1310 568v292"/>
-      </g>
-      <polygon points="456,568 806,568 1000,860 322,860" fill="#fff8e6" opacity=".25"/>
+  <!-- entry window -->
+  <g>
+    <rect x="70" y="128" width="170" height="152" rx="6" fill="url(#winSky)" stroke="#3b3440" stroke-width="6"/>
+    <path d="M155 128v152M70 204h170" stroke="#3b3440" stroke-width="3"/>
+    <rect x="58" y="276" width="194" height="12" rx="3" fill="#d8bc92" stroke="#3b3440" stroke-width="2"/>
+  </g>
+  <!-- kitchen window -->
+  <g>
+    <rect x="760" y="104" width="360" height="188" rx="6" fill="url(#winSky)" stroke="#3b3440" stroke-width="6"/>
+    <path d="M940 104v188M760 198h360" stroke="#3b3440" stroke-width="3"/>
+    <rect x="748" y="288" width="384" height="12" rx="3" fill="#d8bc92" stroke="#3b3440" stroke-width="2"/>
+  </g>
+  <!-- living sea window -->
+  <g>
+    <rect x="1460" y="64" width="1280" height="316" rx="8" fill="url(#winSea)" stroke="#3b3440" stroke-width="7"/>
+    <circle cx="2400" cy="142" r="42" fill="#ffe7a8" opacity=".9"/>
+    <path d="M1460 300c80-18 140 10 220-4 80-14 150 10 230-2 80-12 150 12 230 0 80-12 150 10 230-2 80-12 150 12 230 0 80-12 90 0 140 2v84H1460z" fill="#fff8e9" opacity=".18"/>
+    <path d="M1780 64v316M2100 64v316M2420 64v316M1460 216h1280" stroke="#3b3440" stroke-width="3.5"/>
+    <rect x="1436" y="374" width="1328" height="16" rx="4" fill="#d8bc92" stroke="#3b3440" stroke-width="2.5"/>
+  </g>
+  <!-- bedroom window -->
+  <g>
+    <rect x="2990" y="120" width="340" height="190" rx="6" fill="url(#winSky)" stroke="#3b3440" stroke-width="6"/>
+    <path d="M3160 120v190M2990 215h340" stroke="#3b3440" stroke-width="3"/>
+    <rect x="2978" y="306" width="364" height="12" rx="3" fill="#d8bc92" stroke="#3b3440" stroke-width="2"/>
+  </g>
+  <!-- bath high window -->
+  <g>
+    <rect x="3560" y="88" width="150" height="92" rx="5" fill="url(#winSky)" stroke="#3b3440" stroke-width="5"/>
+    <path d="M3635 88v92M3560 134h150" stroke="#3b3440" stroke-width="2.5"/>
+  </g>
+  <!-- terrace sky + railing -->
+  <g>
+    <rect x="3850" y="0" width="350" height="504" fill="url(#winSea)"/>
+    <path d="M3850 270c60-14 120 8 180-2 60-10 120 10 170 0v236H3850z" fill="#2f8795" opacity=".4"/>
+    <g stroke="#3b3440" stroke-width="4">
+      <path d="M4160 292v212M4040 292v212M3920 292v212"/>
+      <path d="M3890 304h300M3890 368h300M3890 432h300"/>
+    </g>
+    <path d="M3894 504V470h56v-26h48v-28h52v82z" fill="#d9b98c" stroke="#3b3440" stroke-width="2.5"/>
+  </g>
 
-      <!-- 窗户 -->
-      <rect x="448" y="110" width="360" height="326" rx="10" fill="#d9c19a" opacity=".55"/>
-      <rect x="438" y="96" width="360" height="326" rx="10" fill="#fbf3e2" stroke="#3b3440" stroke-width="6"/>
-      <rect x="456" y="114" width="324" height="258" rx="5" fill="url(#skyGrad)" stroke="#3b3440" stroke-width="2.5"/>
-      <circle cx="722" cy="172" r="27" fill="#f5d489" stroke="#3b3440" stroke-width="2"/>
-      <g fill="#fdfaf0" opacity=".9" stroke="#3b3440" stroke-width="1.4">
-        <path d="M494 186c-2-16 20-22 28-10 10-10 30-4 28 12 12 0 14 14 2 16h-54c-12-2-12-16-4-18z"/>
-        <path d="M690 238c-2-12 15-17 21-8 8-8 23-3 22 9 9 0 10 11 1 12h-41c-9-1-9-12-3-13z" opacity=".75"/>
-      </g>
-      <path d="M456 350l30-26 24 22 18-14 26 26 18-10 28 28 22-16 30 24 18-12 26 26 20-14 28 22 20-12v34H456z" fill="#c7d9c8" stroke="#3b3440" stroke-width="1.3" opacity=".6"/>
-      <g fill="none" stroke="#3b3440" stroke-width="1.6" stroke-linecap="round" opacity=".65">
-        <path d="M548 214c5-6 10-6 15 0M520 230c4-5 8-5 12 0"/>
-      </g>
-      <g stroke="#3b3440" stroke-width="5" stroke-linecap="round">
-        <path d="M618 114v258M456 245h324"/>
-      </g>
-      <rect x="416" y="414" width="404" height="17" rx="3" fill="#e8d2ab" stroke="#3b3440" stroke-width="2.5"/>
-      <g stroke="#3b3440" stroke-width="2">
-        <rect x="730" y="384" width="9" height="30" fill="#c07b5a"/>
-        <rect x="742" y="376" width="9" height="38" fill="#6f8f5f"/>
-        <rect x="754" y="388" width="9" height="26" fill="#dfa63e"/>
-        <path d="M780 414c0-12 4-24 10-30 6 8 8 20 6 30z" fill="#6f8f5f"/>
-        <circle cx="790" cy="376" r="10" fill="#8fa47a"/>
-      </g>
-      <g stroke="#3b3440" stroke-width="3" stroke-linejoin="round">
-        <path d="M414 94c30 8 40 50 33 98s-7 94 3 140 5 74-6 92h-34z" fill="#c97b5a"/>
-        <path d="M438 100c14 40 12 92 4 138s-8 88 2 144" fill="none" stroke="#a96347" stroke-width="2" opacity=".7"/>
-        <path d="M822 94c-30 8-40 50-33 98s7 94-3 140-5 74 6 92h34z" fill="#c97b5a"/>
-        <path d="M798 100c-14 40-12 92-4 138s8 88-2 144" fill="none" stroke="#a96347" stroke-width="2" opacity=".7"/>
-      </g>
-      <g fill="#dfa63e" stroke="#3b3440" stroke-width="2">
-        <rect x="418" y="288" width="34" height="12" rx="6" transform="rotate(-8 435 294)"/>
-        <rect x="784" y="288" width="34" height="12" rx="6" transform="rotate(8 801 294)"/>
-      </g>
+  <!-- room dividers -->
+  <g stroke="#3b3440" stroke-width="2.5">
+    <g fill="#efe0c4">
+      <rect x="592" y="0" width="16" height="190"/>
+      <rect x="1228" y="0" width="16" height="190"/>
+      <rect x="2892" y="0" width="16" height="190"/>
+      <rect x="3492" y="0" width="16" height="190"/>
+    </g>
+    <g fill="#6b5240" opacity=".28">
+      <rect x="536" y="196" width="128" height="308"/>
+      <rect x="1172" y="196" width="128" height="308"/>
+      <rect x="2836" y="196" width="128" height="308"/>
+      <rect x="3436" y="196" width="128" height="308"/>
+    </g>
+    <g fill="#c9a575">
+      <rect x="528" y="184" width="7" height="320"/><rect x="665" y="184" width="7" height="320"/><rect x="528" y="184" width="144" height="12"/>
+      <rect x="1164" y="184" width="7" height="320"/><rect x="1301" y="184" width="7" height="320"/><rect x="1164" y="184" width="144" height="12"/>
+      <rect x="2828" y="184" width="7" height="320"/><rect x="2965" y="184" width="7" height="320"/><rect x="2828" y="184" width="144" height="12"/>
+      <rect x="3428" y="184" width="7" height="320"/><rect x="3565" y="184" width="7" height="320"/><rect x="3428" y="184" width="144" height="12"/>
+    </g>
+    <rect x="3842" y="0" width="16" height="504" fill="#efe0c4"/>
+    <rect x="3842" y="184" width="152" height="12" fill="#2f6f78"/>
+    <rect x="3842" y="196" width="8" height="308" fill="#2f6f78"/>
+    <rect x="3986" y="196" width="8" height="308" fill="#2f6f78"/>
+  </g>
 
-      <!-- 小旗 -->
-      <path d="M236 58Q700 112 1204 52" fill="none" stroke="#3b3440" stroke-width="2"/>
-      <g stroke="#3b3440" stroke-width="2" stroke-linejoin="round">
-        <path d="M310 70l26 2-12 30z" fill="#dfa63e"/>
-        <path d="M392 82l26 1-13 30z" fill="#c97b5a"/>
-        <path d="M476 92l26 0-13 30z" fill="#8fa47a"/>
-        <path d="M560 100l26-1-12 30z" fill="#f2e4c6"/>
-        <path d="M646 105l26-1-12 30z" fill="#dfa63e"/>
-        <path d="M732 106l26-1-12 30z" fill="#c97b5a"/>
-        <path d="M818 103l26-1-12 30z" fill="#8fa47a"/>
-        <path d="M904 96l26-1-12 30z" fill="#f2e4c6"/>
-        <path d="M990 86l26-1-13 30z" fill="#dfa63e"/>
-        <path d="M1076 74l26-1-13 30z" fill="#c97b5a"/>
-        <path d="M1162 62l24-1-12 28z" fill="#8fa47a"/>
-      </g>
+  <!-- entry staircase + mat -->
+  <path d="M64 504V470h48v-38h48v-38h48v-38h48v-38h48v-38h48v-38h48v282z" fill="#d9b98c" stroke="#3b3440" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M76 462h48M124 424h48M172 386h48M220 348h48M268 310h48M316 272h48" stroke="#b89364" stroke-width="2" opacity=".7"/>
+  <rect x="386" y="468" width="156" height="30" rx="5" fill="#8fa47a" opacity=".55" stroke="#3b3440" stroke-width="2"/>
 
-      <!-- 相框 -->
-      <g transform="rotate(-2 910 190)" stroke="#3b3440">
-        <rect x="858" y="122" width="108" height="138" rx="4" fill="#fbf3e0" stroke-width="4"/>
-        <rect x="868" y="132" width="88" height="118" rx="2" fill="#f2e2c6" stroke-width="1.5"/>
-        <path d="M892 158l-8-18 20 10zM932 158l8-18-20 10z" fill="#d59a5e" stroke-width="2"/>
-        <circle cx="912" cy="186" r="26" fill="#d59a5e" stroke-width="2.5"/>
-        <circle cx="902" cy="182" r="3" fill="#3b3440" stroke="none"/>
-        <circle cx="922" cy="182" r="3" fill="#3b3440" stroke="none"/>
-        <path d="M908 194c3 3 7 3 10 0" fill="none" stroke-width="2" stroke-linecap="round"/>
-        <path d="M884 190l-12-2M884 196l-11 4M940 190l12-2M940 196l11 4" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-      </g>
-      <g transform="rotate(2 1016 202)" stroke="#3b3440">
-        <rect x="984" y="150" width="86" height="106" rx="4" fill="#fbf3e0" stroke-width="4"/>
-        <rect x="992" y="158" width="70" height="90" rx="2" fill="#e7eedf" stroke-width="1.5"/>
-        <path d="M1006 204c8-20 34-20 42 0-8 12-34 12-42 0z" fill="#dfa63e" stroke-width="2"/>
-        <path d="M1048 204l12-9v18z" fill="#dfa63e" stroke-width="2"/>
-        <circle cx="1020" cy="199" r="2.4" fill="#3b3440" stroke="none"/>
-        <path d="M1012 188c4-6 12-8 20-6" fill="none" stroke-width="1.4" stroke-linecap="round"/>
-      </g>
-      <g transform="rotate(-1 1024 296)" stroke="#3b3440">
-        <rect x="984" y="262" width="82" height="68" rx="4" fill="#fbf3e0" stroke-width="4"/>
-        <ellipse cx="1025" cy="302" rx="11" ry="9" fill="#c97b5a" stroke-width="1.6"/>
-        <circle cx="1009" cy="286" r="4.5" fill="#c97b5a" stroke-width="1.4"/>
-        <circle cx="1021" cy="281" r="4.5" fill="#c97b5a" stroke-width="1.4"/>
-        <circle cx="1034" cy="284" r="4.5" fill="#c97b5a" stroke-width="1.4"/>
-        <circle cx="1044" cy="292" r="4" fill="#c97b5a" stroke-width="1.4"/>
-      </g>
+  <!-- kitchen -->
+  <g stroke="#3b3440" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="640" y="398" width="600" height="106" fill="#cdb28a"/>
+    <rect x="630" y="386" width="620" height="16" rx="3" fill="#f2e4c6"/>
+    <rect x="706" y="402" width="118" height="44" rx="4" fill="#fdf7e9"/>
+    <path d="M722 423h86" stroke="#8fa4a4" stroke-width="5"/>
+    <rect x="982" y="402" width="120" height="44" rx="4" fill="#5f6b66"/>
+    <circle cx="1012" cy="424" r="9" fill="#3b3440"/><circle cx="1072" cy="424" r="9" fill="#3b3440"/>
+    <path d="M650 446v58M760 446v58M880 446v58M1000 446v58M1120 446v58" stroke="#a9875e" stroke-width="2"/>
+    <rect x="700" y="198" width="310" height="12" rx="3" fill="#c9a575"/>
+    <rect x="720" y="160" width="28" height="38" rx="4" fill="#8fa47a"/>
+    <rect x="760" y="150" width="24" height="48" rx="4" fill="#c97b5a"/>
+    <rect x="800" y="168" width="32" height="30" rx="4" fill="#dfa63e"/>
+  </g>
 
-      <!-- 挂钟 -->
-      <g stroke="#3b3440">
-        <circle cx="842" cy="330" r="24" fill="#fbf3e0" stroke-width="3"/>
-        <circle cx="842" cy="330" r="18" fill="none" stroke-width="1" opacity=".5"/>
-        <path d="M842 330v-11M842 330l8 5" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="842" cy="330" r="2" fill="#3b3440" stroke="none"/>
-      </g>
+  <!-- bedroom -->
+  <g stroke="#3b3440" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="2958" y="408" width="360" height="96" rx="10" fill="#d9c6a8"/>
+    <rect x="2976" y="392" width="324" height="28" rx="8" fill="#fdf7e9"/>
+    <rect x="3268" y="300" width="34" height="204" rx="8" fill="#b98a5e"/>
+    <rect x="3200" y="382" width="66" height="34" rx="8" fill="#f2e4c6"/>
+    <path d="M3000 440h280M3000 476h280" stroke="#b89364" stroke-width="2" opacity=".6"/>
+    <rect x="3340" y="438" width="86" height="66" rx="5" fill="#cdb28a"/>
+    <circle cx="3374" cy="470" r="12" fill="#f2e4c6"/>
+  </g>
 
-      <!-- 置物架 -->
-      <g stroke="#3b3440" stroke-linejoin="round">
-        <rect x="882" y="414" width="238" height="9" rx="2" fill="#e0c79e" stroke-width="2.5"/>
-        <rect x="896" y="380" width="12" height="34" fill="#c97b5a" stroke-width="1.6"/>
-        <rect x="911" y="372" width="12" height="42" fill="#6f8f5f" stroke-width="1.6"/>
-        <rect x="926" y="386" width="12" height="28" fill="#dfa63e" stroke-width="1.6"/>
-        <path d="M958 414v-26h22v26z" fill="#f2e4c6" stroke-width="1.8"/>
-        <path d="M962 396c2-8 12-8 14 0" fill="#6f8f5f" stroke-width="1.4"/>
-        <rect x="1010" y="388" width="34" height="26" rx="3" fill="#e7eedf" stroke-width="1.6"/>
-        <circle cx="1020" cy="400" r="3" fill="#dfa63e" stroke-width="1"/>
-        <circle cx="1032" cy="400" r="3" fill="#c97b5a" stroke-width="1"/>
-      </g>
+  <!-- bathroom -->
+  <g stroke="#3b3440" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="3530" y="404" width="288" height="96" rx="28" fill="#fdf7e9"/>
+    <rect x="3544" y="418" width="260" height="54" rx="20" fill="#a8d6d2"/>
+    <path d="M3530 424h-16v76" fill="none" stroke="#8fa4a4" stroke-width="6"/>
+    <rect x="3520" y="300" width="92" height="64" rx="5" fill="#fdf7e9"/>
+    <circle cx="3566" cy="332" r="16" fill="#a8d6d2"/>
+    <rect x="3528" y="286" width="76" height="10" rx="3" fill="#c9a575"/>
+  </g>
 
-      <!-- 沙发 -->
-      <g filter="url(#wobble)" stroke="#3b3440" stroke-linejoin="round">
-        <rect x="848" y="502" width="306" height="132" rx="32" fill="#8ea578" stroke-width="5"/>
-        <rect x="832" y="602" width="338" height="88" rx="28" fill="#9db386" stroke-width="5"/>
-        <rect x="814" y="562" width="50" height="134" rx="24" fill="#86a06f" stroke-width="5"/>
-        <rect x="1138" y="562" width="50" height="134" rx="24" fill="#86a06f" stroke-width="5"/>
-        <g transform="rotate(-4 930 560)">
-          <rect x="878" y="528" width="96" height="78" rx="15" fill="#dfa63e" stroke-width="3.5"/>
-          <path d="M900 542c8 10 8 30 0 44M944 542c-8 10-8 30 0 44" fill="none" stroke-width="1.6" opacity=".5"/>
-        </g>
-        <g transform="rotate(3 1052 556)">
-          <rect x="1002" y="526" width="96" height="80" rx="15" fill="#f2e4c6" stroke-width="3.5"/>
-          <path d="M1024 540l16 14-8 20-18-6-4-18z" fill="#c97b5a" stroke-width="1.6"/>
-        </g>
-        <path d="M852 646h300" fill="none" stroke-width="3" opacity=".5"/>
-        <path d="M872 690v24M1130 690v24" stroke-width="7" stroke-linecap="round"/>
-      </g>
+  <!-- terrace plant -->
+  <g stroke="#3b3440" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M3910 490h56l-7 20h-42z" fill="#c97b5a"/>
+    <path d="M3938 490v-52" fill="none" stroke="#6f8f5f" stroke-width="5"/>
+    <g fill="#6f8f5f">
+      <ellipse cx="3920" cy="444" rx="15" ry="26" transform="rotate(-32 3920 444)"/>
+      <ellipse cx="3956" cy="438" rx="15" ry="28" transform="rotate(28 3956 438)"/>
+      <ellipse cx="3938" cy="414" rx="13" ry="24"/>
+    </g>
+  </g>
+</svg>
 
-      <!-- 绿植 -->
-      <g stroke="#3b3440" stroke-linejoin="round">
-        <path d="M300 676h88l-11 66h-66z" fill="#c07b5a" stroke-width="4"/>
-        <path d="M344 676v-140" fill="none" stroke-width="5" stroke-linecap="round"/>
-        <g fill="#6f8f5f" stroke-width="3">
-          <ellipse cx="314" cy="560" rx="26" ry="52" transform="rotate(-32 314 560)"/>
-          <ellipse cx="374" cy="548" rx="26" ry="54" transform="rotate(28 374 548)"/>
-          <ellipse cx="322" cy="500" rx="22" ry="46" transform="rotate(-52 322 500)"/>
-          <ellipse cx="366" cy="492" rx="22" ry="46" transform="rotate(46 366 492)"/>
-          <ellipse cx="344" cy="464" rx="20" ry="42" transform="rotate(4 344 464)"/>
-        </g>
-        <g fill="none" stroke="#4f6a43" stroke-width="1.5" opacity=".6">
-          <path d="M316 592l-4-64M372 588l4-62M328 526l-4-46M360 520l4-44M344 500v-32"/>
-        </g>
-      </g>
+            <div class="plan-label" style="left:300px;top:300px">玄关</div>
+      <div class="plan-label" style="left:950px;top:300px">厨房 · 餐厅</div>
+      <div class="plan-label" style="left:2100px;top:300px">客厅</div>
+      <div class="plan-label" style="left:3200px;top:300px">客卧</div>
+      <div class="plan-label" style="left:3675px;top:300px">卫生间</div>
+      <div class="plan-label" style="left:4025px;top:300px">露台</div>
 
-      <g stroke="#3b3440">
-        <circle cx="908" cy="782" r="25" fill="#dfa63e" stroke-width="3.5"/>
-        <path d="M890 770c10 6 24 18 34 30M884 790c12-2 30-8 44-20M896 802c4-14 10-28 20-40" fill="none" stroke="#a8721f" stroke-width="2"/>
-        <path d="M933 786c26 8 44 18 60 30" fill="none" stroke="#a8721f" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-      <g stroke="#3b3440" stroke-linejoin="round">
-        <rect x="1044" y="802" width="42" height="10" rx="3" fill="#c97b5a" stroke-width="2"/>
-        <rect x="1050" y="790" width="34" height="12" rx="3" fill="#6f8f5f" stroke-width="2"/>
-        <rect x="1038" y="812" width="52" height="9" rx="3" fill="#dfa63e" stroke-width="2"/>
-      </g>
-    </svg>
-    <div class="grain"></div>
+      <div class="decor-item" v-for="item in decor" :key="item.id"
+           :class="{active:dragDecor&&dragDecor.id===item.id,movable:decorMode}"
+           :style="{left:item.x+'px',top:item.y+'px',width:item.w+'px',height:item.h+'px'}"
+           @pointerdown.stop="startDecorDrag(item,$event)"
+           @click.stop="onDecorClick(item)">
+        <template v-if="item.type==='pet'">
+          <span class="plan-pet-mat"></span>
+          <img class="plan-pet-cat" src="assets/lucky-sticker.png" alt="Lucky" draggable="false">
+          <span class="plan-name">Lucky</span>
+        </template>
+        <template v-else-if="item.type==='plant'">
+          <span class="plan-plant"><i class="pot"></i><i class="leaf a"></i><i class="leaf b"></i><i class="leaf c"></i></span>
+        </template>
+        <template v-else-if="item.type==='table'">
+          <span class="plan-table"><i></i></span>
+        </template>
+      </div>
+    </div>
 
     <div class="wallet">
       <span class="coin"><i>🪙</i>学识 <b>{{ points }}</b></span>
-      <span class="coin"><i>🍚</i>食物 <b>{{ pet.food }}</b></span>
+      <button class="coin coin-food" type="button" @click="showFood=true" title="查看获取食物的途径"><i>🍚</i>食物 <b>{{ pet.food }}</b></button>
       <span class="coin"><i>💛</i>心情 <b>{{ pet.mood }}%</b></span>
     </div>
-
-    <div class="stage">
-      <div class="name-tag"><b>Lucky</b> · 小猫 <span>Lv.{{ level }}</span></div>
-      <div class="bubble" v-if="selected">
-        <span class="bubble-ava" v-html="avatars[selected.animal]"></span>
-        <div><b>{{ selected.name }}</b><p>{{ selected.note }}</p></div>
-      </div>
-      <div class="mat">
-        <svg class="paw" viewBox="0 0 40 32" aria-hidden="true">
-          <ellipse cx="20" cy="22" rx="8" ry="7" fill="#f4e8d2"/>
-          <circle cx="9" cy="12" r="4" fill="#f4e8d2"/><circle cx="17" cy="8" r="4" fill="#f4e8d2"/>
-          <circle cx="27" cy="9" r="4" fill="#f4e8d2"/><circle cx="34" cy="15" r="3.5" fill="#f4e8d2"/>
-        </svg>
-      </div>
-      <img class="cat" :class="{pulse:petPulse}" src="assets/lucky-sticker.png" alt="Lucky" @click="petLucky">
-      <button class="bowl-btn" @click="feed" aria-label="点击食盆喂 Lucky">
-        <span class="bowl-tip">点碗吃饭</span>
-        <svg class="bowl-svg" viewBox="0 0 120 96" aria-hidden="true">
-          <ellipse cx="60" cy="82" rx="42" ry="8" fill="#2b2a4a" opacity=".13"/>
-          <path d="M20 48h80c0 22-18 36-40 36S20 70 20 48z" fill="#c97b5a" stroke="#3b3440" stroke-width="3.5" stroke-linejoin="round"/>
-          <ellipse cx="60" cy="48" rx="39" ry="10.5" fill="#f2e4c6" stroke="#3b3440" stroke-width="2.5"/>
-          <path d="M28 47q32-13 64 0q-9 7-32 7t-32-7z" fill="#f7e6c0" stroke="#3b3440" stroke-width="1.6"/>
-          <circle cx="54" cy="46" r="2" fill="#c9a65a"/><circle cx="64" cy="43.5" r="1.7" fill="#c9a65a"/><circle cx="71" cy="46.5" r="1.6" fill="#c9a65a"/>
-          <text x="60" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#8f2c27">LUCKY</text>
-        </svg>
-      </button>
+    <div class="floor-chip">1F · 生活层</div>
+    <div class="room-tabs" @pointerdown.stop>
+      <button v-for="r in rooms" :key="r.name" :class="{on:activeRoom===r.name}" @pointerdown.stop @click.stop="focusRoom(r)">{{ r.name }}</button>
     </div>
-
+    <div class="plan-tools">
+      <button type="button" class="decor-btn" :class="{on:decorMode}" @pointerdown.stop @click.stop="toggleDecor">装修</button>
+    </div>
+    <div class="decor-palette" v-if="decorMode">
+      <button type="button" @pointerdown.stop @click.stop="addDecor('plant')">＋ 绿植</button>
+      <button type="button" @pointerdown.stop @click.stop="addDecor('table')">＋ 小桌</button>
+    </div>
+    <div class="drag-hint" v-if="!hasDragged"><i>✥</i> 拖动房间 · 点上方房间切换</div>
   </div>
 
   <!-- 左：搭子选择 -->
@@ -440,7 +594,7 @@
         <span class="buddy-ava" v-html="avatars[b.animal]"></span>
         <div class="buddy-meta">
           <b>{{ b.name }}</b>
-          <small>学号 {{ b.id }} · {{ statusLabel(b) }}</small>
+          <small>{{ statusLabel(b) }}</small>
           <div class="stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(b)}">★</span></div>
         </div>
         <span class="buddy-dot" :class="b.status"></span>
@@ -456,6 +610,7 @@
       <button class="bind-cancel" v-if="showBind" @click="showBind=false;bindMsg=''">收起</button>
       <div class="bind-msg" v-if="bindMsg">{{ bindMsg }}</div>
       <div class="bind-tip">按学号绑定 · 可绑定多个 · 不会重复</div>
+      <button class="unbind-link" v-if="selected" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
     </div>
   </aside>
 
@@ -470,14 +625,13 @@
         <span class="info-ava" v-html="avatars[selected.animal]"></span>
         <div class="info-main">
           <b>{{ selected.name }} <i>{{ animalLabel(selected.animal) }}</i></b>
-          <small>学号 {{ selected.id }}</small>
           <div class="stars info-stars"><span v-for="n in 5" :key="n" :class="{on:n<=buddyStars(selected)}">★</span></div>
         </div>
         <div class="heart-chip">❤<b>{{ buddyHearts(selected) }}</b></div>
       </div>
 
       <div class="section">
-        <div class="sec-label">好感度 <span>Lv.{{ buddyLevel(selected) }}</span></div>
+        <div class="sec-label">好感度 <span>与 {{ selected.name }} 的关系 · Lv.{{ buddyLevel(selected) }}</span></div>
         <div class="bar"><i :style="{width:buddyProgress(selected)+'%'}"></i></div>
         <div class="sec-meta"><span>再陪伴 {{ 100-buddyProgress(selected) }} 点到下一级</span><b>{{ buddyProgress(selected) }}%</b></div>
       </div>
@@ -502,25 +656,63 @@
       </div>
 
       <div class="lucky-strip">
-        <div class="ls-top"><b>Lucky 成长</b><span>Lv.{{ level }}</span></div>
+        <div class="ls-top"><b>Lucky 状态</b><span>宠物自身</span></div>
+        <div class="ls-satiety">
+          <div class="ls-bar-wrap">
+            <div class="ls-bar-label"><span>🍚 饱食度</span><b>{{ pet.satiety }}%</b></div>
+            <div class="bar"><i :style="{width:pet.satiety+'%'}"></i></div>
+          </div>
+          <button class="ls-feed" @click="feed" :title="'喂食，消耗 1 份食物（库存 '+pet.food+' 份）'">喂食</button>
+        </div>
+        <p class="ls-note">食物库存 {{ pet.food }} 份 · 每喂一次饱食度 +25</p>
+
+        <div class="ls-top ls-gap"><b>Lucky 成长</b><span>与好感度独立 · Lv.{{ level }}</span></div>
         <div class="bar"><i :style="{width:growthPct+'%'}"></i></div>
         <div class="ls-foot">
           <span>还需 {{ needMore }} 学识</span>
           <button @click="upgrade">升级 Lucky</button>
         </div>
       </div>
-      <button class="unbind-link" @click="unbind(selected.id)">解除与 {{ selected.name }} 的绑定</button>
     </template>
     <div class="empty" v-else>还没有搭子<br>在左边绑定一位同学吧</div>
   </aside>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
+
+  <!-- 获取食物弹窗 -->
+  <div class="food-mask" v-if="showFood" @click.self="showFood=false">
+    <div class="food-modal" role="dialog" aria-modal="true" aria-label="获取食物">
+      <button class="food-close" type="button" @click="showFood=false" aria-label="关闭">×</button>
+      <h3 class="food-title">🍚 获取食物</h3>
+      <p class="food-sub">饭盆空空的？完成下面任意一件事，就能给 Lucky 换到食物。</p>
+      <div class="food-way">
+        <span class="food-ico">📅</span>
+        <div class="food-copy"><b>每日打卡</b><small>在地图完成今日任务并打卡，领取食物奖励</small></div>
+        <a class="food-go" href="neufire-lucky-infinite-route.html">去打卡</a>
+      </div>
+      <div class="food-way">
+        <span class="food-ico">📝</span>
+        <div class="food-copy"><b>完成作业</b><small>在学习副本里做完课后习题，结算时掉落食物</small></div>
+        <a class="food-go" href="neufire-learning-dungeon.html">做作业</a>
+      </div>
+      <div class="food-way">
+        <span class="food-ico">🎬</span>
+        <div class="food-copy"><b>观看教学视频</b><small>看完一节课程讲解视频，也能领取食物</small></div>
+        <a class="food-go" href="neufire-learning-dungeon.html">去看课</a>
+      </div>
+    </div>
+  </div>
 </main>
 </div>
 
 <script>
 const {createApp}=Vue;
 const LS_KEY='lucky-checkin-cafe-v1';
+const DECOR_KEY='lucky-floor-decor-v1';
+function loadDecor(){
+  try{const d=JSON.parse(localStorage.getItem(DECOR_KEY)||'null');if(Array.isArray(d)&&d.length)return d.map(it=>it.type==='pet'?{...it,x:it.w>=300?it.x:1920,y:it.h>=300?it.y:650,w:360,h:400}:it)}catch(e){}
+  return [{id:'pet',type:'pet',x:1920,y:650,w:360,h:400}];
+}
 const avatars={
   bear:`<svg viewBox="0 0 40 40"><circle cx="10" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="30" cy="12" r="6" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="10" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="30" cy="12" r="2.2" fill="#e8c3a3"/><circle cx="20" cy="22" r="11.5" fill="#b98a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="26" rx="6.2" ry="4.8" fill="#f0dcc2"/><circle cx="16" cy="20" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="20" r="1.5" fill="#2b2a4a"/><ellipse cx="20" cy="24.4" rx="2" ry="1.3" fill="#5f4630"/><path d="M17 28c1.8 1.4 4.2 1.4 6 0" stroke="#5f4630" stroke-width="1.2" fill="none"/></svg>`,
   cat:`<svg viewBox="0 0 40 40"><path d="M9 17L8 7l9 6M31 17l1-10-9 6" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><circle cx="20" cy="23" r="11.5" fill="#d59a5e" stroke="#2b2a4a" stroke-width="1.5"/><ellipse cx="20" cy="27" rx="6" ry="4.4" fill="#f7e5cf"/><circle cx="16" cy="21" r="1.5" fill="#2b2a4a"/><circle cx="24" cy="21" r="1.5" fill="#2b2a4a"/><path d="M17.6 25.4h4.8l-2.4 2z" fill="#c97a72"/></svg>`,
@@ -537,7 +729,9 @@ createApp({
   data(){
     let saved={};
     try{saved=JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){}
-    const pet=saved.pet&&typeof saved.pet==='object'?{food:saved.pet.food??2,mood:saved.pet.mood??72}:{food:2,mood:72};
+    const pet=saved.pet&&typeof saved.pet==='object'
+      ?{food:Number.isFinite(saved.pet.food)?saved.pet.food:2,mood:Number.isFinite(saved.pet.mood)?saved.pet.mood:72,satiety:Number.isFinite(saved.pet.satiety)?saved.pet.satiety:60}
+      :{food:2,mood:72,satiety:60};
     let savedBuddies=null;
     try{savedBuddies=JSON.parse(localStorage.getItem('lucky-bound-buddies')||'null')}catch(e){}
     const defaults=[
@@ -552,7 +746,13 @@ createApp({
     return {
       avatars, pet,
       points:Number.isFinite(saved.points)?saved.points:236,
-      level:7, petPulse:false, toast:'',
+      level:7, petPulse:false, toast:'', entered:false,
+      panX:0, panY:0, scale:.55, planW:4200, planH:1200,
+      dragging:false, dragMoved:false, hasDragged:false,
+      startX:0, startY:0, baseX:0, baseY:0,
+      activeRoom:'客厅', rooms:[{name:'玄关',x:300},{name:'厨房',x:950},{name:'客厅',x:2100},{name:'客卧',x:3200},{name:'卫生间',x:3675},{name:'露台',x:4025}],
+      decorMode:false, dragDecor:null, decorStartX:0, decorStartY:0, decorBaseX:0, decorBaseY:0,
+      decor:loadDecor(),
       bindId:'', bindMsg:'', showBind:false,
       boundBuddies:buddies,
       selectedId:buddies.some(b=>b.id===savedSel)?savedSel:(buddies[0]?buddies[0].id:''),
@@ -560,12 +760,94 @@ createApp({
     };
   },
   computed:{
+    worldStyle(){return {transform:`translate3d(${this.panX}px,${this.panY}px,0) scale(${this.scale})`}},
     selected(){return this.boundBuddies.find(b=>b.id===this.selectedId)||this.boundBuddies[0]||null},
     nextNeed(){return 400},
     growthPct(){return Math.min(100,Math.round(this.points/this.nextNeed*100))},
     needMore(){return Math.max(0,this.nextNeed-this.points)}
   },
+  mounted(){
+    window.addEventListener('pointermove',this.onDragMove);
+    window.addEventListener('pointerup',this.endDrag);
+    window.addEventListener('resize',this.fitPlan);
+  },
+  beforeUnmount(){
+    window.removeEventListener('pointermove',this.onDragMove);
+    window.removeEventListener('pointerup',this.endDrag);
+    window.removeEventListener('resize',this.fitPlan);
+  },
   methods:{
+    enterVilla(){this.entered=true;this.$nextTick(()=>this.fitPlan(true))},
+    leaveVilla(){this.entered=false;this.dragging=false;this.dragDecor=null},
+    focusRoom(r){
+      this.activeRoom=r.name;
+      const el=this.$refs.scene;if(!el)return;
+      this.panX=el.clientWidth/2-r.x*this.scale;
+      this.panY=(el.clientHeight-this.planH*this.scale)/2;
+      this.clampView();
+    },
+    fitPlan(initial=false){
+      if(!this.entered)return;
+      const el=this.$refs.scene;if(!el)return;
+      const vw=el.clientWidth,vh=el.clientHeight;
+      if(initial)this.scale=Math.max(.32,Math.min(4.5,(vh*.97)/this.planH));
+      const r=this.rooms.find(x=>x.name===this.activeRoom)||{x:2100};
+      this.panX=vw/2-r.x*this.scale;
+      this.panY=(vh-this.planH*this.scale)/2;
+      this.clampView();
+    },
+    clampView(){
+      const el=this.$refs.scene;if(!el)return;
+      const vw=el.clientWidth,vh=el.clientHeight;
+      const w=this.planW*this.scale,h=this.planH*this.scale;
+      if(w<=vw)this.panX=(vw-w)/2;else this.panX=Math.max(vw-w-80,Math.min(80,this.panX));
+      if(h<=vh)this.panY=(vh-h)/2;else this.panY=Math.max(vh-h-80,Math.min(80,this.panY));
+    },
+    startDrag(e){
+      if(e.button!==undefined&&e.button!==0)return;
+      if(e.target.closest('.wallet,.panel,.villa-back,.toast,.plan-tools,.decor-palette,button,input,a'))return;
+      this.dragging=true;this.dragMoved=false;
+      this.startX=e.clientX;this.startY=e.clientY;
+      this.baseX=this.panX;this.baseY=this.panY;
+    },
+    startDecorDrag(item,e){
+      if(!this.decorMode)return;
+      if(e.button!==undefined&&e.button!==0)return;
+      this.dragDecor=item;this.dragMoved=false;
+      this.startX=e.clientX;this.startY=e.clientY;
+      this.decorBaseX=item.x;this.decorBaseY=item.y;
+    },
+    onDragMove(e){
+      if(this.dragDecor){
+        const dx=(e.clientX-this.startX)/this.scale,dy=(e.clientY-this.startY)/this.scale;
+        if(Math.hypot(dx,dy)>3)this.dragMoved=true;
+        this.dragDecor.x=Math.max(0,Math.min(this.planW-this.dragDecor.w,this.decorBaseX+dx));
+        this.dragDecor.y=Math.max(0,Math.min(this.planH-this.dragDecor.h,this.decorBaseY+dy));
+        return;
+      }
+      if(!this.dragging)return;
+      const dx=e.clientX-this.startX,dy=e.clientY-this.startY;
+      if(Math.hypot(dx,dy)>6)this.dragMoved=true;
+      this.panX=this.baseX+dx;this.panY=this.baseY+dy;
+      this.clampView();
+    },
+    endDrag(){
+      if(this.dragDecor){this.saveDecor();this.dragDecor=null;this.hasDragged=true;return}
+      if(!this.dragging)return;
+      this.dragging=false;
+      if(this.dragMoved){this.hasDragged=true;setTimeout(()=>{this.dragMoved=false},90)}
+    },
+    toggleDecor(){this.decorMode=!this.decorMode;this.toast=this.decorMode?'装修模式：拖动家具调整位置':'退出装修模式';this.flash()},
+    addDecor(type){
+      const cfg={plant:{w:90,h:150},table:{w:120,h:100}}[type]||{w:90,h:150};
+      this.decor.push({id:type+'-'+Date.now(),type,x:type==='plant'?1350:1650,y:type==='plant'?900:950,w:cfg.w,h:cfg.h});
+      this.saveDecor();this.toast='加了一件'+(type==='plant'?'绿植':'小桌');this.flash();
+    },
+    onDecorClick(item){
+      if(this.decorMode)return;
+      if(item.type==='pet'&&!this.dragMoved)this.petLucky();
+    },
+    saveDecor(){try{localStorage.setItem(DECOR_KEY,JSON.stringify(this.decor))}catch(e){}},
     statusLabel(b){return b.status==='done'?'已打卡':b.status==='pending'?'待打卡':'学习中'},
     animalLabel(a){return {cat:'猫系',bear:'熊系',rabbit:'兔系',fox:'狐系'}[a]||'搭子'},
     moodText(b){return b.status==='done'?'元气满满':b.status==='pending'?'在等你':(b.mood||70)>=75?'很专注':'有点累'},
@@ -601,11 +883,14 @@ createApp({
       this.saveBound();
     },
     persistSelected(){try{localStorage.setItem('lucky-selected-buddy',this.selectedId)}catch(e){}},
-    petLucky(){this.toast='Lucky 蹭了蹭你的手，打了个小呼噜';this.flash();this.pulse()},
+    petLucky(){if(this.dragMoved)return;this.toast='Lucky 蹭了蹭你的手，打了个小呼噜';this.flash();this.pulse()},
     feed(){
-      if(this.points<10){this.toast='学识不够啦，先去地图打卡赚一点吧';this.flash();return}
-      this.points-=10;this.pet.food+=1;this.pet.mood=Math.min(100,this.pet.mood+6);this.save();
-      this.toast='Lucky 吃到了小饭团，饱腹值和心情都涨了一点';this.flash();this.pulse();
+      if(this.pet.food<=0){this.toast='食物不够啦，点顶部「食物」看看怎么获取';this.flash();return}
+      this.pet.food-=1;
+      this.pet.satiety=Math.min(100,(this.pet.satiety||0)+25);
+      this.pet.mood=Math.min(100,this.pet.mood+6);
+      this.save();
+      this.toast='Lucky 吃到了小饭团 · 饱食度 +25，心情也变好了';this.flash();this.pulse();
     },
     dress(){this.toast='Lucky 试了一件小披风，在垫子上转了两圈';this.flash();this.pulse()},
     openBook(){this.toast='图鉴里已经收集了 7 个小故事';this.flash()},
