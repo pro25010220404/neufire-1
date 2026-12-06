@@ -1,61 +1,79 @@
-# NeuMeta React
+# NeuMeta Frontend
 
-React + Vite + React Router shell for the existing NeuMeta pages.
+React + Vite + React Router frontend.
 
 ## Run
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-Production build:
+Build:
 
 ```bash
+cd frontend
 npm run build
 npm run preview
 ```
 
-## Routing
-
-| Route | Page | Legacy file |
-| --- | --- | --- |
-| `/map` | 放学地图 | `neufire-lucky-infinite-route.html` |
-| `/map-book` | 地图绘本 | `neufire-map-book.html` |
-| `/dungeon` | 学习副本 | `neufire-learning-dungeon.html` |
-| `/buddy` | 搭子空间 | `neufire-buddy-space.html` |
-| `/learning-profile` | 学习画像 | `neufire-learning-profile.html` |
-| `/messages` | 消息中心 | `neufire-message-center.html` |
-| `/assistant` | AI 助手 | `neufire-assistant.html` |
-| `/account` | 个人中心 | `neufire-profile-center.html` |
-| `/task` | 任务详情 | `neufire-task-detail.html` |
-
-`/` redirects to `/map`.
-
 ## Structure
 
 ```text
-src/
-  main.jsx
-  App.jsx
-  styles.css
-  components/LegacyFrame.jsx
-  pages/
-    Map/
-    MapBook/
-    LearningDungeon/
-    Buddy/
-    LearningProfile/
-    MessageCenter/
-    Assistant/
-    ProfileCenter/
-    TaskDetail/
+frontend/
+  public/
+    assets/                 # images, map art, shared legacy CSS
+    _vendor/                # Vue / React / Babel vendor files
+    neufire-*.html          # legacy pages still being migrated
+  src/
+    api/                    # API clients
+    assets/                 # React-owned assets
+    components/
+      layout/NavShell.jsx
+      legacy/LegacyFrame.jsx
+      ui/
+    context/
+    data/
+    hooks/
+    pages/
+      Map/
+      MapBook/
+      LearningDungeon/
+      Buddy/
+      LearningProfile/
+      MessageCenter/
+      Assistant/
+      ProfileCenter/
+      TaskDetail/           # fully migrated React page
+    redux/
+    services/
+    utils/
+    App.jsx
+    main.jsx
+    styles.css
+  index.html
+  package.json
+  vite.config.js
 ```
 
-Each page folder owns one route component. The original HTML pages are kept unchanged and rendered inside `LegacyFrame` so their Vue/React/Babel behavior and styling stay intact. `LegacyFrame` also intercepts legacy `.html` links and maps them to React Router routes.
+## Routes
 
-## Build notes
+| Route | Page |
+| --- | --- |
+| `/` | redirect to `/map` |
+| `/map` | 放学地图 |
+| `/map-book` | 地图绘本 |
+| `/dungeon` | 学习副本 |
+| `/buddy` | 搭子空间 |
+| `/learning-profile` | 学习画像 |
+| `/messages` | 消息中心 |
+| `/assistant` | AI 助手 |
+| `/account` | 个人中心 |
+| `/task` | 任务详情（纯 React） |
 
-`vite.config.js` copies `assets/`, `_vendor/`, and all `neufire-*.html` files into `dist` so the legacy pages keep working in production.
+## Migration status
 
-For a static host, configure history fallback so unknown routes serve `index.html` (for example, Vite preview, Netlify `/* -> /index.html`, or an Nginx `try_files` rule).
+`TaskDetail` is now a real React page (`index.jsx` + `styles.css` + shared `NavShell`), with no HTML reference. The remaining pages are full Vue/Babel applications and are still rendered through `LegacyFrame` from `public/` so their behavior is preserved while they are migrated page by page.
+
+For static hosting, configure history fallback to `index.html` so clean React routes work on refresh.
