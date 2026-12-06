@@ -1,0 +1,315 @@
+/* ================= 右缘液态玻璃导航（移植自 neaRapport LiquidDock） ================= */
+.ndk {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1200;
+  width: 16px;
+  height: min(200px, calc(100vh - 96px));
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.3) 0%, rgba(246, 236, 216, 0.1) 44%, rgba(255, 252, 244, 0.16) 100%),
+    radial-gradient(120% 80% at 18% 0%, rgba(255, 255, 255, 0.2), transparent 56%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 12px 28px rgba(15, 20, 25, 0.1),
+    0 2px 6px rgba(15, 20, 25, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 20px rgba(255, 255, 255, 0.12);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 300ms linear,
+    border-color 300ms linear,
+    box-shadow 300ms linear;
+  overflow: hidden;
+}
+
+/* 位移折射层：只作用于边缘一圈，模拟玻璃厚度 */
+.ndk-lens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  backdrop-filter: blur(1px) url(#ndk-warp);
+  -webkit-backdrop-filter: blur(1px) url(#ndk-warp);
+  -webkit-mask-image: radial-gradient(130% 105% at 50% 50%, transparent 58%, #000 82%);
+  mask-image: radial-gradient(130% 105% at 50% 50%, transparent 54%, #000 80%);
+  opacity: 0.35;
+}
+
+.ndk.is-open .ndk-lens {
+  opacity: 0.6;
+}
+
+/* 交互高光：跟随指针的镜面反射 + 顶部环境光 */
+.ndk::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(42px 42px at var(--mx, 50%) var(--my, 24%), rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(150px 150px at var(--mx, 50%) var(--my, 24%), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(120% 70% at 18% 6%, rgba(255, 255, 255, 0.75), transparent 52%);
+  opacity: 0.45;
+  transition: opacity 300ms linear;
+}
+
+.ndk.is-open::before {
+  opacity: 1;
+}
+
+/* 边缘色散 + 缓慢流动的斜向高光 */
+.ndk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 120, 120, 0.15) 0%, rgba(255, 255, 255, 0) 5%, rgba(255, 255, 255, 0) 95%, rgba(120, 215, 255, 0.15) 100%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.42) 90%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.22));
+  background-size: 100% 100%, 220% 220%, 100% 100%;
+  opacity: 0.35;
+  transition: opacity 300ms linear;
+  animation: ndk-drift 9s ease-in-out infinite alternate;
+}
+
+.ndk.is-open::after {
+  opacity: 0.85;
+}
+
+@keyframes ndk-drift {
+  from { background-position: 0 0, 0% 0%, 0 0; }
+  to { background-position: 0 0, 100% 100%, 0 0; }
+}
+
+.ndk.is-open {
+  width: 62px;
+  height: min(620px, calc(100vh - 96px));
+  border-radius: 32px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5) 0%, rgba(246, 236, 216, 0.24) 44%, rgba(255, 252, 244, 0.34) 100%),
+    radial-gradient(120% 80% at 18% 0%, rgba(255, 255, 255, 0.42), transparent 56%);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 26px 60px rgba(15, 20, 25, 0.22),
+    0 4px 10px rgba(15, 20, 25, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 2px 0 0 rgba(255, 255, 255, 0.5),
+    inset -2px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 34px rgba(255, 255, 255, 0.2);
+  backdrop-filter: saturate(1.9) contrast(1.05) brightness(1.05) blur(20px);
+  -webkit-backdrop-filter: saturate(1.9) contrast(1.05) brightness(1.05) blur(20px);
+}
+
+.ndk-peek {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: rgba(43, 42, 74, 0.28);
+  opacity: 1;
+  transition: opacity 140ms linear;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ndk.is-open .ndk-peek {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ndk-zone {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 86px;
+  height: min(240px, calc(100vh - 96px));
+  z-index: 1199;
+  cursor: pointer;
+}
+
+.ndk-line {
+  width: 2px;
+  height: 44px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(43, 42, 74, 0.2), rgba(43, 42, 74, 0.08));
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.ndk-nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 34px 8px;
+  opacity: 0;
+  transform: translateX(16px);
+  pointer-events: none;
+  transition:
+    opacity 160ms linear 40ms,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.ndk.is-open .ndk-nav {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.ndk-item {
+  position: relative;
+  width: 46px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 13px;
+  color: #2b2a4a;
+  text-decoration: none;
+  transform: translateX(var(--tx, 0)) scale(var(--sc, 1));
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms linear;
+}
+
+.ndk-ico {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.ndk-label {
+  position: relative;
+  z-index: 1;
+  max-width: 44px;
+  font-size: 8.5px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0.66;
+}
+
+.ndk-item.is-active .ndk-label {
+  opacity: 0.95;
+}
+
+/* 单个图标的玻璃高光 */
+.ndk-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.12) 46%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(90% 70% at 22% 0%, rgba(255, 255, 255, 0.7), transparent 60%);
+  opacity: 0;
+  transition: opacity 160ms linear;
+}
+
+.ndk-item:hover {
+  --tx: -2px;
+  color: #2b2a4a;
+}
+
+.ndk-item:hover::before {
+  opacity: 1;
+}
+
+.ndk-item:active {
+  transform: translateX(var(--tx, 0)) scale(calc(var(--sc, 1) * 0.94));
+}
+
+.ndk-item.is-active {
+  color: #fff8e9;
+  background: linear-gradient(155deg, #3a3960, #2b2a4a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    2px 3px 0 rgba(43, 42, 74, 0.18);
+}
+
+.ndk-item.is-active::before {
+  opacity: 0.22;
+}
+
+.ndk-item.is-active::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: #dfa63e;
+  box-shadow: 0 0 6px rgba(223, 166, 62, 0.7);
+}
+
+.ndk-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .ndk {
+    right: 8px;
+    width: 14px;
+    height: min(180px, calc(100vh - 80px));
+  }
+  .ndk.is-open {
+    width: 58px;
+    height: min(520px, calc(100vh - 80px));
+  }
+  .ndk-zone {
+    width: 70px;
+    height: min(200px, calc(100vh - 80px));
+  }
+  .ndk-nav {
+    padding: 26px 6px;
+  }
+  .ndk-item {
+    width: 44px;
+    min-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndk,
+  .ndk::after,
+  .ndk-nav,
+  .ndk-item {
+    transition-duration: 0.01ms;
+    animation: none;
+  }
+}
