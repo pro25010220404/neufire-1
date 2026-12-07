@@ -4,6 +4,9 @@ export default `﻿<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NeuMeta · Lucky 的手账地图 · 每周换一张</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="_vendor/vue.global.prod.js"></script>
 <style>
   :root{
@@ -114,34 +117,24 @@ export default `﻿<!DOCTYPE html>
   .week-stamp b{display:block;font-family:var(--kai);font-size:23px;letter-spacing:2px;line-height:1.1}
   .week-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(150,52,44,.4);border-radius:50%}
 
-  /* ── walking route: yellow dashed only, no road surface ── */
+  /* ── footprint trail: watercolor footsteps, no road surface ── */
   .route-layer{position:absolute;inset:0;width:6144px;height:1024px;z-index:4;pointer-events:none;overflow:visible}
-  .route-under{fill:none;stroke:rgba(92,60,20,.52);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:5 7}
-  .route-pending{fill:none;stroke:#d28a1f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.9))}
-  .route-done-under{fill:none;stroke:rgba(118,34,22,.58);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
-  .route-done-halo{fill:none;stroke:rgba(255,246,225,.75);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;filter:blur(2px)}
-  .route-done{fill:none;stroke:#d84a32;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(216,74,50,.9))}
-  .route-dot-halo{fill:rgba(241,197,106,.22)}
-  .route-dot{fill:#ffcf6d;stroke:#fff8e6;stroke-width:1.8;filter:drop-shadow(0 0 8px rgba(255,190,90,.9))}
+  .feet{filter:blur(.35px)}
+  .foot{stroke-linejoin:round}
 
-  /* pins (same geometry & state colors as the reference) */
-  .stop-pin{position:absolute;z-index:12;width:58px;height:66px;transform:translate(-50%,-100%);filter:drop-shadow(3px 4px 0 rgba(43,42,74,.2));transition:transform .18s ease;--pin-bg:#eee1c6;--pin-fg:var(--ink)}
-  .stop-pin:hover{transform:translate(-50%,-100%) scale(1.07)}
-  .stop-pin .pin-tail{position:absolute;left:50%;top:43px;width:16px;height:20px;transform:translateX(-50%);background:var(--pin-bg);clip-path:polygon(0 0,100% 0,50% 100%)}
-  .stop-pin .pin-disc{position:absolute;inset:0 0 5px;border-radius:50%;border:2.5px solid var(--ink);background:var(--pin-bg);color:var(--pin-fg);display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-  .stop-pin .pin-num{font-family:var(--latin);font-size:15px;font-weight:800;line-height:1;transform:translateY(-1px)}
-  .stop-pin .pin-tag{position:absolute;z-index:3;left:-9px;top:-9px;background:var(--paper-3);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:2px 4px 1px;font-family:var(--latin);font-size:7px;font-weight:800;transform:rotate(-7deg);white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.16)}
-  .stop-pin.done{--pin-bg:#6f8f5f;--pin-fg:#fff8e9}
-  .stop-pin.current{--pin-bg:#b23a33;--pin-fg:#fff8e9}
-  .stop-pin.locked .pin-disc::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(43,42,74,.38);border-radius:50%}
-  .stop-pin.current .pin-disc::before{content:"";position:absolute;inset:-9px;border:2px solid rgba(178,58,51,.46);border-radius:50%;animation:pinPulse 2.4s ease-out infinite}
-  .stop-pin.current .pin-disc{box-shadow:0 0 0 5px rgba(178,58,51,.14),0 0 22px rgba(178,58,51,.45),inset 0 0 0 2px rgba(255,255,255,.2)}
-  .stop-pin.selected .pin-disc{box-shadow:0 0 0 6px rgba(223,166,62,.32),inset 0 0 0 2px rgba(255,255,255,.2)}
-  @keyframes pinPulse{0%{transform:scale(.84);opacity:.95}75%{transform:scale(1.32);opacity:0}100%{opacity:0}}
-  .pin-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-  .route-start{position:absolute;z-index:15;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;font-family:var(--latin);font-size:6px;font-weight:900;letter-spacing:1px;color:var(--coral-2);white-space:nowrap;text-shadow:0 1px 0 rgba(255,248,232,.8)}
-  .route-start span{width:13px;height:13px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);box-shadow:0 0 0 4px rgba(178,58,51,.16)}
+  /* ── watercolor wooden signposts (Blender-rendered PNGs) ── */
+  .signpost{position:absolute;z-index:12;width:198px;height:222px;transform:translate(-50%,-100%);background:none;border:0;padding:0;overflow:visible;cursor:pointer;filter:drop-shadow(0 0 1.6px rgba(72,54,36,.85)) drop-shadow(0 5px 4px rgba(68,54,38,.28));transition:transform .18s ease}
+  .signpost::before{content:"";position:absolute;left:50%;bottom:0;width:120px;height:15px;transform:translateX(-50%);border-radius:50%;background:rgba(80,62,44,.34);filter:blur(3.2px);pointer-events:none}
+  .signpost:hover{transform:translate(-50%,-100%) scale(1.04)}
+  .signpost.selected{filter:drop-shadow(0 0 8px rgba(223,166,62,.55)) drop-shadow(0 0 1.6px rgba(72,54,36,.85)) drop-shadow(0 5px 4px rgba(68,54,38,.28))}
+  .signpost img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none}
+  /* ── 木牌文字：上牌景点名，下牌“今日任务”（粗黑体，参考路牌字体） ── */
+  .sp-board-name,.sp-board-task{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Arial Black','Microsoft YaHei','PingFang SC','Noto Sans SC','SimHei',sans-serif;font-weight:800;color:#2a2118;text-shadow:0 1px 0 rgba(255,246,224,.26);pointer-events:none;user-select:none}
+  .sp-board-name{left:14%;top:14.5%;width:56%;height:14.5%;font-size:14px;line-height:1;letter-spacing:.02em;white-space:normal;word-break:break-all;text-wrap:balance;overflow:hidden}
+  .sp-board-task{left:27%;top:38.8%;width:46%;height:10%;font-size:16px;letter-spacing:.14em;text-indent:.14em;transition:left .18s ease,width .18s ease}
+  .signpost.done .sp-board-name{color:#f8e7c3;text-shadow:0 1px 1px rgba(92,22,12,.5)}
+  .signpost.done .sp-board-task{left:25%;width:36%;color:#7d2415;font-size:15px}
+  .signpost.current .sp-board-name,.signpost.current .sp-board-task{color:#3b2a15}
   .station-marker{position:absolute;z-index:17;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:rgba(253,247,233,.94);border:1.5px solid var(--ink);border-radius:99px;padding:4px 9px 4px 5px;font-size:8px;font-weight:800;color:var(--ink-2);box-shadow:2px 3px 0 rgba(43,42,74,.15);white-space:nowrap}
   .station-marker .sm-ico{width:22px;height:22px;border-radius:50%;background:#eaf5ff;display:grid;place-items:center;font-size:11px}
   .station-marker:hover{background:#fff6e8}
@@ -149,6 +142,13 @@ export default `﻿<!DOCTYPE html>
   .cat-marker img{width:80px;max-width:80px;height:auto;display:block;margin:0 auto;animation:catFloat 3.8s ease-in-out infinite;transform-origin:50% 88%}
   .cat-marker .cat-tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(4deg);background:var(--paper-3);border:1.5px solid var(--ink);border-radius:4px;padding:2px 6px;font-family:var(--latin);font-size:7.5px;font-weight:800;letter-spacing:.5px;color:var(--coral-2);white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.15)}
   @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+
+  /* ── Lucky 沿脚印路线跟随打卡 ── */
+  .map-pet{position:absolute;z-index:11;width:86px;transform:translate(-50%,-100%);pointer-events:none;
+    filter:drop-shadow(2px 7px 6px rgba(50,38,20,.30))}
+  .map-pet img{width:100%;display:block;transform-origin:50% 100%;transition:transform .12s linear}
+  .map-pet img.walking{animation:petWalk .28s ease-in-out infinite}
+  @keyframes petWalk{0%,100%{translate:0 0}50%{translate:0 -7px}}
 
   /* screen grain + vignette (foreground) */
   .map-grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.15;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
@@ -294,8 +294,6 @@ export default `﻿<!DOCTYPE html>
   .journey-nav{position:absolute;z-index:37;right:20px;bottom:18px;display:flex;gap:6px}
   .journey-nav button{height:30px;padding:0 10px;border-radius:99px;border:1.5px solid var(--ink);background:rgba(253,247,233,.92);font-size:8px;font-weight:800;color:var(--ink-2);box-shadow:1.5px 2px 0 rgba(43,42,74,.14)}
   .journey-nav button:hover{background:#fff6df}
-  .map-cap{position:absolute;z-index:8;left:16px;bottom:18px;display:flex;align-items:center;gap:7px;background:rgba(253,247,233,.9);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px;font-size:7.5px;font-weight:700;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.12);pointer-events:none}
-  .map-cap i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
   .map-note{position:absolute;z-index:8;right:16px;bottom:56px;font-family:var(--latin);font-size:6.2px;letter-spacing:1.3px;color:#6f6450;opacity:.72;pointer-events:none;text-align:right;line-height:1.7}
 
   .station-card{position:absolute;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-.3deg);width:340px;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:12px;box-shadow:8px 10px 0 rgba(43,42,74,.18),0 24px 50px rgba(58,40,20,.24);padding:16px 17px}
@@ -333,9 +331,22 @@ export default `﻿<!DOCTYPE html>
   .wo-progress i{display:block;height:100%;background:linear-gradient(90deg,#b23a33,#dfa63e);width:0;animation:woBar 2.8s linear forwards}
   @keyframes woBar{to{width:100%}}
 
+  /* ── 打卡回顾：毛玻璃 + 绘本翻翻乐 ── */
+  .review-mask{position:fixed;inset:0;z-index:200;
+    background:rgba(42,32,18,.16);
+    -webkit-backdrop-filter:blur(7px) saturate(.92);
+    backdrop-filter:blur(7px) saturate(.92);
+    animation:reviewIn .34s ease}
+  @keyframes reviewIn{from{opacity:0}to{opacity:1}}
+  .review-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;animation:reviewUp .42s cubic-bezier(.2,.8,.3,1)}
+  @keyframes reviewUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .review-close{position:fixed;top:16px;right:18px;z-index:210;width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(253,247,233,.92);color:#4a3a24;font-size:20px;line-height:1;
+    border:1.5px solid rgba(90,70,40,.4);box-shadow:0 6px 16px rgba(30,20,10,.25)}
+  .review-close:hover{background:#fff6df}
+
   /* ── atlas collection ── */
-  .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}
-  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
+  .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
   .atlas-card::-webkit-scrollbar{width:6px}
   .atlas-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
   .atlas-title{font-family:var(--kai);font-size:30px;font-weight:700;margin-top:4px}
@@ -394,8 +405,85 @@ export default `﻿<!DOCTYPE html>
     .day-tab{flex:0 0 42px;padding:4px 0 3px}
     .day-tab .date{font-size:9.5px}
     .mobile-atlas{display:flex;align-items:center;gap:4px;position:absolute;right:12px;top:12px;z-index:40;background:rgba(253,247,233,.92);border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-size:9px;font-weight:800;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.14)}
-    .journey-nav,.map-cap{display:none}
+    .journey-nav{display:none}
     .deco-title .en{font-size:38px}
+  }
+
+  /* ══════════ 首页组件（复刻参考图：磨砂玻璃白卡） ══════════ */
+  .left-stack{position:absolute;z-index:32;left:24px;top:54px;width:330px;display:flex;flex-direction:column;gap:10px}
+  .glass{background:rgba(255,255,255,.18);border:none;border-radius:16px;
+    -webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);
+    box-shadow:0 14px 34px rgba(20,34,56,.13);
+    color:#22324e;font-family:'Quicksand','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+
+  /* 左：城市信息卡（不规则蕾丝镂空卡片，含宠物） */
+  .info-card{position:relative;aspect-ratio:862/1187;display:flex;flex-direction:column;justify-content:center;
+    padding:14.5% 21% 11%;
+    background:url(assets/ui/lace-card.png) center/100% 100% no-repeat;
+    border:0;border-image:none;border-radius:0;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    filter:drop-shadow(0 10px 14px rgba(30,24,12,.34))}
+  .ic-quote{font-size:10.5px;font-weight:600;line-height:1.55;color:#3d4d66;letter-spacing:.2px;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ic-quote .q-hand{display:block;font-family:'Segoe Script','Bradley Hand','Segoe Print',cursive;font-size:12px;font-weight:700;color:#6f4f25;line-height:1.35;letter-spacing:.2px}
+  .ic-quote .q-cn{display:block;font-family:var(--kai);font-size:11px;font-weight:600;color:#3b4b63;line-height:1.55;letter-spacing:.4px;margin-top:2px}
+  .ic-city{margin-top:11px;font-family:var(--kai);font-size:25px;font-weight:700;color:#1b2b47;letter-spacing:2px;line-height:1.15}
+  .ic-city small{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:11px;font-weight:700;letter-spacing:1.8px;color:#4e5f76;margin-left:10px;vertical-align:3px}
+  .ic-big{margin-top:4px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-size:48px;font-weight:700;line-height:1;letter-spacing:.6px;color:#242a4c;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .ic-cond{margin-top:9px;font-family:var(--kai);font-size:13.5px;font-weight:600;color:#3c4c66;letter-spacing:1px}
+  .ic-tiles{display:flex;margin-top:14px;padding-top:11px;border-top:1px dashed rgba(120,100,70,.28)}
+  .ic-tile{flex:1;min-width:0;padding:0}
+  .ic-tile + .ic-tile{border-left:1px solid rgba(120,100,70,.22);padding-left:18px}
+  .ic-tile span{display:block;font-family:var(--kai);font-size:9px;font-weight:700;letter-spacing:1.2px;color:#4c5b70}
+  .ic-tile b{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;font-weight:700;color:#1f2f4a;margin-top:1px;line-height:1.1}
+  .ic-tile i{font-family:var(--kai);font-style:normal;font-size:9.5px;font-weight:600;color:#57657a;margin-left:2px}
+
+  /* 卡内：Lucky 宠物状态 */
+  .ic-pet{display:flex;align-items:center;gap:11px;margin-top:13px;padding-top:11px;border-top:1px dashed rgba(120,100,70,.28)}
+  .ic-pet img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(40,30,14,.25))}
+  .ic-pet .pm{flex:1;min-width:0}
+  .ic-pet .pm b{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:15px;font-weight:700;color:#26364f}
+  .ic-pet .pm small{display:block;font-family:var(--kai);font-size:10.5px;font-weight:600;color:#5a4a33;margin-top:2px;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 右：工具栏 + 今日任务面板 */
+  .side-panel{position:absolute;z-index:32;right:20px;top:12px;width:auto;display:flex;flex-direction:column;gap:10px}
+  .sp-toolbar{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;padding:9px;border-radius:999px;width:max-content;
+    background:rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);
+    box-shadow:0 14px 34px rgba(20,34,56,.13)}
+  .sp-ico{width:35px;height:35px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;
+    color:#2b3a52;background:rgba(255,255,255,.5);border:1px solid rgba(158,170,186,.5);
+    box-shadow:0 3px 8px rgba(30,45,70,.10);text-decoration:none;padding:0;
+    transition:width .24s cubic-bezier(.4,0,.2,1),border-radius .24s,background .15s,color .15s,border-color .15s,gap .24s}
+  .sp-ico svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sp-ico .lb{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+    font-family:'Quicksand','Segoe UI','PingFang SC',sans-serif;font-size:11px;font-weight:600;letter-spacing:.3px;
+    transition:max-width .24s cubic-bezier(.4,0,.2,1),opacity .16s .04s}
+  .sp-ico:hover{width:98px;border-radius:999px;background:#1f2f4a;border-color:#1f2f4a;color:#fff;gap:7px}
+  .sp-ico:hover .lb{max-width:70px;opacity:1}
+
+  .sp-card{padding:14px 15px 15px;display:flex;flex-direction:column;background:rgba(255,255,255,.78)}
+  .sp-top{display:flex;align-items:flex-start;justify-content:space-between}
+  .sp-top h3{margin:0;font-size:16px;font-weight:700;color:#1f2f4a;letter-spacing:.2px}
+  .sp-x{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.6);border:1px solid rgba(31,47,74,.1);
+    color:#3c4c66;font-size:15px;line-height:1;display:grid;place-items:center}
+  .sp-x:hover{background:#fff}
+
+  @media (max-width:760px){
+    .left-stack{width:172px;left:10px;top:10px;gap:8px}
+    .ic-big{font-size:30px}
+    .ic-city{font-size:18px;letter-spacing:1px;margin-top:8px}
+    .ic-city small{font-size:8px;letter-spacing:1.6px;margin-left:5px}
+    .ic-tiles{margin-top:10px;padding-top:8px}
+    .ic-tile + .ic-tile{padding-left:10px}
+    .ic-tile b{font-size:14px}
+    .ic-tile span{font-size:6.5px}
+    .ic-tile i{font-size:7px}
+    .ic-pet img{width:30px;height:30px}
+    .ic-pet .pm b{font-size:12px}
+    .ic-pet .pm small{font-size:8px}
+    .side-panel{width:calc(100vw - 20px);left:10px;right:10px;top:auto;bottom:10px}
+    .sp-card{max-height:40vh}
   }
 </style>
 </head>
@@ -407,14 +495,62 @@ export default `﻿<!DOCTYPE html>
 </svg>
 
 <main id="app" class="map-shell" v-cloak>
-  <button class="house-tab" v-if="!cardOpen" :class="{open:menuOpen}" @click="menuOpen=!menuOpen" aria-label="打开导航">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4.5 15.5L16 5.5l11.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.5 14v12h17V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-    </svg>
-    <span>导航</span>
-  </button>
+  <!-- 左侧：城市信息卡（含宠物）+ 今日任务 -->
+  <div class="left-stack" v-if="!cardOpen">
+    <section class="info-card glass" aria-label="今日信息卡">
+      <div class="ic-quote" v-if="currentMap.deco && currentMap.deco.note">
+        <span class="q-hand">{{ currentMap.deco.note.hand }}</span>
+        <span class="q-cn">{{ currentMap.deco.note.cn }}</span>
+      </div>
+      <div class="ic-quote" v-else>{{ selectedDay.quote }}</div>
+      <div class="ic-city">{{ currentMap.city }}<small>{{ currentMap.en }}</small></div>
+      <div class="ic-big">{{ selectedDay.md }}</div>
+      <div class="ic-cond">{{ selectedDay.dow }} · {{ selectedDay.en }}</div>
+      <div class="ic-tiles">
+        <div class="ic-tile"><span>拥有的学识</span><b>{{ points }}<i>学识</i></b></div>
+        <div class="ic-tile"><span>连续打卡</span><b>{{ streak }}<i>天</i></b></div>
+      </div>
+      <div class="ic-pet">
+        <img src="assets/lucky-sticker.png" alt="Lucky">
+        <div class="pm"><b>Lucky</b><small>{{ petMood }}</small></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 右侧：7 个等大圆形图标按钮（悬停横向展开为深藏青药丸 + 白字） -->
+  <aside class="side-panel" v-if="!cardOpen" aria-label="快捷入口">
+    <div class="sp-toolbar">
+      <a class="sp-ico" href="neufire-profile-center.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span class="lb">个人中心</span>
+      </a>
+      <a class="sp-ico" href="neufire-assistant.html">
+        <svg viewBox="0 0 24 24"><path d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7z"/><path d="M18.4 13.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>
+        <span class="lb">AI 助手</span>
+      </a>
+      <a class="sp-ico" href="neufire-message-center.html">
+        <svg viewBox="0 0 24 24"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v7.5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5v-3.5H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8.5h8M8 11.5h5"/></svg>
+        <span class="lb">消息中心</span>
+      </a>
+      <a class="sp-ico" href="neufire-buddy-space.html">
+        <svg viewBox="0 0 24 24"><path d="M5 10 4 5l4 2h8l4-2-1 5"/><circle cx="12" cy="13" r="6.2"/><path d="M9.3 12.5h.01M14.7 12.5h.01"/><path d="M10.5 15.5c.6.6 2.4.6 3 0"/></svg>
+        <span class="lb">我的搭子</span>
+      </a>
+      <a class="sp-ico" href="neufire-learning-dungeon.html">
+        <svg viewBox="0 0 24 24"><path d="M3.5 16.5c3.2 2.2 13.8 2.2 17 0"/><path d="M9 16.2c0-3 2-5.2 4.6-6"/><path d="M13.6 10.2c-1.3-.9-2.7-.5-3.3.8M13.6 10.2c1.3-.9 2.7-.5 3.3.8M13.6 10.2c-.5-1.4-.1-2.7.7-3.3"/></svg>
+        <span class="lb">学习副本</span>
+      </a>
+      <button class="sp-ico" @click="atlasOpen=true">
+        <svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        <span class="lb">地图图鉴</span>
+      </button>
+      <button class="sp-ico" @click="reviewOpen=true">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        <span class="lb">打卡回顾</span>
+      </button>
+    </div>
+  </aside>
+
   <div class="nav-mask" v-if="menuOpen" @click="menuOpen=false"></div>
   <aside class="nav-drawer" v-if="menuOpen">
     <div class="nd-head">
@@ -429,7 +565,7 @@ export default `﻿<!DOCTYPE html>
     </div>
     <div class="nd-sec">页面导航</div>
     <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>放学地图</a>
-    <a class="nd-link" href="neufire-map-book.html"><i></i>地图绘本 · 翻翻乐</a>
+    <button class="nd-link" @click="reviewOpen=true; menuOpen=false"><i></i>地图绘本 · 翻翻乐</button>
     <a class="nd-link" href="neufire-learning-dungeon.html"><i></i>学习副本</a>
     <a class="nd-link" href="neufire-buddy-space.html"><i></i>我的搭子</a>
     <a class="nd-link" href="neufire-learning-profile.html"><i></i>学习画像</a>
@@ -437,8 +573,8 @@ export default `﻿<!DOCTYPE html>
     <a class="nd-link" href="neufire-assistant.html"><i></i>AI 助手</a>
     <a class="nd-link" href="neufire-profile-center.html"><i></i>个人中心</a>
   </aside>
-  <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag" @wheel.prevent="onWheel">
-    <div class="map-world" :class="{dragging,'no-anim':!worldReady}" :style="{transform:worldTransform}">
+  <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onPointerMove" @pointerup="endDrag" @pointercancel="endDrag" @pointerleave="onViewportLeave" @wheel.prevent="onWheel">
+    <div class="map-world" :class="{dragging,'no-anim':!worldReady||edgePanning}" :style="{transform:worldTransform}">
 
       <!-- ── LAYER 1: weekly map background (the only layer that changes) ── -->
       <transition name="mapfade">
@@ -477,81 +613,50 @@ export default `﻿<!DOCTYPE html>
             </svg>
           </div>
 
-          <div class="deco deco-note" :style="{left:currentMap.deco.note.x+'px',top:currentMap.deco.note.y+'px'}">
-            <div class="hand">{{ currentMap.deco.note.hand }}</div>
-            <div class="cn">{{ currentMap.deco.note.cn }}</div>
-          </div>
-
           <div class="deco deco-tape" :style="currentMap.deco.tape"></div>
-          <div class="deco week-stamp" :style="{left:currentMap.deco.stamp.x+'px',top:currentMap.deco.stamp.y+'px'}">
-            <div>WEEK {{ pad(weekNo) }}<b>第{{ weekNo }}周</b>{{ weekRange }}</div>
-          </div>
         </div>
       </transition>
 
       <!-- ── LAYER 2: fixed route system (never re-mounted when the map changes) ── -->
       <svg class="route-layer" viewBox="0 0 6144 1024" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
-        <path class="route-under" :d="routePath"/>
-        <path ref="routeBase" id="routeBase" class="route-pending" :d="routePath"/>
-        <path v-if="donePath" class="route-done-under" :d="donePath"/>
-        <path v-if="donePath" class="route-done-halo" :d="donePath"/>
-        <path v-if="donePath" class="route-done" :d="donePath"/>
-        <g class="route-walker">
-          <circle class="route-dot-halo" r="12"/>
-          <circle class="route-dot" r="3.4"/>
-          <animateMotion dur="16s" repeatCount="indefinite" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-            <mpath xlink:href="#routeBase" href="#routeBase"/>
-          </animateMotion>
+        <defs>
+          <!-- 墨迹脚印：前掌大墨点 + 后跟小墨点（不规则笔触） -->
+          <g id="footprint">
+            <path d="M -1.0 -16.4 C 2.6 -16.9 5.8 -13.2 6.5 -8.0 C 7.1 -3.2 5.7 1.6 2.4 4.4 C -0.7 7.2 -4.6 5.2 -6.1 1.6 C -7.5 -1.8 -6.9 -8.0 -4.7 -12.0 C -3.5 -14.2 -2.1 -15.9 -1.0 -16.4 Z"/>
+            <path d="M -3.4 10.6 C -1.3 9.4 2.3 9.4 4.1 10.6 C 5.9 11.8 6.0 13.0 4.2 13.9 C 2.1 15.0 -1.6 15.0 -3.6 14.0 C -5.2 13.2 -5.1 11.6 -3.4 10.6 Z"/>
+          </g>
+        </defs>
+        <path ref="routeBase" id="routeBase" :d="routePath" fill="none" stroke="none"/>
+        <g class="feet">
+          <use v-for="(f,i) in feet" :key="'ft'+i" class="foot" href="#footprint" xlink:href="#footprint"
+               :transform="'translate('+f.x.toFixed(1)+','+f.y.toFixed(1)+') rotate('+f.rot.toFixed(1)+') scale('+(f.mx*f.s).toFixed(2)+','+f.s.toFixed(2)+')'"
+               :fill="f.fill" :stroke="f.fill" stroke-width="0.7" :opacity="f.op"/>
         </g>
       </svg>
 
-      <div class="route-start" style="left:92px;top:392px"><span></span>START</div>
-
-      <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin" :class="[d.state,{selected:selected===d.n}]"
-              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
-        <span class="pin-tail"></span>
-        <span class="pin-disc">
-          <svg v-if="d.state==='done'" viewBox="0 0 24 24" class="pin-ico"><use href="#i-check"/></svg>
-          <span v-else class="pin-num">{{ d.n }}</span>
-        </span>
-        <span class="pin-tag">D{{ d.n }}</span>
-      </button>
-
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
-        <img src="assets/lucky-sticker.png" alt="Lucky">
-        <span class="cat-tag">LUCKY</span>
+      <!-- Lucky 沿着脚印路线跟随打卡进度移动 -->
+      <div class="map-pet" v-if="petPos" :style="{left:petPos.x+'px', top:petPos.y+'px'}">
+        <img :class="{walking:petWalking}" :style="{transform:'scaleX('+petFlip+')'}"
+             src="assets/lucky-sticker.png" alt="Lucky" draggable="false">
       </div>
+
+      <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin signpost" :class="[d.state,{selected:selected===d.n}]"
+              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
+        <img class="sp-img"
+             :src="d.state==='done' ? 'assets/signpost/signpost_done_w.png' : d.state==='current' ? 'assets/signpost/signpost_progress_w.png' : 'assets/signpost/signpost_todo_w.png'"
+             :alt="d.place + (d.state==='done' ? ' 已打卡' : d.state==='current' ? ' 进行中' : ' 未打卡')"
+             draggable="false">
+        <span class="sp-board-name">{{ d.place }}</span>
+        <span class="sp-board-task">今日任务</span>
+      </button>
     </div>
   </div>
 
   <div class="map-grain"></div>
   <div class="map-vignette"></div>
 
-  <span class="map-cap"><i></i>地图 {{ pad(mapNo) }}/{{ pad(maps.length) }} · {{ currentMap.city }} · {{ currentMap.sub }}</span>
   <span class="map-note">DRAG · WALK · TURN THE PAGE<br>ONE ROAD · A NEW MAP EVERY 7 DAYS</span>
 
-  <button class="task-cta" v-if="!cardOpen" @click="openDayCard">
-    <span class="tc-ico">📌</span>
-    <span class="tc-main">
-      <b>今日任务</b>
-      <small>{{ noHomework ? '无作业 · AI 对话 + 心得' : selectedDay.place + ' · ' + doneTasks + '/' + tasks.length }}</small>
-    </span>
-    <span class="tc-go">查看 →</span>
-  </button>
-
-  <aside class="pet-card">
-    <div class="pc-top"><span class="pc-kicker">TODAY'S LUCKY</span><span class="pc-day">DAY {{ pad(todayIdx+1) }}/7</span></div>
-    <div class="pc-main">
-      <div class="pet-cat"><img src="assets/lucky-sticker.png" alt="Lucky"></div>
-      <div class="pc-name">Lucky<small>{{ petMood }}</small></div>
-    </div>
-    <div class="pc-bars">
-      <div class="pc-bar"><i :style="{width:pet.mood+'%'}"></i></div>
-      <div class="pc-stats"><span>食物 <b>{{ pet.food }}</b></span><span>心情 <b>{{ pet.mood }}</b></span></div>
-    </div>
-    <span class="streak-chip"><i>🔥</i> 连续打卡 {{ streak }} 天</span>
-    <span class="points-chip"><i>✦</i> {{ points }} 学识</span>
-  </aside>
 
   <transition name="card">
     <section class="day-card" :class="{flipped:cardFlipped}" v-if="cardOpen && selectedDay" :key="'card-'+selectedDay.n" :style="postcardStyle">
@@ -666,27 +771,14 @@ export default `﻿<!DOCTYPE html>
     </div>
   </transition>
 
-  <section class="route-dock">
-    <div class="dock-top">
-      <button class="week-arrow" :disabled="!canPrev" :title="canPrev?'上一周':'已经是最早的一周'" @click="goWeek(-1)">‹</button>
-      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em><em v-else-if="previewMode" class="arch">· 预览</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
-      <button class="week-arrow" :disabled="!canNext" :title="canNext?'下一周':'这是本周'" @click="goWeek(1)">›</button>
-      <div class="dock-spacer"></div>
-      <span class="dock-points">✦ {{ points }} 学识</span>
-      <button class="atlas-btn" @click="atlasOpen=true">地图册</button>
-      <button v-if="isArchive || previewMode" class="today-pill" @click="backToLive">回到本周</button>
-      <button v-else class="today-pill" @click="goToday">回到今天</button>
-    </div>
-    <div class="day-tabs">
-      <button v-for="d in weekDays" :key="'tab'+d.n" class="day-tab" :class="{active:selected===d.n,done:d.state==='done',current:d.isToday&&d.state!=='done',locked:d.state==='locked'}" @click="selectDay(d.n)">
-        <span class="dnum">D{{ d.n }}</span><span class="dow">{{ d.dow }}</span><span class="date">{{ d.md }}</span><span class="tab-state"></span>
-      </button>
-    </div>
-  </section>
 
-  <div class="journey-nav">
-    <button @click="goStart">← 起点</button>
-  </div>
+
+  <transition name="card">
+    <div class="review-mask" v-if="reviewOpen">
+      <iframe class="review-frame" src="map-book?embed=1" title="学习地图绘本 · 打卡回顾"></iframe>
+      <button class="review-close" @click="reviewOpen=false" aria-label="关闭">×</button>
+    </div>
+  </transition>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
 </main>
@@ -703,9 +795,9 @@ const MAPS = [
   {
     id:'vienna', city:'维也纳', cn:'维也纳', en:'VIENNA', country:'AUSTRIA', sub:'夜色、马车与圆舞曲',
     src:'assets/maps/维也纳.jpg',
-    route:'M92,850 C400,858 900,866 1167,862 C1500,858 1750,838 1966,844 C2250,852 2550,866 2765,862 C3050,858 3350,838 3564,844 C3850,852 4150,870 4362,866 C4650,862 4950,842 5161,846 C5450,850 5700,864 5868,858',
-    pins:[[7,83],[19,85],[32,83],[45,85],[58,83],[71,85],[84,83]],
-    start:{x:92,y:850}, end:{x:5868,y:858},
+    route:'M92.0,849.9 C148.3,849.9 230.4,875.5 430.1,849.9 C629.8,824.3 1024.0,698.0 1290.2,696.3 C1556.5,694.6 1761.3,853.3 2027.5,839.7 C2293.8,826.0 2611.2,624.6 2887.7,614.4 C3164.2,604.2 3420.2,768.0 3686.4,778.2 C3952.6,788.5 4229.1,665.6 4485.1,675.8 C4741.1,686.1 4991.9,812.4 5222.4,839.7 C5452.9,867.0 5760.4,839.7 5868.0,839.7',
+    pins:[[7,83],[21,68],[33,82],[47,60],[60,76],[73,66],[85,82]],
+    start:{x:92,y:850}, end:{x:5868,y:840},
     stops:[
       {name:'国家歌剧院', type:'daily'},
       {name:'克恩顿大街', type:'street'},
@@ -727,6 +819,8 @@ const MAPS = [
   {
     id:'shanghai-bund', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'海派旧梦',
     src:'assets/maps/shanghai.jpg?v=2',
+    route:'M92.0,829.4 C138.1,829.4 199.7,844.8 368.6,829.4 C537.6,814.1 849.9,732.2 1105.9,737.3 C1361.9,742.4 1638.4,877.2 1904.6,860.2 C2170.9,843.1 2426.9,645.1 2703.4,634.9 C2979.8,624.6 3287.0,788.5 3563.5,798.7 C3840.0,809.0 4096.0,687.8 4362.2,696.3 C4628.5,704.9 4910.0,824.3 5161.0,849.9 C5411.9,875.5 5750.2,849.9 5868.0,849.9',
+    pins:[[6,81],[18,72],[31,84],[44,62],[58,78],[71,68],[84,83]],
     stops:[
       {name:'外滩', type:'street'},
       {name:'南京路步行街', type:'food'},
@@ -748,6 +842,8 @@ const MAPS = [
   {
     id:'xiuxian', city:'修仙界', cn:'修仙', en:'IMMORTAL REALM', country:'云海', sub:'山门与丹霞',
     src:'assets/maps/修仙.png',
+    route:'M92.0,798.7 C148.3,798.7 240.6,829.4 430.1,798.7 C619.5,768.0 952.3,611.0 1228.8,614.4 C1505.3,617.8 1822.7,805.5 2089.0,819.2 C2355.2,832.9 2570.2,740.7 2826.2,696.3 C3082.2,651.9 3358.7,549.5 3625.0,553.0 C3891.2,556.4 4147.2,669.0 4423.7,716.8 C4700.2,764.6 5043.1,819.2 5283.8,839.7 C5524.6,860.2 5770.6,839.7 5868.0,839.7',
+    pins:[[7,78],[20,60],[34,80],[46,68],[59,54],[72,70],[86,82]],
     stops:[
       {name:'焚天祭坛', type:'daily'},
       {name:'莲池仙岛', type:'cafe'},
@@ -769,6 +865,8 @@ const MAPS = [
   {
     id:'magic', city:'魔法界', cn:'魔法', en:'ARCANE REALM', country:'星界', sub:'法师与浮空城',
     src:'assets/maps/魔法.png',
+    route:'M92.0,839.7 C138.1,839.7 189.4,867.0 368.6,839.7 C547.9,812.4 890.9,672.4 1167.4,675.8 C1443.8,679.3 1761.3,873.8 2027.5,860.2 C2293.8,846.5 2508.8,607.6 2764.8,593.9 C3020.8,580.3 3307.5,768.0 3563.5,778.2 C3819.5,788.5 4024.3,643.4 4300.8,655.4 C4577.3,667.3 4961.2,817.5 5222.4,849.9 C5483.6,882.3 5760.4,849.9 5868.0,849.9',
+    pins:[[6,82],[19,66],[33,84],[45,58],[58,76],[70,64],[85,83]],
     stops:[
       {name:'暗紫法坛', type:'daily'},
       {name:'星象法阵', type:'cafe'},
@@ -790,6 +888,8 @@ const MAPS = [
   {
     id:'seoul', city:'首尔', cn:'首尔', en:'SEOUL', country:'KOREA', sub:'古宫与汉江',
     src:'assets/maps/首尔.png',
+    route:'M92.0,819.2 C148.3,819.2 240.6,836.3 430.1,819.2 C619.5,802.1 972.8,710.0 1228.8,716.8 C1484.8,723.6 1699.8,873.8 1966.1,860.2 C2232.3,846.5 2549.8,643.4 2826.2,634.9 C3102.7,626.3 3358.7,798.7 3625.0,809.0 C3891.2,819.2 4167.7,691.2 4423.7,696.3 C4679.7,701.4 4920.2,815.8 5161.0,839.7 C5401.7,863.6 5750.2,839.7 5868.0,839.7',
+    pins:[[7,80],[20,70],[32,84],[46,62],[59,79],[72,68],[84,82]],
     stops:[
       {name:'景福宫', type:'daily'},
       {name:'北村韩屋', type:'cafe'},
@@ -811,6 +911,8 @@ const MAPS = [
   {
     id:'athens', city:'雅典', cn:'雅典', en:'ATHENS', country:'GREECE', sub:'卫城与爱琴海',
     src:'assets/maps/雅典.png',
+    route:'M92.0,829.4 C138.1,829.4 199.7,861.9 368.6,829.4 C537.6,797.0 839.7,640.0 1105.9,634.9 C1372.2,629.8 1689.6,809.0 1966.1,798.7 C2242.6,788.5 2508.8,580.3 2764.8,573.4 C3020.8,566.6 3246.1,740.7 3502.1,757.8 C3758.1,774.8 4003.8,660.5 4300.8,675.8 C4597.8,691.2 5022.6,820.9 5283.8,849.9 C5545.0,878.9 5770.6,849.9 5868.0,849.9',
+    pins:[[6,81],[18,62],[32,78],[45,56],[57,74],[70,66],[86,83]],
     stops:[
       {name:'雅典卫城', type:'daily'},
       {name:'雅典娜神像', type:'cafe'},
@@ -832,9 +934,9 @@ const MAPS = [
   {
     id:'paris', city:'巴黎', cn:'巴黎', en:'PARIS', country:'FRANCE', sub:'塞纳河与左岸手账',
     src:'assets/maps/巴黎.jpg',
-    route:'M92,700 C400,720 900,732 1167,727 C1500,722 1750,700 1966,707 C2250,716 2550,724 2765,717 C3050,708 3350,700 3564,707 C3850,716 4150,732 4362,727 C4650,721 4950,703 5161,707 C5450,712 5700,694 5868,700',
-    pins:[[7,70],[19,71],[32,69],[45,70],[58,69],[71,71],[84,69]],
-    start:{x:92,y:700}, end:{x:5868,y:700},
+    route:'M92.0,860.2 C148.3,860.2 230.4,884.1 430.1,860.2 C629.8,836.3 1013.8,718.5 1290.2,716.8 C1566.7,715.1 1822.7,863.6 2089.0,849.9 C2355.2,836.3 2621.4,643.4 2887.7,634.9 C3153.9,626.3 3420.2,805.5 3686.4,798.7 C3952.6,791.9 4229.1,587.1 4485.1,593.9 C4741.1,600.7 4991.9,798.7 5222.4,839.7 C5452.9,880.6 5760.4,839.7 5868.0,839.7',
+    pins:[[7,84],[21,70],[34,83],[47,62],[60,78],[73,58],[85,82]],
+    start:{x:92,y:860}, end:{x:5868,y:840},
     stops:[
       {name:'塞纳河畔', type:'street'},
       {name:'埃菲尔铁塔', type:'daily'},
@@ -856,9 +958,9 @@ const MAPS = [
   {
     id:'chuanxi', city:'川西', cn:'川西', en:'WEST SICHUAN', country:'CHINA', sub:'雪山海子与彩林',
     src:'assets/maps/川西.jpg',
-    route:'M92,760 C400,745 900,735 1167,730 C1500,724 1750,745 1966,750 C2250,756 2550,726 2765,720 C3050,714 3350,736 3564,740 C3850,745 4150,762 4362,760 C4650,758 4950,736 5161,730 C5450,724 5700,744 5868,750',
-    pins:[[7,74],[19,71],[32,73],[45,70],[58,72],[71,74],[84,71]],
-    start:{x:92,y:760}, end:{x:5868,y:750},
+    route:'M92.0,778.2 C138.1,778.2 189.4,812.4 368.6,778.2 C547.9,744.1 890.9,570.0 1167.4,573.4 C1443.8,576.9 1771.5,785.1 2027.5,798.7 C2283.5,812.4 2447.4,699.7 2703.4,655.4 C2959.4,611.0 3287.0,525.7 3563.5,532.5 C3840.0,539.3 4085.8,650.2 4362.2,696.3 C4638.7,742.4 4971.4,790.2 5222.4,809.0 C5473.4,827.7 5760.4,809.0 5868.0,809.0',
+    pins:[[6,76],[19,56],[33,78],[44,64],[58,52],[71,68],[85,79]],
+    start:{x:92,y:778}, end:{x:5868,y:809},
     stops:[
       {name:'雪山垭口', type:'daily'},
       {name:'高山海子', type:'daily'},
@@ -880,9 +982,9 @@ const MAPS = [
   {
     id:'london', city:'伦敦', cn:'伦敦', en:'LONDON', country:'UK', sub:'红色巴士与泰晤士河',
     src:'assets/maps/伦敦.jpg',
-    route:'M92,790 C400,775 900,762 1167,760 C1500,758 1750,772 1966,775 C2250,778 2550,754 2765,750 C3050,746 3350,776 3564,780 C3850,784 4150,766 4362,760 C4650,754 4950,780 5161,785 C5450,790 5700,780 5868,780',
-    pins:[[7,77],[19,74],[32,76],[45,73],[58,76],[71,74],[84,77]],
-    start:{x:92,y:790}, end:{x:5868,y:780},
+    route:'M92.0,849.9 C148.3,849.9 240.6,872.1 430.1,849.9 C619.5,827.7 983.0,715.1 1228.8,716.8 C1474.6,718.5 1648.6,870.4 1904.6,860.2 C2160.6,849.9 2488.3,662.2 2764.8,655.4 C3041.3,648.5 3287.0,829.4 3563.5,819.2 C3840.0,809.0 4137.0,588.8 4423.7,593.9 C4710.4,599.0 5043.1,807.3 5283.8,849.9 C5524.6,892.6 5770.6,849.9 5868.0,849.9',
+    pins:[[7,83],[20,70],[31,84],[45,64],[58,80],[72,58],[86,83]],
+    start:{x:92,y:850}, end:{x:5868,y:850},
     stops:[
       {name:'塔桥', type:'daily'},
       {name:'大本钟', type:'daily'},
@@ -904,9 +1006,9 @@ const MAPS = [
   {
     id:'sydney', city:'悉尼', cn:'悉尼', en:'SYDNEY', country:'AUSTRALIA', sub:'歌剧院与海港风',
     src:'assets/maps/悉尼.jpg',
-    route:'M92,800 C400,785 900,772 1167,770 C1500,768 1750,786 1966,790 C2250,794 2550,764 2765,760 C3050,756 3350,790 3564,795 C3850,800 4150,776 4362,770 C4650,764 4950,796 5161,800 C5450,804 5700,792 5868,790',
-    pins:[[7,78],[19,75],[32,77],[45,74],[58,78],[71,75],[84,78]],
-    start:{x:92,y:800}, end:{x:5868,y:790},
+    route:'M92.0,839.7 C138.1,839.7 199.7,863.6 368.6,839.7 C537.6,815.8 829.4,692.9 1105.9,696.3 C1382.4,699.7 1740.8,873.8 2027.5,860.2 C2314.2,846.5 2560.0,622.9 2826.2,614.4 C3092.5,605.9 3369.0,798.7 3625.0,809.0 C3881.0,819.2 4106.2,667.3 4362.2,675.8 C4618.2,684.4 4910.0,829.4 5161.0,860.2 C5411.9,890.9 5750.2,860.2 5868.0,860.2',
+    pins:[[6,82],[18,68],[33,84],[46,60],[59,79],[71,66],[84,84]],
+    start:{x:92,y:840}, end:{x:5868,y:860},
     stops:[
       {name:'歌剧院', type:'daily'},
       {name:'海港大桥', type:'daily'},
@@ -928,9 +1030,9 @@ const MAPS = [
   {
     id:'iceland', city:'冰岛', cn:'冰岛', en:'ICELAND', country:'ICELAND', sub:'冰湖与极光',
     src:'assets/maps/冰岛.jpg',
-    route:'M92,720 C400,735 900,742 1167,738 C1500,734 1750,712 1966,718 C2250,726 2550,742 2765,738 C3050,734 3350,712 3564,718 C3850,726 4150,748 4362,744 C4650,740 4950,718 5161,722 C5450,726 5700,742 5868,736',
-    pins:[[7,71],[19,72],[32,70],[45,72],[58,70],[71,73],[84,70]],
-    start:{x:92,y:720}, end:{x:5868,y:736},
+    route:'M92.0,798.7 C148.3,798.7 240.6,832.9 430.1,798.7 C619.5,764.6 952.3,590.5 1228.8,593.9 C1505.3,597.3 1833.0,829.4 2089.0,819.2 C2345.0,809.0 2529.3,546.1 2764.8,532.5 C3000.3,518.8 3246.1,720.2 3502.1,737.3 C3758.1,754.3 4014.1,617.8 4300.8,634.9 C4587.5,651.9 4961.2,805.5 5222.4,839.7 C5483.6,873.8 5760.4,839.7 5868.0,839.7',
+    pins:[[7,78],[20,58],[34,80],[45,52],[57,72],[70,62],[85,82]],
+    start:{x:92,y:799}, end:{x:5868,y:840},
     stops:[
       {name:'冰川泻湖', type:'daily'},
       {name:'浮冰滩', type:'street'},
@@ -952,9 +1054,9 @@ const MAPS = [
   {
     id:'sanfrancisco', city:'旧金山', cn:'旧金山', en:'SAN FRANCISCO', country:'USA', sub:'金门大桥与叮叮车',
     src:'assets/maps/旧金山.jpg',
-    route:'M92,750 C400,762 900,772 1167,768 C1500,764 1750,740 1966,746 C2250,754 2550,772 2765,768 C3050,764 3350,740 3564,746 C3850,754 4150,778 4362,774 C4650,770 4950,746 5161,750 C5450,754 5700,772 5868,766',
-    pins:[[7,73],[19,75],[32,73],[45,75],[58,73],[71,75],[84,73]],
-    start:{x:92,y:750}, end:{x:5868,y:766},
+    route:'M92.0,860.2 C138.1,860.2 189.4,887.5 368.6,860.2 C547.9,832.9 901.1,698.0 1167.4,696.3 C1433.6,694.6 1689.6,860.2 1966.1,849.9 C2242.6,839.7 2539.5,640.0 2826.2,634.9 C3113.0,629.8 3409.9,829.4 3686.4,819.2 C3962.9,809.0 4218.9,566.6 4485.1,573.4 C4751.4,580.3 5053.4,812.4 5283.8,860.2 C5514.3,907.9 5770.6,860.2 5868.0,860.2',
+    pins:[[6,84],[19,68],[32,83],[46,62],[60,80],[73,56],[86,84]],
+    start:{x:92,y:860}, end:{x:5868,y:860},
     stops:[
       {name:'金门大桥', type:'daily'},
       {name:'渔人码头', type:'food'},
@@ -976,9 +1078,9 @@ const MAPS = [
   {
     id:'qingdao', city:'青岛', cn:'青岛', en:'QINGDAO', country:'CHINA', sub:'红瓦绿树与海风',
     src:'assets/maps/青岛.jpg',
-    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
-    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
-    start:{x:92,y:790}, end:{x:5868,y:800},
+    route:'M92.0,829.4 C148.3,829.4 230.4,861.9 430.1,829.4 C629.8,797.0 1024.0,631.5 1290.2,634.9 C1556.5,638.3 1792.0,860.2 2027.5,849.9 C2263.0,839.7 2447.4,582.0 2703.4,573.4 C2959.4,564.9 3287.0,781.7 3563.5,798.7 C3840.0,815.8 4096.0,667.3 4362.2,675.8 C4628.5,684.4 4910.0,820.9 5161.0,849.9 C5411.9,878.9 5750.2,849.9 5868.0,849.9',
+    pins:[[7,81],[21,62],[33,83],[44,56],[58,78],[71,66],[84,83]],
+    start:{x:92,y:829}, end:{x:5868,y:850},
     stops:[
       {name:'栈桥', type:'daily'},
       {name:'天主教堂', type:'daily'},
@@ -1000,9 +1102,9 @@ const MAPS = [
   {
     id:'weihai', city:'威海', cn:'威海', en:'WEIHAI', country:'CHINA', sub:'雪后灯塔与海',
     src:'assets/maps/威海.jpg',
-    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
-    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
-    start:{x:92,y:820}, end:{x:5868,y:830},
+    route:'M92.0,839.7 C138.1,839.7 199.7,867.0 368.6,839.7 C537.6,812.4 849.9,672.4 1105.9,675.8 C1361.9,679.3 1628.2,870.4 1904.6,860.2 C2181.1,849.9 2478.1,621.2 2764.8,614.4 C3051.5,607.6 3348.5,829.4 3625.0,819.2 C3901.4,809.0 4157.4,547.8 4423.7,553.0 C4689.9,558.1 4981.7,800.4 5222.4,849.9 C5463.1,899.4 5760.4,849.9 5868.0,849.9',
+    pins:[[6,82],[18,66],[31,84],[45,60],[59,80],[72,54],[85,83]],
+    start:{x:92,y:840}, end:{x:5868,y:850},
     stops:[
       {name:'灯塔', type:'daily'},
       {name:'幸福门', type:'daily'},
@@ -1024,9 +1126,9 @@ const MAPS = [
   {
     id:'hawaii', city:'夏威夷', cn:'夏威夷', en:'HAWAII', country:'USA', sub:'威基基落日与海湾',
     src:'assets/maps/夏威夷.jpg',
-    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
-    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
-    start:{x:92,y:790}, end:{x:5868,y:800},
+    route:'M92.0,778.2 C148.3,778.2 240.6,812.4 430.1,778.2 C619.5,744.1 952.3,568.3 1228.8,573.4 C1505.3,578.6 1812.5,815.8 2089.0,809.0 C2365.4,802.1 2641.9,547.8 2887.7,532.5 C3133.4,517.1 3328.0,703.1 3563.5,716.8 C3799.0,730.5 4014.1,597.3 4300.8,614.4 C4587.5,631.5 5022.6,785.1 5283.8,819.2 C5545.0,853.3 5770.6,819.2 5868.0,819.2',
+    pins:[[7,76],[20,56],[34,79],[47,52],[58,70],[70,60],[86,80]],
+    start:{x:92,y:778}, end:{x:5868,y:819},
     stops:[
       {name:'威基基海滩', type:'daily'},
       {name:'棕榈大道', type:'street'},
@@ -1048,9 +1150,9 @@ const MAPS = [
   {
     id:'amusement', city:'游乐园', cn:'游乐园', en:'AMUSEMENT PARK', country:'DREAMLAND', sub:'城堡、木马与烟花',
     src:'assets/maps/游乐园.jpg',
-    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
-    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
-    start:{x:92,y:820}, end:{x:5868,y:830},
+    route:'M92.0,829.4 C138.1,829.4 189.4,861.9 368.6,829.4 C547.9,797.0 901.1,631.5 1167.4,634.9 C1433.6,638.3 1699.8,860.2 1966.1,849.9 C2232.3,839.7 2508.8,580.3 2764.8,573.4 C3020.8,566.6 3235.8,791.9 3502.1,809.0 C3768.3,826.0 4085.8,667.3 4362.2,675.8 C4638.7,684.4 4910.0,829.4 5161.0,860.2 C5411.9,890.9 5750.2,860.2 5868.0,860.2',
+    pins:[[6,81],[19,62],[32,83],[45,56],[57,79],[71,66],[84,84]],
+    start:{x:92,y:829}, end:{x:5868,y:860},
     stops:[
       {name:'城堡大门', type:'daily'},
       {name:'花园喷泉', type:'street'},
@@ -1073,9 +1175,9 @@ const MAPS = [
   {
     id:'florence', city:'佛罗伦萨', cn:'佛罗伦萨', en:'FLORENCE', country:'ITALY', sub:'红顶、钟楼与落日',
     src:'assets/maps/佛罗伦萨.jpg',
-    route:'M92,830 C400,840 900,848 1167,844 C1500,840 1750,818 1966,824 C2250,832 2550,846 2765,842 C3050,838 3350,818 3564,824 C3850,832 4150,852 4362,848 C4650,844 4950,822 5161,826 C5450,830 5700,846 5868,840',
-    pins:[[7,81],[19,83],[32,81],[45,83],[58,81],[71,83],[84,81]],
-    start:{x:92,y:830}, end:{x:5868,y:840},
+    route:'M92.0,809.0 C148.3,809.0 230.4,844.8 430.1,809.0 C629.8,773.1 1024.0,590.5 1290.2,593.9 C1556.5,597.3 1771.5,836.3 2027.5,829.4 C2283.5,822.6 2560.0,561.5 2826.2,553.0 C3092.5,544.4 3358.7,761.2 3625.0,778.2 C3891.2,795.3 4157.4,645.1 4423.7,655.4 C4689.9,665.6 4981.7,809.0 5222.4,839.7 C5463.1,870.4 5760.4,839.7 5868.0,839.7',
+    pins:[[7,79],[21,58],[33,81],[46,54],[59,76],[72,64],[85,82]],
+    start:{x:92,y:809}, end:{x:5868,y:840},
     stops:[
       {name:'老桥', type:'daily'},
       {name:'阿诺河畔', type:'street'},
@@ -1097,6 +1199,8 @@ const MAPS = [
   {
     id:'beijing-axis', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'中轴线上的七站',
     src:'assets/maps/beijing.jpg',
+    route:'M92.0,849.9 C138.1,849.9 199.7,872.1 368.6,849.9 C537.6,827.7 839.7,715.1 1105.9,716.8 C1372.2,718.5 1699.8,867.0 1966.1,860.2 C2232.3,853.3 2437.1,679.3 2703.4,675.8 C2969.6,672.4 3297.3,853.3 3563.5,839.7 C3829.8,826.0 4014.1,590.5 4300.8,593.9 C4587.5,597.3 5022.6,815.8 5283.8,860.2 C5545.0,904.5 5770.6,860.2 5868.0,860.2',
+    pins:[[6,83],[18,70],[32,84],[44,66],[58,82],[70,58],[86,84]],
     stops:[
       {name:'天安门', type:'street'},
       {name:'故宫', type:'daily'},
@@ -1118,6 +1222,8 @@ const MAPS = [
   {
     id:'beijing-modern', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'老城新景',
     src:'assets/maps/beijing-modern.jpg',
+    route:'M92.0,860.2 C148.3,860.2 240.6,880.6 430.1,860.2 C619.5,839.7 962.6,737.3 1228.8,737.3 C1495.0,737.3 1751.0,867.0 2027.5,860.2 C2304.0,853.3 2611.2,699.7 2887.7,696.3 C3164.2,692.9 3420.2,853.3 3686.4,839.7 C3952.6,826.0 4239.4,611.0 4485.1,614.4 C4730.9,617.8 4930.5,819.2 5161.0,860.2 C5391.4,901.1 5750.2,860.2 5868.0,860.2',
+    pins:[[7,84],[20,72],[33,84],[47,68],[60,82],[73,60],[84,84]],
     stops:[
       {name:'什刹海', type:'cafe'},
       {name:'前门大街', type:'food'},
@@ -1140,6 +1246,8 @@ const MAPS = [
   {
     id:'shanghai-future', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'摩登新岸',
     src:'assets/maps/shanghai-future.jpg',
+    route:'M92.0,849.9 C138.1,849.9 189.4,878.9 368.6,849.9 C547.9,820.9 911.4,674.1 1167.4,675.8 C1423.4,677.5 1638.4,873.8 1904.6,860.2 C2170.9,846.5 2478.1,597.3 2764.8,593.9 C3051.5,590.5 3348.5,819.2 3625.0,839.7 C3901.4,860.2 4157.4,713.4 4423.7,716.8 C4689.9,720.2 4981.7,836.3 5222.4,860.2 C5463.1,884.1 5760.4,860.2 5868.0,860.2',
+    pins:[[6,83],[19,66],[31,84],[45,58],[59,82],[72,70],[85,84]],
     stops:[
       {name:'陆家嘴三件套', type:'street'},
       {name:'东方明珠', type:'daily'},
@@ -1299,6 +1407,8 @@ createApp({
       menuOpen: false,
       stationOpen: false,
       atlasOpen: false,
+      reviewOpen: false,
+      panelOpen: true,
       previewMode: false,
       weekComplete: false,
       viewWeek: null,
@@ -1313,7 +1423,15 @@ createApp({
       dragging: false,
       dragStart: null,
       routeLen: 0,
-      pinLens: []
+      pinLens: [],
+      feet: [],
+      petPos: null,
+      petLen: null,
+      petFlip: 1,
+      petWalking: false,
+      edgeDir: 0,
+      edgePower: 0,
+      edgePanning: false,
     };
   },
 
@@ -1327,23 +1445,6 @@ createApp({
     nextMap(){ return MAPS[this.shownWeek % MAPS.length]; },
     mapNo(){ return ((this.shownWeek - 1) % MAPS.length) + 1; },
     collectedCount(){ return this.maps.reduce((n,m,i) => n + (this.mapStatus(i) === 'locked' ? 0 : 1), 0); },
-
-    /* red dashed segment: from the start to the furthest completed node */
-    donePath(){
-      if(!this.routeLen || !this.pinLens.length) return '';
-      if(this.previewMode) return '';
-      if(this.isArchive) return this.buildPath(this.routeLen);
-      const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
-      const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
-      if(idx < 0) return '';
-      let d = this.buildPath(this.pinLens[idx]);
-      if(d){
-        const px = PIN_POS[idx][0] / 100 * 6144;
-        const py = PIN_POS[idx][1] / 100 * 1024;
-        d += 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
-      }
-      return d;
-    },
 
     weekDays(){
       const map = this.currentMap;
@@ -1362,6 +1463,12 @@ createApp({
           quote: QUOTES[(dayOffset(wk, i)) % QUOTES.length]
         };
       });
+    },
+    /* Lucky 站在最后一个已打卡的指示牌旁 */
+    petTargetIdx(){
+      let last = -1;
+      this.weekDays.forEach(d => { if(d.state === 'done') last = d.idx; });
+      return last < 0 ? 0 : last;
     },
 
     selectedDay(){ return this.weekDays[this.selected - 1] || this.weekDays[0]; },
@@ -1405,7 +1512,9 @@ createApp({
       this.syncHeader();
       this.$nextTick(() => { try{ this.measureRoute(); }catch(e){} });
     },
-    todayIdx(){ this.syncHeader(); }
+    todayIdx(){ this.syncHeader(); },
+    doneDays(){ this.$nextTick(() => { try{ this.buildFeet(); }catch(e){} try{ this.syncPet(false); }catch(e){} }); },
+    selected(){ this.$nextTick(() => { try{ this.buildFeet(); }catch(e){} }); }
   },
 
   methods:{
@@ -1467,16 +1576,85 @@ createApp({
         return L * best / N;
       });
       this.routeLen = L;
+      this.buildFeet();
+      this.syncPet(true);
     },
-    buildPath(len){
+    /* 沿路线铺设左右交替的水彩脚印，已走路段深棕、未走路段浅灰褐 */
+    buildFeet(){
       const el = this.$refs.routeBase;
-      if(!el || !this.routeLen) return '';
-      let d = '';
-      for(let l = 0; l <= len; l += 7){
-        const p = el.getPointAtLength(l);
-        d += (l ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' ';
+      if(!el || !this.routeLen){ this.feet = []; return; }
+      const L = this.routeLen;
+      let doneLen = 0;
+      if(!this.previewMode){
+        if(this.isArchive) doneLen = L;
+        else {
+          const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
+          const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
+          if(idx >= 0 && this.pinLens[idx] != null) doneLen = this.pinLens[idx];
+        }
       }
-      return d;
+      const step = 46, off = 9, out = [];
+      const doneRGB = [44, 34, 25], todoRGB = [150, 135, 113];
+      const fade = 220;
+      let k = 0;
+      for(let l = 10; l <= L - 10; l += step){
+        const p = el.getPointAtLength(l);
+        const p2 = el.getPointAtLength(Math.min(L, l + 3));
+        const a = Math.atan2(p2.y - p.y, p2.x - p.x);
+        const side = (k % 2 === 0) ? 1 : -1;
+        const jitter = ((k * 37) % 7) - 3;
+        const t = Math.min(1, Math.max(0, (l - doneLen) / fade)); // 0=已走 1=未走
+        const rgb = doneRGB.map((v, i) => Math.round(v + (todoRGB[i] - v) * t));
+        out.push({
+          x: p.x - Math.sin(a) * off * side,
+          y: p.y + Math.cos(a) * off * side,
+          rot: a * 180 / Math.PI + 90 + side * 6 + jitter,
+          mx: side,
+          s: 0.7 + ((k * 13) % 5) * 0.014,
+          fill: 'rgb(' + rgb.join(',') + ')',
+          op: (0.84 - 0.48 * t).toFixed(2)
+        });
+        k++;
+      }
+      this.feet = out;
+    },
+
+    /* ── Lucky 跟随：沿脚印路线走到最新打卡的指示牌 ── */
+    syncPet(instant){
+      const idx = this.petTargetIdx;
+      const len = this.pinLens && this.pinLens[idx];
+      if(len == null){ this.petPos = null; return; }
+      if(instant || this.petLen == null || Math.abs(this.petLen - len) < 2){
+        cancelAnimationFrame(this._petRAF);
+        this.petWalking = false;
+        const p = this.$refs.routeBase && this.$refs.routeBase.getPointAtLength(len);
+        if(p){ this.petPos = { x: p.x + 34, y: p.y + 2 }; this.petLen = len; }
+        return;
+      }
+      this.walkPet(len);
+    },
+    walkPet(to){
+      const el = this.$refs.routeBase;
+      if(!el) return;
+      const from = this.petLen;
+      const dur = Math.max(650, Math.min(2400, Math.abs(to - from) * 2.6));
+      const t0 = performance.now();
+      cancelAnimationFrame(this._petRAF);
+      this.petWalking = true;
+      const frame = (now)=>{
+        const k = Math.min(1, (now - t0) / dur);
+        const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const len = from + (to - from) * e;
+        const p = el.getPointAtLength(len);
+        const p2 = el.getPointAtLength(Math.min(this.routeLen, len + 4));
+        const dx = p2.x - p.x;
+        if(Math.abs(dx) > 0.05) this.petFlip = dx < 0 ? -1 : 1;
+        this.petPos = { x: p.x + 34, y: p.y + 2 };
+        this.petLen = len;
+        if(k < 1) this._petRAF = requestAnimationFrame(frame);
+        else { this.petWalking = false; this.petLen = to; }
+      };
+      this._petRAF = requestAnimationFrame(frame);
     },
 
     /* ── camera ── */
@@ -1510,9 +1688,15 @@ createApp({
     startDrag(e){
       if(e.button !== 0) return;
       if(e.target.closest('.stop-pin,.day-card,.pet-card,.route-dock,.station-marker,.journey-nav')) return;
+      this.stopEdgePan();
+      this.edgeDir = 0;
       this.dragging = true;
       this.dragStart = {x:e.clientX, y:e.clientY, tx:this.cam.tx, ty:this.cam.ty};
       if(this.$refs.viewport?.setPointerCapture) this.$refs.viewport.setPointerCapture(e.pointerId);
+    },
+    onPointerMove(e){
+      this.onDrag(e);
+      this.edgeHover(e);
     },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
@@ -1521,7 +1705,47 @@ createApp({
       this.clampCam();
     },
     endDrag(){ this.dragging = false; this.dragStart = null; },
+    /* 鼠标靠近左右边缘时连续平移，露出长卷的两侧 */
+    edgeHover(e){
+      if(this.dragging) return;
+      if(e.pointerType && e.pointerType !== 'mouse') return;
+      if(e.target.closest('.stop-pin,.day-card,.pet-card,.route-dock,.station-marker,.journey-nav')){ this.edgeDir = 0; this.stopEdgePan(); return; }
+      const vw = innerWidth;
+      const zone = Math.max(120, Math.min(240, vw * 0.16));
+      const x = e.clientX;
+      let dir = 0, power = 0;
+      if(x < zone){ dir = 1; power = Math.min(1, (zone - x) / zone); }
+      else if(x > vw - zone){ dir = -1; power = Math.min(1, (x - (vw - zone)) / zone); }
+      this.edgeDir = dir;
+      this.edgePower = power;
+      if(dir) this.startEdgePan();
+      else this.stopEdgePan();
+    },
+    startEdgePan(){
+      if(this._edgeRAF) return;
+      this.edgePanning = true;
+      let last = performance.now();
+      const step = (now)=>{
+        if(!this.edgeDir || this.dragging){ this.edgePanning = false; this._edgeRAF = null; return; }
+        const dt = Math.min(50, now - last); last = now;
+        const speed = (4 + 24 * this.edgePower) * dt / 16.7;
+        this.cam.tx += this.edgeDir * speed;
+        this.clampCam();
+        this._edgeRAF = requestAnimationFrame(step);
+      };
+      this._edgeRAF = requestAnimationFrame(step);
+    },
+    stopEdgePan(){
+      if(this._edgeRAF){ cancelAnimationFrame(this._edgeRAF); this._edgeRAF = null; }
+      this.edgePanning = false;
+    },
+    onViewportLeave(){
+      this.edgeDir = 0;
+      this.stopEdgePan();
+    },
     onWheel(e){
+      this.stopEdgePan();
+      this.edgeDir = 0;
       const base = this.baseScale(), old = this.cam.s || base;
       const ns = Math.min(2.4, Math.max(base, old * Math.exp(-e.deltaY * 0.0012)));
       if(Math.abs(ns - old) < 0.0001) return;

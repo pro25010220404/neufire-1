@@ -32,7 +32,10 @@ const BRIDGE = `<script>
 
 function prepareDocument(doc) {
   let output = doc;
-  output = output.replace(/<head([^>]*)>/i, '<head$1><base href="/">');
+  output = output.replace(
+    /<head([^>]*)>/i,
+    '<head$1><base href="/"><style>.hn-house,.hn-mask,.hn-drawer,.house-tab,.nav-mask,.nav-drawer{display:none!important}</style>',
+  );
   output = output.replace(
     /location\.href\s*=\s*['"](neufire-[^'"]+?\.html)['"]/g,
     "parent.postMessage({type:'legacy-route',href:'$1'},'*')",

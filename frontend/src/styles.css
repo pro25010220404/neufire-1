@@ -30,15 +30,10 @@ body {
   background: #f4e8d2;
 }
 
-.page-loading {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  background: #f4e8d2;
-  color: #45436b;
-  font-family: KaiTi, "STKaiti", serif;
-  font-size: 15px;
-  letter-spacing: 0.08em;
+/* 打卡回顾嵌入模式：整条 iframe 链透明，露出地图毛玻璃 */
+html.embed-mode,
+body.embed-mode,
+body.embed-mode #root,
+body.embed-mode .legacy-frame {
+  background: transparent !important;
 }
