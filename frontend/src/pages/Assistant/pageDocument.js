@@ -889,9 +889,9 @@ function App() {
           <span className="font-hud text-[6px] font-bold tracking-[.8px] text-[#ffebc7] bg-[rgba(255,250,240,.13)] border border-[rgba(255,250,240,.28)] rounded-full px-1.5 py-0.5">WITH LUCKY</span>
         </div>
         <nav className="hidden md:flex items-center justify-center gap-[26px] flex-1">
-          <a href="neufire-lucky-infinite-route.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">放学地图</a>
+          <a href="neufire-lucky-infinite-route.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">旅行地图</a>
           <a href="neufire-learning-dungeon.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">学习副本</a>
-          <a href="neufire-buddy-space.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">我的搭子</a>
+          <a href="neufire-buddy-space.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">同航伙伴</a>
           <a href="neufire-learning-profile.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">学习画像</a>
           <a href="neufire-message-center.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">消息中心</a>
           <a href="#" className="relative text-[11.5px] text-white font-bold py-1.5 no-underline whitespace-nowrap">AI助手<span className="absolute left-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-[#dfa63e] -translate-x-1/2" /></a>
