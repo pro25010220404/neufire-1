@@ -139,13 +139,57 @@ export default `﻿<!DOCTYPE html>
     background:linear-gradient(155deg,#fbf4e3,#f1e5cc)}
   .blank-page .bk{font-family:var(--serif);font-style:italic;font-size:7px;letter-spacing:3px;color:#bdae92}
 
+  /* ── 复古目录跨页 ── */
+  .toc-page{display:flex;flex-direction:column;padding:8.5% 10% 7.5%}
+  .toc-top{display:flex;flex-direction:column;align-items:center;text-align:center;flex:0 0 auto}
+  .toc-kicker{font-family:var(--serif);font-style:italic;font-size:clamp(6.5px,1.05vh,8px);font-weight:600;
+    letter-spacing:2.6px;color:#b08d5c;white-space:nowrap}
+  .toc-title{margin:7px 0 1px;font-family:var(--serif-cn);font-size:clamp(26px,4.8vh,40px);font-weight:700;
+    letter-spacing:8px;text-indent:8px;color:#2b2a4a;line-height:1.05}
+  .toc-sub{font-family:var(--serif);font-style:italic;font-size:clamp(7.5px,1.2vh,9.5px);
+    letter-spacing:2px;color:#8a7554}
+  .toc-rule{position:relative;width:70%;height:1px;margin:11px 0 2px;
+    background:linear-gradient(90deg,transparent,rgba(120,95,60,.55),transparent)}
+  .toc-rule::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
+    font-size:7px;color:var(--coral);background:linear-gradient(155deg,#fdf8eb,#f4e9d3);padding:0 6px}
+  .toc-list{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;margin-top:2px}
+  .toc-item{display:flex;align-items:baseline;gap:7px;width:100%;padding:4px 5px;border-radius:4px;
+    text-align:left;transition:background .15s}
+  .toc-item:hover{background:rgba(223,166,62,.14)}
+  .ti-main{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .ti-main b{font-family:var(--serif-cn);font-size:clamp(11px,1.75vh,14px);font-weight:600;color:#2b2a4a;
+    letter-spacing:.8px;white-space:nowrap}
+  .ti-main i{font-family:var(--serif);font-style:italic;font-size:clamp(6.5px,1.05vh,8px);letter-spacing:.9px;
+    color:#a4937a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ti-dots{flex:1;min-width:8px;height:1px;border-bottom:1px dotted rgba(120,95,60,.5);transform:translateY(-2px)}
+  .ti-wk{font-family:var(--serif);font-style:italic;font-size:clamp(11px,1.75vh,14px);font-weight:700;
+    color:var(--coral);letter-spacing:.5px}
+  .toc-item:hover .ti-main b,.toc-item:hover .ti-wk{color:#8f2c27}
+  .toc-foot{margin-top:4px;text-align:center;font-family:var(--serif-cn);font-size:clamp(7px,1.05vh,8.5px);
+    letter-spacing:1.2px;color:#a08a68}
+  .toc-page-right .toc-top{padding-top:clamp(14px,3.6vh,34px)}
+  .toc-page-right .toc-rule{width:58%}
+
+  /* 目录书签丝带 */
+  .bookmark{position:absolute;right:14%;top:-8px;z-index:4000;width:clamp(26px,3.4vh,32px);
+    height:clamp(54px,7.6vh,72px);display:flex;align-items:flex-start;justify-content:center;padding-top:9px;
+    background:linear-gradient(180deg,#a83a32,#7d2415);color:#f6ecd8;border:0;cursor:pointer;
+    font-family:var(--serif-cn);font-size:clamp(9px,1.35vh,11px);font-weight:600;letter-spacing:3px;
+    writing-mode:vertical-rl;text-orientation:upright;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);
+    box-shadow:0 8px 16px rgba(40,20,8,.28);transition:transform .32s ease, opacity .28s ease;
+    filter:drop-shadow(0 2px 2px rgba(40,18,8,.22))}
+  .bookmark:hover{transform:translateY(3px)}
+  /* 合上封面时书签藏起来，打开后才出现 */
+  .stage.closed .bookmark{opacity:0;transform:translateY(-120%);pointer-events:none}
+
   /* ── 夹在书里的明信片（邮票花边） ── */
   .postcard{
     --r:5px;--g:2px;
     position:absolute;left:100%;top:50%;width:clamp(188px,22vw,286px);z-index:1;cursor:pointer;
     background:#fffdf6;padding:11px 11px 8px;
     transform:translate(-70px,-42%) rotate(3deg);
-    transition:transform .5s cubic-bezier(.2,.8,.3,1), box-shadow .3s;
+    transition:transform .5s cubic-bezier(.2,.8,.3,1), box-shadow .3s, opacity .4s ease;
     box-shadow:0 10px 22px rgba(50,32,14,.26);
     -webkit-mask:
       radial-gradient(circle var(--r) at 50% 0, #0000 97%, #000) 0 0/calc(2*var(--r) + var(--g)) 100% repeat-x,
@@ -161,6 +205,10 @@ export default `﻿<!DOCTYPE html>
     mask-composite: intersect;
   }
   .postcard.out{transform:translate(20px,-48%) rotate(6deg);box-shadow:0 16px 30px rgba(50,32,14,.3)}
+  /* 合上封面时明信片收进书里，打开后才从侧边露出 */
+  .stage.closed .postcard{transform:translate(calc(-100% - 2px),-42%) rotate(3deg);opacity:0;pointer-events:none}
+  /* 目录跨页不需要明信片 */
+  .stage.toc .postcard{transform:translate(calc(-100% - 2px),-42%) rotate(3deg);opacity:0;pointer-events:none}
   .pc-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e8dfcc}
   .pc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
   .pc-stamp{position:absolute;top:6px;right:6px;width:40px;height:40px;padding:3px;background:#fffdf6;
@@ -212,13 +260,6 @@ export default `﻿<!DOCTYPE html>
   .counter{min-width:138px;text-align:center;font-family:var(--serif);font-size:11.5px;font-weight:700;
     font-style:italic;letter-spacing:.8px;color:var(--ink2);padding:0 6px}
   .counter b{color:var(--coral)}
-  .playbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(43,42,74,.92);color:#fff6e4;box-shadow:0 8px 20px rgba(30,20,40,.26);transition:.15s}
-  .playbtn:hover{background:#3a3862}
-  .playbtn svg{width:16px;height:16px;fill:currentColor}
-  .playbtn .i-play{display:none}
-  .playbtn.paused .i-play{display:block}
-  .playbtn.paused .i-pause{display:none}
 
   .backlink{position:fixed;left:24px;bottom:20px;z-index:60;text-decoration:none;
     font-size:11.5px;font-weight:700;color:#5c4730;background:rgba(253,247,233,.82);
@@ -291,10 +332,6 @@ export default `﻿<!DOCTYPE html>
       <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
     </button>
   </div>
-  <button class="playbtn" id="play" aria-label="播放/暂停">
-    <svg class="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
-    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
-  </button>
 </div>
 
 <a class="backlink" href="neufire-lucky-infinite-route.html">← 返回学习地图</a>
@@ -337,8 +374,7 @@ const MAPS = [
 ];
 
 const N = MAPS.length;
-const TOTAL = N + 3;             // 闭合封面 + 扉页 + 16 个打卡跨页 + 封底
-const DAY = 5200;
+const TOTAL = N + 4;             // 闭合封面 + 目录跨页 + 维也纳跨页 + 16 个打卡跨页 + 封底
 const DUR = 880;
 
 const pad = n => String(n).padStart(2,'0');
@@ -347,7 +383,6 @@ const stage = document.getElementById('stage');
 const counterEl = document.getElementById('counter');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
-const playBtn = document.getElementById('play');
 const mapview = document.getElementById('mapview');
 const mapcard = document.getElementById('mapcard');
 const mvimg = document.getElementById('mvimg');
@@ -400,6 +435,43 @@ function blankHTML(){
   return \`<div class="page blank-page"><span class="bk">LUCKY'S STUDY ATLAS</span></div>\`;
 }
 
+/* 复古目录跨页：两栏列出 16 周，点击直接翻到对应跨页 */
+function tocItems(from, to){
+  let s = '';
+  for(let i = from; i < to; i++){
+    const m = MAPS[i];
+    s += \`<button class="toc-item" data-jump="\${i + 3}">
+      <span class="ti-main"><b>\${m.cn}</b><i>\${m.en}</i></span>
+      <span class="ti-dots"></span>
+      <span class="ti-wk">\${pad(i + 1)}</span>
+    </button>\`;
+  }
+  return s;
+}
+function tocLeftHTML(){
+  return \`<div class="page toc-page">
+    <div class="toc-top">
+      <span class="toc-kicker">LUCKY'S STUDY ATLAS</span>
+      <h2 class="toc-title">目录</h2>
+      <span class="toc-sub">CONTENTS · 16 WEEKS</span>
+      <span class="toc-rule"></span>
+    </div>
+    <div class="toc-list">\${tocItems(0, 8)}</div>
+    <div class="toc-foot">点击任意一行 · 直接翻到那一周</div>
+  </div>\`;
+}
+function tocRightHTML(){
+  return \`<div class="page toc-page toc-page-right">
+    <div class="toc-top small">
+      <span class="toc-kicker">ONE COURSE · ONE ISLAND</span>
+      <span class="toc-sub">WEEKLY MAPS · 09—16</span>
+      <span class="toc-rule"></span>
+    </div>
+    <div class="toc-list">\${tocItems(8, 16)}</div>
+    <div class="toc-foot">✦</div>
+  </div>\`;
+}
+
 /* ───────────────────────── 组装书页 ───────────────────────── */
 const leaves = [];
 function addLeaf(front, back){
@@ -409,7 +481,8 @@ function addLeaf(front, back){
   book.appendChild(d);
   leaves.push(d);
 }
-addLeaf(coverHTML(), weekLeftHTML(MAPS[14], 14));
+addLeaf(coverHTML(), tocLeftHTML());
+addLeaf(tocRightHTML(), weekLeftHTML(MAPS[14], 14));
 addLeaf(weekRightHTML(MAPS[14], 14), weekLeftHTML(MAPS[0], 0));
 for(let i = 0; i < N; i++){
   const back = i < N - 1 ? weekLeftHTML(MAPS[i+1], i+1) : endLeftHTML();
@@ -429,6 +502,14 @@ postcard.innerHTML = \`<div class="pc-photo">
   <span class="pc-cap" id="pccap">WEEK 01 · 雅典</span>\`;
 book.appendChild(postcard);
 
+/* 目录书签丝带：常驻书口，点击直达目录跨页 */
+const tocMark = document.createElement('button');
+tocMark.className = 'bookmark';
+tocMark.id = 'tocmark';
+tocMark.type = 'button';
+tocMark.textContent = '目录';
+book.appendChild(tocMark);
+
 const pcimg = document.getElementById('pcimg');
 const pcstamp = document.getElementById('pcstamp');
 const pccap = document.getElementById('pccap');
@@ -436,23 +517,23 @@ const pccap = document.getElementById('pccap');
 /* ───────────────────────── 状态 ───────────────────────── */
 let cur = 0;
 let flipping = false;
-let auto = true;
-let timer = null;
 let mapOpen = false;
 let cardOut = false;
 
 function currentMapIndex(){
   if(cur === 0) return 0;
-  if(cur === 1) return 14;
-  if(cur >= N + 2) return N - 1;
-  return cur - 2;
+  if(cur === 1) return 14;   // 目录跨页：下一张翻开就是维也纳
+  if(cur === 2) return 14;
+  if(cur >= N + 3) return N - 1;
+  return cur - 3;
 }
 
 function label(){
   if(cur === 0) return '封面 · COVER';
-  if(cur === 1) return '维也纳 · VIENNA';
-  if(cur >= N + 2) return '封底 · END';
-  return pad(cur - 1) + ' / ' + pad(N) + ' · ' + MAPS[cur-2].cn;
+  if(cur === 1) return '目录 · CONTENTS';
+  if(cur === 2) return '维也纳 · VIENNA';
+  if(cur >= N + 3) return '封底 · END';
+  return pad(cur - 2) + ' / ' + pad(N) + ' · ' + MAPS[cur-3].cn;
 }
 
 function syncPostcard(){
@@ -476,6 +557,7 @@ function layout(){
     l.style.zIndex = turned ? 100 + i : 2000 - i;
   });
   stage.classList.toggle('closed', cur === 0);
+  stage.classList.toggle('toc', cur === 1);
   if(cur === 0 && cardOut){
     cardOut = false;
     postcard.classList.remove('out');
@@ -484,16 +566,6 @@ function layout(){
   prevBtn.disabled = cur <= 0;
   nextBtn.disabled = cur >= TOTAL - 1;
   syncPostcard();
-}
-
-function schedule(){
-  clearTimeout(timer);
-  if(!auto || mapOpen) return;
-  timer = setTimeout(()=>{
-    clearTimeout(timer);
-    if(cur >= TOTAL - 1){ jump(0); }
-    else next();
-  }, DAY);
 }
 
 function next(){
@@ -506,7 +578,6 @@ function next(){
     cur++;
     flipping = false;
     layout();
-    schedule();
   }, DUR);
 }
 
@@ -520,18 +591,15 @@ function prev(){
   setTimeout(()=>{
     flipping = false;
     layout();
-    schedule();
   }, DUR);
 }
 
 function jump(n){
-  clearTimeout(timer);
   document.body.classList.add('noanim');
   cur = n;
   layout();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     document.body.classList.remove('noanim');
-    schedule();
   }));
 }
 
@@ -552,7 +620,6 @@ postcard.addEventListener('click', e => {
 function openMap(){
   if(mapOpen) return;
   mapOpen = true;
-  clearTimeout(timer);
   syncPostcard();
   mapview.classList.add('open');
   mapview.setAttribute('aria-hidden','false');
@@ -562,7 +629,6 @@ function closeMap(){
   mapOpen = false;
   mapview.classList.remove('open');
   mapview.setAttribute('aria-hidden','true');
-  schedule();
 }
 mapview.addEventListener('click', closeMap);
 mapcard.addEventListener('click', e => e.stopPropagation());
@@ -571,14 +637,23 @@ document.getElementById('mvclose').addEventListener('click', closeMap);
 /* ───────────────────────── 交互 ───────────────────────── */
 nextBtn.addEventListener('click', next);
 prevBtn.addEventListener('click', prev);
-playBtn.addEventListener('click', ()=>{
-  auto = !auto;
-  playBtn.classList.toggle('paused', !auto);
-  if(auto) schedule(); else clearTimeout(timer);
-});
 
-stage.addEventListener('pointerenter', ()=>clearTimeout(timer));
-stage.addEventListener('pointerleave', ()=>{ if(auto) schedule(); });
+/* 目录条目：点击直接跳到对应跨页 */
+document.querySelectorAll('.toc-item').forEach(btn => {
+  btn.addEventListener('pointerdown', e => e.stopPropagation());
+  btn.addEventListener('pointerup', e => e.stopPropagation());
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    jump(parseInt(btn.dataset.jump, 10));
+  });
+});
+tocMark.addEventListener('pointerdown', e => e.stopPropagation());
+tocMark.addEventListener('pointerup', e => e.stopPropagation());
+tocMark.addEventListener('click', e => {
+  e.stopPropagation();
+  if(cur === 1) return;
+  if(cur === 0) next(); else jump(1);
+});
 
 let downX = 0, downY = 0, downT = 0;
 stage.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; downT = Date.now(); });
@@ -595,7 +670,6 @@ window.addEventListener('keydown', e => {
   if(mapOpen) return;
   if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); next(); }
   else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
-  else if(e.key === ' '){ e.preventDefault(); playBtn.click(); }
 });
 
 /* ───────────────────────── 初始化（支持 ?p= 页码） ───────────────────────── */
@@ -603,12 +677,11 @@ let qs = location.search;
 try{ if(!qs && parent && parent.location && parent.location.search) qs = parent.location.search; }catch(e){}
 const pm = (qs.match(/[?&]p=(\\d+)/) || [])[1];
 if(pm){
-  jump(Math.max(0, Math.min(N, parseInt(pm,10) - 1)) + 2);
+  jump(Math.max(0, Math.min(N, parseInt(pm,10) - 1)) + 3);
 }else{
   document.body.classList.add('noanim');
   layout();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('noanim')));
-  schedule();
 }
 </script>
 </body>

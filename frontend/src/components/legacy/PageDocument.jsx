@@ -52,7 +52,8 @@ function routeFor(href) {
   const file = url.pathname.split("/").pop() || "";
   const route = FILE_ROUTES[file];
   if (!route) return null;
-  return route === "/task" ? `${route}${url.search}` : route;
+  // 保留查询串（如学习副本 ?course=os 定位岛屿）
+  return url.search ? `${route}${url.search}` : route;
 }
 
 export default function PageDocument({ doc, title }) {

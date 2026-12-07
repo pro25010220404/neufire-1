@@ -1120,9 +1120,12 @@ createApp({
       if(this.focusId)this.focusIsland(this.focusId,true);
       else this.applyFit(false);
     });
-    const back=new URLSearchParams(location.search).get('course');
-    if(back && this.courses.some(c=>c.id===back)){
-      this.$nextTick(()=>this.focusIsland(back,true));
+    // 从地图「今日任务」跳转过来时，查询串在外层 React 地址栏里
+    let query=location.search;
+    try{ if(!query && parent!==window) query=parent.location.search; }catch(e){}
+    const startCourse=new URLSearchParams(query).get('course');
+    if(startCourse && this.courses.some(c=>c.id===startCourse)){
+      this.$nextTick(()=>this.focusIsland(startCourse,true));
     }
     window.addEventListener('keydown',(e)=>{
       if(e.key!=='Escape')return;
