@@ -32,9 +32,12 @@ export function buildCatalog(savedTasks = {}, extras = {}) {
   }));
 }
 
+// 默认开放到「大二上」（索引 2），之后仍按上一学期完成度解锁。
+const OPEN_THROUGH = 2;
+
 export function computeUnlocked(catalog) {
   return catalog.map((semester, index) => {
-    if (index === 0) return true;
+    if (index <= OPEN_THROUGH) return true;
     const previous = catalog[index - 1];
     return previous.courses.every(
       (course) =>
