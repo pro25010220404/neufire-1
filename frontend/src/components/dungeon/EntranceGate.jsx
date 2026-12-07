@@ -5,13 +5,15 @@ export default function EntranceGate({
   gateChars,
   onClose,
 }) {
-  if (!show) return null
+  if (!show) return null;
 
   return (
-    <div className={`gate${closing ? ' gate-closing' : ''}`} onClick={onClose}>
+    <div className={`gate${closing ? " gate-closing" : ""}`} onClick={onClose}>
       <div className="gate-card">
         <div className="gate-box gate-welcome">欢迎进入学习副本</div>
-        <div className="gate-box gate-chapter">{semesterInfo.chapter}·{semesterInfo.term}</div>
+        <div className="gate-box gate-chapter">
+          {semesterInfo.chapter}·{semesterInfo.term}
+        </div>
         <div className="gate-title">
           {gateChars.map((char, index) => (
             <span
@@ -26,5 +28,5 @@ export default function EntranceGate({
         <div className="gate-hint">点击任意处进入</div>
       </div>
     </div>
-  )
+  );
 }

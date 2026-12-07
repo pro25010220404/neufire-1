@@ -1,8 +1,8 @@
 (function () {
   var pages = [
-    { href: 'neufire-lucky-infinite-route.html', label: '放学地图' },
+    { href: 'neufire-lucky-infinite-route.html', label: '旅行地图' },
     { href: 'neufire-learning-dungeon.html', label: '学习副本' },
-    { href: 'neufire-buddy-space.html', label: '我的搭子' },
+    { href: 'neufire-buddy-space.html', label: '同航伙伴' },
     { href: 'neufire-learning-profile.html', label: '学习画像' },
     { href: 'neufire-message-center.html', label: '消息中心' },
     { href: 'neufire-assistant.html', label: 'AI 助手' },

@@ -379,9 +379,24 @@ export default `<!DOCTYPE html>
   </symbol>
 </svg>
 
-<main id="app" class="map-shell" ref="shell" v-cloak @pointermove="onParallax">
-  <a class="back-link" href="neufire-lucky-infinite-route.html">← 返回</a>
-  <div class="hud-hint">点击岛屿 · 查看副本</div>
+<header class="app-header">
+  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
+  <nav class="app-nav">
+    <a href="neufire-lucky-infinite-route.html">旅行地图</a>
+    <a class="active" href="neufire-learning-dungeon.html">学习副本</a>
+    <a href="neufire-buddy-space.html">同航伙伴</a>
+    <a href="neufire-learning-profile.html">学习画像</a>
+    <a href="neufire-message-center.html">消息中心</a>
+    <a href="neufire-assistant.html">AI助手</a>
+    <a href="neufire-profile-center.html">个人中心</a>
+  </nav>
+  <div class="header-right">
+    <span class="week-chip">第 10 周 · 周四</span>
+    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
+    <button class="round-btn" title="消息中心" onclick="location.href='neufire-message-center.html'"><svg class="ico"><use href="#i-bell"/></svg></button>
+    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
+  </div>
+</header>
 
   <!-- full-viewport sea: keeps water continuous while the world pans/zooms -->
   <div class="sea-flow f1"><i></i></div>
@@ -552,7 +567,7 @@ export default `<!DOCTYPE html>
       <button class="checkin-btn" :disabled="homeChecked" @click="homeCheckIn">
         {{ homeChecked ? '✓ 今天已经打过卡了' : '在小岛打卡 · +20 学识' }}
       </button>
-      <div class="home-links">去 <a href="neufire-lucky-infinite-route.html">放学地图</a> 走走 · 看看 <a href="neufire-buddy-space.html">我的搭子</a></div>
+      <div class="home-links">去 <a href="neufire-lucky-infinite-route.html">旅行地图</a> 走走 · 看看 <a href="neufire-buddy-space.html">同航伙伴</a></div>
     </section>
   </transition>
 

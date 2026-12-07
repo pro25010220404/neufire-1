@@ -5,5 +5,5 @@ export default function SeaBackdrop() {
       <div className="cloud c1" />
       <div className="cloud c2" />
     </>
-  )
+  );
 }

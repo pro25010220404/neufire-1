@@ -1,0 +1,148 @@
+.ci-intro {
+  --kai: "KaiTi", "STKaiti", "Songti SC", "SimSun", serif;
+  --latin: "Segoe UI", "Inter", sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background:
+    radial-gradient(
+      1000px 720px at 16% 6%,
+      rgba(255, 252, 244, 0.95),
+      rgba(255, 252, 244, 0) 60%
+    ),
+    radial-gradient(
+      880px 640px at 86% 92%,
+      rgba(255, 252, 244, 0.8),
+      rgba(255, 252, 244, 0) 62%
+    ),
+    linear-gradient(180deg, #f7f0e0 0%, #efe4cc 60%, #e7d8ba 100%);
+}
+.ci-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(74, 58, 34, 0.14) 100%
+  );
+}
+.ci-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ci-sun {
+  position: absolute;
+  right: 16%;
+  top: 14%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(206, 94, 70, 0.4),
+    rgba(178, 58, 51, 0.2) 58%,
+    rgba(178, 58, 51, 0) 72%
+  );
+  filter: blur(1.5px);
+}
+.ci-mist {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 130px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 246, 0),
+    rgba(255, 253, 246, 0.62),
+    rgba(255, 253, 246, 0)
+  );
+  filter: blur(14px);
+}
+.ci-mist-a {
+  top: 22%;
+}
+.ci-mist-b {
+  top: 62%;
+  opacity: 0.7;
+}
+
+.ci-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2.2vh, 24px);
+  padding: 24px;
+}
+.ci-compass {
+  width: min(68vw, 430px);
+  height: auto;
+  max-height: 56vh;
+  filter: drop-shadow(0 26px 34px rgba(60, 40, 20, 0.28));
+}
+.ci-rose,
+.ci-needle {
+  will-change: transform;
+}
+
+.ci-copy {
+  text-align: center;
+  will-change: transform, opacity;
+}
+.ci-kicker {
+  display: block;
+  font-family: var(--latin);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: rgba(110, 80, 40, 0.68);
+}
+.ci-copy h2 {
+  margin: 8px 0 4px;
+  font-family: var(--kai);
+  font-size: clamp(28px, 4.4vw, 54px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: #3b2a17;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.75);
+}
+.ci-copy p {
+  margin: 0;
+  font-family: var(--kai);
+  font-size: clamp(11px, 1.15vw, 15px);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: rgba(90, 68, 40, 0.66);
+}
+.ci-line {
+  display: block;
+  width: 118px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(
+    90deg,
+    rgba(140, 105, 60, 0),
+    rgba(140, 105, 60, 0.55),
+    rgba(140, 105, 60, 0)
+  );
+}
+
+@media (max-width: 620px) {
+  .ci-compass {
+    width: min(84vw, 360px);
+    max-height: 48vh;
+  }
+  .ci-stage {
+    gap: 12px;
+  }
+}
