@@ -368,6 +368,8 @@ export default `<!DOCTYPE html>
 </style>
 </head>
 <body>
+<div id="app" v-cloak>
+<main>
 
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
@@ -673,6 +675,7 @@ export default `<!DOCTYPE html>
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
 
 </main>
+</div>
 
 <script>
 const {createApp} = Vue;
