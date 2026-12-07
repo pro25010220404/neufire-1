@@ -327,9 +327,9 @@ export default `<!DOCTYPE html>
 <header class="app-header">
   <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
   <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">放学地图</a>
+    <a href="neufire-lucky-infinite-route.html">旅行地图</a>
     <a class="active" href="neufire-learning-dungeon.html">学习副本</a>
-    <a href="neufire-buddy-space.html">我的搭子</a>
+    <a href="neufire-buddy-space.html">同航伙伴</a>
     <a href="neufire-learning-profile.html">学习画像</a>
     <a href="neufire-message-center.html">消息中心</a>
     <a href="neufire-assistant.html">AI助手</a>
@@ -503,7 +503,7 @@ export default `<!DOCTYPE html>
       <button class="checkin-btn" :disabled="homeChecked" @click="homeCheckIn">
         {{ homeChecked ? '✓ 今天已经打过卡了' : '在小岛打卡 · +20 学识' }}
       </button>
-      <div class="home-links">去 <a href="neufire-lucky-infinite-route.html">放学地图</a> 走走 · 看看 <a href="neufire-buddy-space.html">我的搭子</a></div>
+      <div class="home-links">去 <a href="neufire-lucky-infinite-route.html">旅行地图</a> 走走 · 看看 <a href="neufire-buddy-space.html">同航伙伴</a></div>
     </section>
   </transition>
 

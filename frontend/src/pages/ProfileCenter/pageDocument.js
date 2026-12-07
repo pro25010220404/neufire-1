@@ -76,7 +76,7 @@ export default `<!DOCTYPE html>
   .btn-ghost:hover{background:#fbe8bf}
 
   /* layout */
-  .pc-grid{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:stretch;flex:1 1 auto;min-height:0}
+  .pc-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:stretch;flex:1 1 auto;min-height:0}
   .pc-side{display:flex;flex-direction:column;gap:14px;min-height:0}
   .pc-main{display:flex;flex-direction:column;gap:14px;min-height:0}
 
@@ -180,9 +180,9 @@ export default `<!DOCTYPE html>
 <header class="app-header">
   <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
   <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">放学地图</a>
+    <a href="neufire-lucky-infinite-route.html">旅行地图</a>
     <a href="neufire-learning-dungeon.html">学习副本</a>
-    <a href="neufire-buddy-space.html">我的搭子</a>
+    <a href="neufire-buddy-space.html">同航伙伴</a>
     <a href="neufire-learning-profile.html">学习画像</a>
     <a href="neufire-message-center.html">消息中心</a>
     <a href="neufire-assistant.html">AI助手</a>
@@ -220,46 +220,11 @@ export default `<!DOCTYPE html>
       <div class="pc-stat"><b>{{ stats.days }}</b><small>连续打卡</small></div>
     </div>
     <div class="pc-hero-acts">
-      <a class="btn-main" href="neufire-learning-dungeon.html" style="display:grid;place-items:center;text-decoration:none">去学习</a>
       <button class="btn-ghost" @click="toast('资料编辑为演示样式')">编辑资料</button>
     </div>
   </section>
 
   <div class="pc-grid">
-    <!-- left column -->
-    <aside class="pc-side">
-      <section class="gcard pc-courses" style="margin-bottom:0">
-        <h2 class="pc-sec-title">我的课程</h2>
-        <div class="pc-course" v-for="c in courses" :key="c.id">
-          <i :style="{background:c.color}"></i>
-          <div class="pc-course-main">
-            <b>{{ c.name }}</b>
-            <small>{{ c.teacher }} · {{ c.schedule }}</small>
-          </div>
-          <div class="pc-course-bar">
-            <em>{{ c.progress }}%</em>
-            <span><i :style="{width:c.progress+'%',background:c.color}"></i></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="gcard pc-set">
-        <h2 class="pc-sec-title">账号与设置</h2>
-        <div class="pc-switch-row" v-for="s in settings" :key="s.key">
-          <div>
-            <b>{{ s.label }}</b>
-            <small>{{ s.note }}</small>
-          </div>
-          <button class="pc-switch" :class="{on:s.on}" @click="toggle(s)" :aria-label="s.label"></button>
-        </div>
-        <div class="pc-set-btns">
-          <button @click="toast('修改密码为演示样式')">修改密码</button>
-          <button class="danger" @click="toast('退出登录为演示样式')">退出登录</button>
-        </div>
-      </section>
-    </aside>
-
-    <!-- right column -->
     <div class="pc-main">
       <section class="gcard pc-tt">
         <div class="pc-tt-head">
@@ -296,27 +261,6 @@ export default `<!DOCTYPE html>
           </div>
         </div>
       </section>
-
-      <div class="pc-right-bottom">
-        <section class="gcard pc-goal">
-          <h2 class="pc-sec-title">本周目标</h2>
-          <div class="pc-goal-row" v-for="g in goals" :key="g.label">
-            <header><b>{{ g.label }}</b><em>{{ g.now }} / {{ g.total }}</em></header>
-            <span><i :style="{width:Math.min(100,g.now/g.total*100)+'%',background:g.color}"></i></span>
-          </div>
-        </section>
-
-        <section class="gcard pc-feed">
-          <h2 class="pc-sec-title">最近动态</h2>
-          <div class="pc-feed-item" v-for="(f,i) in feed" :key="i">
-            <span class="pc-feed-dot"></span>
-            <div>
-              <b>{{ f.text }}</b>
-              <small>{{ f.time }}</small>
-            </div>
-          </div>
-        </section>
-      </div>
     </div>
   </div>
 

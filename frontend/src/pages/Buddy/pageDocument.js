@@ -3,7 +3,7 @@ export default `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuMeta · 搭子空间</title>
+<title>NeuMeta · 同航伙伴</title>
 <script src="_vendor/gsap.min.js"></script>
 <script src="_vendor/vue.global.prod.js"></script>
 <style>
@@ -23,7 +23,7 @@ export default `<!DOCTYPE html>
   svg{display:block}
   [v-cloak]{display:none!important}
 
-  /* ===== 与放学地图一致的深色页眉 ===== */
+  /* ===== 与旅行地图一致的深色页眉 ===== */
   .app-header{position:relative;z-index:60;height:54px;display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--ink);color:#fff8e9;box-shadow:0 1px 0 rgba(0,0,0,.18)}
   .app-header .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
   .app-header .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg);box-shadow:none}
@@ -762,7 +762,7 @@ export default `<!DOCTYPE html>
 <header class="app-header">
   <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
   <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">放学地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">我的搭子</a><a href="neufire-learning-profile.html">学习画像</a><a href="neufire-message-center.html">消息中心</a><a href="neufire-assistant.html">AI助手</a><a href="neufire-profile-center.html">个人中心</a>
+    <a href="neufire-lucky-infinite-route.html">旅行地图</a><a href="neufire-learning-dungeon.html">学习副本</a><a class="active" href="#">同航伙伴</a><a href="neufire-learning-profile.html">学习画像</a><a href="neufire-message-center.html">消息中心</a><a href="neufire-assistant.html">AI助手</a><a href="neufire-profile-center.html">个人中心</a>
   </nav>
   <div class="header-right">
     <span class="week-chip">第 10 周 · 周三</span>

@@ -39,8 +39,8 @@ export default function HomeCard({
         {homeChecked ? "✓ 今天已经打过卡了" : "在小岛打卡 · +20 学识"}
       </button>
       <div className="home-links">
-        去 <Link to="/map">放学地图</Link> 走走 · 看看{" "}
-        <Link to="/buddy">我的搭子</Link>
+        去 <Link to="/map">旅行地图</Link> 走走 · 看看{" "}
+        <Link to="/buddy">同航伙伴</Link>
       </div>
     </section>
   );

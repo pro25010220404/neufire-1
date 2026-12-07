@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
 const NAV = [
-  { to: "/map", label: "放学地图" },
+  { to: "/map", label: "旅行地图" },
   { to: "/dungeon", label: "学习副本" },
-  { to: "/buddy", label: "我的搭子" },
+  { to: "/buddy", label: "同航伙伴" },
   { to: "/learning-profile", label: "学习画像" },
   { to: "/messages", label: "消息中心" },
   { to: "/assistant", label: "AI助手" },

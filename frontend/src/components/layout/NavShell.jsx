@@ -3,10 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 import "../../assets/nav-dock.css";
 
 const PAGES = [
-  { href: "/map", label: "放学地图", icon: "map" },
+  { href: "/map", label: "旅行地图", icon: "map" },
   { href: "/dungeon", label: "学习副本", icon: "dungeon" },
-  { href: "/buddy", label: "我的搭子", icon: "buddy" },
-  { href: "/learning-profile", label: "学习画像", icon: "chart" },
+  { href: "/buddy", label: "同航伙伴", icon: "buddy" },
   { href: "/messages", label: "消息中心", icon: "bell" },
   { href: "/assistant", label: "AI 助手", icon: "spark" },
 ];
@@ -26,12 +25,6 @@ const ICONS = {
   ),
   buddy: (
     <path d="M12 20s-7-4.6-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.4 12 20 12 20z" />
-  ),
-  chart: (
-    <>
-      <path d="M4 20V4M4 20h16" />
-      <path d="M8 16l3-4 3 2 4-6" />
-    </>
   ),
   bell: (
     <>
