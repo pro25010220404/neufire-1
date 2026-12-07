@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import NavShell from '../../components/layout/NavShell'
 import DungeonSymbols from '../../components/dungeon/DungeonSymbols'
 import EnterMask from '../../components/dungeon/EnterMask'
@@ -58,6 +59,24 @@ export default function LearningDungeonPage() {
         <div className="voyage-meta">
           <span className="voyage-points">✦ {voyage.points} 学识</span>
           <span className="voyage-progress">已完成 {voyage.totalDone}/{voyage.totalTasks}</span>
+          <Link className="voyage-archive" to="/account" title="打开个人中心 · 船长档案">
+            <span className="va-compass" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="12.5" fill="none" stroke="#2b2a4a" strokeWidth="1" />
+                <circle cx="16" cy="16" r="9" fill="none" stroke="#2b2a4a" strokeWidth=".7" strokeDasharray="1.5 3" />
+                <path d="M16 4 L18.6 14.8 16 16 13.4 14.8 Z" fill="#b23a33" />
+                <path d="M16 28 L13.4 17.2 16 16 18.6 17.2 Z" fill="#2b2a4a" opacity=".55" />
+                <path d="M4 16 L14.8 13.4 16 16 14.8 18.6 Z" fill="#2b2a4a" opacity=".4" />
+                <path d="M28 16 L17.2 18.6 16 16 17.2 13.4 Z" fill="#2b2a4a" opacity=".4" />
+                <circle cx="16" cy="16" r="1.6" fill="#dfa63e" stroke="#2b2a4a" strokeWidth=".8" />
+              </svg>
+            </span>
+            <span className="va-text">
+              <small>CAPTAIN'S LOG</small>
+              <b>个人档案</b>
+            </span>
+            <span className="va-seal" aria-hidden="true">N</span>
+          </Link>
         </div>
       </header>
 

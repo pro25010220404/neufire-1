@@ -3,26 +3,35 @@ export default `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuMeta · 个人中心</title>
+<title>NeuMeta · 个人档案</title>
 <script src="_vendor/vue.global.prod.js"></script>
 <link rel="stylesheet" href="assets/nav-shell.css">
 <style>
   :root{
-    --paper:#f6ecd8; --paper-2:#efdfc2; --paper-3:#fdf7e9;
+    --paper:#f7eed8; --paper-2:#efdfc2; --paper-3:#fdf9ec; --paper-4:#fffaf0;
+    --kraft:#e6c894; --kraft-2:#d9b477;
     --ink:#2b2a4a; --ink-2:#45436b; --muted:#7c7460; --faint:#a79c86;
     --coral:#b23a33; --coral-2:#8f2c27; --mustard:#dfa63e; --olive:#6f8f5f;
     --latin:'Segoe UI','Inter',sans-serif;
+    --hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;
     --kai:'KaiTi','STKaiti','Songti SC','SimSun',serif;
-    --radius:12px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
-  body{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);background:#e3e9dd;-webkit-font-smoothing:antialiased}
+  body{
+    font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1100px 700px at 10% -4%,#f5f8ee 0%,rgba(245,248,238,0) 60%),
+      radial-gradient(900px 620px at 92% 102%,#eef4e6 0%,rgba(238,244,230,0) 58%),
+      linear-gradient(180deg,#e8eee1 0%,#dde6d9 100%);
+    -webkit-font-smoothing:antialiased;
+  }
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   a{color:inherit}
+  img{display:block}
   [v-cloak]{display:none!important}
 
-  /* ---------- header ---------- */
+  /* ---------- 通用页眉（独立打开时可见） ---------- */
   .app-header{position:sticky;top:0;z-index:60;height:54px;display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--ink);color:#fff8e9;box-shadow:0 1px 0 rgba(0,0,0,.18)}
   .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
   .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg)}
@@ -43,131 +52,224 @@ export default `<!DOCTYPE html>
   .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
   @media (max-width:900px){.app-nav{display:none}}
 
-  /* ---------- page ---------- */
-  .pc-wrap{max-width:none;margin:0 auto;height:calc(100vh - 54px);overflow:auto;display:flex;flex-direction:column;padding:14px 18px 16px;
-    background:
-      radial-gradient(900px 600px at 16% 6%,#fbf7e9 0%,rgba(251,247,233,0) 58%),
-      radial-gradient(820px 560px at 86% 84%,#f2f5e8 0%,rgba(242,245,232,0) 56%),
-      linear-gradient(180deg,#e9efe2 0%,#dfe8dd 100%);
+  /* ---------- 桌面 ---------- */
+  .archive-desk{min-height:100vh;padding:22px 22px 30px;position:relative}
+  .archive-desk::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(43,42,74,.075) 1px,transparent 1.2px);
+    background-size:24px 24px;opacity:.55;
   }
-  .pc-sec-title{font-family:var(--kai);font-size:17px;font-weight:800;display:flex;align-items:center;gap:7px;margin:0 0 10px}
-  .pc-sec-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--mustard);display:inline-block}
-  .gcard{background:linear-gradient(175deg,#fdf7e9,#f6ecd6);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:4px 5px 0 rgba(43,42,74,.13)}
-  .sub{font-size:8.5px;color:var(--faint)}
 
-  /* hero */
-  .pc-hero{display:flex;align-items:center;gap:20px;padding:18px 20px;margin-bottom:14px;flex-wrap:wrap}
-  .pc-avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(150deg,#f4a67c,#d4504c);border:2px solid var(--ink);display:grid;place-items:center;color:#fff;font-family:var(--kai);font-size:34px;font-weight:800;box-shadow:3px 4px 0 rgba(43,42,74,.16);flex:0 0 auto}
-  .pc-id{flex:1;min-width:220px}
-  .pc-name{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .pc-name b{font-family:var(--kai);font-size:25px;font-weight:800}
-  .pc-lv{font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;color:#8a6420;background:#f8ecc9;border:1px solid #dcbf82;border-radius:999px;padding:3px 9px}
-  .pc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-  .pc-tag{font-size:8px;font-weight:800;color:var(--ink-2);background:rgba(255,250,240,.85);border:1px solid rgba(43,42,74,.22);border-radius:999px;padding:2px 8px}
-  .pc-tag.hot{color:var(--coral-2);border-color:rgba(178,58,51,.4);background:rgba(178,58,51,.08)}
-  .pc-meta{font-size:9px;color:var(--muted);margin-top:8px;line-height:1.7}
-  .pc-stats{display:flex;gap:8px;flex-wrap:wrap}
-  .pc-stat{min-width:80px;text-align:center;padding:9px 12px;border:1.4px solid rgba(43,42,74,.2);border-radius:10px;background:rgba(255,250,240,.7)}
-  .pc-stat b{display:block;font-family:var(--latin);font-size:19px;font-weight:900;color:var(--ink)}
-  .pc-stat small{font-size:8px;color:var(--muted)}
-  .pc-hero-acts{display:flex;flex-direction:column;gap:7px;flex:0 0 auto}
-  .btn-main{height:32px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:10px;font-weight:900;color:var(--ink);box-shadow:2px 3px 0 rgba(43,42,74,.16)}
-  .btn-ghost{height:32px;padding:0 16px;border-radius:8px;border:1.5px solid rgba(43,42,74,.3);background:rgba(255,250,240,.8);font-size:10px;font-weight:800;color:var(--ink-2);text-decoration:none;display:grid;place-items:center}
-  .btn-ghost:hover{background:#fbe8bf}
+  /* ---------- 档案夹 ---------- */
+  .archive-folder{
+    position:relative;max-width:1280px;margin:0 auto;
+    border:2px solid var(--ink);border-radius:20px 20px 24px 24px;
+    background:
+      repeating-linear-gradient(90deg,rgba(120,85,40,.05) 0 2px,transparent 2px 10px),
+      linear-gradient(180deg,#ecd5a5 0%,#e0bd83 100%);
+    box-shadow:8px 10px 0 rgba(43,42,74,.16),0 28px 48px rgba(60,45,20,.2);
+  }
 
-  /* layout */
-  .pc-grid{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:stretch;flex:1 1 auto;min-height:0}
-  .pc-side{display:flex;flex-direction:column;gap:14px;min-height:0}
-  .pc-main{display:flex;flex-direction:column;gap:14px;min-height:0}
+  /* 页签 */
+  .folder-tabs{display:flex;align-items:flex-end;gap:6px;padding:16px 18px 0;position:relative;z-index:3;overflow-x:auto;scrollbar-width:none}
+  .folder-tabs::-webkit-scrollbar{display:none}
+  .folder-tab{
+    position:relative;flex:0 0 auto;display:flex;align-items:center;gap:7px;
+    padding:9px 17px 10px;border:1.8px solid var(--ink);border-bottom:none;
+    border-radius:12px 12px 0 0;background:linear-gradient(180deg,#dbbb87,#cfa871);
+    color:#5c4a2c;font-family:var(--kai);font-size:14.5px;font-weight:800;letter-spacing:.05em;
+    transition:background .15s,color .15s,transform .15s;
+  }
+  .folder-tab .dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(43,42,74,.45);background:#f0a06a;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .folder-tab:nth-child(2) .dot{background:#8fc7e8}
+  .folder-tab:nth-child(3) .dot{background:#e9b84b}
+  .folder-tab:nth-child(4) .dot{background:#a9c6a4}
+  .folder-tab:nth-child(5) .dot{background:#c9b3e6}
+  .folder-tab:hover{background:#f3e2c2;color:var(--ink)}
+  .folder-tab.active{
+    background:var(--paper-3);color:var(--ink);
+    margin-bottom:-2px;padding-bottom:12px;z-index:4;
+    box-shadow:0 -2px 0 rgba(255,255,255,.45) inset;
+  }
 
-  /* course list */
-  .pc-courses{padding:14px 14px 10px;display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow:auto}
-  .pc-course{display:flex;align-items:center;gap:9px;padding:8px 6px;border-bottom:1px dashed rgba(43,42,74,.12)}
-  .pc-course:last-child{border-bottom:none}
-  .pc-course i{width:9px;height:9px;border-radius:3px;flex:0 0 auto;border:1px solid rgba(43,42,74,.3)}
-  .pc-course-main{flex:1;min-width:0}
-  .pc-course-main b{display:block;font-size:10.5px;font-weight:800}
-  .pc-course-main small{display:block;font-size:7.5px;color:var(--muted);margin-top:1px}
-  .pc-course-bar{width:62px;flex:0 0 auto}
-  .pc-course-bar em{display:block;font-style:normal;font-family:var(--latin);font-size:7px;font-weight:800;color:var(--coral-2);text-align:right;margin-bottom:2px}
-  .pc-course-bar span{display:block;height:5px;border-radius:99px;background:rgba(43,42,74,.1);overflow:hidden}
-  .pc-course-bar span i{display:block;height:100%;border-radius:99px;border:none}
+  /* 纸张内页 */
+  .folder-inner{
+    position:relative;z-index:2;margin:0 18px 18px;padding:20px 24px 16px;
+    border:1.8px solid var(--ink);border-radius:6px 16px 18px 18px;
+    background:
+      radial-gradient(1200px 520px at 88% -12%,rgba(223,166,62,.1) 0%,rgba(223,166,62,0) 58%),
+      linear-gradient(175deg,#fdf9ec 0%,#f9efda 100%);
+    overflow:hidden;
+  }
+  /* 纸上的咖啡渍 */
+  .folder-inner::after{
+    content:"";position:absolute;right:30px;bottom:54px;width:92px;height:92px;border-radius:50%;
+    border:7px solid rgba(140,100,55,.055);box-shadow:0 0 0 3px rgba(140,100,55,.03) inset;
+    transform:rotate(9deg);pointer-events:none;
+  }
 
-  /* settings */
-  .pc-set{padding:14px}
-  .pc-switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px dashed rgba(43,42,74,.12)}
-  .pc-switch-row:last-of-type{border-bottom:none}
-  .pc-switch-row b{font-size:10px;font-weight:700}
-  .pc-switch-row small{display:block;font-size:7.5px;color:var(--faint);margin-top:1px}
-  .pc-switch{width:34px;height:19px;border-radius:99px;background:rgba(43,42,74,.16);border:1px solid rgba(43,42,74,.2);position:relative;flex:0 0 auto;transition:.18s}
-  .pc-switch::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fffdf4;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.18s}
-  .pc-switch.on{background:#6f8f5f;border-color:#5a7a4b}
-  .pc-switch.on::after{left:17px}
-  .pc-set-btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
-  .pc-set-btns button,.pc-set-btns a{flex:1;min-width:96px;height:30px;border-radius:7px;border:1.4px solid rgba(43,42,74,.26);background:rgba(255,250,240,.8);font-size:9px;font-weight:800;color:var(--ink-2);display:grid;place-items:center;text-decoration:none}
-  .pc-set-btns button:hover,.pc-set-btns a:hover{background:#fbe8bf}
-  .pc-set-btns .danger{color:var(--coral-2);border-color:rgba(178,58,51,.4);background:rgba(178,58,51,.07)}
+  /* ---------- 档案抬头 ---------- */
+  .archive-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:15px;border-bottom:2px dashed rgba(43,42,74,.3);margin-bottom:18px}
+  .ah-eyebrow{font-family:var(--latin);font-size:9.5px;letter-spacing:2.6px;font-weight:800;color:var(--coral);margin-bottom:5px}
+  .archive-head h1{position:relative;display:inline-block;font-family:var(--kai);font-size:30px;font-weight:800;letter-spacing:.08em}
+  .archive-head h1::after{content:"";position:absolute;left:-2px;right:-12px;bottom:1px;height:8px;border-radius:99px;background:var(--mustard);opacity:.62;transform:rotate(-1deg);z-index:-1}
+  .ah-sub{margin-top:7px;font-family:var(--latin);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
+  .ah-right{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:0 0 auto}
 
-  /* timetable */
-  .pc-tt{padding:14px 16px 16px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  .pc-tt-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
-  .pc-tt-title{font-family:var(--kai);font-size:17px;font-weight:800;display:flex;align-items:center;gap:7px}
-  .pc-tt-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--mustard)}
-  .pc-week-nav{display:flex;align-items:center;gap:5px;margin-left:auto}
-  .pc-week-nav button{width:26px;height:26px;border-radius:7px;border:1.4px solid rgba(43,42,74,.26);background:rgba(255,250,240,.8);font-size:11px;font-weight:900;color:var(--ink-2);line-height:1}
-  .pc-week-nav button:hover{background:#fbe8bf}
-  .pc-week-label{font-family:var(--latin);font-size:8.5px;font-weight:800;color:var(--ink-2);background:rgba(223,166,62,.16);border:1px solid rgba(223,166,62,.5);border-radius:999px;padding:4px 10px;white-space:nowrap}
-  .pc-week-today{margin-left:auto;font-size:8px;font-weight:800;color:var(--muted)}
-  .pc-tt-scroll{overflow:auto;flex:1 1 auto;min-height:0}
-  .pc-tt-grid{display:grid;grid-template-columns:66px repeat(7,minmax(96px,1fr));grid-template-rows:auto repeat(4,1fr);gap:5px;min-width:790px;height:100%;min-height:300px}
-  .pc-tt-corner{font-size:7.5px;color:var(--faint);display:grid;place-items:center;font-weight:800;letter-spacing:.5px}
-  .pc-day{text-align:center;padding:6px 4px;border-radius:8px;border:1.4px solid rgba(43,42,74,.14);background:rgba(255,250,240,.55)}
-  .pc-day b{display:block;font-size:9.5px;font-weight:800;color:var(--ink-2)}
-  .pc-day small{display:block;font-size:7px;color:var(--faint);margin-top:1px}
-  .pc-day.today{background:var(--ink);border-color:var(--ink);color:#fff8e9}
-  .pc-day.today b{color:#fff8e9}
-  .pc-day.today small{color:#ffebc7}
-  .pc-slot{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 4px;border-radius:7px;background:rgba(255,250,240,.5);border:1px dashed rgba(43,42,74,.14)}
-  .pc-slot b{font-size:8px;font-weight:800;color:var(--ink-2)}
-  .pc-slot small{font-size:6.5px;color:var(--faint);font-family:var(--latin)}
-  .pc-cell{min-height:0;border-radius:8px;padding:3px}
-  .pc-cell.empty{border:1px dashed rgba(43,42,74,.12);background:rgba(255,250,240,.35)}
-  .pc-cls{height:100%;border-radius:8px;padding:6px 7px;border:1.4px solid rgba(43,42,74,.4);color:#fff8e9;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:1.5px 2px 0 rgba(43,42,74,.14);cursor:default}
-  .pc-cls b{font-size:9.5px;font-weight:800;line-height:1.25}
-  .pc-cls small{font-size:7px;opacity:.9;line-height:1.3}
-  .pc-cls.quiet{color:var(--ink-2);background:rgba(255,250,240,.85)!important;border-style:dashed}
+  /* 归档印章 */
+  .archive-stamp{
+    display:inline-block;padding:7px 13px;text-align:center;line-height:1.05;
+    border:2.5px solid rgba(178,58,51,.55);border-radius:50%;
+    color:rgba(178,58,51,.72);font-family:var(--kai);font-size:14px;font-weight:800;letter-spacing:.12em;
+    transform:rotate(-9deg);
+    box-shadow:inset 0 0 0 2px rgba(253,249,236,.85),inset 0 0 0 3.5px rgba(178,58,51,.32);
+  }
+  .archive-stamp small{display:block;margin-top:1px;font-family:var(--latin);font-size:6px;letter-spacing:1.6px}
+  .barcode{width:126px;height:24px;opacity:.6;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
 
-  /* goals + timeline */
-  .pc-right-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:0 0 auto}
-  .pc-goal{padding:14px}
-  .pc-goal-row{margin-bottom:10px}
-  .pc-goal-row:last-child{margin-bottom:0}
-  .pc-goal-row header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
-  .pc-goal-row b{font-size:9.5px;font-weight:800}
-  .pc-goal-row em{font-style:normal;font-family:var(--latin);font-size:8px;font-weight:800;color:var(--coral-2)}
-  .pc-goal-row span{display:block;height:7px;border-radius:99px;background:rgba(43,42,74,.1);overflow:hidden}
-  .pc-goal-row span i{display:block;height:100%;border-radius:99px}
-  .pc-feed{padding:14px}
-  .pc-feed-item{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed rgba(43,42,74,.12)}
-  .pc-feed-item:last-child{border-bottom:none}
-  .pc-feed-dot{width:8px;height:8px;border-radius:50%;background:var(--mustard);border:1px solid rgba(43,42,74,.35);margin-top:4px;flex:0 0 auto}
-  .pc-feed-item b{display:block;font-size:9.5px;font-weight:700;line-height:1.45}
-  .pc-feed-item small{display:block;font-size:7px;color:var(--faint);margin-top:1px}
+  /* ---------- 纸张卡片 ---------- */
+  .paper-card{
+    position:relative;margin-top:12px;padding:26px 18px 16px;
+    border:1.8px solid var(--ink);border-radius:4px 14px 6px 12px;
+    background:linear-gradient(175deg,#fffaf0,#fdf4e2);
+    box-shadow:4px 5px 0 rgba(43,42,74,.13);
+  }
+  .card-tab{
+    position:absolute;top:-13px;left:15px;padding:3px 12px;
+    border:1.6px solid var(--ink);border-radius:3px 9px 3px 9px;
+    background:var(--mustard);font-family:var(--kai);font-size:13px;font-weight:800;
+    transform:rotate(-1.4deg);box-shadow:2px 2px 0 rgba(43,42,74,.12);white-space:nowrap;
+  }
+  .card-tab.coral{background:#e2836f;color:#fff8e9}
+  .card-tab.olive{background:#a9c6a4}
+  .card-tab.sky{background:#8fc7e8}
+  .hand{font-family:var(--hand)}
 
-  .pc-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;padding:9px 16px;border-radius:10px;background:rgba(43,42,74,.94);color:#fff8e9;font-size:10px;font-weight:700;box-shadow:0 14px 30px rgba(20,20,50,.3);animation:pop .2s ease-out}
+  /* ---------- 基本信息 ---------- */
+  .profile-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start;position:relative;z-index:1}
+  .id-col{display:flex;flex-direction:column;gap:16px;padding-top:4px}
+
+  .polaroid{position:relative;max-width:300px;padding:12px 12px 14px;background:#fffdf6;border:1.6px solid var(--ink);border-radius:3px;box-shadow:4px 5px 0 rgba(43,42,74,.14);transform:rotate(-2deg)}
+  .tape{position:absolute;width:66px;height:17px;border:1px solid rgba(43,42,74,.18);box-shadow:0 1px 2px rgba(0,0,0,.08);background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 6px,transparent 6px 12px),rgba(223,166,62,.55)}
+  .tape-a{top:-9px;left:-16px;transform:rotate(-26deg)}
+  .tape-b{top:-7px;right:-14px;transform:rotate(19deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 6px,transparent 6px 12px),rgba(143,199,232,.55)}
+  .polaroid-photo{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;border:1.6px solid var(--ink);background:linear-gradient(150deg,#f4a67c,#d4504c);color:#fff;font-family:var(--kai);font-size:64px;font-weight:800}
+  .polaroid-photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.38),transparent 58%)}
+  .polaroid-photo::after{content:"PHOTO · 01";position:absolute;left:9px;bottom:7px;font-family:var(--latin);font-size:7px;letter-spacing:1.5px;opacity:.62}
+  .polaroid figcaption{padding-top:9px;text-align:center}
+  .polaroid figcaption b{display:block;font-family:var(--kai);font-size:17px;font-weight:800;letter-spacing:.12em}
+  .polaroid figcaption small{display:block;margin-top:2px;font-family:var(--latin);font-size:7.5px;letter-spacing:1.4px;color:var(--faint)}
+  .polaroid figcaption em{display:block;margin-top:6px;font-family:var(--hand);font-style:normal;font-size:10.5px;color:var(--coral-2)}
+
+  .info-col{display:flex;flex-direction:column}
+
+  .info-table{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .info-row{display:flex;align-items:baseline;gap:3px;padding:9px 2px;border-bottom:1px dashed rgba(43,42,74,.18)}
+  .info-row dt{flex:0 0 auto;font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+  .info-row dd{flex:1;min-width:0;font-family:var(--kai);font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35}
+  .info-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .info-foot span{font-size:9px;color:var(--faint);letter-spacing:.4px}
+  .btn-line{padding:5px 13px;border:1.4px solid var(--ink);border-radius:4px 8px 4px 7px;background:#fffaf0;font-size:10px;font-weight:800;box-shadow:2px 2px 0 rgba(43,42,74,.12);transition:.14s}
+  .btn-line:hover{transform:translateY(-1px);background:#fdf1d4;box-shadow:2px 3px 0 rgba(43,42,74,.16)}
+
+  .stat-slips{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+  .stat-slip{position:relative;padding:14px 8px 10px;text-align:center;border:1.6px solid var(--ink);border-radius:4px 10px 5px 9px;background:#fffaf0;box-shadow:3px 3px 0 rgba(43,42,74,.12)}
+  .stat-slip::before{content:"";position:absolute;top:-6px;left:50%;width:30px;height:11px;transform:translateX(-50%) rotate(-5deg);background:rgba(223,166,62,.45);border:1px solid rgba(43,42,74,.14)}
+  .stat-slip:nth-child(odd){transform:rotate(-1.3deg)}
+  .stat-slip:nth-child(even){transform:rotate(1.1deg);background:#fdf5e3}
+  .stat-slip small{display:block;font-size:10px;color:var(--muted)}
+  .stat-slip b{display:block;margin-top:2px;font-family:var(--latin);font-size:22px;font-weight:900;line-height:1.15}
+  .stat-slip span{display:block;margin-top:1px;font-family:var(--latin);font-size:7px;letter-spacing:1.1px;color:var(--faint)}
+
+  /* ---------- 本周课表 ---------- */
+  .tt-card{padding-top:28px}
+  .tt-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+  .tt-today{font-family:var(--hand);font-size:10.5px;color:var(--muted)}
+  .tt-nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .tt-nav button{width:26px;height:26px;display:grid;place-items:center;border:1.4px solid rgba(43,42,74,.35);border-radius:4px 8px 4px 7px;background:#fffaf0;font-size:12px;font-weight:900;line-height:1;color:var(--ink-2);box-shadow:1.5px 1.5px 0 rgba(43,42,74,.1)}
+  .tt-nav button:hover{background:#fdf1d4}
+  .tt-week-label{font-family:var(--latin);font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#8a6420;background:#f8ecc9;border:1px solid #dcbf82;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .tt-scroll{overflow:auto;padding-bottom:2px}
+  .tt-grid{display:grid;grid-template-columns:64px repeat(7,minmax(92px,1fr));grid-template-rows:auto repeat(4,minmax(56px,1fr));gap:6px;min-width:780px}
+  .tt-corner{display:grid;place-items:center;font-size:7.5px;font-weight:800;letter-spacing:.6px;color:var(--faint)}
+  .tt-day{text-align:center;padding:7px 4px;border:1.5px solid rgba(43,42,74,.5);border-radius:5px 10px 5px 9px;background:#fffaf0;box-shadow:2px 2px 0 rgba(43,42,74,.08)}
+  .tt-day b{display:block;font-size:10px;font-weight:800;color:var(--ink-2)}
+  .tt-day small{display:block;margin-top:1px;font-size:7.5px;color:var(--faint)}
+  .tt-day.today{background:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 rgba(43,42,74,.25)}
+  .tt-day.today b{color:#fff8e9}
+  .tt-day.today small{color:#ffebc7}
+  .tt-slot{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:3px 5px;border:1.4px dashed rgba(43,42,74,.2);border-radius:6px;background:rgba(255,250,240,.55)}
+  .tt-slot b{font-size:8px;font-weight:800;color:var(--ink-2)}
+  .tt-slot small{font-family:var(--latin);font-size:6.5px;color:var(--faint)}
+  .tt-cell{min-height:0;padding:3px;border-radius:7px}
+  .tt-cell.empty{border:1px dashed rgba(43,42,74,.14);background:rgba(253,249,236,.4)}
+  .tt-cls{height:100%;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 7px;border:1.5px solid var(--ink);border-radius:4px 9px 5px 8px;color:#fff8e9;box-shadow:2px 3px 0 rgba(43,42,74,.18)}
+  .tt-cls b{font-size:9.5px;font-weight:800;line-height:1.25}
+  .tt-cls small{font-size:7px;line-height:1.3;opacity:.92}
+  .tt-cls.quiet{color:var(--ink-2);background:rgba(253,249,236,.9)!important;border-style:dashed}
+
+  /* ---------- 账号设置 ---------- */
+  .account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .acct-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed rgba(43,42,74,.18)}
+  .acct-row:last-child{border-bottom:none;padding-bottom:0}
+  .acct-row dt{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  .acct-row dd{font-family:var(--latin);font-size:11px;font-weight:700;color:var(--ink)}
+  .acct-row dd.plain{font-family:var(--kai);font-size:13px}
+
+  .switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed rgba(43,42,74,.18)}
+  .switch-row:last-of-type{border-bottom:none}
+  .switch-row b{font-size:11.5px;font-weight:800}
+  .switch-row small{display:block;margin-top:1px;font-size:9.5px;color:var(--faint)}
+  .switch{position:relative;flex:0 0 auto;width:40px;height:22px;border:1.5px solid rgba(43,42,74,.35);border-radius:99px;background:rgba(43,42,74,.18);transition:.18s}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;border:1px solid rgba(43,42,74,.25);background:#fffdf4;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:.18s}
+  .switch.on{background:#8fb47a;border-color:#5a7a4b}
+  .switch.on::after{left:20px}
+
+  .action-btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .action-btns button{flex:1;min-width:104px;height:36px;border:1.6px solid var(--ink);border-radius:5px 10px 6px 9px;background:#fffaf0;font-size:11px;font-weight:800;box-shadow:2px 3px 0 rgba(43,42,74,.14);transition:.14s}
+  .action-btns button:hover{transform:translateY(-1px);background:#fdf1d4;box-shadow:3px 5px 0 rgba(43,42,74,.18)}
+  .action-btns .danger{color:var(--coral-2);border-color:rgba(178,58,51,.55);background:rgba(178,58,51,.07)}
+
+  .danger-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 16px;border:1.6px dashed rgba(178,58,51,.5);border-radius:8px;background:rgba(178,58,51,.06);font-size:10.5px;color:var(--coral-2)}
+  .danger-note b{font-family:var(--kai);font-size:13px}
+  .danger-note button{padding:5px 14px;border:1.4px solid rgba(178,58,51,.55);border-radius:5px 9px 5px 8px;background:#fff6f3;font-size:10px;font-weight:800;color:var(--coral-2);box-shadow:2px 2px 0 rgba(143,44,39,.12)}
+
+  /* ---------- 页脚 / 提示 ---------- */
+  .folder-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 4px 0;padding-top:12px;border-top:2px dashed rgba(43,42,74,.25);font-size:9.5px;letter-spacing:.03em;color:var(--muted)}
+  .folder-foot b{color:var(--olive)}
+  .hand-sig{font-family:var(--hand);font-size:11px;color:var(--ink-2);transform:rotate(-1deg)}
+
+  .pc-toast{position:fixed;left:50%;bottom:26px;z-index:120;transform:translateX(-50%);padding:9px 16px;border-radius:10px;background:rgba(43,42,74,.94);color:#fff8e9;font-size:10px;font-weight:700;box-shadow:0 14px 30px rgba(20,20,50,.3);animation:pop .2s ease-out}
   @keyframes pop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 
+  /* ---------- 过渡 ---------- */
+  .sheet-enter-active,.sheet-leave-active{transition:opacity .2s ease,transform .2s ease}
+  .sheet-enter-from{opacity:0;transform:translateY(9px)}
+  .sheet-leave-to{opacity:0;transform:translateY(-9px)}
+  .modal-enter-active,.modal-leave-active{transition:opacity .18s ease}
+  .modal-enter-from,.modal-leave-to{opacity:0}
+
+  /* ---------- 响应式 ---------- */
   @media (max-width:1080px){
-    .pc-grid{grid-template-columns:1fr}
-    .pc-courses{flex:0 0 auto}
-    .pc-tt{min-height:440px}
-    .pc-right-bottom{grid-template-columns:1fr}
+    .profile-grid{grid-template-columns:1fr}
+    .account-grid{grid-template-columns:1fr}
   }
-  @media (max-width:620px){
-    .pc-wrap{padding:12px 12px 26px}
-    .pc-hero{padding:14px}
-    .pc-stats{width:100%}
-    .pc-stat{flex:1}
+  @media (max-width:760px){
+    .archive-desk{padding:14px 12px 26px}
+    .folder-tabs{padding:12px 12px 0}
+    .folder-tab{padding:8px 13px 9px;font-size:13px}
+    .folder-inner{margin:0 12px 12px;padding:16px 14px 14px}
+    .archive-head h1{font-size:23px}
+    .ah-right{display:none}
+    .info-table{grid-template-columns:1fr}
+    .stat-slips{grid-template-columns:1fr 1fr}
+    .id-col{align-items:center}
+    .polaroid{max-width:260px}
+  }
+  @media (max-width:460px){
+    .folder-tab{font-size:12px;padding:7px 11px 8px}
+    .folder-tab .dot{display:none}
+    .stat-slips{grid-template-columns:1fr 1fr}
   }
 </style>
 </head>
@@ -195,128 +297,157 @@ export default `<!DOCTYPE html>
   </div>
 </header>
 
-<main class="pc-wrap" id="app" v-cloak>
+<main class="archive-desk" id="app" v-cloak>
+  <div class="archive-folder">
 
-  <!-- hero -->
-  <section class="gcard pc-hero">
-    <div class="pc-avatar">王</div>
-    <div class="pc-id">
-      <div class="pc-name">
-        <b>王小雨</b>
-        <span class="pc-lv">LV.12 · 学习者</span>
-      </div>
-      <div class="pc-tags">
-        <span class="pc-tag hot">🔥 连续打卡 7 天</span>
-        <span class="pc-tag">数据结构 2401 班</span>
-        <span class="pc-tag">2024 级</span>
-        <span class="pc-tag">学号 2024310102</span>
-      </div>
-      <div class="pc-meta">专业：计算机科学与技术 · 本学期 6 门课 · 已解锁 12 座学习岛屿</div>
+    <!-- 档案分类页签 -->
+    <div class="folder-tabs" role="tablist" aria-label="档案分类">
+      <button v-for="t in tabs" :key="t.key" class="folder-tab" :class="{active:tab===t.key}"
+        role="tab" :aria-selected="tab===t.key" @click="tab=t.key">
+        <span class="dot"></span>{{ t.label }}
+      </button>
     </div>
-    <div class="pc-stats">
-      <div class="pc-stat"><b>{{ stats.points }}</b><small>学识</small></div>
-      <div class="pc-stat"><b>{{ stats.done }}</b><small>完成任务</small></div>
-      <div class="pc-stat"><b>{{ stats.badges }}</b><small>获得徽章</small></div>
-      <div class="pc-stat"><b>{{ stats.days }}</b><small>连续打卡</small></div>
-    </div>
-    <div class="pc-hero-acts">
-      <a class="btn-main" href="neufire-learning-dungeon.html" style="display:grid;place-items:center;text-decoration:none">去学习</a>
-      <button class="btn-ghost" @click="toast('资料编辑为演示样式')">编辑资料</button>
-    </div>
-  </section>
 
-  <div class="pc-grid">
-    <!-- left column -->
-    <aside class="pc-side">
-      <section class="gcard pc-courses" style="margin-bottom:0">
-        <h2 class="pc-sec-title">我的课程</h2>
-        <div class="pc-course" v-for="c in courses" :key="c.id">
-          <i :style="{background:c.color}"></i>
-          <div class="pc-course-main">
-            <b>{{ c.name }}</b>
-            <small>{{ c.teacher }} · {{ c.schedule }}</small>
-          </div>
-          <div class="pc-course-bar">
-            <em>{{ c.progress }}%</em>
-            <span><i :style="{width:c.progress+'%',background:c.color}"></i></span>
-          </div>
+    <div class="folder-inner">
+      <!-- 档案抬头 -->
+      <header class="archive-head">
+        <div>
+          <p class="ah-eyebrow">NEUMETA · STUDENT ARCHIVE FILE</p>
+          <h1>学生个人档案</h1>
+          <p class="ah-sub">档案编号 NM-2024-310102 · 建档于 2024 年 9 月 · 最后更新 2024.12.05</p>
         </div>
-      </section>
-
-      <section class="gcard pc-set">
-        <h2 class="pc-sec-title">账号与设置</h2>
-        <div class="pc-switch-row" v-for="s in settings" :key="s.key">
-          <div>
-            <b>{{ s.label }}</b>
-            <small>{{ s.note }}</small>
-          </div>
-          <button class="pc-switch" :class="{on:s.on}" @click="toggle(s)" :aria-label="s.label"></button>
+        <div class="ah-right">
+          <span class="archive-stamp">已归档<small>ARCHIVED</small></span>
+          <span class="barcode" aria-hidden="true"></span>
         </div>
-        <div class="pc-set-btns">
-          <button @click="toast('修改密码为演示样式')">修改密码</button>
-          <button class="danger" @click="toast('退出登录为演示样式')">退出登录</button>
-        </div>
-      </section>
-    </aside>
+      </header>
 
-    <!-- right column -->
-    <div class="pc-main">
-      <section class="gcard pc-tt">
-        <div class="pc-tt-head">
-          <div class="pc-tt-title">个人课表</div>
-          <span class="pc-week-today">今天 · 周四 · 第 {{ weekOffset===0 ? 10 : 10+weekOffset }} 周</span>
-          <div class="pc-week-nav">
-            <button @click="shiftWeek(-1)" aria-label="上一周">‹</button>
-            <span class="pc-week-label">{{ weekLabel }}</span>
-            <button @click="shiftWeek(1)" aria-label="下一周">›</button>
-          </div>
-        </div>
+      <transition name="sheet" mode="out-in">
 
-        <div class="pc-tt-scroll">
-          <div class="pc-tt-grid">
-            <div class="pc-tt-corner">节次</div>
-            <div class="pc-day" v-for="d in days" :key="d.name" :class="{today:d.today && weekOffset===0}">
-              <b>{{ d.name }}</b>
-              <small>{{ d.date }}</small>
-            </div>
+        <!-- ================= 基本信息 ================= -->
+        <section v-if="tab==='profile'" key="profile" class="sheet">
+          <div class="profile-grid">
+            <aside class="id-col">
+              <figure class="polaroid">
+                <span class="tape tape-a"></span>
+                <span class="tape tape-b"></span>
+                <div class="polaroid-photo">王</div>
+                <figcaption>
+                  <b>王小雨</b>
+                  <small>WANG XIAOYU · 2024</small>
+                  <em>“今天也要向小岛出发”</em>
+                </figcaption>
+              </figure>
+            </aside>
 
-            <template v-for="(s,si) in slots" :key="s.name">
-              <div class="pc-slot">
-                <b>{{ s.name }}</b>
-                <small>{{ s.time }}</small>
-              </div>
-              <div class="pc-cell" v-for="d in 7" :key="si+'-'+d" :class="{empty:!lessonAt(d-1,si)}">
-                <div v-if="lessonAt(d-1,si)" class="pc-cls" :class="{quiet:lessonAt(d-1,si).quiet}"
-                     :style="{background:lessonAt(d-1,si).color}">
-                  <b>{{ lessonAt(d-1,si).name }}</b>
-                  <small>{{ lessonAt(d-1,si).teacher }} · {{ lessonAt(d-1,si).room }}</small>
+            <div class="info-col">
+              <div class="paper-card">
+                <div class="card-tab">基本信息登记表</div>
+                <dl class="info-table">
+                  <div class="info-row" v-for="row in profileInfo" :key="row.k">
+                    <dt>{{ row.k }}</dt><dd>{{ row.v }}</dd>
+                  </div>
+                </dl>
+                <div class="info-foot">
+                  <span>资料由本人确认 · 更新于 2024.12.05</span>
+                  <button class="btn-line" @click="toast('资料编辑为演示样式')">修改资料</button>
                 </div>
               </div>
-            </template>
-          </div>
-        </div>
-      </section>
 
-      <div class="pc-right-bottom">
-        <section class="gcard pc-goal">
-          <h2 class="pc-sec-title">本周目标</h2>
-          <div class="pc-goal-row" v-for="g in goals" :key="g.label">
-            <header><b>{{ g.label }}</b><em>{{ g.now }} / {{ g.total }}</em></header>
-            <span><i :style="{width:Math.min(100,g.now/g.total*100)+'%',background:g.color}"></i></span>
-          </div>
-        </section>
-
-        <section class="gcard pc-feed">
-          <h2 class="pc-sec-title">最近动态</h2>
-          <div class="pc-feed-item" v-for="(f,i) in feed" :key="i">
-            <span class="pc-feed-dot"></span>
-            <div>
-              <b>{{ f.text }}</b>
-              <small>{{ f.time }}</small>
+              <div class="stat-slips">
+                <div class="stat-slip" v-for="s in stats" :key="s.label">
+                  <small>{{ s.label }}</small>
+                  <b>{{ s.value }}</b>
+                  <span>{{ s.unit }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
-      </div>
+
+        <!-- ================= 本周课表 ================= -->
+        <section v-else-if="tab==='timetable'" key="timetable" class="sheet">
+          <div class="paper-card tt-card">
+            <div class="card-tab sky">本周课表</div>
+            <div class="tt-head">
+              <span class="tt-today">今天 · 周四 · 第 {{ weekOffset===0 ? 10 : 10+weekOffset }} 周</span>
+              <div class="tt-nav">
+                <button @click="shiftWeek(-1)" aria-label="上一周">‹</button>
+                <span class="tt-week-label">{{ weekLabel }}</span>
+                <button @click="shiftWeek(1)" aria-label="下一周">›</button>
+              </div>
+            </div>
+
+            <div class="tt-scroll">
+              <div class="tt-grid">
+                <div class="tt-corner">节次</div>
+                <div class="tt-day" v-for="d in days" :key="d.name" :class="{today:d.today && weekOffset===0}">
+                  <b>{{ d.name }}</b>
+                  <small>{{ d.date }}</small>
+                </div>
+
+                <template v-for="(s,si) in slots" :key="s.name">
+                  <div class="tt-slot">
+                    <b>{{ s.name }}</b>
+                    <small>{{ s.time }}</small>
+                  </div>
+                  <div class="tt-cell" v-for="d in 7" :key="si+'-'+d" :class="{empty:!lessonAt(d-1,si)}">
+                    <div v-if="lessonAt(d-1,si)" class="tt-cls" :class="{quiet:lessonAt(d-1,si).quiet}"
+                         :style="{background:lessonAt(d-1,si).color}">
+                      <b>{{ lessonAt(d-1,si).name }}</b>
+                      <small>{{ lessonAt(d-1,si).teacher }} · {{ lessonAt(d-1,si).room }}</small>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 账号设置 ================= -->
+        <section v-else-if="tab==='account'" key="account" class="sheet">
+          <div class="account-grid">
+            <div class="paper-card">
+              <div class="card-tab olive">账号信息</div>
+              <dl>
+                <div class="acct-row"><dt>登录账号</dt><dd>wangxy</dd></div>
+                <div class="acct-row"><dt>绑定手机</dt><dd>138-2024-0712</dd></div>
+                <div class="acct-row"><dt>绑定邮箱</dt><dd>wangxy@neufire.edu</dd></div>
+                <div class="acct-row"><dt>注册时间</dt><dd>2024-09-01</dd></div>
+                <div class="acct-row"><dt>账号状态</dt><dd class="plain" style="color:#4f6a43;font-weight:800">在籍在册</dd></div>
+              </dl>
+              <div class="action-btns">
+                <button @click="toast('修改密码为演示样式')">修改密码</button>
+                <button @click="toast('修改个人资料为演示样式')">修改资料</button>
+              </div>
+            </div>
+
+            <div class="paper-card">
+              <div class="card-tab sky">通知与偏好</div>
+              <div class="switch-row" v-for="s in settings" :key="s.key">
+                <div><b>{{ s.label }}</b><small>{{ s.desc }}</small></div>
+                <button class="switch" :class="{on:s.on}" :aria-label="s.label" @click="toggleSetting(s)"></button>
+              </div>
+              <div class="action-btns">
+                <button @click="toast('隐私设置为演示样式')">隐私设置</button>
+                <button @click="toast('账号绑定为演示样式')">账号绑定</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-note">
+            <span><b>退出档案</b>　退出后需要重新登录才能查看个人课表与成就。</span>
+            <button @click="toast('退出登录为演示样式')">退出登录</button>
+          </div>
+        </section>
+
+      </transition>
+
+      <!-- 页脚 -->
+      <footer class="folder-foot">
+        <span>档案状态：<b>在籍在册</b> · 保管期限：长期</span>
+        <span class="hand-sig">档案管理员 · Lucky（小岛）</span>
+      </footer>
     </div>
   </div>
 
@@ -330,9 +461,35 @@ const { createApp } = Vue;
 createApp({
   data(){
     return {
+      tab:'profile',
       toastMsg:'',
       weekOffset:0,
-      stats:{ points:'2,380', done:42, badges:9, days:7 },
+      tabs:[
+        {key:'profile',label:'基本信息'},
+        {key:'timetable',label:'本周课表'},
+        {key:'account',label:'账号设置'}
+      ],
+      stats:[
+        {label:'学识',value:'2,380',unit:'POINTS'},
+        {label:'完成任务',value:'42',unit:'TASKS'},
+        {label:'获得徽章',value:'9',unit:'BADGES'},
+        {label:'连续打卡',value:'7',unit:'DAYS'}
+      ],
+      profileInfo:[
+        {k:'姓　　名',v:'王小雨'},
+        {k:'学　　号',v:'2024310102'},
+        {k:'班　　级',v:'数据结构 2401 班'},
+        {k:'专　　业',v:'计算机科学与技术'},
+        {k:'年　　级',v:'2024 级'},
+        {k:'电子邮箱',v:'wangxy@neufire.edu'},
+        {k:'联系电话',v:'138-2024-0712'}
+      ],
+      settings:[
+        {key:'remind',label:'学习提醒',desc:'每天 20:00 提醒今日待办',on:true},
+        {key:'message',label:'消息通知',desc:'接收搭子与班级消息',on:true},
+        {key:'weekly',label:'周报邮件',desc:'每周日发送学习周报',on:false},
+        {key:'friend',label:'好友动态',desc:'显示搭子的学习进度',on:true}
+      ],
       days:[
         {name:'周一',date:'12.01'},{name:'周二',date:'12.02'},{name:'周三',date:'12.03'},
         {name:'周四',date:'12.04',today:true},{name:'周五',date:'12.05'},{name:'周六',date:'12.06'},{name:'周日',date:'12.07'}
@@ -357,32 +514,6 @@ createApp({
         {day:4,slot:0,name:'计算机网络',teacher:'何老师',room:'A306',color:'#5d8a7a'},
         {day:4,slot:3,name:'体育',teacher:'马老师',room:'体育馆',color:'#a8752e'},
         {day:5,slot:1,name:'自习 · 图书馆',teacher:'自由安排',room:'3F 自习区',color:'#e8dcc4',quiet:true}
-      ],
-      courses:[
-        {id:'ds',name:'数据结构',teacher:'李老师',schedule:'周一 1-2 节',progress:72,color:'#b23a33'},
-        {id:'os',name:'操作系统',teacher:'秦老师',schedule:'周三 3-4 节',progress:48,color:'#6b7f4a'},
-        {id:'db',name:'数据库系统',teacher:'周老师',schedule:'周四 5-6 节',progress:36,color:'#dfa63e'},
-        {id:'algo',name:'算法设计',teacher:'徐老师',schedule:'周二 3-4 节',progress:64,color:'#4f7d8c'},
-        {id:'net',name:'计算机网络',teacher:'何老师',schedule:'周五 1-2 节',progress:30,color:'#5d8a7a'},
-        {id:'eng',name:'大学英语',teacher:'Amy',schedule:'周二 5-6 节',progress:80,color:'#c4704f'}
-      ],
-      settings:[
-        {key:'msg',label:'消息通知',note:'任务、奖励与系统公告',on:true},
-        {key:'daily',label:'每日学习提醒',note:'每天 19:30 提醒今天还没完成的事',on:true},
-        {key:'course',label:'课程提醒',note:'上课前 15 分钟提醒',on:false},
-        {key:'weekly',label:'学习周报',note:'每周日晚推送本周学习报告',on:true}
-      ],
-      goals:[
-        {label:'本周完成任务',now:4,total:6,color:'#b23a33'},
-        {label:'累计学习时长（小时）',now:9,total:12,color:'#4f7d8c'},
-        {label:'连续打卡天数',now:7,total:10,color:'#6f8f5f'}
-      ],
-      feed:[
-        {text:'完成「第三章 图 · 课后习题」，获得 +10 学识',time:'今天 16:42'},
-        {text:'连续打卡第 7 天，解锁「早起鸟」徽章',time:'今天 08:12'},
-        {text:'在「数据结构」副本解锁第 3 个章节',time:'昨天 21:05'},
-        {text:'与小石的好感度提升到 Lv.4',time:'昨天 19:30'},
-        {text:'收到「课程提醒」：周四 14:00 数据库系统',time:'周三 13:45'}
       ]
     };
   },
@@ -394,16 +525,16 @@ createApp({
   },
   methods:{
     lessonAt(day,slot){
-      return this.lessons.find(l=>l.day===day&&l.slot===slot)||null;
+      return this.lessons.find(function(l){return l.day===day&&l.slot===slot;})||null;
     },
     shiftWeek(d){
       if(this.weekOffset+d<-4||this.weekOffset+d>8)return;
       this.weekOffset+=d;
       this.toast(d>0?'已切换到下一周（演示）':'已切换到上一周（演示）');
     },
-    toggle(s){
+    toggleSetting(s){
       s.on=!s.on;
-      this.toast(s.label+(s.on?'已开启':'已关闭'));
+      this.toast((s.on?'已开启「':'已关闭「')+s.label+'」');
     },
     toast(msg){
       this.toastMsg=msg;
