@@ -10,40 +10,42 @@ import { useDungeonStore } from '../../hooks/useDungeonStore'
 import './styles.css'
 
 export default function LearningDungeonPage() {
-  const voyage = useDungeonStore()
-  const scrollRef = useRef(null)
+  const voyage = useDungeonStore();
+  const scrollRef = useRef(null);
 
   useEffect(() => {
-    document.body.classList.add('hn-active')
-    return () => document.body.classList.remove('hn-active')
-  }, [])
+    document.body.classList.add("hn-active");
+    return () => document.body.classList.remove("hn-active");
+  }, []);
 
   useEffect(() => {
-    const element = scrollRef.current
-    if (!element) return undefined
+    const element = scrollRef.current;
+    if (!element) return undefined;
 
     const onWheel = (event) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
-      if (element.scrollWidth <= element.clientWidth + 1) return
-      element.scrollLeft += event.deltaY
-      event.preventDefault()
-    }
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (element.scrollWidth <= element.clientWidth + 1) return;
+      element.scrollLeft += event.deltaY;
+      event.preventDefault();
+    };
 
-    element.addEventListener('wheel', onWheel, { passive: false })
-    return () => element.removeEventListener('wheel', onWheel)
-  }, [])
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
+  }, []);
 
   useEffect(() => {
-    if (!voyage.initialCourseId) return undefined
+    if (!voyage.initialCourseId) return undefined;
     const frame = requestAnimationFrame(() => {
-      document.getElementById(`isle-${voyage.initialCourseId}`)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-        inline: 'center',
-      })
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [voyage.initialCourseId])
+      document
+        .getElementById(`isle-${voyage.initialCourseId}`)
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+          inline: "center",
+        });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [voyage.initialCourseId]);
 
   return (
     <div className="dungeon-page voyage-page">
@@ -105,5 +107,5 @@ export default function LearningDungeonPage() {
 
       <Toast toast={voyage.toast} />
     </div>
-  )
+  );
 }

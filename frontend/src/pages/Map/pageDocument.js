@@ -86,7 +86,7 @@ export default `﻿<!DOCTYPE html>
 
   /* ── background sheet: a complete hand-made collage map per week ── */
   .bg-sheet{position:absolute;inset:0;width:6144px;height:1024px;overflow:hidden;background:#e9dcc2}
-  .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
   .bg-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
   .bg-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(96,72,42,.30),inset 0 0 44px rgba(96,72,42,.14);mix-blend-mode:multiply}
   .bg-wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(247,235,211,.26),rgba(247,235,211,0) 32%,rgba(241,225,196,0) 64%,rgba(232,212,178,.30));mix-blend-mode:multiply}
@@ -161,7 +161,7 @@ export default `﻿<!DOCTYPE html>
   @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 
   /* ── Lucky 沿脚印路线跟随打卡 ── */
-  .map-pet{position:absolute;z-index:11;width:86px;transform:translate(-50%,-100%);pointer-events:none;
+  .map-pet{position:absolute;z-index:18;width:86px;transform:translate(-50%,-100%);pointer-events:none;
     filter:drop-shadow(2px 7px 6px rgba(50,38,20,.30))}
   .map-pet img{width:100%;display:block;transform-origin:50% 100%;transition:transform .12s linear}
   .map-pet img.walking{animation:petWalk .28s ease-in-out infinite}
@@ -362,6 +362,47 @@ export default `﻿<!DOCTYPE html>
     border:1.5px solid rgba(90,70,40,.4);box-shadow:0 6px 16px rgba(30,20,10,.25)}
   .review-close:hover{background:#fff6df}
 
+  /* ── 旅游回忆录 ── */
+  .memoir-mask{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:rgba(30,24,16,.5);backdrop-filter:blur(6px);animation:reviewIn .3s ease}
+  .memoir-card{position:relative;width:min(960px,calc(100vw - 36px));max-height:calc(100vh - 60px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e1c4);border:2px solid var(--ink);border-radius:16px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 34px 70px rgba(20,15,8,.35);padding:26px 28px 26px;animation:reviewUp .4s cubic-bezier(.2,.8,.3,1)}
+  .memoir-card::-webkit-scrollbar{width:7px}
+  .memoir-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
+  .memoir-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,240,.9);border:1.4px solid rgba(90,70,40,.4);font-size:19px;line-height:1;color:#4a3a24;box-shadow:0 4px 10px rgba(30,20,10,.18)}
+  .memoir-close:hover{background:#fff6df}
+  .mb-kicker{font-family:var(--latin);font-size:7.5px;font-weight:900;letter-spacing:2.4px;color:var(--coral)}
+  .memoir-card h2{margin:5px 0 4px;font-family:var(--kai);font-size:34px;font-weight:800;letter-spacing:.08em}
+  .mb-sub{font-size:10px;color:var(--muted);line-height:1.6}
+  .mb-days{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+  .mb-day{display:flex;gap:12px;padding:10px;border:1.4px solid rgba(43,42,74,.24);border-radius:12px;background:rgba(255,250,240,.72);box-shadow:2px 3px 0 rgba(43,42,74,.06)}
+  .mb-photo{position:relative;flex:0 0 96px;height:116px;border:1.4px solid var(--ink);border-radius:8px;overflow:hidden;background:#2b2a4a}
+  .mb-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95)}
+  .mb-photo span{position:absolute;left:6px;bottom:5px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:8px;font-weight:800;letter-spacing:1.2px;color:#fff8e9;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .mb-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .mb-copy b{font-family:var(--kai);font-size:17px;font-weight:800;color:#1b2b47;line-height:1.2}
+  .mb-copy small{font-size:8px;color:var(--muted)}
+  .mb-copy p{margin:4px 0 0;font-family:var(--kai);font-size:10px;line-height:1.55;color:#6b5940}
+  .mb-copy em{font-style:normal;margin-top:5px;padding:4px 7px;border-left:2px solid var(--mustard);background:rgba(223,166,62,.1);font-size:9px;line-height:1.5;color:#5c4a2e}
+  .mb-empty{margin-top:18px;padding:26px;border:1.4px dashed rgba(43,42,74,.28);border-radius:12px;text-align:center;font-size:11px;color:var(--muted);background:rgba(255,250,240,.5)}
+  .mb-profile{margin-top:22px;padding-top:16px;border-top:1.6px dashed rgba(43,42,74,.24)}
+  .mb-p-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .mb-p-head b{font-family:var(--kai);font-size:18px;font-weight:800}
+  .mb-p-head a{font-size:9px;font-weight:800;color:var(--coral-2);text-decoration:none;border-bottom:1px dotted rgba(178,58,51,.5)}
+  .mb-features{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .mb-features span{padding:5px 9px;border-radius:999px;border:1px solid rgba(43,42,74,.2);background:rgba(255,250,240,.8);font-size:9px;color:#5c4a2e}
+  .mb-features b{color:#2b2a4a}
+  .mb-mastery{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:12px}
+  .mb-m-row{display:flex;align-items:center;gap:8px}
+  .mb-m-row span{flex:0 0 78px;font-size:9px;color:#5c4a2e;white-space:nowrap}
+  .mb-m-row b{flex:0 0 38px;text-align:right;font-family:var(--latin);font-size:8.5px;color:var(--coral-2)}
+  .mb-m-bar{flex:1;height:7px;border-radius:99px;background:rgba(43,42,74,.12);border:1px solid rgba(43,42,74,.16);overflow:hidden}
+  .mb-m-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#dfa63e,#8f4f3a)}
+  @media (max-width:760px){
+    .memoir-card{padding:20px 16px}
+    .memoir-card h2{font-size:26px}
+    .mb-days{grid-template-columns:1fr}
+    .mb-mastery{grid-template-columns:1fr}
+  }
+
   /* ── atlas collection ── */
   .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
   .atlas-card::-webkit-scrollbar{width:6px}
@@ -427,7 +468,7 @@ export default `﻿<!DOCTYPE html>
   }
 
   /* ══════════ 左上角：拍立得卡片 ══════════ */
-  .left-stack{position:absolute;z-index:32;left:26px;top:56px;width:304px;display:flex;flex-direction:column;gap:10px}
+  .left-stack{position:absolute;z-index:32;left:26px;top:56px;width:378px;display:flex;flex-direction:column;gap:10px}
   .polaroid-card{position:relative;padding:11px 11px 12px;background:#fdfbf4;border-radius:3px;
     transform:rotate(-2.2deg);transform-origin:50% 20%;
     box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 16px 30px rgba(40,28,10,.30),5px 7px 0 rgba(43,42,74,.07);
@@ -452,21 +493,24 @@ export default `﻿<!DOCTYPE html>
   .po-btn:hover{background:#2b2a4a;border-color:#2b2a4a;color:#fff8e9;box-shadow:2px 2px 0 rgba(43,42,74,.22)}
 
   /* 卡内：今日任务清单（复古手账排版） */
-  .polaroid-card.tasks-mode{transform:rotate(-1deg);padding:16px 15px 15px;min-height:330px}
-  .ic-tasks{display:flex;flex-direction:column;justify-content:center;min-height:0;flex:1;animation:icTasksIn .28s ease}
+  .polaroid-card.tasks-mode{transform:rotate(-1deg);padding:18px 18px 18px;min-height:430px;max-height:calc(100vh - 92px);overflow:auto}
+  .ic-tasks{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;flex:1;animation:icTasksIn .28s ease}
   @keyframes icTasksIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .it-head{display:flex;align-items:center;gap:7px}
+  .it-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .it-head-acts{display:flex;gap:6px;flex-wrap:wrap}
+  .po-btn.mini{flex:0 0 auto;height:25px;padding:0 9px;font-size:8.5px;gap:4px}
   .it-back{flex:0 0 auto;height:18px;padding:0 7px;border-radius:999px;display:grid;place-items:center;
     border:1.2px solid rgba(110,86,52,.45);background:rgba(255,250,240,.5);color:#5a4a33;
     font-family:var(--kai);font-size:8.5px;font-weight:700;letter-spacing:.5px;line-height:1;transition:.15s}
   .it-back:hover{background:#fff6df;border-color:rgba(110,86,52,.7)}
   .it-kicker{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:8px;font-weight:700;letter-spacing:1.7px;color:#7a6444}
-  .it-title{margin-top:6px;font-family:var(--kai);font-size:22px;font-weight:700;letter-spacing:3px;color:#1b2b47;line-height:1.1}
-  .it-date{margin-top:3px;font-family:var(--kai);font-size:8.5px;font-weight:600;letter-spacing:.7px;color:#6b5940}
-  .it-rule{height:1px;margin:7px 0 9px;background:linear-gradient(90deg,rgba(120,96,60,0),rgba(120,96,60,.5) 18%,rgba(120,96,60,.5) 82%,rgba(120,96,60,0))}
-  .it-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
-  .it-item{display:flex;align-items:flex-start;gap:7px}
-  .it-check{flex:0 0 auto;width:14px;height:14px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  .it-title{margin-top:8px;font-family:var(--kai);font-size:26px;font-weight:700;letter-spacing:2px;color:#1b2b47;line-height:1.15}
+  .it-date{margin-top:4px;font-family:var(--kai);font-size:10px;font-weight:600;letter-spacing:.7px;color:#6b5940}
+  .it-rule{height:1px;margin:9px 0 11px;background:linear-gradient(90deg,rgba(120,96,60,0),rgba(120,96,60,.5) 18%,rgba(120,96,60,.5) 82%,rgba(120,96,60,0))}
+  .it-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;min-height:0}
+  .it-item{display:flex;align-items:flex-start;gap:9px}
+  .it-item.locked{opacity:.55}
+  .it-check{flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
     border:1.3px solid rgba(106,82,50,.55);background:rgba(255,250,240,.5);
     color:transparent;font-size:8px;line-height:1;transition:.15s}
   .it-check:hover{border-color:#6f8f5f;background:#f3f7ec}
@@ -474,18 +518,32 @@ export default `﻿<!DOCTYPE html>
   .it-body{min-width:0;display:block;text-decoration:none;color:inherit;cursor:pointer;transition:.15s}
   .it-body:hover .it-name{color:#9a4632;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
   .it-body:hover .it-meta{color:#9a4632}
-  .it-name{display:block;font-family:var(--kai);font-size:12px;font-weight:700;line-height:1.32;color:#2b2a4a;letter-spacing:.2px;word-break:break-all}
+  .it-name{display:block;font-family:var(--kai);font-size:15px;font-weight:700;line-height:1.4;color:#2b2a4a;letter-spacing:.2px;word-break:break-all}
   .it-item.done .it-name{color:#94866c;text-decoration:line-through;text-decoration-color:rgba(148,134,108,.7)}
-  .it-meta{display:block;margin-top:2px;font-family:var(--kai);font-size:9px;font-weight:600;line-height:1.35;color:#746044;letter-spacing:.15px}
+  .it-meta{display:block;margin-top:3px;font-family:var(--kai);font-size:11px;font-weight:600;line-height:1.4;color:#746044;letter-spacing:.15px}
   .it-item.done .it-meta{color:#a0937b}
-  .it-empty{margin:2px 0 0;font-family:var(--kai);font-size:10.5px;font-weight:600;line-height:1.65;color:#6b5940;letter-spacing:.4px}
-  .it-pet{margin-top:10px;display:flex;align-items:center;gap:8px;padding-bottom:2px}
-  .it-pet img{flex:0 0 auto;width:34px;height:34px;object-fit:contain;transform:rotate(-3deg);filter:drop-shadow(0 2px 3px rgba(40,30,14,.22))}
-  .it-pet span{font-family:var(--kai);font-size:9px;font-weight:600;line-height:1.5;color:#6b5940;letter-spacing:.4px}
+  .it-empty{margin:2px 0 0;font-family:var(--kai);font-size:12px;font-weight:600;line-height:1.7;color:#6b5940;letter-spacing:.4px}
+  .it-note-box{margin-top:13px;padding-top:11px;border-top:1px dashed rgba(120,100,70,.28)}
+  .it-note-box label{display:block;font-family:var(--kai);font-size:11px;font-weight:800;color:#5c4a2e;letter-spacing:.05em;margin-bottom:6px}
+  .it-note-row{display:flex;gap:6px}
+  .it-note-row input{flex:1;min-width:0;height:32px;padding:0 9px;border:1.3px solid rgba(90,70,40,.35);border-radius:7px;background:rgba(255,252,244,.8);font-family:var(--kai);font-size:11px;color:#3b2a17;outline:none}
+  .it-note-row input:focus{border-color:#9a6b2f;background:#fffdf7}
+  .it-note-row input[readonly]{opacity:.85;background:rgba(240,232,215,.6)}
+  .it-note-row button{flex:0 0 auto;height:32px;padding:0 11px;border-radius:7px;border:1.4px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:10px;font-weight:800;color:var(--ink)}
+  .it-ai{margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border:1.3px solid rgba(43,42,74,.24);border-radius:8px;background:rgba(255,250,240,.7)}
+  .it-ai span{font-size:10px;line-height:1.5;color:#5c4a2e}
+  .it-ai .le-btn{flex:0 0 auto}
+  .it-ai-ok{flex:0 0 auto;font-weight:800;color:#6f8f5f}
+  .it-nohw{margin-top:8px;padding:0;border:0;background:none;font-family:var(--kai);font-size:9.5px;font-weight:700;color:#8a7554;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+  .it-nohw:hover{color:#9a4632}
+  .it-forward{margin-top:11px;width:100%;height:34px;border-radius:8px;border:1.4px solid var(--ink);background:linear-gradient(135deg,#d84a32,#b23a33);color:#fff8e9;font-size:11px;font-weight:800;box-shadow:2px 3px 0 rgba(43,42,74,.18)}
+  .it-pet{margin-top:12px;display:flex;align-items:center;gap:8px;padding-bottom:2px}
+  .it-pet img{flex:0 0 auto;width:36px;height:36px;object-fit:contain;transform:rotate(-3deg);filter:drop-shadow(0 2px 3px rgba(40,30,14,.22))}
+  .it-pet span{font-family:var(--kai);font-size:10.5px;font-weight:600;line-height:1.5;color:#6b5940;letter-spacing:.4px}
   .it-note{margin-top:5px;font-family:var(--kai);font-size:9px;font-weight:600;letter-spacing:.6px;color:#8a7554}
   .it-note span{color:#b23a33;font-size:8px;margin-right:3px}
-  .it-foot{display:flex;align-items:center;justify-content:space-between;margin-top:5px;padding-top:7px;border-top:1px dashed rgba(120,100,70,.3)}
-  .it-count{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:10.5px;font-weight:700;color:#3d4a63;letter-spacing:.2px}
+  .it-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(120,100,70,.3)}
+  .it-count{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:11.5px;font-weight:700;color:#3d4a63;letter-spacing:.2px}
   .it-stamp{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:8px;font-weight:700;letter-spacing:1.3px;color:#9a4632;
     border:1px dashed rgba(154,70,50,.55);border-radius:2px;padding:2px 5px;transform:rotate(-6deg)}
 
@@ -514,17 +572,23 @@ export default `﻿<!DOCTYPE html>
   .sp-x:hover{background:#fff}
 
   @media (max-width:760px){
-    .left-stack{width:172px;left:10px;top:10px;gap:8px}
-    .polaroid-card{padding:8px 8px 9px;transform:rotate(-1.6deg)}
+    .left-stack{width:min(272px,calc(100vw - 28px));left:10px;top:10px;gap:8px}
+    .polaroid-card{padding:12px 12px 13px;transform:rotate(-1.6deg)}
     .po-caption{margin-top:7px}
     .po-city{font-size:14px;letter-spacing:1px}
     .po-city small{font-size:7px;letter-spacing:.8px;margin-left:3px}
     .po-date{font-size:9.5px}
     .po-actions{gap:5px;margin-top:7px;padding-top:7px}
     .po-btn{height:24px;font-size:9px;gap:3px}
+    .po-btn.mini{height:22px;padding:0 7px;font-size:8px}
     .po-btn svg{width:11px;height:11px}
     .po-week{font-size:7px}
-    .polaroid-card.tasks-mode{min-height:0}
+    .polaroid-card.tasks-mode{min-height:0;max-height:calc(100vh - 26px);padding:12px 12px 13px}
+    .it-title{font-size:20px;letter-spacing:1px}
+    .it-name{font-size:13.5px}
+    .it-meta{font-size:10px}
+    .it-date{font-size:8.5px}
+    .it-count{font-size:10px}
     .side-panel{width:calc(100vw - 20px);left:10px;right:10px;top:auto;bottom:10px}
     .sp-card{max-height:40vh}
   }
@@ -538,63 +602,58 @@ export default `﻿<!DOCTYPE html>
 </svg>
 
 <main id="app" class="map-shell" v-cloak>
-  <!-- 左上角：拍立得卡片（打卡回顾 / 地图图鉴已并入）＋ 今日任务 -->
+  <!-- 左上角：直接展示所选日子的任务，不再翻转 -->
   <div class="left-stack" v-if="!cardOpen">
-    <section class="polaroid-card" :class="{'tasks-mode':cardView==='tasks'}" aria-label="今日拍立得">
-      <template v-if="cardView==='info'">
-        <div class="po-photo">
-          <img :src="currentMap.src" :alt="currentMap.city + ' 手账地图'" :style="{objectPosition:(selectedDay.left||50)+'% 45%'}">
-          <span class="po-week">WEEK {{ pad(shownWeek) }}</span>
-        </div>
-        <div class="po-caption">
-          <div class="po-city">{{ currentMap.city }}<small>{{ currentMap.en }}</small></div>
-          <div class="po-date">{{ selectedDay.md }} · {{ selectedDay.dow }}</div>
-        </div>
-        <div class="po-actions">
-          <button class="po-btn" @click="reviewOpen=true">
-            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
-            打卡回顾
-          </button>
-          <button class="po-btn" @click="atlasOpen=true">
-            <svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
-            地图图鉴
-          </button>
-        </div>
-      </template>
-
-      <!-- 点击路牌上的星期牌后，整张拍立得切换为任务清单 -->
-      <div class="ic-tasks" v-else>
+    <section class="polaroid-card tasks-mode" aria-label="当日任务">
+      <div class="ic-tasks">
         <div class="it-head">
-          <button class="it-back" @click="cardView='info'">‹ 返回</button>
-          <span class="it-kicker">DAILY TASKS</span>
+          <span class="it-kicker">DAILY TASKS · {{ selectedDay.state==='done' ? 'DONE' : (selectedDay.isToday ? 'TODAY' : 'PREVIEW') }}</span>
+          <div class="it-head-acts">
+            <button class="po-btn mini" @click="reviewOpen=true">旅游回忆录</button>
+            <button class="po-btn mini" @click="atlasOpen=true">地图图鉴</button>
+          </div>
         </div>
-        <div class="it-title">{{ noHomework ? '今日无作业' : '今日任务' }}</div>
-        <div class="it-date">{{ selectedDay.md }} · {{ selectedDay.dow }} · WEEK {{ pad(shownWeek) }}</div>
+        <div class="it-title">{{ selectedDay.place }}</div>
+        <div class="it-date">{{ selectedDay.md }} · {{ selectedDay.dow }} · DAY {{ pad(selectedDay.n) }} · WEEK {{ pad(shownWeek) }}</div>
         <div class="it-rule"></div>
 
-        <ul class="it-list" v-if="!noHomework">
-          <li v-for="(t,i) in tasks" :key="'it'+i" class="it-item" :class="{done:t.done}">
-            <button class="it-check" :class="{on:t.done}" @click="toggleTask(t)" :aria-label="t.done?'标记未完成':'标记完成'">✓</button>
-            <a class="it-body" :href="'neufire-learning-dungeon.html?course='+t.course" :title="'前往「'+t.title+'」所在的学习副本岛屿'">
+        <ul class="it-list" v-if="selectedDayTasks.length">
+          <li v-for="(t,i) in selectedDayTasks" :key="'it'+i" class="it-item" :class="{done:t.done, locked:!selectedDay.isToday && selectedDay.state!=='done'}">
+            <button class="it-check" :class="{on:t.done}" :disabled="!selectedDay.isToday || selectedDay.state==='done'" @click="toggleTask(t)" :aria-label="t.done?'标记未完成':'标记完成'">✓</button>
+            <a class="it-body" href="neufire-task-detail.html" @click="openTaskDetail(t)" :title="'进入任务「'+t.title+'」详情'">
               <b class="it-name">{{ t.title }}</b>
               <small class="it-meta">{{ t.meta }}</small>
             </a>
           </li>
         </ul>
-        <p class="it-empty" v-else>老师今天没有布置作业<br>写一句学习心得，也算完成。</p>
+        <p class="it-empty" v-else>老师今天没有布置作业<br>去和 AI 创建一次学习对话，回来即可打卡。</p>
+
+        <div class="it-note-box" v-if="selectedDay.isToday || selectedDay.state==='done'">
+          <label>{{ selectedDay.isToday ? '今日学习心得' : '那天的学习心得' }}</label>
+          <div class="it-note-row">
+            <input v-model="noteDraft" :readonly="selectedDay.state==='done'" :placeholder="selectedDay.isToday ? '写一句今天学到什么…' : '没有留下心得'" @keyup.enter="saveNote">
+            <button v-if="selectedDay.isToday" @click="saveNote">记下</button>
+          </div>
+        </div>
+
+        <div class="it-ai" v-if="selectedDay.isToday && selectedDay.state!=='done' && noHomework">
+          <span>{{ aiTalked ? '已完成 AI 学习对话 · 自动打卡' : '今日无任务 · 去 AI 助手创建一次学习对话' }}</span>
+          <a v-if="!aiTalked" class="le-btn" href="neufire-assistant.html">去创建对话</a>
+          <span v-else class="it-ai-ok">✓ 已完成</span>
+        </div>
+        <button class="it-nohw" v-if="selectedDay.isToday && selectedDay.state!=='done'" @click="toggleNoHomework">{{ noHomework ? '今天其实有作业' : '老师今天没布置作业' }}</button>
+
+        <div class="it-foot">
+          <span class="it-count" v-if="selectedDay.state==='done'">✓ 已打卡</span>
+          <span class="it-count" v-else-if="selectedDay.isToday">{{ noHomework ? '完成 AI 对话后自动打卡' : doneTasks + ' / ' + tasks.length + ' 已完成 · 全部划掉自动打卡' }}</span>
+          <span class="it-count" v-else>未到这一天</span>
+          <span class="it-stamp">{{ selectedDay.state==='done' ? 'DONE' : selectedDay.isToday ? 'TODAY' : 'SOON' }}</span>
+        </div>
+        <button v-if="selectedDay.isToday && selectedDay.state==='done'" class="it-forward" @click="advance">继续往前走 →</button>
 
         <div class="it-pet">
           <img src="assets/lucky-sticker.png" alt="Lucky">
-          <span>{{ noHomework ? '没有作业的日子，也要好好记录呀。' : '慢慢来，今天也能划掉一项。' }}</span>
-        </div>
-
-        <p class="it-note" v-if="!noHomework"><span>✦</span>点任务去岛屿 · 做完划掉一项</p>
-        <p class="it-note" v-else><span>✦</span>今天也给自己留一点空白</p>
-
-        <div class="it-foot">
-          <span class="it-count" v-if="!noHomework">{{ doneTasks }} / {{ tasks.length }} 已完成</span>
-          <span class="it-count" v-else>自由学习日</span>
-          <span class="it-stamp">TODAY</span>
+          <span>{{ selectedDay.state==='done' ? '这一天已经收进回忆录了。' : (noHomework ? '没有作业的日子，也要和 AI 聊一聊呀。' : '慢慢来，今天也能划掉一项。') }}</span>
         </div>
       </div>
     </section>
@@ -613,22 +672,22 @@ export default `﻿<!DOCTYPE html>
       <span class="nd-points">✦ {{ points }}</span>
     </div>
     <div class="nd-sec">页面导航</div>
-    <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>放学地图</a>
-    <button class="nd-link" @click="reviewOpen=true; menuOpen=false"><i></i>地图绘本 · 翻翻乐</button>
+    <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>旅行地图</a>
+    <button class="nd-link" @click="reviewOpen=true; menuOpen=false"><i></i>旅游回忆录</button>
     <a class="nd-link" href="neufire-learning-dungeon.html"><i></i>学习副本</a>
-    <a class="nd-link" href="neufire-buddy-space.html"><i></i>我的搭子</a>
+    <a class="nd-link" href="neufire-buddy-space.html"><i></i>同航伙伴</a>
     <a class="nd-link" href="neufire-learning-profile.html"><i></i>学习画像</a>
     <a class="nd-link" href="neufire-message-center.html"><i></i>消息中心</a>
     <a class="nd-link" href="neufire-assistant.html"><i></i>AI 助手</a>
     <a class="nd-link" href="neufire-profile-center.html"><i></i>个人中心</a>
   </aside>
-  <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onPointerMove" @pointerup="endDrag" @pointercancel="endDrag" @pointerleave="onViewportLeave" @wheel.prevent="onWheel">
+  <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onPointerMove" @pointerup="endDrag" @pointercancel="endDrag" @pointerleave="onViewportLeave" @wheel.prevent="onWheel" @dragstart.prevent>
     <div class="map-world" :class="{dragging,'no-anim':!worldReady||edgePanning}" :style="{transform:worldTransform}">
 
       <!-- ── LAYER 1: weekly map background (the only layer that changes) ── -->
       <transition name="mapfade">
         <div class="bg-sheet" :key="currentMap.id">
-          <img class="bg-map" :src="currentMap.src" :alt="currentMap.city + ' 手账拼贴地图'">
+          <img class="bg-map" :src="currentMap.src" :alt="currentMap.city + ' 手账拼贴地图'" draggable="false">
           <div class="bg-wash"></div>
           <div class="bg-stains"></div>
 
@@ -701,7 +760,7 @@ export default `﻿<!DOCTYPE html>
              :alt="d.place + (d.state==='done' ? ' 已打卡' : d.state==='current' ? ' 进行中' : ' 未打卡')"
              draggable="false">
         <span class="sp-board-name">{{ d.place }}</span>
-        <span class="sp-board-task" @click.stop="cardView='tasks'" :title="'查看今日任务'">{{ d.en }}</span>
+        <span class="sp-board-task" @click.stop="selectDay(d.n)" :title="'查看当日任务'">{{ d.dow }}</span>
       </button>
     </div>
   </div>
@@ -720,7 +779,7 @@ export default `﻿<!DOCTYPE html>
         <div class="photo-cap"><span>{{ selectedDay.place }}</span><small>DAY {{ pad(selectedDay.n) }} · {{ selectedDay.md }}</small></div>
       </div>
       <div>
-        <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.en }} · WEEK {{ pad(shownWeek) }}</span>
+        <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.dow }} · WEEK {{ pad(shownWeek) }}</span>
         <span class="dc-state" :class="selectedDay.state">{{ stateLabel }}</span>
       </div>
       <h2 class="dc-title">{{ selectedDay.place }}</h2>
@@ -829,7 +888,7 @@ export default `﻿<!DOCTYPE html>
 
   <transition name="card">
     <div class="review-mask" v-if="reviewOpen">
-      <iframe class="review-frame" src="map-book?embed=1" title="学习地图绘本 · 打卡回顾"></iframe>
+      <iframe class="review-frame" src="map-book?embed=1" title="旅游回忆录 · 打卡绘本"></iframe>
       <button class="review-close" @click="reviewOpen=false" aria-label="关闭">×</button>
     </div>
   </transition>
@@ -1394,6 +1453,7 @@ const WEEK0 = new Date(2026,10,30); // Monday 11/30/2026
 const LS_KEY = 'lucky-weekly-atlas-v1';
 const ATLAS_VERSION = 2;
 const EXTRA_KEY = 'lucky-daily-extra-v1';
+const MEMOIR_KEY = 'lucky-travel-memoir-v1';
 const QUOTES = [
   '新的一天，从慢慢走开始。','路边的风有点凉，记得把外套拉好。','今天不用很快，走到这里就很好。','如果有点累，就看看树影晃一晃。',
   '超市的灯亮着，像在说：进来看看吧。','给自己买点甜的，日子会软一点。','街角的晚风，今天也很温柔。','湖面很安静，你也可以安静一会儿。',
@@ -1473,6 +1533,16 @@ createApp({
       noHomeworkMap: extra.noHomework || {},
       noteDraft: '',
       aiTalked: false,
+      memoirFeatures: [
+        { emoji:'🌙', title:'专注高峰', text:'19:00–22:00 效率最高，适合攻克难题' },
+        { emoji:'🎨', title:'学习风格', text:'视觉 + 动手实践型，偏好图解与代码实操' },
+        { emoji:'🌱', title:'学习节奏', text:'稳定推进，日均专注 2.4 小时' },
+        { emoji:'🔁', title:'复习习惯', text:'每周日晚回顾错题，平均 1 次 / 周' }
+      ],
+      memoirMastery: [
+        ['链表与树',82],['图与最短路径',68],['文献阅读',90],
+        ['实验设计',76],['学术写作',72],['代码实现',85]
+      ],
       cam: (()=>{const vw=innerWidth,vh=innerHeight;return {s:Math.max(vw/6144, vh/1024), tx:0, ty:0};})(),
       worldReady: false,
       dragging: false,
@@ -1540,10 +1610,20 @@ createApp({
     shopItems(){ return SHOPS[this.selectedDay.shopType] || SHOPS.daily; },
     petMood(){ return this.pet.mood >= 80 ? '今天心情超好' : this.pet.mood >= 50 ? '暖乎乎地跟着你' : '有点饿了，想吃饭团'; },
     doneTasks(){ return this.tasks.filter(t => t.done).length; },
+    selectedDayTasks(){
+      const d = this.selectedDay;
+      if(!d) return [];
+      if(d.isToday) return this.noHomework ? [] : this.tasks;
+      const base = TASK_POOL;
+      const off = d.idx % base.length;
+      const list = base.slice(off).concat(base.slice(0, off));
+      return list.map(t => ({...t, done: d.state === 'done'}));
+    },
+    doneWeekDays(){ return this.weekDays.filter(d => d.state === 'done'); },
     dayKey(){ return this.weekNo + '-' + this.todayIdx; },
     noHomework(){ return !!this.noHomeworkMap[this.dayKey]; },
-    noteSaved(){ return !!(this.notes[this.dayKey] || '').trim(); },
-    checkinReady(){ return this.aiTalked && (!this.noHomework || this.noteSaved); },
+    noteSaved(){ const d = this.selectedDay; return !!(d && (this.notes[this.noteKeyFor(d.idx)] || '').trim()); },
+    checkinReady(){ return this.noHomework ? this.aiTalked : (this.tasks.length > 0 && this.tasks.every(t => t.done)); },
     checkinLabel(){
       if(!this.aiTalked) return '先完成 AI 学习对话';
       if(this.noHomework && !this.noteSaved) return '再写下今天的学习心得';
@@ -1694,7 +1774,7 @@ createApp({
         cancelAnimationFrame(this._petRAF);
         this.petWalking = false;
         const p = this.$refs.routeBase && this.$refs.routeBase.getPointAtLength(len);
-        if(p){ this.petPos = { x: p.x + 34, y: p.y + 2 }; this.petLen = len; }
+        if(p){ this.petPos = { x: p.x + 2, y: p.y + 20 }; this.petLen = len; }
         return;
       }
       this.walkPet(len);
@@ -1715,7 +1795,7 @@ createApp({
         const p2 = el.getPointAtLength(Math.min(this.routeLen, len + 4));
         const dx = p2.x - p.x;
         if(Math.abs(dx) > 0.05) this.petFlip = dx < 0 ? -1 : 1;
-        this.petPos = { x: p.x + 34, y: p.y + 2 };
+        this.petPos = { x: p.x + 2, y: p.y + 20 };
         this.petLen = len;
         if(k < 1) this._petRAF = requestAnimationFrame(frame);
         else { this.petWalking = false; this.petLen = to; }
@@ -1766,11 +1846,36 @@ createApp({
     },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
-      this.cam.tx = this.dragStart.tx + (e.clientX - this.dragStart.x);
-      this.cam.ty = this.dragStart.ty + (e.clientY - this.dragStart.y);
+      const dx = e.clientX - this.dragStart.x;
+      const dy = e.clientY - this.dragStart.y;
+      const vw = innerWidth, vh = innerHeight;
+      const w = 6144 * this.cam.s, h = 1024 * this.cam.s;
+      const rubber = (v, min, max) => {
+        const limit = 130;
+        if(v > max) return max + Math.min(limit, (v - max) * 0.35);
+        if(v < min) return min - Math.min(limit, (min - v) * 0.35);
+        return v;
+      };
+      let tx = this.dragStart.tx + dx;
+      let ty = this.dragStart.ty + dy;
+      tx = w > vw ? rubber(tx, vw - w, 0) : (vw - w) / 2;
+      ty = h > vh ? rubber(ty, vh - h, 0) : (vh - h) / 2;
+      this.cam.tx = tx;
+      this.cam.ty = ty;
+    },
+    endDrag(){
+      this.dragging = false;
+      this.dragStart = null;
       this.clampCam();
     },
-    endDrag(){ this.dragging = false; this.dragStart = null; },
+    /* 点击路标时让 Lucky 沿脚印路线走到对应节点 */
+    walkPetTo(idx){
+      const len = this.pinLens && this.pinLens[idx];
+      if(len == null){ this.syncPet(true); return; }
+      if(this.petLen == null){ this.petLen = len; this.syncPet(true); return; }
+      if(Math.abs(this.petLen - len) < 2) return;
+      this.walkPet(len);
+    },
     /* 鼠标靠近左右边缘时连续平移，露出长卷的两侧 */
     edgeHover(e){
       if(this.dragging) return;
@@ -1826,10 +1931,10 @@ createApp({
     selectDay(n){
       const d = this.weekDays[n-1]; if(!d) return;
       this.selected = n;
-      this.cardView = 'info';
       this.stationOpen = false;
-      if(d.isToday) this.syncDayExtras();
+      this.syncDayExtras();
       this.centerOn(d.idx);
+      this.$nextTick(() => { try{ this.walkPetTo(d.idx); }catch(e){} });
     },
     openDayCard(){
       this.stationOpen = false;
@@ -1877,8 +1982,11 @@ createApp({
       this.$nextTick(() => this.centerAt(PIN_POS[3][0], PIN_POS[3][1]));
     },
 
+    noteKeyFor(idx){ return this.weekNo + '-' + idx; },
+    noteForDay(d){ return this.notes[this.noteKeyFor(d.idx)] || ''; },
     syncDayExtras(){
-      this.noteDraft = this.notes[this.dayKey] || '';
+      const idx = this.selectedDay ? this.selectedDay.idx : this.todayIdx;
+      this.noteDraft = this.notes[this.noteKeyFor(idx)] || '';
       this.checkAIChat();
     },
     checkAIChat(){
@@ -1889,17 +1997,39 @@ createApp({
           (c.msgs || []).some(m => m.from === 'me' && m.time && new Date(m.time).toDateString() === today)
         );
       }catch(e){ this.aiTalked = false; }
+      this.$nextTick(() => this.maybeAutoCheckIn());
     },
     saveExtra(){
       try{ localStorage.setItem(EXTRA_KEY, JSON.stringify({ notes: this.notes, noHomework: this.noHomeworkMap })); }catch(e){}
     },
+    recordMemoir(){
+      try{
+        let list = [];
+        try{ list = JSON.parse(localStorage.getItem(MEMOIR_KEY) || '[]'); }catch(e){}
+        if(!Array.isArray(list)) list = [];
+        const push = (week) => {
+          const m = MAPS[(week - 1) % MAPS.length];
+          if(!m) return;
+          const entry = { week, city:m.city, cn:m.cn, en:m.en, country:m.country, sub:m.sub, src:m.src, note:m.note, id:m.id };
+          const idx = list.findIndex(x => x.week === week);
+          if(idx >= 0) list[idx] = entry; else list.push(entry);
+        };
+        for(let w = 1; w < this.weekNo; w++) push(w);
+        if(this.doneDays.length > 0) push(this.weekNo);
+        list.sort((a,b) => a.week - b.week);
+        localStorage.setItem(MEMOIR_KEY, JSON.stringify(list));
+      }catch(e){}
+    },
     saveNote(){
+      const d = this.selectedDay;
+      if(!d || !d.isToday) return;
       const text = (this.noteDraft || '').trim();
+      const key = this.noteKeyFor(d.idx);
       const m = {...this.notes};
-      if(text) m[this.dayKey] = text; else delete m[this.dayKey];
+      if(text) m[key] = text; else delete m[key];
       this.notes = m;
       this.saveExtra();
-      this.toast = text ? '学习记录已收好 · 今天有学习凭证了' : '学习记录已清空';
+      this.toast = text ? '学习心得已收好' : '学习心得已清空';
       this.flash();
     },
     toggleNoHomework(){
@@ -1908,11 +2038,44 @@ createApp({
       if(m[key]) delete m[key]; else m[key] = true;
       this.noHomeworkMap = m;
       this.saveExtra();
-      this.toast = m[key] ? '今天没有作业 · 自主学习也算打卡' : '已恢复今日作业';
+      this.toast = m[key] ? '今天没有作业 · 和 AI 聊一聊也能打卡' : '已恢复今日作业';
       this.flash();
+      this.$nextTick(() => this.maybeAutoCheckIn());
     },
 
-    toggleTask(t){ t.done = !t.done; },
+    toggleTask(t){
+      if(!this.selectedDay || !this.selectedDay.isToday || this.selectedDay.state === 'done') return;
+      t.done = !t.done;
+      this.maybeAutoCheckIn();
+    },
+    openTaskDetail(t){
+      const names = { os:'操作系统', algo:'算法设计与分析', db:'数据库系统' };
+      const parts = (t.meta || '').split('·');
+      const courseName = names[t.course] || (parts[0] || '课程').trim();
+      const due = (parts[1] || '今日 23:59').trim();
+      const type = /测|考试/.test(t.title) ? '测试' : /实验/.test(t.title) ? '实验' : '作业';
+      const detail = {
+        id: t.course + '-' + t.title,
+        title: t.title,
+        stage: '今日任务',
+        type,
+        est: '约 40 分钟',
+        due: due,
+        desc: '完成「' + t.title + '」，按老师要求提交。',
+        done: !!t.done
+      };
+      const ctx = { course: { id: t.course, name: courseName }, index: 0, tasks: [detail] };
+      try{ sessionStorage.setItem('lucky-task-ctx', JSON.stringify(ctx)); }catch(e){}
+    },
+    maybeAutoCheckIn(){
+      if(this.isArchive || this.previewMode) return;
+      const d = this.selectedDay;
+      if(!d || d.idx !== this.todayIdx || d.state === 'done') return;
+      const ready = this.noHomework
+        ? this.aiTalked
+        : (this.tasks.length > 0 && this.tasks.every(t => t.done));
+      if(ready) this.checkIn();
+    },
     buy(item){
       if(this.points < item.price) return;
       this.points -= item.price;
@@ -1925,13 +2088,18 @@ createApp({
     checkIn(){
       if(this.isArchive) return;
       const d = this.selectedDay;
-      if(!d || d.idx !== this.todayIdx || d.state === 'done' || !this.checkinReady) return;
+      if(!d || d.idx !== this.todayIdx || d.state === 'done') return;
+      const ready = this.noHomework
+        ? this.aiTalked
+        : (this.tasks.length > 0 && this.tasks.every(t => t.done));
+      if(!ready) return;
       this.doneDays = [...this.doneDays, d.idx].sort((a,b) => a-b);
       this.streak += 1;
       this.points += 20;
       this.pet.mood = Math.min(100, this.pet.mood + 3);
       this.save();
-      this.toast = '打卡成功 · +20 学识 · 暖句已收好';
+      this.recordMemoir();
+      this.toast = this.noHomework ? 'AI 对话完成 · 打卡成功 · +20 学识' : '任务全部完成 · 打卡成功 · +20 学识';
       this.flash();
 
       if(this.doneDays.length >= 7){
@@ -1947,8 +2115,8 @@ createApp({
       if(!cur || cur.state !== 'done' || cur.idx >= 6) return;
       this.todayIdx = cur.idx + 1;
       this.selected = cur.idx + 2;
-      this.tasks.forEach(t => t.done = false);
-      this.cardOpen = true;
+      this.tasks = TASK_POOL.map(t => ({...t, done:false}));
+      this.cardOpen = false;
       this.stationOpen = false;
       this.syncDayExtras();
       this.centerOn(this.todayIdx);
@@ -1993,6 +2161,7 @@ createApp({
 
   mounted(){
     this.syncDayExtras();
+    this.recordMemoir();
     this.$nextTick(() => {
       try { this.measureRoute(); } catch(e) {}
       this.centerOn(this.todayIdx, false);
