@@ -1,24 +1,30 @@
-export const LS_KEY = 'lucky-checkin-cafe-v1'
-export const DU_KEY = 'lucky-dungeon-v2'
-export const TASK_CTX_KEY = 'lucky-task-ctx'
+export const LS_KEY = "lucky-checkin-cafe-v1";
+export const DU_KEY = "lucky-dungeon-v2";
+export const TASK_CTX_KEY = "lucky-task-ctx";
 
 function readJSON(key) {
   try {
-    return JSON.parse(localStorage.getItem(key) || '{}') || {}
+    return JSON.parse(localStorage.getItem(key) || "{}") || {};
   } catch {
-    return {}
+    return {};
   }
 }
 
 export function loadDungeon() {
-  return readJSON(DU_KEY)
+  return readJSON(DU_KEY);
 }
 
 export function loadShared() {
-  return readJSON(LS_KEY)
+  return readJSON(LS_KEY);
 }
 
-export function saveDungeon({ semester, savedTasks, rewarded, homeCheckin, extras }) {
+export function saveDungeon({
+  semester,
+  savedTasks,
+  rewarded,
+  homeCheckin,
+  extras,
+}) {
   try {
     localStorage.setItem(
       DU_KEY,
@@ -29,7 +35,7 @@ export function saveDungeon({ semester, savedTasks, rewarded, homeCheckin, extra
         homeCheckin,
         extras,
       }),
-    )
+    );
   } catch {
     // Storage can be unavailable in private mode.
   }
@@ -37,15 +43,15 @@ export function saveDungeon({ semester, savedTasks, rewarded, homeCheckin, extra
 
 export function saveShared({ points, pet }) {
   try {
-    let raw = {}
+    let raw = {};
     try {
-      raw = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}
+      raw = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {};
     } catch {
-      raw = {}
+      raw = {};
     }
-    if (points !== undefined) raw.points = points
-    if (pet !== undefined) raw.pet = pet
-    localStorage.setItem(LS_KEY, JSON.stringify(raw))
+    if (points !== undefined) raw.points = points;
+    if (pet !== undefined) raw.pet = pet;
+    localStorage.setItem(LS_KEY, JSON.stringify(raw));
   } catch {
     // Storage can be unavailable in private mode.
   }
@@ -53,7 +59,7 @@ export function saveShared({ points, pet }) {
 
 export function saveTaskContext(context) {
   try {
-    sessionStorage.setItem(TASK_CTX_KEY, JSON.stringify(context))
+    sessionStorage.setItem(TASK_CTX_KEY, JSON.stringify(context));
   } catch {
     // Storage can be unavailable in private mode.
   }

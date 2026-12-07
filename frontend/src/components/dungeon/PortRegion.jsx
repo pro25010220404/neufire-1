@@ -1,9 +1,10 @@
-import { courseDone } from '../../lib/dungeon/catalog'
-import { ISLAND_ART } from '../../data/dungeon/islandArt'
-import CourseIsle from './CourseIsle'
+import { Link } from "react-router-dom";
+import { courseDone } from "../../lib/dungeon/catalog";
+import { ISLAND_ART } from "../../data/dungeon/islandArt";
+import CourseIsle from "./CourseIsle";
 
-const ARC_X = [-330, -190, -60, 60, 190, 330]
-const ARC_Y = [-100, -180, -230, -230, -180, -100]
+const ARC_X = [-330, -190, -60, 60, 190, 330];
+const ARC_Y = [-100, -180, -230, -230, -180, -100];
 
 export default function PortRegion({
   semester,
@@ -15,33 +16,57 @@ export default function PortRegion({
   selectedCourseId,
   onOpenCourse,
 }) {
-  const totalTasks = semester.courses.reduce((sum, course) => sum + course.tasks.length, 0)
-  const totalDone = semester.courses.reduce((sum, course) => sum + courseDone(course), 0)
-  const isAbove = index % 2 === 0
+  const totalTasks = semester.courses.reduce(
+    (sum, course) => sum + course.tasks.length,
+    0,
+  );
+  const totalDone = semester.courses.reduce(
+    (sum, course) => sum + courseDone(course),
+    0,
+  );
+  const isAbove = index % 2 === 0;
   const spots = ARC_X.map((spotX, spotIndex) => [
     spotX,
     isAbove ? ARC_Y[spotIndex] : -ARC_Y[spotIndex],
-  ])
+  ]);
 
   return (
     <section
-      className={`chart-port${unlocked ? '' : ' is-locked'}`}
+      className={`chart-port${unlocked ? "" : " is-locked"}`}
       style={{ left: `${x}px`, top: `${y}px` }}
     >
-      <div className="port-sign">
-        <span className="port-seal">{String(index + 1).padStart(2, '0')}</span>
+      <Link
+        className="port-sign"
+        to="/account"
+        title="进入个人中心"
+        aria-label={`进入个人中心 · ${semester.term} ${semester.title}`}
+      >
+        <span className="port-seal">{String(index + 1).padStart(2, "0")}</span>
         <div className="port-copy">
-          <span className="port-kicker">PORT {String(index + 1).padStart(2, '0')} · {semester.term}</span>
+          <span className="port-kicker">
+            PORT {String(index + 1).padStart(2, "0")} · {semester.term}
+          </span>
           <h2>{semester.title}</h2>
         </div>
-        <span className="port-stat">{totalDone}/{totalTasks}</span>
-      </div>
+        <span className="port-stat">
+          {totalDone}/{totalTasks}
+        </span>
+      </Link>
 
-      <span className="port-isle" aria-hidden="true">
+      <Link
+        className="port-isle"
+        to="/account"
+        title="进入个人中心"
+        aria-label={`进入个人中心 · ${semester.term} ${semester.title}`}
+      >
         <img src={ISLAND_ART[index % ISLAND_ART.length].src} alt="" />
-      </span>
+      </Link>
 
-      <svg className="port-harbor" viewBox="-450 -400 900 800" aria-hidden="true">
+      <svg
+        className="port-harbor"
+        viewBox="-450 -400 900 800"
+        aria-hidden="true"
+      >
         {spots.map(([spotX, spotY], spotIndex) => (
           <path
             key={spotIndex}
@@ -51,8 +76,8 @@ export default function PortRegion({
       </svg>
 
       {semester.courses.map((course, courseIndex) => {
-        const spot = spots[courseIndex % spots.length]
-        const art = course.art
+        const spot = spots[courseIndex % spots.length];
+        const art = course.art;
 
         return (
           <CourseIsle
@@ -66,7 +91,7 @@ export default function PortRegion({
             y={spot[1]}
             onOpen={onOpenCourse}
           />
-        )
+        );
       })}
 
       {!unlocked && (
@@ -82,5 +107,5 @@ export default function PortRegion({
         </div>
       )}
     </section>
-  )
+  );
 }

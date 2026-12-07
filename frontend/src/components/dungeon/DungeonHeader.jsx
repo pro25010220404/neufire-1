@@ -1,14 +1,14 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 const NAV = [
-  { to: '/map', label: '放学地图' },
-  { to: '/dungeon', label: '学习副本' },
-  { to: '/buddy', label: '我的搭子' },
-  { to: '/learning-profile', label: '学习画像' },
-  { to: '/messages', label: '消息中心' },
-  { to: '/assistant', label: 'AI助手' },
-  { to: '/account', label: '个人中心' },
-]
+  { to: "/map", label: "放学地图" },
+  { to: "/dungeon", label: "学习副本" },
+  { to: "/buddy", label: "我的搭子" },
+  { to: "/learning-profile", label: "学习画像" },
+  { to: "/messages", label: "消息中心" },
+  { to: "/assistant", label: "AI助手" },
+  { to: "/account", label: "个人中心" },
+];
 
 export default function DungeonHeader() {
   return (
@@ -20,7 +20,11 @@ export default function DungeonHeader() {
       </div>
       <nav className="app-nav">
         {NAV.map((item) => (
-          <Link key={item.to} className={item.to === '/dungeon' ? 'active' : ''} to={item.to}>
+          <Link
+            key={item.to}
+            className={item.to === "/dungeon" ? "active" : ""}
+            to={item.to}
+          >
             {item.label}
           </Link>
         ))}
@@ -28,10 +32,14 @@ export default function DungeonHeader() {
       <div className="header-right">
         <span className="week-chip">第 10 周 · 周四</span>
         <button className="round-btn" type="button" title="搜索">
-          <svg className="ico"><use href="#i-search" /></svg>
+          <svg className="ico">
+            <use href="#i-search" />
+          </svg>
         </button>
         <Link className="round-btn" to="/messages" title="消息中心">
-          <svg className="ico"><use href="#i-bell" /></svg>
+          <svg className="ico">
+            <use href="#i-bell" />
+          </svg>
         </Link>
         <div className="user-chip">
           <div className="user-avatar">王</div>
@@ -42,5 +50,5 @@ export default function DungeonHeader() {
         </div>
       </div>
     </header>
-  )
+  );
 }

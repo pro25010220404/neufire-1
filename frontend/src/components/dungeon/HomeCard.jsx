@@ -1,9 +1,23 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
-export default function HomeCard({ petMood, points, quote, homeChecked, onClose, onCheckIn }) {
+export default function HomeCard({
+  petMood,
+  points,
+  quote,
+  homeChecked,
+  onClose,
+  onCheckIn,
+}) {
   return (
     <section className="d-card home-card">
-      <button className="dc-close" type="button" onClick={onClose} aria-label="关闭">×</button>
+      <button
+        className="dc-close"
+        type="button"
+        onClick={onClose}
+        aria-label="关闭"
+      >
+        ×
+      </button>
       <div className="dc-kicker">DAILY BASE · 本岛</div>
       <h2 className="dc-title">Lucky 的小岛</h2>
       <div className="dc-meta">不管这学期几门课，这里永远亮着灯</div>
@@ -16,12 +30,18 @@ export default function HomeCard({ petMood, points, quote, homeChecked, onClose,
         <span className="home-points">✦ {points} 学识</span>
       </div>
       <p className="warm">“{quote}”</p>
-      <button className="checkin-btn" type="button" disabled={homeChecked} onClick={onCheckIn}>
-        {homeChecked ? '✓ 今天已经打过卡了' : '在小岛打卡 · +20 学识'}
+      <button
+        className="checkin-btn"
+        type="button"
+        disabled={homeChecked}
+        onClick={onCheckIn}
+      >
+        {homeChecked ? "✓ 今天已经打过卡了" : "在小岛打卡 · +20 学识"}
       </button>
       <div className="home-links">
-        去 <Link to="/map">放学地图</Link> 走走 · 看看 <Link to="/buddy">我的搭子</Link>
+        去 <Link to="/map">放学地图</Link> 走走 · 看看{" "}
+        <Link to="/buddy">我的搭子</Link>
       </div>
     </section>
-  )
+  );
 }

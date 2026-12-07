@@ -44,7 +44,7 @@ export default `<!DOCTYPE html>
   @media (max-width:900px){.app-nav{display:none}}
 
   /* ---------- page ---------- */
-  .pc-wrap{max-width:none;margin:0 auto;height:calc(100vh - 54px);overflow:auto;display:flex;flex-direction:column;padding:14px 18px 16px;
+  .pc-wrap{max-width:none;margin:0 auto;height:100vh;overflow:auto;display:flex;flex-direction:column;padding:16px 18px;
     background:
       radial-gradient(900px 600px at 16% 6%,#fbf7e9 0%,rgba(251,247,233,0) 58%),
       radial-gradient(820px 560px at 86% 84%,#f2f5e8 0%,rgba(242,245,232,0) 56%),
@@ -164,7 +164,7 @@ export default `<!DOCTYPE html>
     .pc-right-bottom{grid-template-columns:1fr}
   }
   @media (max-width:620px){
-    .pc-wrap{padding:12px 12px 26px}
+    .pc-wrap{padding:12px}
     .pc-hero{padding:14px}
     .pc-stats{width:100%}
     .pc-stat{flex:1}
