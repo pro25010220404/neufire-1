@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function MessageCenterPage() {
-  return <LegacyFrame src="/neufire-message-center.html" title="消息中心" />
+  return <PageDocument doc={doc} title="消息中心" />;
 }

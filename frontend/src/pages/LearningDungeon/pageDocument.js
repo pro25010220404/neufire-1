@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1006,7 +1006,7 @@ const CENTER_D=routePathD(ROUTE_CENTER);
 function stageShort(s){
   const m=s.match(/^(第[一二三四五六七八九十]+章)/);
   if(m)return m[1];
-  const u=s.match(/^(Unit \d+)/);
+  const u=s.match(/^(Unit \\d+)/);
   if(u)return u[1];
   return s;
 }
@@ -1311,7 +1311,7 @@ createApp({
     phaseShort(c,i){
       const t=c.tasks.find(x=>phaseOfWeek(x.week)===i);
       if(!t)return '待布置';
-      const s=t.stage.replace(/^第[一二三四五六七八九十0-9]+章\s*/,'').trim();
+      const s=t.stage.replace(/^第[一二三四五六七八九十0-9]+章\\s*/,'').trim();
       return s||t.stage;
     },
     addDemoTask(){
@@ -1467,3 +1467,4 @@ createApp({
 <script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
+`;

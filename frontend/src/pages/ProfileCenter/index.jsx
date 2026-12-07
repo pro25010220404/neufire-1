@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function ProfileCenterPage() {
-  return <LegacyFrame src="/neufire-profile-center.html" title="个人中心" />
+  return <PageDocument doc={doc} title="个人中心" />;
 }

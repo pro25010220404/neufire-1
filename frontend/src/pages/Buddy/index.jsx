@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function BuddyPage() {
-  return <LegacyFrame src="/neufire-buddy-space.html" title="搭子空间" />
+  return <PageDocument doc={doc} title="搭子空间" />;
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export default `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -344,11 +344,11 @@ Vue.createApp({
     currentMastery(){ return MASTERY_BY_COURSE[this.profileCourse] || ALL_MASTERY },
     bestDim(){
       const sorted=[...this.currentMastery].sort((a,b)=>b[1]-a[1]);
-      return `${sorted[0][0]} ${sorted[0][1]}%`;
+      return \`\${sorted[0][0]} \${sorted[0][1]}%\`;
     },
     weakDim(){
       const sorted=[...this.currentMastery].sort((a,b)=>b[1]-a[1]);
-      return sorted.slice(-2).map(([name,value])=>`${name} ${value}%`).join('、');
+      return sorted.slice(-2).map(([name,value])=>\`\${name} \${value}%\`).join('、');
     }
   },
   methods:{
@@ -359,26 +359,26 @@ Vue.createApp({
       const ang=i=>-Math.PI/2+(i*2*Math.PI)/n;
       const pt=(i,k)=>[cx+Math.cos(ang(i))*R*k, cy+Math.sin(ang(i))*R*k];
       const poly=k=>items.map((_,i)=>pt(i,k).map(v=>v.toFixed(1)).join(',')).join(' ');
-      const grid=[0.33,0.66,1].map(k=>`<polygon points="${poly(k)}" fill="none" stroke="#dccbaa" stroke-width="1"/>`).join('');
+      const grid=[0.33,0.66,1].map(k=>\`<polygon points="\${poly(k)}" fill="none" stroke="#dccbaa" stroke-width="1"/>\`).join('');
       const axes=items.map((_,i)=>{
         const [x,y]=pt(i,1);
-        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e6d7ba" stroke-width="1"/>`;
+        return \`<line x1="\${cx}" y1="\${cy}" x2="\${x.toFixed(1)}" y2="\${y.toFixed(1)}" stroke="#e6d7ba" stroke-width="1"/>\`;
       }).join('');
       const data=items.map((it,i)=>pt(i,Math.max(it[1],8)/100).map(v=>v.toFixed(1)).join(',')).join(' ');
       const dots=items.map((it,i)=>{
         const [x,y]=pt(i,it[1]/100);
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fffcf3" stroke="#2b2a4a" stroke-width="1.6"/>`;
+        return \`<circle cx="\${x.toFixed(1)}" cy="\${y.toFixed(1)}" r="3" fill="#fffcf3" stroke="#2b2a4a" stroke-width="1.6"/>\`;
       }).join('');
       const labels=items.map((it,i)=>{
         const [x,y]=pt(i,1.3);
         const anchor=Math.abs(x-cx)<8?'middle':(x>cx?'start':'end');
-        return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="${anchor}" font-size="8.5" fill="#7c7460">${SHORT[it[0]]||it[0]}</text>`;
+        return \`<text x="\${x.toFixed(1)}" y="\${(y+3).toFixed(1)}" text-anchor="\${anchor}" font-size="8.5" fill="#7c7460">\${SHORT[it[0]]||it[0]}</text>\`;
       }).join('');
-      return `<svg viewBox="-10 0 230 200" role="img" aria-label="知识点掌握度雷达图">
-        ${grid}${axes}
-        <polygon points="${data}" fill="rgba(143,165,122,.42)" stroke="#2b2a4a" stroke-width="2" stroke-linejoin="round"/>
-        ${dots}${labels}
-      </svg>`;
+      return \`<svg viewBox="-10 0 230 200" role="img" aria-label="知识点掌握度雷达图">
+        \${grid}\${axes}
+        <polygon points="\${data}" fill="rgba(143,165,122,.42)" stroke="#2b2a4a" stroke-width="2" stroke-linejoin="round"/>
+        \${dots}\${labels}
+      </svg>\`;
     }
   }
 }).mount('#app');
@@ -386,3 +386,4 @@ Vue.createApp({
 <script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
+`;

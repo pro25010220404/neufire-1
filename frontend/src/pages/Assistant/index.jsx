@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function AssistantPage() {
-  return <LegacyFrame src="/neufire-assistant.html" title="AI 助手" />
+  return <PageDocument doc={doc} title="AI 助手" />;
 }

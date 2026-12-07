@@ -1,5 +1,6 @@
-import LegacyFrame from '../../components/legacy/LegacyFrame'
+import PageDocument from "../../components/legacy/PageDocument";
+import doc from "./pageDocument";
 
 export default function LearningProfilePage() {
-  return <LegacyFrame src="/neufire-learning-profile.html" title="学习画像" />
+  return <PageDocument doc={doc} title="学习画像" />;
 }
