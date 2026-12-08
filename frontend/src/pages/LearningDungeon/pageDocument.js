@@ -1472,9 +1472,11 @@ createApp({
         });
       }
       this.decor=decor;
-      /* 第一组旁边空海面上的小型装饰岛 */
-      decor.push({x:Math.round(WORLD_W*.279),y:Math.round(WORLD_H*.423),r:66,art:{src:'assets/dungeon/deco/bush.webp',w:384,h:111}});
-      decor.push({x:Math.round(WORLD_W*.351),y:Math.round(WORLD_H*.821),r:78,art:{src:'assets/dungeon/deco/pine.webp',w:384,h:111}});
+      /* 第一组海面上的四座水彩装饰小岛 */
+      decor.push({x:Math.round(WORLD_W*.136),y:Math.round(WORLD_H*.473),r:200,art:{src:'assets/dungeon/deco/d1.webp',w:384,h:120}});
+      decor.push({x:Math.round(WORLD_W*.176),y:Math.round(WORLD_H*.545),r:200,art:{src:'assets/dungeon/deco/d2.webp',w:384,h:120}});
+      decor.push({x:Math.round(WORLD_W*.315),y:Math.round(WORLD_H*.264),r:200,art:{src:'assets/dungeon/deco/d3.webp',w:384,h:120}});
+      decor.push({x:Math.round(WORLD_W*.251),y:Math.round(WORLD_H*.727),r:200,art:{src:'assets/dungeon/deco/d4.webp',w:384,h:120}});
       /* 探索航线：本岛 → 课程岛（大学物理独立放在左侧，不连线） */
       const d=[];
       list.forEach(function(o){d.push('M'+this.home.x+','+this.home.y+'L'+o.x+','+o.y);},this);
