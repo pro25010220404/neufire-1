@@ -8,6 +8,7 @@ const PAGES = [
   { href: "/buddy", label: "同航伙伴", icon: "buddy" },
   { href: "/messages", label: "消息中心", icon: "bell" },
   { href: "/assistant", label: "AI 助手", icon: "spark" },
+  { href: "/account", label: "个人中心", icon: "account" },
 ];
 
 const ICONS = {
@@ -34,6 +35,12 @@ const ICONS = {
   ),
   spark: (
     <path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9 12 3.5z" />
+  ),
+  account: (
+    <>
+      <circle cx="12" cy="8.2" r="3.4" />
+      <path d="M5.2 20a6.8 6.8 0 0 1 13.6 0" />
+    </>
   ),
 };
 

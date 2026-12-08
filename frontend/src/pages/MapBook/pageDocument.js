@@ -383,7 +383,7 @@ export default `﻿<!DOCTYPE html>
 <div class="mapview" id="mapview" aria-hidden="true">
   <div class="mapview-card" id="mapcard">
     <button class="mv-x" id="mvclose" aria-label="关闭">×</button>
-    <div class="mv-photo"><img id="mvimg" src="assets/maps/维也纳.jpg" alt="打卡地图"></div>
+    <div class="mv-photo"><img id="mvimg" src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/维也纳.jpg" alt="打卡地图"></div>
     <div class="mv-cap"><b id="mvwk">WEEK 01 · 打卡</b><span id="mvcity">雅典 · ATHENS</span></div>
     <div class="mv-note" id="mvnote">卫城的石柱把影子拉得很长。</div>
     <div class="mv-hint">点击任意处关闭</div>
@@ -412,37 +412,37 @@ export default `﻿<!DOCTYPE html>
 <script>
 /* ───────────────────────── 数据：一学期 16 个打卡地图 ───────────────────────── */
 const MAPS = [
-  { cn:'修仙',   city:'修仙界', en:'IMMORTAL REALM', country:'云海',      sub:'山门与丹霞',       src:'assets/maps/修仙.png',
+  { cn:'修仙',   city:'修仙界', en:'IMMORTAL REALM', country:'云海',      sub:'山门与丹霞',       src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/修仙.png',
     note:'云海之上，山门初开，丹霞把天都染成了赤金。' },
-  { cn:'魔法',   city:'魔法界', en:'ARCANE REALM',   country:'星界',      sub:'法师与浮空城',     src:'assets/maps/魔法.png',
+  { cn:'魔法',   city:'魔法界', en:'ARCANE REALM',   country:'星界',      sub:'法师与浮空城',     src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/魔法.png',
     note:'浮空城的钟声里，藏着一条会发光的咒语。' },
-  { cn:'首尔',   city:'首尔',   en:'SEOUL',          country:'KOREA',     sub:'古宫与汉江',       src:'assets/maps/首尔.png',
+  { cn:'首尔',   city:'首尔',   en:'SEOUL',          country:'KOREA',     sub:'古宫与汉江',       src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/首尔.png',
     note:'从景福宫的石墙，一路走到汉江的风里。' },
-  { cn:'雅典',   city:'雅典',   en:'ATHENS',         country:'GREECE',    sub:'卫城与爱琴海',     src:'assets/maps/雅典.png',
+  { cn:'雅典',   city:'雅典',   en:'ATHENS',         country:'GREECE',    sub:'卫城与爱琴海',     src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/雅典.png',
     note:'卫城的石柱把影子拉得很长，爱琴海蓝得发亮。' },
-  { cn:'巴黎',   city:'巴黎',   en:'PARIS',          country:'FRANCE',    sub:'塞纳河与左岸手账', src:'assets/maps/巴黎.jpg',
+  { cn:'巴黎',   city:'巴黎',   en:'PARIS',          country:'FRANCE',    sub:'塞纳河与左岸手账', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/巴黎.jpg',
     note:'塞纳河边吹风，左岸的咖啡馆把这页手账写满了。' },
-  { cn:'川西',   city:'川西',   en:'WEST SICHUAN',   country:'CHINA',     sub:'雪山海子与彩林',   src:'assets/maps/川西.jpg',
+  { cn:'川西',   city:'川西',   en:'WEST SICHUAN',   country:'CHINA',     sub:'雪山海子与彩林',   src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/川西.jpg',
     note:'雪山、海子和彩林，一路都是明信片。' },
-  { cn:'伦敦',   city:'伦敦',   en:'LONDON',         country:'UK',        sub:'红色巴士与泰晤士河', src:'assets/maps/伦敦.jpg',
+  { cn:'伦敦',   city:'伦敦',   en:'LONDON',         country:'UK',        sub:'红色巴士与泰晤士河', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/伦敦.jpg',
     note:'红色巴士驶过泰晤士河，雾气里都是故事。' },
-  { cn:'悉尼',   city:'悉尼',   en:'SYDNEY',         country:'AUSTRALIA', sub:'歌剧院与海港风',   src:'assets/maps/悉尼.jpg',
+  { cn:'悉尼',   city:'悉尼',   en:'SYDNEY',         country:'AUSTRALIA', sub:'歌剧院与海港风',   src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/悉尼.jpg',
     note:'歌剧院的白色贝壳，和海港咸咸的风。' },
-  { cn:'冰岛',   city:'冰岛',   en:'ICELAND',        country:'ICELAND',   sub:'冰湖与极光',       src:'assets/maps/冰岛.jpg',
+  { cn:'冰岛',   city:'冰岛',   en:'ICELAND',        country:'ICELAND',   sub:'冰湖与极光',       src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/冰岛.jpg',
     note:'冰川与极光之间，世界安静得只剩心跳。' },
-  { cn:'旧金山', city:'旧金山', en:'SAN FRANCISCO',  country:'USA',       sub:'金门大桥与叮叮车', src:'assets/maps/旧金山.jpg',
+  { cn:'旧金山', city:'旧金山', en:'SAN FRANCISCO',  country:'USA',       sub:'金门大桥与叮叮车', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/旧金山.jpg',
     note:'金门大桥的红，叮叮车摇过整条街。' },
-  { cn:'青岛',   city:'青岛',   en:'QINGDAO',        country:'CHINA',     sub:'红瓦绿树与海风',   src:'assets/maps/青岛.jpg',
+  { cn:'青岛',   city:'青岛',   en:'QINGDAO',        country:'CHINA',     sub:'红瓦绿树与海风',   src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/青岛.jpg',
     note:'红瓦绿树，啤酒泡沫和海风一起上桌。' },
-  { cn:'威海',   city:'威海',   en:'WEIHAI',         country:'CHINA',     sub:'雪后灯塔与海',     src:'assets/maps/威海.jpg',
+  { cn:'威海',   city:'威海',   en:'WEIHAI',         country:'CHINA',     sub:'雪后灯塔与海',     src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/威海.jpg',
     note:'雪落灯塔，海面白得像一张没写完的信纸。' },
-  { cn:'夏威夷', city:'夏威夷', en:'HAWAII',         country:'USA',       sub:'威基基落日与海湾', src:'assets/maps/夏威夷.jpg',
+  { cn:'夏威夷', city:'夏威夷', en:'HAWAII',         country:'USA',       sub:'威基基落日与海湾', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/夏威夷.jpg',
     note:'威基基的落日，把海浪染成了橘子汽水。' },
-  { cn:'游乐园', city:'游乐园', en:'AMUSEMENT PARK', country:'DREAMLAND', sub:'城堡、木马与烟花', src:'assets/maps/游乐园.jpg',
+  { cn:'游乐园', city:'游乐园', en:'AMUSEMENT PARK', country:'DREAMLAND', sub:'城堡、木马与烟花', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/游乐园.jpg',
     note:'旋转木马转啊转，烟花在城堡上开成了花。' },
-  { cn:'维也纳', city:'维也纳', en:'VIENNA',         country:'AUSTRIA',   sub:'夜色、马车与圆舞曲', src:'assets/maps/维也纳.jpg',
+  { cn:'维也纳', city:'维也纳', en:'VIENNA',         country:'AUSTRIA',   sub:'夜色、马车与圆舞曲', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/维也纳.jpg',
     note:'夜色的马车，载着圆舞曲慢慢地走。' },
-  { cn:'佛罗伦萨', city:'佛罗伦萨', en:'FLORENCE',  country:'ITALY',     sub:'红顶、钟楼与落日', src:'assets/maps/佛罗伦萨.jpg',
+  { cn:'佛罗伦萨', city:'佛罗伦萨', en:'FLORENCE',  country:'ITALY',     sub:'红顶、钟楼与落日', src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/佛罗伦萨.jpg',
     note:'红顶钟楼在落日里，像一幅文艺复兴的画。' },
 ];
 
@@ -500,7 +500,7 @@ const mvnote = document.getElementById('mvnote');
 /* ───────────────────────── 页面模板 ───────────────────────── */
 function coverHTML(){
   return \`<div class="page cover-page">
-    <img src="assets/ui/book-cover.jpg" alt="旅游回忆录封面">
+    <img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/ui/book-cover.jpg" alt="旅游回忆录封面">
     <span class="cover-memoir">旅游回忆录 · TRAVEL MEMOIR</span>
   </div>\`;
 }
@@ -715,8 +715,8 @@ postcard.className = 'postcard';
 postcard.id = 'postcard';
 postcard.title = '点击取出明信片';
 postcard.innerHTML = \`<div class="pc-photo">
-    <img id="pcimg" src="assets/maps/维也纳.jpg" alt="打卡地图">
-    <span class="pc-stamp"><img id="pcstamp" src="assets/maps/维也纳.jpg" alt="地图邮票"></span>
+    <img id="pcimg" src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/维也纳.jpg" alt="打卡地图">
+    <span class="pc-stamp"><img id="pcstamp" src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/maps/维也纳.jpg" alt="地图邮票"></span>
   </div>
   <span class="pc-cap" id="pccap">WEEK 01 · 雅典</span>\`;
 if(!N) postcard.style.display = 'none';

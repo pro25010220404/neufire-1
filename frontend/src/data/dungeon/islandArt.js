@@ -1,19 +1,23 @@
-import routeArt from "../../assets/clean/route-art.png";
-import routeCampus from "../../assets/clean/route-campus.png";
-import routeCity from "../../assets/clean/route-city.png";
-import routeCode from "../../assets/clean/route-code.png";
-import routeMountain from "../../assets/clean/route-mountain.png";
-import routeRuins from "../../assets/clean/route-ruins.png";
+const ISLE_BASE = "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/thumbs";
 
-import isle0 from "../../assets/island/thumbs/isle-0.png";
-import isle1 from "../../assets/island/thumbs/isle-1.png";
-import isle2 from "../../assets/island/thumbs/isle-2.png";
-import isle3 from "../../assets/island/thumbs/isle-3.png";
-import isle4 from "../../assets/island/thumbs/isle-4.png";
-import isle5 from "../../assets/island/thumbs/isle-5.png";
+const isle0 = `${ISLE_BASE}/isle-0.png`;
+const isle1 = `${ISLE_BASE}/isle-1.png`;
+const isle2 = `${ISLE_BASE}/isle-2.png`;
+const isle3 = `${ISLE_BASE}/isle-3.png`;
+const isle4 = `${ISLE_BASE}/isle-4.png`;
+const isle5 = `${ISLE_BASE}/isle-5.png`;
+
+const ROUTE_BASE = "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/clean";
+
+const routeArt = `${ROUTE_BASE}/route-art.png`;
+const routeCampus = `${ROUTE_BASE}/route-campus.png`;
+const routeCity = `${ROUTE_BASE}/route-city.png`;
+const routeCode = `${ROUTE_BASE}/route-code.png`;
+const routeMountain = `${ROUTE_BASE}/route-mountain.png`;
+const routeRuins = `${ROUTE_BASE}/route-ruins.png`;
 
 export const HOME_ART = {
-  src: "/assets/island/clean/home.png",
+  src: "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/home.png",
   w: 775,
   h: 745,
 };

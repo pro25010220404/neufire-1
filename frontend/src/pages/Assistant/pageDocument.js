@@ -154,7 +154,7 @@ const { Sparkles, ChevronLeft, ArrowUp, X, Flame, Activity, Trophy, Utensils } =
 const SKINS = {
   tangtang: {
     id: "tangtang",
-    name: "糖糖", en: "Tangtang", img: "assets/mascot-cut.png", avatar: "🧸",
+    name: "糖糖", en: "Tangtang", img: "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/mascot-cut.png", avatar: "🧸",
     desc: "一只会打瞌睡的软糖小龙",
     hello: "呼啊……糖糖睡醒啦！有什么吩咐嘛？",
     short: "软糖小龙 · 传说 SR",
@@ -163,7 +163,7 @@ const SKINS = {
   },
   yanyan: {
     id: "yanyan",
-    name: "焰焰", en: "YanYan", img: "assets/mascot-fire.png", avatar: "🧡",
+    name: "焰焰", en: "YanYan", img: "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/mascot-fire.png", avatar: "🧡",
     desc: "一颗精力满满的暖焰小毛球",
     hello: "嘿咻！焰焰火力全开，今天也要加油呀！",
     short: "暖焰小毛球 · 稀有 R",
@@ -172,7 +172,7 @@ const SKINS = {
   },
   yuyuan: {
     id: "yuyuan",
-    name: "芋圆", en: "Yuyuan", img: "assets/mascot-fire-pinkflame.png", avatar: "💜",
+    name: "芋圆", en: "Yuyuan", img: "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/mascot-fire-pinkflame.png", avatar: "💜",
     desc: "戴着毛线帽的芋泥色小火焰，软乎又香甜",
     hello: "呼哇～芋圆戴着小帽帽，来暖暖地陪你啦！",
     short: "芋泥火焰 · 传说 SR",
@@ -181,7 +181,7 @@ const SKINS = {
   },
   lucky: {
     id: "lucky",
-    name: "Lucky", en: "Lucky", img: "assets/lucky-sticker.png", avatar: "🔥",
+    name: "Lucky", en: "Lucky", img: "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png", avatar: "🔥",
     desc: "从贴纸堆里蹦出来的幸运小火人",
     hello: "哔咔！Lucky 待命中～尽管说！",
     short: "幸运小火人 · 至臻 SSR",
