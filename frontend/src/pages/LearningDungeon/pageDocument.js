@@ -7,79 +7,97 @@ export default `<!DOCTYPE html>
 <script src="_vendor/vue.global.prod.js"></script>
 <style>
   :root{
-    --paper:#f6ecd8; --paper-2:#efdfc2; --paper-3:#fdf7e9;
-    --ink:#2b2a4a; --ink-2:#45436b; --muted:#7c7460; --faint:#a79c86;
-    --coral:#b23a33; --coral-2:#8f2c27; --mustard:#dfa63e; --olive:#6f8f5f;
+    --paper:#f3fbfd; --paper-2:#e2f1f6; --paper-3:#fbfeff;
+    --ink:#143b52; --ink-2:#2a5670; --muted:#5f7f90; --faint:#8fa9b6;
+    --coral:#196b90; --coral-2:#125777; --mustard:#f0b34a; --olive:#4f9e74;
+    --sea-deep:#7fc2b8; --sea-mid:#a9d8cd; --sea-shallow:#d3ece4; --foam:#eefaf5;
+    --sand:#f0dfae; --grass:#8fca6b;
     --latin:'Segoe UI','Inter',sans-serif;
     --hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;
     --kai:'KaiTi','STKaiti','Songti SC','SimSun',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);background:#e3e9dd;overflow:hidden;-webkit-font-smoothing:antialiased}
+  body{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;color:var(--ink);background:var(--sea-deep);overflow:hidden;-webkit-font-smoothing:antialiased}
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   [v-cloak]{display:none!important}
 
-  /* ---------- header (same as the other pages) ---------- */
-  .app-header{position:relative;z-index:60;height:54px;display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--ink);color:#fff8e9;box-shadow:0 1px 0 rgba(0,0,0,.18)}
-  .brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
-  .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#f2a17a,#e27448);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-family:var(--latin);font-weight:800;font-size:15px;transform:rotate(-3deg)}
-  .brand b{font-family:var(--latin);font-size:16px;font-weight:800;letter-spacing:-.3px}
-  .brand .tag{font-family:var(--latin);font-size:6px;font-weight:700;letter-spacing:.8px;color:#ffebc7;background:rgba(255,250,240,.13);border:1px solid rgba(255,250,240,.28);border-radius:999px;padding:2px 6px}
-  .app-nav{display:flex;align-items:center;justify-content:center;gap:26px;flex:1}
-  .app-nav a{position:relative;font-size:11.5px;color:rgba(255,248,233,.7);padding:6px 1px;text-decoration:none;white-space:nowrap}
-  .app-nav a:hover{color:#fff}
-  .app-nav a.active{color:#fff;font-weight:700}
-  .app-nav a.active::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;border-radius:50%;background:var(--mustard);transform:translateX(-50%)}
-  .header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
-  .week-chip{font-family:var(--latin);font-size:7px;font-weight:700;letter-spacing:.5px;color:#ffebc7;background:rgba(255,250,240,.12);border:1px solid rgba(255,250,240,.25);border-radius:999px;padding:4px 8px;white-space:nowrap}
-  .round-btn{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,248,233,.92);color:var(--ink);border:1px solid rgba(255,255,255,.4);position:relative;box-shadow:0 3px 9px rgba(10,10,40,.18)}
-  .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,248,233,.95);color:var(--ink);border-radius:999px;padding:3px 9px 3px 3px}
-  .user-avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#f2a17a,#d45a55);display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
-  .user-meta b{display:block;font-size:9px;font-weight:800;line-height:1.2}
-  .user-meta small{display:block;font-size:6px;color:var(--muted);line-height:1.2;white-space:nowrap}
-
-  /* ---------- sea / viewport ---------- */
-  .map-shell{position:relative;height:calc(100vh - 54px);overflow:hidden;
-    background:
-      radial-gradient(900px 600px at 20% 14%,#fbf7e9 0%,rgba(251,247,233,0) 62%),
-      radial-gradient(820px 540px at 80% 82%,#f2f5e8 0%,rgba(242,245,232,0) 58%),
-      linear-gradient(180deg,#e9efe2 0%,#dfe8dd 100%);
+  /* ---------- full-screen sea ---------- */
+  .map-shell{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;
+    background:linear-gradient(180deg,#bce4db 0%,#a2d8cd 52%,#8ac9be 100%);
   }
-  .sea-pattern{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(rgba(84,108,90,.20) 1px,transparent 1.25px);background-size:26px 26px}
-  .map-shell::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-  .cloud{position:absolute;border-radius:50%;filter:blur(20px);background:rgba(255,253,244,.55);pointer-events:none}
-  .cloud.c1{width:300px;height:96px;left:4%;top:12%;animation:drift 46s ease-in-out infinite}
-  .cloud.c2{width:220px;height:76px;right:8%;bottom:20%;animation:drift 58s ease-in-out infinite reverse}
-  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
 
-  .map-viewport{position:absolute;inset:0;z-index:2;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
-  .map-viewport:active{cursor:grabbing}
-  .map-world{position:absolute;left:0;top:0;width:2700px;height:2100px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  /* minimal chrome */
+  .back-link{position:absolute;z-index:70;left:14px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;color:#effcff;font-size:12px;font-weight:700;letter-spacing:.4px;text-decoration:none;background:rgba(9,52,80,.28);border:1px solid rgba(233,254,255,.35);backdrop-filter:blur(6px);transition:background .15s ease,transform .15s ease}
+  .back-link:hover{background:rgba(9,52,80,.48);transform:translateX(-2px)}
+  .hud-hint{position:absolute;z-index:70;right:16px;top:14px;font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(239,252,255,.7);background:rgba(9,52,80,.22);border:1px solid rgba(233,254,255,.22);border-radius:99px;padding:5px 11px;pointer-events:none;backdrop-filter:blur(5px)}
+
+  /* ---------- viewport + world ---------- */
+  .map-viewport{position:absolute;inset:0;z-index:4;overflow:hidden;cursor:default;touch-action:none;user-select:none}
+  .map-world{position:absolute;left:0;top:0;width:2600px;height:1500px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
   .map-world.dragging{transition:none}
-  .sea-deco{position:absolute;inset:0;width:2700px;height:2100px;overflow:visible;z-index:0;pointer-events:none}
-  .route-svg{position:absolute;inset:0;width:2700px;height:2100px;overflow:visible;z-index:1;pointer-events:none}
-  .route-svg path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 11;opacity:.55;animation:dashMove 5s linear infinite;filter:drop-shadow(0 1px 1px rgba(43,42,74,.16))}
-  @keyframes dashMove{to{stroke-dashoffset:-48}}
+
+  /* flowing water layers — transform-only, seamless tiling */
+  .sea-flow{position:absolute;top:-440px;left:-140px;right:-140px;bottom:-440px;overflow:hidden;pointer-events:none;z-index:0}
+  .sea-flow i{position:absolute;left:0;top:0;display:block;background-repeat:repeat;will-change:transform}
+  .sea-flow.f1 i{width:calc(100% + 640px);height:100%;background-size:320px 180px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M0 62q20-18 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0' stroke-width='3' opacity='.55'/%3E%3Cpath d='M0 146q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0' stroke-width='2.2' opacity='.34'/%3E%3C/g%3E%3C/svg%3E");opacity:.42;animation:seaFlowX 104s linear infinite}
+  .sea-flow.f2 i{width:calc(100% + 480px);height:100%;background-size:240px 120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23f4fffb' stroke-linecap='round'%3E%3Cpath d='M14 40q12-9 24 0t24 0' stroke-width='2' opacity='.7'/%3E%3Cpath d='M132 84q12-9 24 0t24 0' stroke-width='1.7' opacity='.5'/%3E%3Ccircle cx='86' cy='98' r='1.6' fill='%23ffffff' stroke='none' opacity='.55'/%3E%3Ccircle cx='196' cy='26' r='1.4' fill='%23ffffff' stroke='none' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");opacity:.5;animation:seaFlowX2 76s linear infinite}
+  .sea-flow.f3 i{width:100%;height:calc(100% + 520px);background-size:480px 260px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='260' viewBox='0 0 480 260'%3E%3Cg fill='%23ffffff' opacity='.13'%3E%3Cpath d='M0 70q120-46 240 0t240 0v46q-120 40-240 0T0 116z'/%3E%3Cpath d='M0 190q120-38 240 0t240 0v38q-120 34-240 0T0 228z' opacity='.7'/%3E%3C/g%3E%3C/svg%3E");opacity:.55;animation:seaFlowY 118s linear infinite}
+  @keyframes seaFlowX{from{transform:translate3d(0,0,0)}to{transform:translate3d(-320px,0,0)}}
+  @keyframes seaFlowX2{from{transform:translate3d(-240px,0,0)}to{transform:translate3d(0,0,0)}}
+  @keyframes seaFlowY{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-260px,0)}}
+
+  .sea-glint{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;
+    background:
+      radial-gradient(420px 180px at 24% 30%,rgba(255,255,255,.3),transparent 70%),
+      radial-gradient(520px 220px at 72% 62%,rgba(255,255,255,.22),transparent 72%),
+      radial-gradient(300px 140px at 52% 15%,rgba(255,255,255,.2),transparent 70%);
+    animation:seaGlint 9s ease-in-out infinite alternate}
+  @keyframes seaGlint{from{opacity:.18}to{opacity:.42}}
+
+  .sea-deco{position:absolute;inset:0;width:2600px;height:1500px;overflow:visible;z-index:1;pointer-events:none}
+  .route-svg{position:absolute;inset:0;width:2600px;height:1500px;overflow:visible;z-index:2;pointer-events:none}
+  .route-svg path{fill:none;stroke:#ffffff;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:1 16;opacity:.85;animation:routeFlow 4.4s linear infinite;filter:drop-shadow(0 2px 2px rgba(7,43,66,.28))}
+  @keyframes routeFlow{to{stroke-dashoffset:-68}}
+
+  /* ---------- clouds (3 depth layers) ---------- */
+  .cloud-bank{position:absolute;inset:0;z-index:3;pointer-events:none;will-change:transform;
+    transform:translate3d(calc(var(--mx,0)*8px*var(--pf,1)),calc(var(--my,0)*6px*var(--pf,1)),0)}
+  .cloud-drift{position:absolute;left:-360px;animation:cloudX linear infinite;will-change:transform}
+  @keyframes cloudX{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw + 720px),0,0)}}
+  .cloud-bob{animation:cloudBob ease-in-out infinite;will-change:transform}
+  @keyframes cloudBob{0%,100%{transform:translate3d(0,-4px,0)}50%{transform:translate3d(0,5px,0)}}
+  .cloud-scale{transform-origin:50% 60%}
+  .cloud-svg{display:block;filter:drop-shadow(0 8px 14px rgba(10,58,88,.16))}
 
   /* ---------- island ---------- */
   .island{position:absolute;transform:translate(-50%,-50%);z-index:6;transition:transform .18s ease,opacity .35s ease;cursor:pointer}
-  .island:hover{transform:translate(-50%,-50%) scale(1.025)}
-  .island-float{position:relative;width:100%;height:100%;animation:islandFloat 6.5s ease-in-out infinite}
-  @keyframes islandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .island-float svg,.island-img{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(43,42,74,.13));transition:filter .2s ease}
-  .island-img{object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
-  .island.selected .island-float svg,.island.selected .island-img{filter:drop-shadow(0 12px 16px rgba(43,42,74,.13)) drop-shadow(0 0 14px rgba(223,166,62,.55))}
-  .island-tag{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(2deg);background:var(--ink);color:#fff8e9;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.18);z-index:6;pointer-events:none}
-  .island-sign{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(175deg,#fdf7e9,#f0e2c6);border:2px solid var(--ink);border-radius:6px;padding:4px 11px 5px;text-align:center;box-shadow:2.5px 3px 0 rgba(43,42,74,.18);white-space:nowrap;z-index:6;pointer-events:none;transition:transform .18s ease,box-shadow .18s ease}
-  .island:hover .island-sign{transform:translateX(-50%) rotate(-.5deg) translateY(-2px);box-shadow:3px 4px 0 rgba(43,42,74,.2)}
+  .island:hover{transform:translate(-50%,-50%) scale(1.03)}
+  .island-float{position:relative;width:100%;height:100%;animation:islandFloat 5.2s ease-in-out infinite;will-change:transform}
+  @keyframes islandFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+  .island-aura{position:absolute;left:-7%;bottom:-3%;width:114%;height:44%;z-index:0;pointer-events:none;animation:auraPulse 5.2s ease-in-out infinite;will-change:transform}
+  .island-aura svg{width:100%;height:100%;overflow:visible}
+  @keyframes auraPulse{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.04);opacity:1}}
+  .island-shadow{position:absolute;left:16%;right:16%;bottom:1%;height:11%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(7,40,63,.42),rgba(7,40,63,0) 70%);filter:blur(5px);animation:shadowPulse 5.2s ease-in-out infinite;will-change:transform,opacity}
+  @keyframes shadowPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(.93);opacity:.55}}
+  .island-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;overflow:visible;pointer-events:none;user-select:none;-webkit-user-drag:none;z-index:2;filter:drop-shadow(0 8px 12px rgba(9,48,72,.18));transition:filter .2s ease}
+  .island.selected .island-img{filter:drop-shadow(0 8px 12px rgba(9,48,72,.18)) drop-shadow(0 0 16px rgba(255,232,160,.8))}
+  .island-tag{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(2deg);background:var(--ink);color:#f2fdff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(7,43,66,.25);z-index:6;pointer-events:none}
+  .island-sign{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(175deg,rgba(252,255,255,.97),rgba(227,243,249,.95));border:2px solid rgba(18,74,104,.88);border-radius:7px;padding:4px 11px 5px;text-align:center;box-shadow:2.5px 3px 0 rgba(9,50,76,.22);white-space:nowrap;z-index:6;pointer-events:none;backdrop-filter:blur(3px);transition:transform .18s ease,box-shadow .18s ease}
+  .island:hover .island-sign{transform:translateX(-50%) rotate(-.5deg) translateY(-2px);box-shadow:3px 4px 0 rgba(9,50,76,.26)}
   .island-sign span{display:block;font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1px;color:var(--coral);line-height:1.2}
-  .island-sign b{display:block;font-family:var(--kai);font-size:14px;line-height:1.25;letter-spacing:.3px}
+  .island-sign b{display:block;font-family:var(--kai);font-size:14px;line-height:1.25;letter-spacing:.3px;color:var(--ink)}
   .island-sign small{display:block;font-size:6.5px;color:var(--muted);line-height:1.3;letter-spacing:.2px}
-  .island.selected .island-sign{box-shadow:3px 4px 0 rgba(43,42,74,.2),0 0 0 4px rgba(223,166,62,.34)}
-  .home-cat{position:absolute;left:50%;top:64%;width:25%;transform:translate(-50%,-68%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(43,42,74,.18))}
+  .island.selected .island-sign{box-shadow:3px 4px 0 rgba(9,50,76,.26),0 0 0 4px rgba(240,179,74,.42)}
+  .home-cat{position:absolute;left:50%;top:64%;width:25%;transform:translate(-50%,-68%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(9,48,72,.2))}
   .home.island .island-sign b{font-size:15px}
+
+  /* ---------- boat / raft dock ---------- */
+  .boat{position:absolute;z-index:5;transform:translate(-50%,-50%);pointer-events:none;width:132px;height:132px}
+  .boat-bob{width:100%;height:100%;animation:boatBob 4.6s ease-in-out infinite;will-change:transform}
+  .boat-bob svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(7,42,66,.28))}
+  @keyframes boatBob{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-6px,0) rotate(2deg)}}
+  .boat-tag{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);background:rgba(9,52,80,.72);color:#effcff;font-size:8px;font-weight:800;letter-spacing:1px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:2px 7px;white-space:nowrap}
 
   /* focus mode: dim the rest of the sea */
   .map-world.has-focus .island:not(.focused){opacity:0;pointer-events:none}
@@ -87,6 +105,7 @@ export default `<!DOCTYPE html>
   .map-world.has-focus .island:not(.focused) .island-sign{opacity:0}
   .map-world.has-focus .route-svg{opacity:.05}
   .map-world.has-focus .sea-deco{opacity:.6}
+  .map-world.has-focus .boat{opacity:.25}
   .island-sign,.island-tag{transition:opacity .3s ease}
   .island.focused .island-sign,.island.focused .island-tag{opacity:0}
 
@@ -137,26 +156,6 @@ export default `<!DOCTYPE html>
   .phase-empty small{display:block;font-size:7.5px;color:var(--muted);margin-top:3px}
   .add-task-btn{width:100%;margin-top:10px;height:32px;border-radius:7px;border:1.5px dashed rgba(43,42,74,.4);background:rgba(255,250,240,.55);font-size:8.5px;font-weight:800;color:var(--ink-2)}
   .add-task-btn:hover{background:#fff6df}
-
-  /* ---------- entrance gate ---------- */
-  .gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer;overflow:hidden;
-    background:
-      radial-gradient(760px 560px at 50% 38%,#fbf6e6 0%,rgba(251,246,230,0) 70%),
-      radial-gradient(rgba(84,108,90,.16) 1px,transparent 1.3px) 0 0/26px 26px,
-      linear-gradient(180deg,#efe8d4 0%,#e3e9dd 100%)}
-  .gate-card{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 20px;text-align:center}
-  .gate-box{background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border-radius:10px;box-shadow:4px 5px 0 rgba(43,42,74,.12),0 18px 36px rgba(58,40,20,.14);padding:10px 18px;opacity:0;animation:gateIn .62s cubic-bezier(.2,.9,.3,1.18) both}
-  .gate-welcome{font-family:var(--kai);font-size:16px;font-weight:700;letter-spacing:2px;animation-delay:.2s}
-  .gate-chapter{font-family:var(--kai);font-size:24px;font-weight:700;letter-spacing:2px;padding:8px 24px;color:var(--ink);animation-delay:.62s}
-  .gate-title{display:flex;gap:8px;margin-top:4px}
-  .gate-char{font-family:var(--kai);font-size:clamp(52px,9vw,96px);font-weight:700;line-height:1.1;color:var(--coral-2);text-shadow:4px 5px 0 rgba(43,42,74,.12);opacity:0;animation:gatePop .7s cubic-bezier(.2,1.35,.35,1) both}
-  .gate-hint{font-family:var(--latin);font-size:9px;letter-spacing:2px;color:var(--faint);opacity:0;animation:gateFade .6s ease 1.9s both}
-  @keyframes gateIn{from{opacity:0;transform:translateY(26px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
-  @keyframes gatePop{0%{opacity:0;transform:translateY(46px) scale(.45) rotate(-10deg)}55%{opacity:1;transform:translateY(-14px) scale(1.14) rotate(4deg)}80%{transform:translateY(3px) scale(.97) rotate(-1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-  @keyframes gateFade{from{opacity:0}to{opacity:.85}}
-  .gate-fade-leave-active{transition:opacity .6s ease}
-  .gate-fade-leave-to{opacity:0}
-
 
   /* ---------- course / home card ---------- */
   /* chapter legend in focus */
@@ -234,10 +233,7 @@ export default `<!DOCTYPE html>
   .home-links a{color:var(--coral-2);font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(178,58,51,.5)}
 
   /* ---------- dock ---------- */
-  .island-dock{position:absolute;z-index:42;left:50%;bottom:14px;transform:translateX(-50%) rotate(-.2deg);width:min(1120px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;background:linear-gradient(175deg,#fdf7e9,#f1e3c9);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;box-shadow:5px 6px 0 rgba(43,42,74,.16),0 16px 30px rgba(58,40,20,.14)}
-  .island-dock:before,.island-dock:after{content:"";position:absolute;top:-8px;width:70px;height:16px;background:rgba(232,206,150,.72);border-left:1px dashed rgba(120,95,55,.3);border-right:1px dashed rgba(120,95,55,.3)}
-  .island-dock:before{left:30px;transform:rotate(-3deg)}
-  .island-dock:after{right:30px;transform:rotate(2deg)}
+  .island-dock{position:absolute;z-index:42;left:50%;bottom:12px;transform:translateX(-50%);width:min(1120px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;background:rgba(250,255,255,.84);border:1.5px solid rgba(255,255,255,.92);outline:1.5px solid rgba(18,74,104,.55);outline-offset:-1.5px;border-radius:999px;padding:7px 12px;box-shadow:0 16px 38px rgba(7,42,64,.3);backdrop-filter:blur(12px) saturate(1.2)}
   .dock-info{flex-shrink:0;line-height:1.25;padding-right:10px;border-right:1.5px dashed rgba(43,42,74,.18)}
   .dock-info .k{display:block;font-family:var(--latin);font-size:5.8px;font-weight:800;letter-spacing:1.2px;color:var(--coral)}
   .dock-info b{display:block;font-family:var(--kai);font-size:12px;letter-spacing:.3px;white-space:nowrap}
@@ -292,8 +288,48 @@ export default `<!DOCTYPE html>
   @keyframes enterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   @keyframes maskIn{from{opacity:0}to{opacity:1}}
 
+  /* ---------- ocean theme overrides ---------- */
+  .chapter-card,.d-card,.task-pop,.enter-card{background:linear-gradient(175deg,#fbffff,#e6f4f8);border-color:#124a68;box-shadow:6px 7px 0 rgba(9,48,72,.2),0 22px 44px rgba(8,44,68,.26)}
+  .dc-kicker,.tp-kicker,.cc-kicker,.enter-kicker{color:#13759e}
+  .dc-bar{background:#cfe6ee;border-color:rgba(18,74,104,.22)}
+  .enter-bar{background:#cfe6ee}
+  .dc-sec{border-top-color:rgba(18,74,104,.18)}
+  .dc-task{border-bottom-color:rgba(18,74,104,.12)}
+  .dc-task:hover{background:rgba(46,147,207,.12)}
+  .dc-check{background:rgba(247,253,255,.85);border-color:rgba(18,74,104,.3)}
+  .dc-filter{background:rgba(247,253,255,.8);border-color:rgba(18,74,104,.3)}
+  .dc-filter.on{background:#124a68;border-color:#124a68}
+  .cn-tag{background:#f7fdff;border-color:rgba(18,74,104,.6);box-shadow:2px 2.5px 0 rgba(9,48,72,.16)}
+  .rs-label{background:rgba(247,253,255,.97);border-color:rgba(18,74,104,.55);box-shadow:1.5px 2px 0 rgba(9,48,72,.14)}
+  .chapter-node{border-color:#f7fdff}
+  .phase-empty,.add-task-btn{background:rgba(247,253,255,.62);border-color:rgba(18,74,104,.32)}
+  .add-task-btn:hover{background:#eaf8fc}
+  .warm{background:rgba(46,147,207,.1);border-left-color:rgba(25,107,144,.5);color:#274a5e}
+  .dc-close{background:rgba(250,255,255,.85)}
+  .dc-count{background:rgba(46,147,207,.16);border-color:rgba(18,74,104,.22)}
+  .chapter-card{top:54px}
+  .d-card,.task-pop{top:18px;max-height:calc(100% - 112px)}
+  .map-note{color:rgba(239,252,255,.72);text-shadow:0 1px 2px rgba(6,38,58,.35)}
+  .map-note b{color:rgba(255,255,255,.9)}
+  .toast{background:rgba(9,52,80,.95);color:#f2fdff}
+
+  /* dock body + collapsible toggle */
+  .dock-body{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+  .dock-toggle{display:none;flex-shrink:0;height:26px;padding:0 10px;border-radius:99px;border:1.5px solid rgba(18,74,104,.4);background:#f7fdff;font-size:9px;font-weight:800;color:#124a68}
+  .dock-info{border-right-color:rgba(18,74,104,.2)}
+  .dock-info .k{color:#13759e}
+  .chip{background:rgba(240,250,253,.85);border-color:rgba(18,74,104,.22)}
+  .chip:hover{background:#eaf8fc;border-color:rgba(18,74,104,.45)}
+  .chip.active{background:#124a68;border-color:#124a68;color:#f4fdff}
+  .dock-tools{border-left-color:rgba(18,74,104,.2)}
+  .demo-btn,.fit-btn,.dock-back{background:rgba(250,255,255,.9);border-color:rgba(18,74,104,.35)}
+  .demo-btn:hover,.fit-btn:hover,.dock-back:hover{background:#eaf8fc}
+  .demo-btn.active{background:var(--mustard);border-color:#124a68;color:#123a52}
+
+  /* compass */
+  .compass{position:absolute;z-index:50;left:18px;bottom:86px;width:76px;height:76px;opacity:.5;pointer-events:none}
+
   @media (max-width:1080px){
-    .app-nav{display:none}
     .chapter-card{width:154px}
     .d-card,.task-pop{width:340px;right:14px}
     .island-dock{width:calc(100vw - 20px);gap:8px}
@@ -305,104 +341,136 @@ export default `<!DOCTYPE html>
     .d-card{left:10px;right:10px;top:auto;bottom:118px;width:auto;max-height:48vh}
     .task-pop{left:10px;right:10px;top:auto;bottom:118px;width:auto}
     .dock-focus-info small{display:none}
-    .island-dock{bottom:10px;padding:7px 9px}
+    .island-dock{bottom:10px;padding:6px 8px;border-radius:16px;align-items:flex-start;gap:6px}
+    .island-dock.collapsed{width:auto;left:auto;right:12px;transform:none;border-radius:999px;padding:5px 9px}
+    .island-dock.collapsed .dock-body{display:none}
+    .dock-toggle{display:inline-flex;align-items:center}
+    .dock-body{flex-wrap:wrap;gap:6px}
     .dock-tools .demo-label{display:none}
-    .map-note{display:none}
+    .map-note,.compass,.hud-hint{display:none}
     .toast{bottom:100px}
     .island-sign{padding:3px 8px 4px}
     .island-sign b{font-size:12px}
     .island-sign small{display:none}
+    .back-link{font-size:11px;padding:5px 9px}
   }
+
+  /* respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce){
+    .island-float,.island-aura,.island-shadow,.sea-flow i,.sea-glint,
+    .cloud-drift,.cloud-bob,.route-svg path,.boat-bob,.gull-anim,
+    .chapter-node.current,.enter-island,.enter-bar i{animation:none!important}
+    .route-svg path{stroke-dashoffset:0}
+    .cloud-bank{transform:none}
+  }
+  /* 右上角：个人档案入口 */
+  .cap-archive{position:fixed;z-index:85;right:26px;top:12px;display:flex;align-items:center;gap:7px;padding:4px 13px 5px 8px;border:1.6px solid #2b2a4a;border-radius:9px 4px 10px 5px;
+    background:repeating-linear-gradient(180deg,rgba(43,42,74,.045) 0 1px,transparent 1px 7px),linear-gradient(160deg,#fdf7e9,#efdfc2);
+    box-shadow:2px 3px 0 rgba(43,42,74,.15);color:#2b2a4a;text-decoration:none;transform:rotate(-1.2deg);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+  .cap-archive::before{content:"";position:absolute;top:-6px;left:50%;width:26px;height:11px;transform:translateX(-50%) rotate(-4deg);background:rgba(240,179,74,.6);border:1px solid rgba(20,59,82,.18);border-radius:1px}
+  .cap-archive:hover{transform:rotate(0) translateY(-1px);box-shadow:3px 5px 0 rgba(20,59,82,.22);background:linear-gradient(160deg,#fffaf0,#f6e8c9)}
+  .ca-compass{width:27px;height:27px;flex:0 0 auto;display:grid;place-items:center;border:1.4px solid #2b2a4a;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffdf4,#e7d3aa);box-shadow:inset 0 0 0 2px rgba(253,247,233,.85)}
+  .ca-compass svg{width:19px;height:19px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .cap-archive:hover .ca-compass svg{transform:rotate(38deg)}
+  .ca-text small{display:block;font-family:var(--latin);font-size:5.2px;font-weight:800;letter-spacing:1.4px;line-height:1.2;color:#b23a33}
+  .ca-text b{display:block;font-family:var(--kai);font-size:12.5px;font-weight:800;letter-spacing:.8px;line-height:1.15;white-space:nowrap;color:#2b2a4a}
+  .ca-seal{position:absolute;top:-7px;right:-7px;width:18px;height:18px;display:grid;place-items:center;border:1.3px solid #6f201c;border-radius:50%;background:radial-gradient(circle at 34% 28%,#c9483f,#8f2c27);color:#ffe9c9;font-family:var(--kai);font-size:9px;font-weight:800;box-shadow:1px 2px 0 rgba(20,59,82,.2);transform:rotate(9deg)}
+  @media (max-width:760px){.cap-archive{right:12px;top:8px;gap:5px;padding:4px 10px 5px 6px}.ca-text small{display:none}.cap-archive::before{display:none}}
 </style>
-<link rel="stylesheet" href="assets/nav-shell.css">
 </head>
 <body>
+<a class="cap-archive" href="neufire-profile-center.html" title="打开个人中心 · 船长档案">
+  <span class="ca-compass" aria-hidden="true">
+    <svg viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="12.5" fill="none" stroke="#2b2a4a" stroke-width="1"/>
+      <circle cx="16" cy="16" r="9" fill="none" stroke="#2b2a4a" stroke-width=".7" stroke-dasharray="1.5 3"/>
+      <path d="M16 4 L18.6 14.8 16 16 13.4 14.8 Z" fill="#b23a33"/>
+      <path d="M16 28 L13.4 17.2 16 16 18.6 17.2 Z" fill="#2b2a4a" opacity=".55"/>
+      <path d="M4 16 L14.8 13.4 16 16 14.8 18.6 Z" fill="#2b2a4a" opacity=".4"/>
+      <path d="M28 16 L17.2 18.6 16 16 17.2 13.4 Z" fill="#2b2a4a" opacity=".4"/>
+      <circle cx="16" cy="16" r="1.6" fill="#dfa63e" stroke="#2b2a4a" stroke-width=".8"/>
+    </svg>
+  </span>
+  <span class="ca-text"><small>CAPTAIN'S LOG</small><b>个人档案</b></span>
+  <span class="ca-seal" aria-hidden="true">N</span>
+</a>
+
+
+<div id="app" v-cloak>
+<main>
 
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 10a6 6 0 10-12 0c0 5-2 6.5-2 6.5h16S18 15 18 10zM10 20a2 2 0 004 0"/></symbol>
+  <symbol id="i-island-aura" viewBox="0 0 200 80">
+    <ellipse cx="100" cy="42" rx="94" ry="25" fill="#8fdde8" opacity=".5"/>
+    <ellipse cx="100" cy="46" rx="83" ry="21" fill="#c9f3f2" opacity=".75"/>
+    <ellipse cx="100" cy="48" rx="86" ry="22" fill="#f0dfae" opacity=".6"/>
+    <ellipse cx="100" cy="49" rx="80" ry="19" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="12 9" opacity=".85"/>
+  </symbol>
 </svg>
 
-<header class="app-header">
-  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
-  <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">旅行地图</a>
-    <a class="active" href="neufire-learning-dungeon.html">学习副本</a>
-    <a href="neufire-buddy-space.html">同航伙伴</a>
-    <a href="neufire-learning-profile.html">学习画像</a>
-    <a href="neufire-message-center.html">消息中心</a>
-    <a href="neufire-assistant.html">AI助手</a>
-    <a href="neufire-profile-center.html">个人中心</a>
-  </nav>
-  <div class="header-right">
-    <span class="week-chip">第 10 周 · 周四</span>
-    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
-    <button class="round-btn" title="消息中心" onclick="location.href='neufire-message-center.html'"><svg class="ico"><use href="#i-bell"/></svg></button>
-    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
-  </div>
-</header>
+<!-- full-viewport sea: keeps water continuous while the world pans/zooms -->
+  <div class="sea-flow f1"><i></i></div>
+  <div class="sea-flow f2"><i></i></div>
+  <div class="sea-flow f3"><i></i></div>
+  <div class="sea-glint"></div>
 
-<main id="app" class="map-shell" v-cloak>
-  <div class="sea-pattern"></div>
-  <div class="cloud c1"></div>
-  <div class="cloud c2"></div>
+  <div class="cloud-bank" v-for="(bank,bi) in cloudBanks" :key="'cb'+bi" :style="{'--pf':bank.factor}">
+    <div class="cloud-drift" v-for="(c,ci) in bank.items" :key="ci"
+         :style="{top:c.top,animationDuration:c.dur+'s',animationDelay:c.delay+'s',opacity:c.op}">
+      <div class="cloud-bob" :style="{animationDuration:(c.dur*.46)+'s',animationDelay:c.delay+'s'}">
+        <div class="cloud-scale" :style="{transform:'scale('+c.scale+')'}">
+          <svg class="cloud-svg" :width="c.w" :height="c.w*.5" viewBox="0 0 120 60" aria-hidden="true">
+            <g fill="#f6fdff">
+              <rect x="10" y="26" width="100" height="24" rx="12"/>
+              <circle cx="34" cy="30" r="17"/>
+              <circle cx="62" cy="22" r="22"/>
+              <circle cx="90" cy="31" r="15"/>
+            </g>
+            <path d="M14 47h92" stroke="#dff2f8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="map-viewport" ref="viewport"
        @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag"
        @wheel.prevent="onWheel">
     <div class="map-world" :class="{dragging,'has-focus':!!focusId}" :style="{transform:worldTransform}">
-      <svg class="sea-deco" viewBox="0 0 2700 2100" aria-hidden="true">
-        <defs>
-          <pattern id="wavePat" width="112" height="56" patternUnits="userSpaceOnUse">
-            <path d="M8 36 q12 -9 24 0 t24 0 t24 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="2700" height="2100" fill="url(#wavePat)" opacity=".34"/>
-        <g opacity=".8">
-          <g transform="translate(352,438)">
-            <ellipse cx="0" cy="11" rx="42" ry="14" fill="#c9d3c0"/>
-            <ellipse cx="0" cy="4" rx="29" ry="10" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
-            <path d="M-7 2 l3 -13 3 13" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1"/>
-            <ellipse cx="19" cy="10" rx="6" ry="4" fill="#d6cfba" stroke="#2b2a4a" stroke-width="1"/>
-          </g>
-          <g transform="translate(2252,476)">
-            <ellipse cx="0" cy="11" rx="38" ry="13" fill="#c9d3c0"/>
-            <ellipse cx="0" cy="4" rx="26" ry="9" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
-            <ellipse cx="-15" cy="9" rx="6" ry="4" fill="#d6cfba" stroke="#2b2a4a" stroke-width="1"/>
-          </g>
-          <g transform="translate(336,1518)">
-            <ellipse cx="0" cy="11" rx="36" ry="12" fill="#c9d3c0"/>
-            <ellipse cx="0" cy="4" rx="24" ry="9" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
-            <path d="M4 3 l3 -12 3 12" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1"/>
-          </g>
-          <g transform="translate(2268,1454)">
-            <ellipse cx="0" cy="11" rx="44" ry="14" fill="#c9d3c0"/>
-            <ellipse cx="0" cy="4" rx="31" ry="10" fill="#aebca0" stroke="#2b2a4a" stroke-width="1.3"/>
-            <ellipse cx="17" cy="10" rx="7" ry="4.5" fill="#d6cfba" stroke="#2b2a4a" stroke-width="1"/>
-            <path d="M-16 2 l3 -13 3 13" fill="#6f8f5f" stroke="#2b2a4a" stroke-width="1"/>
-          </g>
-        </g>
-        <g transform="translate(2288,1606)" opacity=".32" fill="none" stroke="#2b2a4a" stroke-width="1.4">
-          <circle r="46"/>
-          <circle r="30" stroke-dasharray="2 6"/>
-          <path d="M0 -58 L8 -9 0 0 -8 -9 Z" fill="#2b2a4a" stroke="none"/>
-          <path d="M0 58 L8 9 0 0 -8 9 Z" fill="#2b2a4a" stroke="none" opacity=".45"/>
-          <path d="M-58 0 L-9 8 0 0 -9 -8 Z" fill="#2b2a4a" stroke="none" opacity=".45"/>
-          <path d="M58 0 L9 8 0 0 9 -8 Z" fill="#2b2a4a" stroke="none" opacity=".45"/>
-          <text x="0" y="-68" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="800" fill="#2b2a4a" stroke="none">N</text>
-        </g>
+
+      <svg class="sea-deco" viewBox="0 0 2600 1500" aria-hidden="true" v-html="seaDecor"></svg>
+      <svg class="route-svg" viewBox="0 0 2600 1500" aria-hidden="true">
+        <path v-if="routeD" :d="routeD"/>
       </svg>
-      <svg class="route-svg" viewBox="0 0 2700 2100" aria-hidden="true">
-        <path v-for="r in routes" :key="r.id" :d="r.d" :style="{stroke:r.color}"/>
-      </svg>
+
+      <!-- 左侧海岸贴图（图像一左半部分） -->
+<!-- sailboat / raft dock -->
+      <div class="boat" :style="{left:boat.x+'px',top:boat.y+'px'}">
+        <div class="boat-bob">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <ellipse cx="60" cy="90" rx="34" ry="8" fill="#0b4666" opacity=".26"/>
+            <path d="M26 76 Q60 96 94 76 L84 92 Q60 104 36 92 Z" fill="#b07a45" stroke="#6d4526" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M34 77 H88" stroke="#f0dfae" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M60 78 V28" stroke="#6d4526" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M63 34 L94 73 H63 Z" fill="#fbfeff" stroke="#124a68" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M57 42 L32 73 H57 Z" fill="#dcf3fa" stroke="#124a68" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M60 28 L74 21 L67 35 Z" fill="#e2553f" stroke="#8f2f24" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="boat-tag">码头 · 出发</div>
+      </div>
 
       <!-- home island -->
       <div class="island home" :class="{selected:selected==='home'}" data-island="home" :style="pos(home)">
         <div class="island-float" style="animation-delay:-1.2s">
+          <div class="island-shadow" style="animation-delay:-1.2s"></div>
+          <div class="island-aura" style="animation-delay:-1.2s">
+            <svg viewBox="0 0 200 80" aria-hidden="true"><use href="#i-island-aura"/></svg>
+          </div>
           <img class="island-img" :src="home.art.src" alt="">
-          <img class="home-cat" src="assets/lucky-sticker.png" alt="Lucky">
-          <div class="island-tag" :style="{background:homeChecked?'#6f8f5f':'#b23a33'}">
+          <img class="home-cat" src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky">
+          <div class="island-tag" :style="{background:homeChecked?'#4f9e74':'#e2553f'}">
             {{ homeChecked ? '✓ 今日已打卡' : '✦ 今日待打卡' }}
           </div>
           <div class="island-sign">
@@ -416,6 +484,10 @@ export default `<!DOCTYPE html>
            :class="{selected:selected===o.course.id, focused:focusId===o.course.id, many:o.course.tasks.length>4, dense:o.course.tasks.length>8}"
            :data-island="o.course.id" :style="pos(o)">
         <div class="island-float" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}">
+          <div class="island-shadow" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}"></div>
+          <div class="island-aura" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}">
+            <svg viewBox="0 0 200 80" aria-hidden="true"><use href="#i-island-aura"/></svg>
+          </div>
           <img class="island-img" :src="focusId===o.course.id ? o.art.route.src : o.art.src" alt="">
           <div class="island-tag" :style="{background:o.course.color}">
             {{ courseDone(o.course) }}/{{ o.course.tasks.length }} 任务
@@ -495,7 +567,7 @@ export default `<!DOCTYPE html>
       <h2 class="dc-title">Lucky 的小岛</h2>
       <div class="dc-meta">不管这学期几门课，这里永远亮着灯</div>
       <div class="home-lucky">
-        <img src="assets/lucky-sticker.png" alt="Lucky">
+        <img src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky">
         <div><b>Lucky</b><small>{{ petMood }}</small></div>
         <span class="home-points">✦ {{ points }} 学识</span>
       </div>
@@ -547,43 +619,52 @@ export default `<!DOCTYPE html>
 
   <div class="map-note" v-show="!focusId"><b>THE SEMESTER SEA</b><br>ONE COURSE · ONE ISLAND</div>
 
-  <!-- dock -->
+  <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="35" fill="none" stroke="#eafcff" stroke-width="1.5" opacity=".7"/>
+    <circle cx="50" cy="50" r="25" fill="none" stroke="#eafcff" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/>
+    <path d="M50 17 L57 50 L50 44 L43 50 Z" fill="#eafcff" opacity=".85"/>
+    <path d="M50 83 L43 50 L50 56 L57 50 Z" fill="#eafcff" opacity=".35"/>
+    <text x="50" y="12" text-anchor="middle" font-family="Segoe UI" font-size="10" font-weight="800" fill="#eafcff" opacity=".9">N</text>
+  </svg>
 
   <!-- dock -->
-  <section class="island-dock">
-    <template v-if="!focusId">
-      <div class="dock-info">
-        <span class="k">SEMESTER SEA</span>
-        <b>{{ courses.length }} 座课程岛</b>
-        <small>已完成 {{ totalDone }}/{{ totalTasks }}</small>
-      </div>
-      <div class="dock-chips">
-        <button class="chip" :class="{active:selected==='home'}" @click="selectChip('home')">
-          <span class="cdot" style="background:#dfa63e"></span>本岛
-        </button>
-        <button v-for="c in courses" :key="c.id" class="chip" :class="{active:selected===c.id}" @click="selectChip(c.id)">
-          <span class="cdot" :style="{background:c.color}"></span>{{ c.name }}
-          <em>{{ courseDone(c) }}/{{ c.tasks.length }}</em>
-        </button>
-      </div>
-      <div class="dock-tools">
-        <span class="demo-label">学期</span>
-        <button class="demo-btn" :class="{active:semester===1}" @click="setSemester(1)">大一上</button>
-        <button class="demo-btn" :class="{active:semester===2}" @click="setSemester(2)">大一下</button>
-        <button class="fit-btn" @click="applyFit()">全图</button>
-      </div>
-    </template>
-    <template v-else-if="focusCourse">
-      <button class="dock-back" @click="exitFocus">← 返回群岛</button>
-      <div class="dock-focus-info">
-        <span class="cdot" :style="{background:focusCourse.color}"></span>
-        <b>{{ focusCourse.name }}</b>
-        <small>{{ focusChapters.length }} 个章节 · {{ focusCourse.tasks.length }} 个任务 · 点章节看任务</small>
-      </div>
-      <div class="dock-flex"></div>
-      <span class="dock-progress">{{ courseDone(focusCourse) }}/{{ focusCourse.tasks.length }} 任务</span>
-      <button class="fit-btn" @click="openCourseCard">任务清单</button>
-    </template>
+  <section class="island-dock" :class="{collapsed:!dockOpen}">
+    <button class="dock-toggle" @click="dockOpen=!dockOpen">{{ dockOpen ? '收起' : '课程' }}</button>
+    <div class="dock-body">
+      <template v-if="!focusId">
+        <div class="dock-info">
+          <span class="k">SEMESTER SEA</span>
+          <b>{{ courses.length }} 座课程岛</b>
+          <small>已完成 {{ totalDone }}/{{ totalTasks }}</small>
+        </div>
+        <div class="dock-chips">
+          <button class="chip" :class="{active:selected==='home'}" @click="selectChip('home')">
+            <span class="cdot" style="background:#dfa63e"></span>本岛
+          </button>
+          <button v-for="c in courses" :key="c.id" class="chip" :class="{active:selected===c.id}" @click="selectChip(c.id)">
+            <span class="cdot" :style="{background:c.color}"></span>{{ c.name }}
+            <em>{{ courseDone(c) }}/{{ c.tasks.length }}</em>
+          </button>
+        </div>
+        <div class="dock-tools">
+          <span class="demo-label">学期</span>
+          <button class="demo-btn" :class="{active:semester===1}" @click="setSemester(1)">大一上</button>
+          <button class="demo-btn" :class="{active:semester===2}" @click="setSemester(2)">大一下</button>
+          <button class="fit-btn" @click="applyFit()">全图</button>
+        </div>
+      </template>
+      <template v-else-if="focusCourse">
+        <button class="dock-back" @click="exitFocus">← 返回群岛</button>
+        <div class="dock-focus-info">
+          <span class="cdot" :style="{background:focusCourse.color}"></span>
+          <b>{{ focusCourse.name }}</b>
+          <small>{{ focusChapters.length }} 个章节 · {{ focusCourse.tasks.length }} 个任务 · 点章节看任务</small>
+        </div>
+        <div class="dock-flex"></div>
+        <span class="dock-progress">{{ courseDone(focusCourse) }}/{{ focusCourse.tasks.length }} 任务</span>
+        <button class="fit-btn" @click="openCourseCard">任务清单</button>
+      </template>
+    </div>
   </section>
 
   <div class="enter-mask" v-if="enter">
@@ -599,25 +680,14 @@ export default `<!DOCTYPE html>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
 
-  <!-- full-screen entrance -->
-  <transition name="gate-fade" appear>
-    <div class="gate" v-if="gateShow" @click="closeGate">
-      <div class="gate-card">
-        <div class="gate-box gate-welcome">欢迎进入学习副本</div>
-        <div class="gate-box gate-chapter">{{ semesterInfo.chapter }}·{{ semesterInfo.term }}</div>
-        <div class="gate-title">
-          <span v-for="(ch,i) in gateChars" :key="i" class="gate-char" :style="{animationDelay:(.95+i*.13).toFixed(2)+'s'}">{{ ch }}</span>
-        </div>
-        <div class="gate-hint">点击任意处进入</div>
-      </div>
-    </div>
-  </transition>
 </main>
+</div>
 
 <script>
 const {createApp} = Vue;
 
-const WORLD_W=2700, WORLD_H=2100;
+const WORLD_W=2600, WORLD_H=1500;
+const BOAT={x:Math.round(WORLD_W*.26),y:Math.round(WORLD_H*.75)};
 const LS_KEY='lucky-checkin-cafe-v1';
 const DU_KEY='lucky-dungeon-v2';
 
@@ -719,22 +789,23 @@ const SEMESTERS=[
 ];
 
 /* ---------- island artwork (transparent PNG) ---------- */
-const HOME_ART={src:'assets/island/clean/home.png',w:775,h:745};
+const HOME_ART={src:'assets/pages/dungeon/islands/home.webp',w:775,h:745};
+/* 左侧海岸贴图（从 sea-town 抠出的图像一左半部分） */
 const ISLAND_ART=[
-  {src:'assets/island/clean/code.png',w:815,h:520,
-   route:{src:'assets/rout-map/clean/route-code.png',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},
-  {src:'assets/island/clean/art.png',w:820,h:641,
-   route:{src:'assets/rout-map/clean/route-art.png',w:446,h:424,pts:[[23,85],[48,57],[66,25],[82,54]]}},
-  {src:'assets/island/clean/city.png',w:729,h:694,
-   route:{src:'assets/rout-map/clean/route-city.png',w:645,h:423,pts:[[34,70],[43,52],[57,32],[64,72]]}},
-  {src:'assets/island/clean/campus.png',w:735,h:545,
-   route:{src:'assets/rout-map/clean/route-campus.png',w:591,h:395,pts:[[20,56],[45,31],[72,45],[70,72]]}},
-  {src:'assets/island/clean/mountain.png',w:773,h:654,
-   route:{src:'assets/rout-map/clean/route-mountain.png',w:489,h:394,pts:[[27,51],[47,36],[69,25],[82,71]]}},
-  {src:'assets/island/clean/ruins.png',w:781,h:566,
-   route:{src:'assets/rout-map/clean/route-ruins.png',w:572,h:403,pts:[[33,52],[42,36],[62,24],[77,72]]}},
-  {src:'assets/island/clean/observatory.png',w:775,h:588,
-   route:{src:'assets/rout-map/clean/route-observatory.png',w:529,h:407,pts:[[26,59],[46,48],[70,32],[66,76]]}}
+  {src:'assets/pages/dungeon/islands/code.webp',w:815,h:520,
+   route:{src:'assets/pages/dungeon/routes/route-code.webp',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},
+  {src:'assets/pages/dungeon/islands/art.webp',w:820,h:641,
+   route:{src:'assets/pages/dungeon/routes/route-art.webp',w:446,h:424,pts:[[23,85],[48,57],[66,25],[82,54]]}},
+  {src:'assets/pages/dungeon/islands/city.webp',w:729,h:694,
+   route:{src:'assets/pages/dungeon/routes/route-city.webp',w:645,h:423,pts:[[34,70],[43,52],[57,32],[64,72]]}},
+  {src:'assets/pages/dungeon/islands/campus.webp',w:735,h:545,
+   route:{src:'assets/pages/dungeon/routes/route-campus.webp',w:591,h:395,pts:[[20,56],[45,31],[72,45],[70,72]]}},
+  {src:'assets/pages/dungeon/islands/mountain.webp',w:773,h:654,
+   route:{src:'assets/pages/dungeon/routes/route-mountain.webp',w:489,h:394,pts:[[27,51],[47,36],[69,25],[82,71]]}},
+  {src:'assets/pages/dungeon/islands/ruins.webp',w:781,h:566,
+   route:{src:'assets/pages/dungeon/routes/route-ruins.webp',w:572,h:403,pts:[[33,52],[42,36],[62,24],[77,72]]}},
+  {src:'assets/pages/dungeon/islands/observatory.webp',w:775,h:588,
+   route:{src:'assets/pages/dungeon/routes/route-observatory.webp',w:529,h:407,pts:[[26,59],[46,48],[70,32],[66,76]]}}
 ];
 
 /* ---------- tiny helpers ---------- */
@@ -1029,6 +1100,110 @@ function sampleRoute(pts,count,t0,t1){
   return out;
 }
 
+/* ---------- flat illustrated sea decor (coast / trees / reefs / buoys) ---------- */
+const COAST_PTS=[
+  [[-150,-150],[520,-150],[665,25],[590,170],[645,295],[480,345],[390,455],[240,425],[140,315],[30,365],[-150,285]],
+  [[1890,-150],[2770,-150],[2770,545],[2480,490],[2385,350],[2185,315],[2105,195],[1965,220],[1870,95]],
+  [[2770,1030],[2770,1650],[1420,1650],[1505,1455],[1700,1395],[1820,1235],[2015,1175],[2225,1220],[2435,1125],[2615,1170]]
+];
+const COAST_TREES=[
+  [150,130,1.05],[300,180,.9],[455,120,1.1],[575,225,.95],[650,140,.85],[95,330,.95],[265,315,1.05],[430,345,.9],
+  [1975,120,.95],[2125,155,1.05],[2285,135,.9],[2445,240,1.0],[2560,155,.9],[2045,255,.85],[2275,300,.9],
+  [1605,1475,1.0],[1790,1395,.95],[1965,1335,1.05],[2145,1275,.95],[2335,1315,1.0],[2510,1245,.9],
+  /* 右上大岛 · 成片森林 */
+  [1935,300,.95],[2050,355,1.0],[2175,320,.9],[2305,395,1.0],[2435,330,.95],[2545,395,.9],[2650,300,.95],
+  [2110,455,1.0],[2255,470,.9],[2400,455,1.05],[2550,485,.95],[2660,420,.85],[1995,420,.9],[2330,215,.85],[2500,300,.9],
+  /* 右下大岛 · 成片森林 */
+  [1545,1560,1.0],[1690,1515,.95],[1840,1440,1.05],[2015,1390,.95],[2185,1330,1.0],[2360,1370,.95],[2535,1305,.9],
+  [1745,1400,.9],[1905,1310,.95],[2075,1255,.9],[2255,1240,.95],[2435,1265,.9],[2620,1330,.85],[2190,1180,.85]
+];
+const TREE_PALS=[['#4c9b60','#64b873','#83cf80'],['#3d8d67','#5aad7a','#7ccb88'],['#55a259','#74bd6d','#95d68a']];
+function flatTree(x,y,s,pal){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="15" rx="12" ry="3.6" fill="#0a3f5c" opacity=".22"/>'
+    +'<rect x="-2.4" y="1" width="4.8" height="13" rx="2.2" fill="#8a5a34"/>'
+    +'<circle cx="-8" cy="0" r="10" fill="'+pal[0]+'"/>'
+    +'<circle cx="8" cy="-1" r="10.5" fill="'+pal[1]+'"/>'
+    +'<circle cx="0" cy="-11" r="11.5" fill="'+pal[2]+'"/>'
+    +'<circle cx="-4" cy="-5" r="8" fill="'+pal[1]+'" opacity=".92"/>'
+    +'<circle cx="-2" cy="-14" r="4.6" fill="#b7e9a2" opacity=".55"/>'
+    +'</g>';
+}
+function centroid(pts){
+  let x=0,y=0;
+  pts.forEach(function(p){x+=p[0];y+=p[1];});
+  return [x/pts.length,y/pts.length];
+}
+function scalePts(pts,k,cx,cy,dy){
+  return pts.map(function(p){return [cx+(p[0]-cx)*k,cy+(p[1]-cy)*k+(dy||0)];});
+}
+function landSvg(pts){
+  const c=centroid(pts);
+  const outer=smoothClosed(pts);
+  const sand=smoothClosed(scalePts(pts,.952,c[0],c[1],0));
+  const grass=smoothClosed(scalePts(pts,.875,c[0],c[1],-14));
+  return '<g>'
+    +'<path d="'+outer+'" fill="#073b59" opacity=".24" transform="translate(0,22)"/>'
+    +'<path d="'+outer+'" fill="#a6e9f1"/>'
+    +'<path d="'+outer+'" fill="none" stroke="#e9feff" stroke-width="10" opacity=".7" stroke-linejoin="round"/>'
+    +'<path d="'+sand+'" fill="#f0dfae"/>'
+    +'<path d="'+sand+'" fill="none" stroke="#ffffff" stroke-width="5" opacity=".7" stroke-linejoin="round"/>'
+    +'<path d="'+grass+'" fill="#74b458"/>'
+    +'<path d="'+grass+'" fill="#8fca6b" transform="translate(0,-8)"/>'
+    +'<path d="'+grass+'" fill="none" stroke="#a9dd82" stroke-width="5" opacity=".45" transform="translate(0,-8)"/>'
+    +'</g>';
+}
+function reefSvg(x,y,s,rot){
+  return '<g transform="translate('+x+','+y+') rotate('+rot+') scale('+s+')">'
+    +'<ellipse cx="0" cy="8" rx="26" ry="7" fill="#0a4160" opacity=".22"/>'
+    +'<path d="M-24 6 Q-28 -4 -15 -9 Q-6 -15 3 -9 Q10 -16 20 -8 Q27 -2 22 6 Z" fill="#7f9fae" stroke="#5f8394" stroke-width="1.5" stroke-linejoin="round"/>'
+    +'<path d="M-14 -1 Q-6 -8 2 -3" fill="none" stroke="#c6dde5" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>'
+    +'<path d="M-30 10 q8 -5 16 0 q8 5 16 0" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>'
+    +'</g>';
+}
+function buoySvg(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="7" rx="10" ry="3.4" fill="#0a3f5c" opacity=".28"/>'
+    +'<circle cx="0" cy="0" r="7" fill="#e2553f"/>'
+    +'<path d="M-7 0 H7" stroke="#fff5e8" stroke-width="3"/>'
+    +'<path d="M0 -7 V-13" stroke="#6d4526" stroke-width="2"/>'
+    +'<circle cx="0" cy="-14" r="2.2" fill="#ffd166"/>'
+    +'<path d="M-13 6 q6 -4 12 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>'
+    +'</g>';
+}
+function waveArcSvg(x,y,w,o){
+  return '<path d="M'+x+' '+y+' q'+(w*.25)+' -13 '+(w*.5)+' 0 t'+(w*.5)+' 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="'+(o||.35)+'"/>';
+}
+function gullSvg(x,y,s){
+  return '<path d="M'+x+' '+y+' q'+(6*s)+' '+(-7*s)+' '+(12*s)+' 0 q'+(6*s)+' '+(-7*s)+' '+(12*s)+' 0" fill="none" stroke="#eafcff" stroke-width="'+(2.2*s)+'" stroke-linecap="round" opacity=".75"/>';
+}
+function buildSeaDecor(){
+  let out='';
+  COAST_PTS.forEach(function(p,i){if(i===0||i===2)return;out+=landSvg(p);});
+  COAST_TREES.forEach(function(t,i){if(t[0]<700||t[1]>1150)return;out+=flatTree(t[0],t[1],t[2],TREE_PALS[i%3]);});
+  out+=reefSvg(2110,930,1.15,-8)+reefSvg(1570,1070,.85,6)+reefSvg(1190,760,.7,-4)+reefSvg(2250,1120,1.2,10);
+  out+=buoySvg(1300,1085,1)+buoySvg(2160,1015,.9)+buoySvg(1700,450,.85)+buoySvg(1880,870,.9);
+  out+=waveArcSvg(1130,700,130,.32)+waveArcSvg(1600,1050,160,.3)+waveArcSvg(2280,560,110,.28)+waveArcSvg(980,900,100,.26)+waveArcSvg(2050,1180,140,.3);
+  out+=gullSvg(1180,300,1)+gullSvg(1260,268,.8);
+  return out;
+}
+const CLOUD_BANKS=[
+  {factor:.45,items:[
+    {top:'7%',dur:88,delay:-34,scale:.8,w:150,op:.55},
+    {top:'26%',dur:76,delay:-12,scale:.65,w:118,op:.45}
+  ]},
+  {factor:.75,items:[
+    {top:'4%',dur:64,delay:-48,scale:1.0,w:190,op:.72},
+    {top:'18%',dur:58,delay:-26,scale:.8,w:150,op:.6},
+    {top:'36%',dur:82,delay:-66,scale:.7,w:130,op:.45}
+  ]},
+  {factor:1,items:[
+    {top:'10%',dur:44,delay:-18,scale:1.15,w:210,op:.8},
+    {top:'26%',dur:52,delay:-40,scale:.9,w:170,op:.6},
+    {top:'40%',dur:67,delay:-8,scale:.72,w:136,op:.4}
+  ]}
+];
+
 createApp({
   data(){
     let dun={},shared={};
@@ -1040,10 +1215,11 @@ createApp({
       : {food:2,mood:72};
     return {
       semester: (dun.semester===2||dun.dataset===12)?2:1,
-      courses:[], islands:[], routes:[],
-      home:{id:'home',x:WORLD_W/2,y:WORLD_H/2,r:230,art:HOME_ART},
+      courses:[], islands:[], routeD:'',
+      home:{id:'home',x:Math.round(WORLD_W*.34),y:Math.round(WORLD_H*.34),r:180,art:HOME_ART},
+      boat:{x:BOAT.x,y:BOAT.y},
+      seaDecor:buildSeaDecor(), cloudBanks:CLOUD_BANKS, dockOpen:false,
       selected:'home', cardOpen:false, focusId:'', activeTaskId:'', activeChapterName:'', enter:null,
-      gateShow:true,
       taskFilter:'all',
       taskFilters:[{id:'all',label:'全部'},{id:'todo',label:'未完成'},{id:'done',label:'已完成'}],
       cam:{s:.5,tx:0,ty:0}, fitS:.5,
@@ -1063,7 +1239,6 @@ createApp({
     selectedCourse(){return this.courses.find(c=>c.id===this.selected)||null;},
     focusCourse(){return this.courses.find(c=>c.id===this.focusId)||null;},
     semesterInfo(){return SEMESTERS[this.semester-1];},
-    gateChars(){return this.semesterInfo.title.split('');},
     selectedTasks(){
       const c=this.selectedCourse;
       if(!c)return [];
@@ -1115,7 +1290,6 @@ createApp({
     this.applyFit(false);
   },
   mounted(){
-    this._gateT=setTimeout(()=>{this.gateShow=false;},4000);
     window.addEventListener('resize',()=>{
       if(this.focusId)this.focusIsland(this.focusId,true);
       else this.applyFit(false);
@@ -1146,28 +1320,19 @@ createApp({
       });
     },
     layoutIslands(){
-      const cx=WORLD_W/2, cy=WORLD_H/2;
-      this.home={id:'home',x:cx,y:cy,r:230,art:HOME_ART};
-      const n=this.courses.length;
-      const innerCount=n<=6?n:Math.ceil(n/2);
-      const outerCount=n<=6?0:n-innerCount;
+      /* 新布局：海岸贴图在左侧上下充满，课程岛群整体偏左下，home 在岛群上方 */
+      const SLOTS=[
+        {x:.34,y:.62},{x:.46,y:.58},{x:.58,y:.61},
+        {x:.34,y:.80},{x:.46,y:.83},{x:.58,y:.77}
+      ];
+      this.home={id:'home',x:Math.round(WORLD_W*.34),y:Math.round(WORLD_H*.34),r:180,art:HOME_ART};
       const list=[];
       this.courses.forEach((c,i)=>{
-        let ang,rad;
-        if(n<=6){
-          ang=-Math.PI/2+(i/n)*Math.PI*2;
-          rad=n<=3?410:480;
-        }else{
-          const isInner=i<innerCount;
-          const cnt=isInner?innerCount:outerCount;
-          const idx=isInner?i:i-innerCount;
-          ang=-Math.PI/2+((idx+(isInner?0:.5))/cnt)*Math.PI*2;
-          rad=isInner?490:800;
-        }
-        ang+=(this.hash(c.id)-.5)*.10;
-        rad+=(this.hash(c.id+'r')-.5)*40;
-        const x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad;
-        const r=182+Math.min(c.tasks.length,6)*5;
+        const slot=SLOTS[i%SLOTS.length];
+        const lap=Math.floor(i/SLOTS.length);
+        const x=Math.round(slot.x*WORLD_W+(lap?lap*34:0));
+        const y=Math.round(slot.y*WORLD_H-(lap?lap*26:0));
+        const r=170;
         const undone=c.tasks.filter(t=>!t.done);
         const cur=undone.length?Math.min.apply(null,undone.map(t=>phaseOfWeek(t.week))):PHASES.length-1;
         const art=ISLAND_ART[i%ISLAND_ART.length];
@@ -1182,17 +1347,12 @@ createApp({
           chapterNodes:nodes
         });
       });
-      this.routes=list.map(o=>{
-        const dx=o.x-cx,dy=o.y-cy,len=Math.max(1,Math.hypot(dx,dy));
-        const ux=dx/len,uy=dy/len;
-        const sx=cx+ux*this.home.r*.78, sy=cy+uy*this.home.r*.78;
-        const ex=o.x-ux*o.r*.62, ey=o.y-uy*o.r*.62;
-        const curve=(this.hash(o.course.id+'c')-.5)*90;
-        const mx=(sx+ex)/2+(-uy)*curve, my=(sy+ey)/2+ux*curve;
-        return {id:o.course.id,color:o.course.color,
-          d:'M'+sx.toFixed(1)+','+sy.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1)};
-      });
       this.islands=list;
+      /* 探索航线：本岛 → 码头 → 岛三 → 岛五 → 岛四 → 岛六 → 岛二 → 岛一 */
+      const pts=[[this.home.x,this.home.y],[BOAT.x,BOAT.y]];
+      [2,4,3,5,1,0].forEach(function(k){if(list[k])pts.push([list[k].x,list[k].y]);});
+      list.forEach(function(o,k){if(k>5)pts.push([o.x,o.y]);});
+      this.routeD=routePathD(pts);
     },
     pos(o){
       const art=(o.course&&this.focusId===o.course.id)?o.art.route:o.art;
@@ -1209,21 +1369,21 @@ createApp({
     },
     progressOf(c){return c.tasks.length?Math.round(this.courseDone(c)/c.tasks.length*100):0;},
     computeFit(){
+      let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
       const items=[this.home].concat(this.islands);
-      let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
       items.forEach(o=>{
         const e=o.r*1.08+16;
         minX=Math.min(minX,o.x-e);maxX=Math.max(maxX,o.x+e);
         minY=Math.min(minY,o.y-e);maxY=Math.max(maxY,o.y+e+18);
       });
       const vw=innerWidth,vh=innerHeight;
-      const padL=24,padR=24,padT=24,padB=124;
+      const padL=24,padR=24,padT=24,padB=104;
       const aw=Math.max(200,vw-padL-padR), ah=Math.max(160,vh-padT-padB);
       const bw=Math.max(1,maxX-minX), bh=Math.max(1,maxY-minY);
       const s=Math.min(aw/bw,ah/bh,1.15);
       return {s:s,
-        tx:padL+aw/2-s*(minX+maxX)/2,
-        ty:padT+ah/2-s*(minY+maxY)/2};
+        tx:(vw-s*bw)/2-s*minX,
+        ty:padT+(ah-s*bh)/2-s*minY};
     },
     applyFit(){
       this.cam=this.computeFit();
@@ -1232,8 +1392,8 @@ createApp({
     clampCam(){
       const vw=innerWidth,vh=innerHeight,s=this.cam.s;
       const w=WORLD_W*s,h=WORLD_H*s;
-      if(w>vw){this.cam.tx=Math.min(40,Math.max(vw-w-40,this.cam.tx));}
-      if(h>vh){this.cam.ty=Math.min(40,Math.max(vh-h-40,this.cam.ty));}
+      if(w>vw){this.cam.tx=Math.min(40,Math.max(vw-w-180,this.cam.tx));}
+      if(h>vh){this.cam.ty=Math.min(40,Math.max(vh-h-180,this.cam.ty));}
     },
     focusIsland(id,keep){
       const o=this.islands.find(i=>i.course.id===id);
@@ -1359,15 +1519,10 @@ createApp({
       try{this.$refs.viewport.setPointerCapture(e.pointerId)}catch(_){}
     },
     onDrag(e){
+      /* 固定地图：禁用拖动，仅用于区分点击与拖拽 */
       if(!this.dragging||!this.dragStart)return;
       const dx=e.clientX-this.dragStart.x,dy=e.clientY-this.dragStart.y;
-      const dist=Math.hypot(dx,dy);
-      if(dist>5){
-        this.moved=Math.max(this.moved,dist);
-        this.cam.tx=this.dragStart.tx+dx;
-        this.cam.ty=this.dragStart.ty+dy;
-        this.clampCam();
-      }
+      if(Math.hypot(dx,dy)>5)this.moved=Math.max(this.moved,6);
     },
     endDrag(){
       if(this.dragging&&this.moved<6){
@@ -1385,14 +1540,19 @@ createApp({
       this.dragging=false;this.dragStart=null;this.pressTarget=null;
     },
     onWheel(e){
-      const old=this.cam.s;
-      const ns=Math.min(2.8,Math.max(this.fitS*.7,old*Math.exp(-e.deltaY*.0012)));
-      if(Math.abs(ns-old)<1e-4)return;
-      const mx=e.clientX,my=e.clientY-54;
-      this.cam.tx=mx-(mx-this.cam.tx)*(ns/old);
-      this.cam.ty=my-(my-this.cam.ty)*(ns/old);
-      this.cam.s=ns;
-      this.clampCam();
+      /* 固定地图：禁用滚轮缩放 */
+    },
+    onParallax(e){
+      if(this._parRaf)return;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const x=e.clientX,y=e.clientY;
+      this._parRaf=requestAnimationFrame(()=>{
+        this._parRaf=0;
+        const shell=this.$refs.shell;
+        if(!shell)return;
+        shell.style.setProperty('--mx',(((x/innerWidth)-.5)*2).toFixed(3));
+        shell.style.setProperty('--my',(((y/innerHeight)-.5)*2).toFixed(3));
+      });
     },
     toggleTask(course,task){
       const was=task.done;
@@ -1423,10 +1583,6 @@ createApp({
       this.pet.mood=Math.min(100,this.pet.mood+5);
       this.saveShared();this.saveDungeon();
       this.toastMsg('在小岛打卡成功 · +20 学识');
-    },
-    closeGate(){
-      clearTimeout(this._gateT);
-      this.gateShow=false;
     },
     setSemester(n){
       if(n===this.semester)return;
@@ -1467,7 +1623,6 @@ createApp({
   }
 }).mount('#app');
 </script>
-<script src="assets/nav-shell.js" defer></script>
 </body>
 </html>
 `;

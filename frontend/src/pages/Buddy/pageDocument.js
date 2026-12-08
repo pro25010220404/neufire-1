@@ -797,7 +797,7 @@ export default `<!DOCTYPE html>
     </div>
     <a class="boat-beacon" :class="{alert:beaconUnread}" href="neufire-message-center.html" :aria-label="beaconUnread ? '灯塔有新消息，查看消息中心' : '前往消息中心'" title="灯塔灯号 · 点击查看消息">
       <span class="beacon-beam" aria-hidden="true"></span>
-      <img src="assets/boats/lighthouse.webp" alt="灯塔">
+      <img src="assets/pages/buddy/boats/lighthouse.webp" alt="灯塔">
       <span class="beacon-lamp" aria-hidden="true"></span>
       <span class="beacon-flash" aria-hidden="true"></span>
       <span class="beacon-badge" v-if="beaconUnread">1</span>
@@ -1083,7 +1083,7 @@ export default `<!DOCTYPE html>
 
               <div class="room-pet" @click.stop="petLucky" role="button" tabindex="0" aria-label="摸摸 Lucky">
                 <span class="room-pet-mat"></span>
-                <img class="room-pet-img" src="assets/lucky-sticker.png" alt="Lucky">
+                <img class="room-pet-img" src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky">
                 <span class="room-pet-name">Lucky</span>
                 <button class="room-pet-bowl" type="button" @click.stop="feed" title="喂食 Lucky">🍚</button>
               </div>
@@ -1098,7 +1098,7 @@ export default `<!DOCTYPE html>
                 <div class="wall-board">
                   <div class="wb-head"><span class="wb-kicker">LUCKY · ATTR</span><b>属性面板</b><span class="wb-lv">Lv.{{ level }}</span></div>
                   <div class="attr-hero">
-                    <span class="attr-ava"><img src="assets/lucky-sticker.png" alt="Lucky"></span>
+                    <span class="attr-ava"><img src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky"></span>
                     <div class="attr-id"><b>LUCKY</b><small>客厅常驻 · {{ bondTitle }}</small></div>
                   </div>
                   <div class="attr-line"><span>🍚 饱食度</span><div class="attr-bar"><i :style="{width:pet.satiety+'%'}"></i></div><b>{{ pet.satiety }}%</b></div>
@@ -1268,7 +1268,7 @@ export default `<!DOCTYPE html>
             <text x="100" y="40" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="currentColor">N</text>
           </svg>
         </div>
-        <div class="shop-lighthouse" aria-hidden="true"><img src="assets/boats/lighthouse.webp" alt=""></div>
+        <div class="shop-lighthouse" aria-hidden="true"><img src="assets/pages/buddy/boats/lighthouse.webp" alt=""></div>
         <div class="shop-sign" aria-hidden="true">
           <span class="shop-sign-board"><small>LUCKY'S MARKET</small><b>海风集市</b></span>
         </div>
@@ -1431,7 +1431,7 @@ const PLAN_META = [
     "id": "small-boat",
     "tier": "小破船",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/small-boat.webp",
+    "image": "assets/pages/buddy/cabin/plans/small-boat.webp",
     "labels": [
       {
         "name": "大客厅",
@@ -1469,7 +1469,7 @@ const PLAN_META = [
     "id": "sailboat",
     "tier": "小帆船",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/sailboat.webp",
+    "image": "assets/pages/buddy/cabin/plans/sailboat.webp",
     "labels": [
       {
         "name": "大客厅",
@@ -1519,7 +1519,7 @@ const PLAN_META = [
     "id": "white-yacht-1",
     "tier": "白色游艇",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/white-yacht-1.webp",
+    "image": "assets/pages/buddy/cabin/plans/white-yacht-1.webp",
     "labels": [
       {
         "name": "大客厅·餐厅",
@@ -1563,7 +1563,7 @@ const PLAN_META = [
     "id": "white-yacht-2",
     "tier": "白色游艇",
     "floor": "2层",
-    "image": "assets/cabin/plans/cut/white-yacht-2.webp",
+    "image": "assets/pages/buddy/cabin/plans/white-yacht-2.webp",
     "labels": [
       {
         "name": "次卧",
@@ -1619,7 +1619,7 @@ const PLAN_META = [
     "id": "luxury-1",
     "tier": "豪华游艇",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/luxury-1.webp",
+    "image": "assets/pages/buddy/cabin/plans/luxury-1.webp",
     "labels": [
       {
         "name": "大客厅·餐厅",
@@ -1681,7 +1681,7 @@ const PLAN_META = [
     "id": "luxury-2",
     "tier": "豪华游艇",
     "floor": "2层",
-    "image": "assets/cabin/plans/cut/luxury-2.webp",
+    "image": "assets/pages/buddy/cabin/plans/luxury-2.webp",
     "labels": [
       {
         "name": "家庭厅",
@@ -1749,7 +1749,7 @@ const PLAN_META = [
     "id": "luxury-3",
     "tier": "豪华游艇",
     "floor": "3层",
-    "image": "assets/cabin/plans/cut/luxury-3.webp",
+    "image": "assets/pages/buddy/cabin/plans/luxury-3.webp",
     "labels": [
       {
         "name": "露天泳池",
@@ -1862,15 +1862,15 @@ createApp({
         {t:'学识不够的话',s:'先去学习副本做点任务吧'}
       ],
       honorBadges:[
-        {name:'早起鸟',src:'assets/badges/early-bird.png',need:3},
-        {name:'连击徽章',src:'assets/badges/streak.png',need:5},
-        {name:'读书人',src:'assets/badges/reader.png',need:7},
-        {name:'首胜',src:'assets/badges/first-win.png',need:9},
-        {name:'满分',src:'assets/badges/perfect.png',need:12},
-        {name:'大师',src:'assets/badges/master.png',need:15},
-        {name:'夜猫子',src:'assets/badges/night-owl.png',need:18},
-        {name:'百日功',src:'assets/badges/hundred.png',need:21},
-        {name:'终极徽章',src:'assets/badges/ultimate.png',need:25}
+        {name:'早起鸟',src:'assets/pages/shared/badges/early-bird.webp',need:3},
+        {name:'连击徽章',src:'assets/pages/shared/badges/streak.webp',need:5},
+        {name:'读书人',src:'assets/pages/shared/badges/reader.webp',need:7},
+        {name:'首胜',src:'assets/pages/shared/badges/first-win.webp',need:9},
+        {name:'满分',src:'assets/pages/shared/badges/perfect.webp',need:12},
+        {name:'大师',src:'assets/pages/shared/badges/master.webp',need:15},
+        {name:'夜猫子',src:'assets/pages/shared/badges/night-owl.webp',need:18},
+        {name:'百日功',src:'assets/pages/shared/badges/hundred.webp',need:21},
+        {name:'终极徽章',src:'assets/pages/shared/badges/ultimate.webp',need:25}
       ],
       panX:0, panY:0, scale:.55, planW:4200, planH:1200,
       dragging:false, dragMoved:false, hasDragged:false,
@@ -1878,21 +1878,21 @@ createApp({
       panelsOpen:false,
       activeRoom:'休息舱', rooms:[{name:'登船口',x:300},{name:'厨房',x:950},{name:'休息舱',x:2100},{name:'客舱',x:3200},{name:'洗手间',x:3675},{name:'甲板',x:4025}],
       planHover:false, planFloor:0, planMeta:PLAN_META, focusLabel:'', selectedTier:0, switching:false,
-      shopLobby:false, activeShop:null, shopMascot:'assets/cabin/shops/mascot.webp',
+      shopLobby:false, activeShop:null, shopMascot:'assets/pages/buddy/cabin/shops/mascot.webp',
       shops:[
-        {id:'market',name:'海风超市',desc:'食物和日常补给',image:'assets/cabin/shops/market.webp',items:[
+        {id:'market',name:'海风超市',desc:'食物和日常补给',image:'assets/pages/buddy/cabin/shops/market.webp',items:[
           {id:'fish',name:'小鱼干',icon:'🐟',price:20,kind:'food'},
           {id:'can',name:'猫罐头',icon:'🥫',price:35,kind:'food'},
           {id:'apple',name:'脆苹果',icon:'🍎',price:15,kind:'food'},
           {id:'bread',name:'奶油面包',icon:'🍞',price:18,kind:'food'}
         ]},
-        {id:'furniture',name:'木木家具',desc:'绿植、桌子和软装',image:'assets/cabin/shops/furniture.webp',items:[
+        {id:'furniture',name:'木木家具',desc:'绿植、桌子和软装',image:'assets/pages/buddy/cabin/shops/furniture.webp',items:[
           {id:'plant',name:'小绿植',icon:'🪴',price:30,kind:'decor',type:'plant'},
           {id:'table',name:'小木桌',icon:'🪑',price:50,kind:'decor',type:'table'},
           {id:'rug',name:'暖色地毯',icon:'🧶',price:40,kind:'decor',type:'table'},
           {id:'lamp',name:'暖光台灯',icon:'🏮',price:60,kind:'decor',type:'table'}
         ]},
-        {id:'estate',name:'海景房产',desc:'小岛、灯塔和小屋',image:'assets/cabin/shops/estate.webp',items:[
+        {id:'estate',name:'海景房产',desc:'小岛、灯塔和小屋',image:'assets/pages/buddy/cabin/shops/estate.webp',items:[
           {id:'lighthouse',name:'灯塔小屋',icon:'🗼',price:200,kind:'estate'},
           {id:'seaside',name:'海景小屋',icon:'🏠',price:300,kind:'estate'},
           {id:'island',name:'迷你小岛',icon:'🏝️',price:500,kind:'estate'}
@@ -1900,14 +1900,14 @@ createApp({
       ],
       roomTargets:{'玄关':'登船口','大客厅':'休息舱','家庭厅':'休息舱','观景前厅':'甲板','观景平台':'甲板','观景露台':'甲板','露天泳池':'甲板','阳台':'甲板','户外餐区':'甲板','厨房':'厨房','餐厅':'厨房','小商店':'厨房','储物间':'登船口','楼梯·电梯':'登船口','休息舱':'客舱','主卧':'客舱','次卧':'客舱','客房':'客舱','书房':'客舱','影音室':'客舱','健身房':'客舱','SPA·浴室':'洗手间','衣帽间':'客舱','卫生间':'洗手间','客卫':'洗手间','主卫':'洗手间'},
       boatPlans:[
-        [{label:'1层',src:'assets/cabin/plans/cut/sailboat.webp'}],
-        [{label:'1层',src:'assets/cabin/plans/cut/white-yacht-1.webp'},{label:'2层',src:'assets/cabin/plans/cut/white-yacht-2.webp'}],
-        [{label:'1层',src:'assets/cabin/plans/cut/luxury-1.webp'},{label:'2层',src:'assets/cabin/plans/cut/luxury-2.webp'},{label:'3层',src:'assets/cabin/plans/cut/luxury-3.webp'}]
+        [{label:'1层',src:'assets/pages/buddy/cabin/plans/sailboat.webp'}],
+        [{label:'1层',src:'assets/pages/buddy/cabin/plans/white-yacht-1.webp'},{label:'2层',src:'assets/pages/buddy/cabin/plans/white-yacht-2.webp'}],
+        [{label:'1层',src:'assets/pages/buddy/cabin/plans/luxury-1.webp'},{label:'2层',src:'assets/pages/buddy/cabin/plans/luxury-2.webp'},{label:'3层',src:'assets/pages/buddy/cabin/plans/luxury-3.webp'}]
       ],
       boatTiers:[
-        {name:'小帆船',min:0,desc:'带小屋的帆船，能出发',src:'assets/boats/boat-sailboat-house.webp'},
-        {name:'白色游艇',min:0,desc:'干净的白甲板和暖光',src:'assets/boats/boat-3.webp'},
-        {name:'豪华邮轮',min:0,desc:'整片海都是你的客厅',src:'assets/boats/boat-4.webp'}
+        {name:'小帆船',min:0,desc:'带小屋的帆船，能出发',src:'assets/pages/buddy/boats/boat-sailboat-house.webp'},
+        {name:'白色游艇',min:0,desc:'干净的白甲板和暖光',src:'assets/pages/buddy/boats/boat-3.webp'},
+        {name:'豪华邮轮',min:0,desc:'整片海都是你的客厅',src:'assets/pages/buddy/boats/boat-4.webp'}
       ],
       decorMode:false, dragDecor:null, decorStartX:0, decorStartY:0, decorBaseX:0, decorBaseY:0,
       decor:[],

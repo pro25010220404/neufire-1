@@ -22,7 +22,7 @@ export default function HomeCard({
       <h2 className="dc-title">Lucky 的小岛</h2>
       <div className="dc-meta">不管这学期几门课，这里永远亮着灯</div>
       <div className="home-lucky">
-        <img src="/assets/lucky-sticker.png" alt="Lucky" />
+        <img src="/assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky" />
         <div>
           <b>Lucky</b>
           <small>{petMood}</small>

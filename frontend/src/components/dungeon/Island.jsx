@@ -43,7 +43,7 @@ export default function Island({
         {isHome && (
           <img
             className="home-cat"
-            src="/assets/lucky-sticker.png"
+            src="/assets/pages/shared/pet/lucky-sticker.webp"
             alt="Lucky"
           />
         )}

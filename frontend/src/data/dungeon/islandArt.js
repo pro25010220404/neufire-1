@@ -1,30 +1,20 @@
-import routeArt from "../../assets/clean/route-art.png";
-import routeCampus from "../../assets/clean/route-campus.png";
-import routeCity from "../../assets/clean/route-city.png";
-import routeCode from "../../assets/clean/route-code.png";
-import routeMountain from "../../assets/clean/route-mountain.png";
-import routeRuins from "../../assets/clean/route-ruins.png";
-
-import isle0 from "../../assets/island/thumbs/isle-0.png";
-import isle1 from "../../assets/island/thumbs/isle-1.png";
-import isle2 from "../../assets/island/thumbs/isle-2.png";
-import isle3 from "../../assets/island/thumbs/isle-3.png";
-import isle4 from "../../assets/island/thumbs/isle-4.png";
-import isle5 from "../../assets/island/thumbs/isle-5.png";
+const islandThumb = (index) =>
+  `/assets/pages/dungeon/islands/thumbs/isle-${index}.webp`;
+const routeArt = (name) => `/assets/pages/dungeon/routes/route-${name}.webp`;
 
 export const HOME_ART = {
-  src: "/assets/island/clean/home.png",
+  src: "/assets/pages/dungeon/islands/home.webp",
   w: 775,
   h: 745,
 };
 
 export const ISLAND_ART = [
   {
-    src: isle0,
+    src: islandThumb(0),
     w: 480,
     h: 360,
     route: {
-      src: routeCity,
+      src: routeArt("city"),
       w: 645,
       h: 423,
       pts: [
@@ -36,11 +26,11 @@ export const ISLAND_ART = [
     },
   },
   {
-    src: isle1,
+    src: islandThumb(1),
     w: 480,
     h: 360,
     route: {
-      src: routeCampus,
+      src: routeArt("campus"),
       w: 591,
       h: 395,
       pts: [
@@ -52,11 +42,11 @@ export const ISLAND_ART = [
     },
   },
   {
-    src: isle2,
+    src: islandThumb(2),
     w: 480,
     h: 360,
     route: {
-      src: routeArt,
+      src: routeArt("art"),
       w: 446,
       h: 424,
       pts: [
@@ -68,11 +58,11 @@ export const ISLAND_ART = [
     },
   },
   {
-    src: isle3,
+    src: islandThumb(3),
     w: 480,
     h: 360,
     route: {
-      src: routeMountain,
+      src: routeArt("mountain"),
       w: 489,
       h: 394,
       pts: [
@@ -84,11 +74,11 @@ export const ISLAND_ART = [
     },
   },
   {
-    src: isle4,
+    src: islandThumb(4),
     w: 480,
     h: 360,
     route: {
-      src: routeCode,
+      src: routeArt("code"),
       w: 523,
       h: 393,
       pts: [
@@ -100,11 +90,11 @@ export const ISLAND_ART = [
     },
   },
   {
-    src: isle5,
+    src: islandThumb(5),
     w: 480,
     h: 360,
     route: {
-      src: routeRuins,
+      src: routeArt("ruins"),
       w: 572,
       h: 403,
       pts: [

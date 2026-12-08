@@ -252,7 +252,7 @@ export default `<!DOCTYPE html>
           </div>
           <div class="pf-badge-wall">
             <button v-for="b in badges" :key="b.name" class="pf-badge" :class="{locked:b.locked}" @click="openBadge(b)">
-              <span class="pf-medal"><img :src="'assets/badges/'+b.img" :alt="b.name" loading="lazy"></span>
+              <span class="pf-medal"><img :src="'assets/pages/shared/badges/'+b.img" :alt="b.name" loading="lazy"></span>
               <b>{{ b.name }}</b><span>{{ b.locked ? '尚未解锁' : b.date+' 点亮' }}</span>
             </button>
           </div>
@@ -266,7 +266,7 @@ export default `<!DOCTYPE html>
   <div class="pf-modal-mask" v-if="modalBadge" @click.self="modalBadge=null">
     <div class="pf-modal" :class="{locked:modalBadge.locked}">
       <button class="pf-modal-close" title="关闭" @click="modalBadge=null">×</button>
-      <div class="pf-modal-medal"><img :src="'assets/badges/'+modalBadge.img" :alt="modalBadge.name"></div>
+      <div class="pf-modal-medal"><img :src="'assets/pages/shared/badges/'+modalBadge.img" :alt="modalBadge.name"></div>
       <h4>{{ modalBadge.name }}</h4>
       <p>{{ modalBadge.desc }}。</p>
       <p class="pf-modal-note">{{ modalBadge.locked ? '继续完成学习任务即可解锁' : modalBadge.date+' 点亮' }}</p>
@@ -316,18 +316,18 @@ const FEATURES = [
 ];
 
 const BADGES = [
-  { name:'连续 7 天', img:'streak.png', desc:'连续 7 天完成每日学习打卡', date:'11-28' },
-  { name:'首战告捷', img:'first-win.png', desc:'完成第一个课程任务并提交', date:'11-06' },
-  { name:'文献猎手', img:'reader.png', desc:'累计完成 10 篇文献精读', date:'11-20' },
-  { name:'算法新星', img:'algo-star.png', desc:'数据结构课程掌握度达到 80%', date:'11-15' },
-  { name:'百题斩', img:'hundred.png', desc:'累计完成 100 道练习题', date:'11-26' },
-  { name:'早鸟学习者', img:'early-bird.png', desc:'连续 5 天在 8 点前开始学习', date:'11-18' },
-  { name:'稳步成长', img:'growth.png', desc:'本月任务得分较上月提升 5 分', date:'11-30' },
-  { name:'课程通关', img:'course-clear.png', desc:'人工智能导论全部任务完成', date:'12-01' },
-  { name:'终极冒险家', img:'ultimate.png', desc:'完成当天全部课程并领取终极宝箱', date:'', locked:true },
-  { name:'全勤之星', img:'perfect.png', desc:'连续 30 天完成每日学习打卡', date:'', locked:true },
-  { name:'夜读猫头鹰', img:'night-owl.png', desc:'在 23 点后完成 10 次学习', date:'', locked:true },
-  { name:'知识大师', img:'master.png', desc:'全部课程掌握度达到 95% 以上', date:'', locked:true }
+  { name:'连续 7 天', img:'streak.webp', desc:'连续 7 天完成每日学习打卡', date:'11-28' },
+  { name:'首战告捷', img:'first-win.webp', desc:'完成第一个课程任务并提交', date:'11-06' },
+  { name:'文献猎手', img:'reader.webp', desc:'累计完成 10 篇文献精读', date:'11-20' },
+  { name:'算法新星', img:'algo-star.webp', desc:'数据结构课程掌握度达到 80%', date:'11-15' },
+  { name:'百题斩', img:'hundred.webp', desc:'累计完成 100 道练习题', date:'11-26' },
+  { name:'早鸟学习者', img:'early-bird.webp', desc:'连续 5 天在 8 点前开始学习', date:'11-18' },
+  { name:'稳步成长', img:'growth.webp', desc:'本月任务得分较上月提升 5 分', date:'11-30' },
+  { name:'课程通关', img:'course-clear.webp', desc:'人工智能导论全部任务完成', date:'12-01' },
+  { name:'终极冒险家', img:'ultimate.webp', desc:'完成当天全部课程并领取终极宝箱', date:'', locked:true },
+  { name:'全勤之星', img:'perfect.webp', desc:'连续 30 天完成每日学习打卡', date:'', locked:true },
+  { name:'夜读猫头鹰', img:'night-owl.webp', desc:'在 23 点后完成 10 次学习', date:'', locked:true },
+  { name:'知识大师', img:'master.webp', desc:'全部课程掌握度达到 95% 以上', date:'', locked:true }
 ];
 
 Vue.createApp({
