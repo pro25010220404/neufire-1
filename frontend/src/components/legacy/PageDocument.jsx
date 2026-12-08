@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { withCosAssets } from "../../config/assets";
 
 const FILE_ROUTES = {
   "neufire-lucky-infinite-route.html": "/map",
@@ -31,7 +32,7 @@ const BRIDGE = `<script>
 </script>`;
 
 function prepareDocument(doc) {
-  let output = doc;
+  let output = withCosAssets(doc);
   output = output.replace(
     /<head([^>]*)>/i,
     '<head$1><base href="/"><style>.hn-house,.hn-mask,.hn-drawer,.house-tab,.nav-mask,.nav-drawer{display:none!important}</style>',

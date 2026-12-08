@@ -1,9 +1,12 @@
+import { cosAsset } from "../../config/assets";
+
 const islandThumb = (index) =>
-  `/assets/pages/dungeon/islands/thumbs/isle-${index}.webp`;
-const routeArt = (name) => `/assets/pages/dungeon/routes/route-${name}.webp`;
+  cosAsset(`pages/dungeon/islands/thumbs/isle-${index}.webp`);
+const routeArt = (name) =>
+  cosAsset(`pages/dungeon/routes/route-${name}.webp`);
 
 export const HOME_ART = {
-  src: "/assets/pages/dungeon/islands/home.webp",
+  src: cosAsset("pages/dungeon/islands/home.webp"),
   w: 775,
   h: 745,
 };

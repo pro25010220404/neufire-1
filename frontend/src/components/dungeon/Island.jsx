@@ -1,3 +1,4 @@
+import { cosAsset } from "../../config/assets";
 import { courseDone } from "../../lib/dungeon/layout";
 
 export default function Island({
@@ -43,7 +44,7 @@ export default function Island({
         {isHome && (
           <img
             className="home-cat"
-            src="/assets/pages/shared/pet/lucky-sticker.webp"
+            src={cosAsset("pages/shared/pet/lucky-sticker.webp")}
             alt="Lucky"
           />
         )}

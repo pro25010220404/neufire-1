@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { cosAsset } from "../../config/assets";
 
 export default function HomeCard({
   petMood,
@@ -22,7 +23,10 @@ export default function HomeCard({
       <h2 className="dc-title">Lucky 的小岛</h2>
       <div className="dc-meta">不管这学期几门课，这里永远亮着灯</div>
       <div className="home-lucky">
-        <img src="/assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky" />
+        <img
+          src={cosAsset("pages/shared/pet/lucky-sticker.webp")}
+          alt="Lucky"
+        />
         <div>
           <b>Lucky</b>
           <small>{petMood}</small>
