@@ -790,7 +790,6 @@ const SEMESTERS=[
 
 /* ---------- island artwork (transparent PNG) ---------- */
 const HOME_ART={src:'assets/pages/dungeon/islands/home.webp',w:775,h:745};
-/* 左侧海岸贴图（从 sea-town 抠出的图像一左半部分） */
 const ISLAND_ART=[
   {src:'assets/pages/dungeon/islands/code.webp',w:815,h:520,
    route:{src:'assets/pages/dungeon/routes/route-code.webp',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},
