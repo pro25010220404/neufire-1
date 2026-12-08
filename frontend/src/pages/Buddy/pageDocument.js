@@ -797,7 +797,7 @@ export default `<!DOCTYPE html>
     </div>
     <a class="boat-beacon" :class="{alert:beaconUnread}" href="neufire-message-center.html" :aria-label="beaconUnread ? '灯塔有新消息，查看消息中心' : '前往消息中心'" title="灯塔灯号 · 点击查看消息">
       <span class="beacon-beam" aria-hidden="true"></span>
-      <img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/lighthouse.webp" alt="灯塔">
+      <img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lighthouse.webp" alt="灯塔">
       <span class="beacon-lamp" aria-hidden="true"></span>
       <span class="beacon-flash" aria-hidden="true"></span>
       <span class="beacon-badge" v-if="beaconUnread">1</span>
@@ -1268,7 +1268,7 @@ export default `<!DOCTYPE html>
             <text x="100" y="40" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="currentColor">N</text>
           </svg>
         </div>
-        <div class="shop-lighthouse" aria-hidden="true"><img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/lighthouse.webp" alt=""></div>
+        <div class="shop-lighthouse" aria-hidden="true"><img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lighthouse.webp" alt=""></div>
         <div class="shop-sign" aria-hidden="true">
           <span class="shop-sign-board"><small>LUCKY'S MARKET</small><b>海风集市</b></span>
         </div>
