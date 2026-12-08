@@ -1863,14 +1863,14 @@ createApp({
       ],
       honorBadges:[
         {name:'早起鸟',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/early-bird.png',need:3},
-        {name:'连击徽章',src:'assets/badges/streak.png',need:5},
-        {name:'读书人',src:'assets/badges/reader.png',need:7},
+        {name:'连击徽章',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/streak.png',need:5},
+        {name:'读书人',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/reader.png',need:7},
         {name:'首胜',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/first-win.png',need:9},
-        {name:'满分',src:'assets/badges/perfect.png',need:12},
-        {name:'大师',src:'assets/badges/master.png',need:15},
-        {name:'夜猫子',src:'assets/badges/night-owl.png',need:18},
-        {name:'百日功',src:'assets/badges/hundred.png',need:21},
-        {name:'终极徽章',src:'assets/badges/ultimate.png',need:25}
+        {name:'满分',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/perfect.png',need:12},
+        {name:'大师',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/master.png',need:15},
+        {name:'夜猫子',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/night-owl.png',need:18},
+        {name:'百日功',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/hundred.png',need:21},
+        {name:'终极徽章',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/ultimate.png',need:25}
       ],
       panX:0, panY:0, scale:.55, planW:4200, planH:1200,
       dragging:false, dragMoved:false, hasDragged:false,
@@ -1906,8 +1906,8 @@ createApp({
       ],
       boatTiers:[
         {name:'小帆船',min:0,desc:'带小屋的帆船，能出发',src:'assets/boats/boat-sailboat-house.webp'},
-        {name:'白色游艇',min:0,desc:'干净的白甲板和暖光',src:'assets/boats/boat-3.webp'},
-        {name:'豪华邮轮',min:0,desc:'整片海都是你的客厅',src:'assets/boats/boat-4.webp'}
+        {name:'白色游艇',min:0,desc:'干净的白甲板和暖光',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/boat-3.webp'},
+        {name:'豪华邮轮',min:0,desc:'整片海都是你的客厅',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/boat-4.webp'}
       ],
       decorMode:false, dragDecor:null, decorStartX:0, decorStartY:0, decorBaseX:0, decorBaseY:0,
       decor:[],

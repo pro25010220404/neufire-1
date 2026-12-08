@@ -32,6 +32,28 @@ export default `<!DOCTYPE html>
   .back-link:hover{background:rgba(9,52,80,.48);transform:translateX(-2px)}
   .hud-hint{position:absolute;z-index:70;right:16px;top:14px;font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(239,252,255,.7);background:rgba(9,52,80,.22);border:1px solid rgba(233,254,255,.22);border-radius:99px;padding:5px 11px;pointer-events:none;backdrop-filter:blur(5px)}
 
+  /* ---------- 个人中心入口：船长日志木牌 ---------- */
+  .captain-log{position:absolute;z-index:46;top:12px;right:16px;display:flex;align-items:center;gap:9px;padding:6px 16px 7px 9px;
+    border:2px solid var(--ink);border-radius:10px 5px 11px 6px;
+    background:
+      repeating-linear-gradient(180deg,rgba(20,59,82,.05) 0 1px,transparent 1px 7px),
+      linear-gradient(160deg,#fdfbf1,#eee3c8);
+    box-shadow:2.5px 3px 0 rgba(7,43,66,.28);
+    color:var(--ink);text-decoration:none;transform:rotate(-1.2deg);
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+  .captain-log::before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:11px;transform:translateX(-50%) rotate(-4deg);
+    background:rgba(240,179,74,.6);border:1px solid rgba(20,59,82,.2);border-radius:1px}
+  .captain-log:hover{transform:rotate(0) translateY(-1px);box-shadow:3px 5px 0 rgba(7,43,66,.3);background:linear-gradient(160deg,#fffdf6,#f5e9cd)}
+  .cl-compass{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1.6px solid var(--ink);border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#fffdf6,#ecdcb4);box-shadow:inset 0 0 0 2px rgba(253,251,241,.9)}
+  .cl-compass svg{width:24px;height:24px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .captain-log:hover .cl-compass svg{transform:rotate(38deg)}
+  .cl-text small{display:block;font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:1.5px;line-height:1.2;color:#c2503a}
+  .cl-text b{display:block;font-family:var(--kai);font-size:15.5px;font-weight:800;letter-spacing:.8px;line-height:1.15;white-space:nowrap;color:var(--ink)}
+  .cl-seal{position:absolute;top:-8px;right:-8px;width:19px;height:19px;display:grid;place-items:center;border:1.4px solid #6f201c;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#c9483f,#8f2c27);color:#ffe9c9;font-family:var(--kai);font-size:9px;font-weight:800;
+    box-shadow:1px 2px 0 rgba(7,43,66,.25);transform:rotate(9deg)}
+
   /* ---------- viewport + world ---------- */
   .map-viewport{position:absolute;inset:0;z-index:4;overflow:hidden;cursor:default;touch-action:none;user-select:none}
   .map-world{position:absolute;left:0;top:0;width:2600px;height:1500px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
@@ -355,6 +377,12 @@ export default `<!DOCTYPE html>
     .island-sign b{font-size:12px}
     .island-sign small{display:none}
     .back-link{font-size:11px;padding:5px 9px}
+    .captain-log{top:10px;right:10px;gap:6px;padding:4px 10px 5px 6px}
+    .captain-log::before{display:none}
+    .cl-compass{width:26px;height:26px}
+    .cl-compass svg{width:18px;height:18px}
+    .cl-text small{display:none}
+    .cl-text b{font-size:13px}
   }
 
   /* respect reduced-motion preferences */
@@ -381,30 +409,31 @@ export default `<!DOCTYPE html>
   </symbol>
 </svg>
 
-<header class="app-header">
-  <div class="brand"><div class="logo">N</div><b>NeuMeta</b><span class="tag">WITH LUCKY</span></div>
-  <nav class="app-nav">
-    <a href="neufire-lucky-infinite-route.html">旅行地图</a>
-    <a class="active" href="neufire-learning-dungeon.html">学习副本</a>
-    <a href="neufire-buddy-space.html">同航伙伴</a>
-    <a href="neufire-learning-profile.html">学习画像</a>
-    <a href="neufire-message-center.html">消息中心</a>
-    <a href="neufire-assistant.html">AI助手</a>
-    <a href="neufire-profile-center.html">个人中心</a>
-  </nav>
-  <div class="header-right">
-    <span class="week-chip">第 10 周 · 周四</span>
-    <button class="round-btn" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
-    <button class="round-btn" title="消息中心" onclick="location.href='neufire-message-center.html'"><svg class="ico"><use href="#i-bell"/></svg></button>
-    <div class="user-chip"><div class="user-avatar">王</div><div class="user-meta"><b>王小雨</b><small>数据结构 2401 班</small></div></div>
-  </div>
-</header>
-
   <!-- full-viewport sea: keeps water continuous while the world pans/zooms -->
   <div class="sea-flow f1"><i></i></div>
   <div class="sea-flow f2"><i></i></div>
   <div class="sea-flow f3"><i></i></div>
   <div class="sea-glint"></div>
+
+  <!-- 个人中心 · 船长档案入口 -->
+  <a class="captain-log" href="neufire-profile-center.html" title="打开个人中心 · 船长档案" aria-label="打开个人中心 · 船长档案">
+    <span class="cl-compass" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="#143b52" stroke-width="1"/>
+        <circle cx="16" cy="16" r="9" fill="none" stroke="#143b52" stroke-width=".7" stroke-dasharray="1.5 3"/>
+        <path d="M16 4 L18.6 14.8 16 16 13.4 14.8 Z" fill="#b23a33"/>
+        <path d="M16 28 L13.4 17.2 16 16 18.6 17.2 Z" fill="#143b52" opacity=".55"/>
+        <path d="M4 16 L14.8 13.4 16 16 14.8 18.6 Z" fill="#143b52" opacity=".4"/>
+        <path d="M28 16 L17.2 18.6 16 16 17.2 13.4 Z" fill="#143b52" opacity=".4"/>
+        <circle cx="16" cy="16" r="1.6" fill="#f0b34a" stroke="#143b52" stroke-width=".8"/>
+      </svg>
+    </span>
+    <span class="cl-text">
+      <small>CAPTAIN'S LOG</small>
+      <b>个人档案</b>
+    </span>
+    <span class="cl-seal" aria-hidden="true">N</span>
+  </a>
 
   <div class="cloud-bank" v-for="(bank,bi) in cloudBanks" :key="'cb'+bi" :style="{'--pf':bank.factor}">
     <div class="cloud-drift" v-for="(c,ci) in bank.items" :key="ci"
