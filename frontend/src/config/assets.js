@@ -13,7 +13,6 @@ export const COS_BASE =
     : configuredBase.replace(/\/+$/, "");
 
 export const COS_ASSET_BASE = COS_BASE ? `${COS_BASE}/assets` : "/assets";
-export const COS_PAGES_BASE = `${COS_ASSET_BASE}/pages`;
 
 export function cosAsset(path) {
   const clean = String(path)
@@ -22,12 +21,33 @@ export function cosAsset(path) {
   return `${COS_ASSET_BASE}/${clean}`;
 }
 
-// 旧版 pageDocument 是整段 HTML 字符串，统一把 assets/pages/ 换成 COS 地址。
-// 只替换图片目录，不影响 assets/nav-shell.css、assets/nav-shell.js 和 _vendor。
+// 旧版 pageDocument 是整段 HTML 字符串，统一把 assets/ 下的图片换成 COS 地址。
+// 同时处理 assets/pages/ 动态前缀和 assets/xxx.png 这种完整图片路径；
+// 不影响 assets/nav-shell.css、assets/nav-shell.js、_vendor 等非图片资源。
 export function withCosAssets(html) {
   if (!COS_BASE) return String(html);
-  return String(html).replace(
-    /\/?assets\/pages\//g,
-    `${COS_PAGES_BASE}/`,
+
+  // 先保护已经写死的 http(s) 地址，避免 COS 地址里的 /assets/ 被二次拼接。
+  const urls = [];
+  const protectedHtml = String(html).replace(
+    /https?:\/\/[^\s"'<>]+/g,
+    (url) => {
+      const token = `__NEUMETA_URL_${urls.length}__`;
+      urls.push(url);
+      return token;
+    },
+  );
+
+  const replaced = protectedHtml.replace(
+    /\/?assets\/(?:pages\/|dungeon\/|[^"')\s]+\.(?:png|jpe?g|webp|gif|svg))/g,
+    (match) => {
+      const clean = match.replace(/^\/?assets\//, "");
+      return `${COS_ASSET_BASE}/${clean}`;
+    },
+  );
+
+  return replaced.replace(
+    /__NEUMETA_URL_(\d+)__/g,
+    (_, index) => urls[Number(index)] || "",
   );
 }

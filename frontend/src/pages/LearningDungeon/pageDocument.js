@@ -78,12 +78,10 @@ export default `<!DOCTYPE html>
   @keyframes seaGlint{from{opacity:.18}to{opacity:.42}}
 
   .sea-deco{position:absolute;inset:0;width:2600px;height:1500px;overflow:visible;z-index:1;pointer-events:none}
-  .coast-left{position:absolute;z-index:1;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 18px rgba(20,80,80,.14))}
   /* 全景底图：整张长图铺满世界，左右拖动探索 */
   .pano-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
-  .sea-flow,.sea-glint,.sea-deco,.coast-left{display:none}
+  .sea-flow,.sea-glint,.sea-deco{display:none}
   .map-world.dragging{cursor:grabbing;transition:none}
-  .map-world.has-focus .coast-left{opacity:.55}
   .route-svg{position:absolute;inset:0;width:2600px;height:1500px;overflow:visible;z-index:2;pointer-events:none}
   .route-svg path{fill:none;stroke:#ffffff;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:1 16;opacity:.85;animation:routeFlow 4.4s linear infinite;filter:drop-shadow(0 2px 2px rgba(7,43,66,.28))}
   @keyframes routeFlow{to{stroke-dashoffset:-68}}
@@ -543,10 +541,6 @@ export default `<!DOCTYPE html>
         </svg>
       </div>
 
-      <!-- 左侧海岸贴图（图像一左半部分） -->
-      <img class="coast-left" :src="coastLeft.src" alt=""
-           :style="{left:coastLeft.x+'px',top:coastLeft.y+'px',width:coastLeft.w+'px',height:coastLeft.h+'px'}">
-
       <!-- sailboat / raft dock -->
       <div class="boat" :style="{left:boat.x+'px',top:boat.y+'px'}">
         <div class="boat-bob">
@@ -577,7 +571,7 @@ export default `<!DOCTYPE html>
           <div class="island-shadow" style="animation-delay:-1.2s"></div>
           <div class="island-aura" style="animation-delay:-1.2s"></div>
           <img class="island-img" :src="home.art.src" alt="">
-          <img class="home-cat" src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png" alt="Lucky">
+          <img class="home-cat" src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky">
           <div class="island-tag" :style="{background:homeChecked?'#4f9e74':'#e2553f'}">
             {{ homeChecked ? '✓ 今日已打卡' : '✦ 今日待打卡' }}
           </div>
@@ -673,7 +667,7 @@ export default `<!DOCTYPE html>
       <h2 class="dc-title">Lucky 的小岛</h2>
       <div class="dc-meta">不管这学期几门课，这里永远亮着灯</div>
       <div class="home-lucky">
-        <img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png" alt="Lucky">
+        <img src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky">
         <div><b>Lucky</b><small>{{ petMood }}</small></div>
         <span class="home-points">✦ {{ points }} 学识</span>
       </div>
@@ -898,8 +892,6 @@ const SEMESTERS=[
 /* ---------- island artwork（桌面岛屿素材，抠白底后转 WebP） ---------- */
 const ART_BASE='assets/dungeon/islands/';
 const HOME_ART={src:ART_BASE+'base.webp',w:720,h:483,pts:[[26,60],[44,46],[62,30],[80,56]]};
-/* 左侧海岸贴图（从 sea-town 抠出的图像一左半部分） */
-const COAST_LEFT={src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/coast-left.png',x:-20,y:-30,w:933,h:1560};
 const ISLAND_ART=[
   {src:ART_BASE+'ds.webp',w:720,h:547,pts:[[28,60],[46,44],[63,30],[80,58]]},
   {src:ART_BASE+'os.webp',w:720,h:554,pts:[[25,62],[43,48],[61,33],[79,60]]},
@@ -1319,7 +1311,6 @@ createApp({
       courses:[], islands:[], decor:[], routeD:'',
       home:{id:'home',x:Math.round(WORLD_W*.233),y:Math.round(WORLD_H*.5),r:180,art:HOME_ART},
       panoSrc:PANO_SRC,
-      coastLeft:COAST_LEFT,
       boat:{x:BOAT.x,y:BOAT.y},
       seaDecor:buildSeaDecor(), cloudBanks:CLOUD_BANKS, dockOpen:false,
       selected:'home', cardOpen:false, focusId:'', activeTaskId:'', activeChapterName:'', enter:null,
