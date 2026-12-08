@@ -1862,10 +1862,10 @@ createApp({
         {t:'学识不够的话',s:'先去学习副本做点任务吧'}
       ],
       honorBadges:[
-        {name:'早起鸟',src:'assets/badges/early-bird.png',need:3},
+        {name:'早起鸟',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/early-bird.png',need:3},
         {name:'连击徽章',src:'assets/badges/streak.png',need:5},
         {name:'读书人',src:'assets/badges/reader.png',need:7},
-        {name:'首胜',src:'assets/badges/first-win.png',need:9},
+        {name:'首胜',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/badges/first-win.png',need:9},
         {name:'满分',src:'assets/badges/perfect.png',need:12},
         {name:'大师',src:'assets/badges/master.png',need:15},
         {name:'夜猫子',src:'assets/badges/night-owl.png',need:18},
