@@ -54,6 +54,7 @@ export default `<!DOCTYPE html>
   .cloud.c2{width:220px;height:76px;right:8%;bottom:20%;animation:drift 58s ease-in-out infinite reverse}
   @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
 
+<<<<<<< Updated upstream
   .map-viewport{position:absolute;inset:0;z-index:2;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
   .map-viewport:active{cursor:grabbing}
   .map-world{position:absolute;left:0;top:0;width:2700px;height:2100px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
@@ -74,13 +75,136 @@ export default `<!DOCTYPE html>
   .island-tag{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(2deg);background:var(--ink);color:#fff8e9;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(43,42,74,.18);z-index:6;pointer-events:none}
   .island-sign{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(175deg,#fdf7e9,#f0e2c6);border:2px solid var(--ink);border-radius:6px;padding:4px 11px 5px;text-align:center;box-shadow:2.5px 3px 0 rgba(43,42,74,.18);white-space:nowrap;z-index:6;pointer-events:none;transition:transform .18s ease,box-shadow .18s ease}
   .island:hover .island-sign{transform:translateX(-50%) rotate(-.5deg) translateY(-2px);box-shadow:3px 4px 0 rgba(43,42,74,.2)}
+=======
+  /* minimal chrome */
+  .back-link{position:absolute;z-index:70;left:14px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;color:#effcff;font-size:12px;font-weight:700;letter-spacing:.4px;text-decoration:none;background:rgba(9,52,80,.28);border:1px solid rgba(233,254,255,.35);backdrop-filter:blur(6px);transition:background .15s ease,transform .15s ease}
+  .back-link:hover{background:rgba(9,52,80,.48);transform:translateX(-2px)}
+  .hud-hint{position:absolute;z-index:70;right:16px;top:14px;font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(239,252,255,.7);background:rgba(9,52,80,.22);border:1px solid rgba(233,254,255,.22);border-radius:99px;padding:5px 11px;pointer-events:none;backdrop-filter:blur(5px)}
+
+  /* ---------- 个人中心入口：船长日志木牌 ---------- */
+  .captain-log{position:absolute;z-index:46;top:12px;right:16px;display:flex;align-items:center;gap:9px;padding:6px 16px 7px 9px;
+    border:2px solid var(--ink);border-radius:10px 5px 11px 6px;
+    background:
+      repeating-linear-gradient(180deg,rgba(20,59,82,.05) 0 1px,transparent 1px 7px),
+      linear-gradient(160deg,#fdfbf1,#eee3c8);
+    box-shadow:2.5px 3px 0 rgba(7,43,66,.28);
+    color:var(--ink);text-decoration:none;transform:rotate(-1.2deg);
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+  .captain-log::before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:11px;transform:translateX(-50%) rotate(-4deg);
+    background:rgba(240,179,74,.6);border:1px solid rgba(20,59,82,.2);border-radius:1px}
+  .captain-log:hover{transform:rotate(0) translateY(-1px);box-shadow:3px 5px 0 rgba(7,43,66,.3);background:linear-gradient(160deg,#fffdf6,#f5e9cd)}
+  .cl-compass{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1.6px solid var(--ink);border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#fffdf6,#ecdcb4);box-shadow:inset 0 0 0 2px rgba(253,251,241,.9)}
+  .cl-compass svg{width:24px;height:24px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .captain-log:hover .cl-compass svg{transform:rotate(38deg)}
+  .cl-text small{display:block;font-family:var(--latin);font-size:6.5px;font-weight:800;letter-spacing:1.5px;line-height:1.2;color:#c2503a}
+  .cl-text b{display:block;font-family:var(--kai);font-size:15.5px;font-weight:800;letter-spacing:.8px;line-height:1.15;white-space:nowrap;color:var(--ink)}
+  .cl-seal{position:absolute;top:-8px;right:-8px;width:19px;height:19px;display:grid;place-items:center;border:1.4px solid #6f201c;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#c9483f,#8f2c27);color:#ffe9c9;font-family:var(--kai);font-size:9px;font-weight:800;
+    box-shadow:1px 2px 0 rgba(7,43,66,.25);transform:rotate(9deg)}
+
+  /* ---------- viewport + world ---------- */
+  .map-viewport{position:absolute;inset:0;z-index:4;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+  .map-world{position:absolute;left:0;top:0;width:11733px;height:1100px;transform-origin:0 0;will-change:transform;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+  .map-world.dragging{transition:none}
+
+  /* flowing water layers — transform-only, seamless tiling */
+  .sea-flow{position:absolute;top:-440px;left:-140px;right:-140px;bottom:-440px;overflow:hidden;pointer-events:none;z-index:0}
+  .sea-flow i{position:absolute;left:0;top:0;display:block;background-repeat:repeat;will-change:transform}
+  .sea-flow.f1 i{width:calc(100% + 640px);height:100%;background-size:320px 180px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M0 62q20-18 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0' stroke-width='3' opacity='.55'/%3E%3Cpath d='M0 146q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0' stroke-width='2.2' opacity='.34'/%3E%3C/g%3E%3C/svg%3E");opacity:.42;animation:seaFlowX 104s linear infinite}
+  .sea-flow.f2 i{width:calc(100% + 480px);height:100%;background-size:240px 120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23f4fffb' stroke-linecap='round'%3E%3Cpath d='M14 40q12-9 24 0t24 0' stroke-width='2' opacity='.7'/%3E%3Cpath d='M132 84q12-9 24 0t24 0' stroke-width='1.7' opacity='.5'/%3E%3Ccircle cx='86' cy='98' r='1.6' fill='%23ffffff' stroke='none' opacity='.55'/%3E%3Ccircle cx='196' cy='26' r='1.4' fill='%23ffffff' stroke='none' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");opacity:.5;animation:seaFlowX2 76s linear infinite}
+  .sea-flow.f3 i{width:100%;height:calc(100% + 520px);background-size:480px 260px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='260' viewBox='0 0 480 260'%3E%3Cg fill='%23ffffff' opacity='.13'%3E%3Cpath d='M0 70q120-46 240 0t240 0v46q-120 40-240 0T0 116z'/%3E%3Cpath d='M0 190q120-38 240 0t240 0v38q-120 34-240 0T0 228z' opacity='.7'/%3E%3C/g%3E%3C/svg%3E");opacity:.55;animation:seaFlowY 118s linear infinite}
+  @keyframes seaFlowX{from{transform:translate3d(0,0,0)}to{transform:translate3d(-320px,0,0)}}
+  @keyframes seaFlowX2{from{transform:translate3d(-240px,0,0)}to{transform:translate3d(0,0,0)}}
+  @keyframes seaFlowY{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-260px,0)}}
+
+  .sea-glint{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;
+    background:
+      radial-gradient(420px 180px at 24% 30%,rgba(255,255,255,.3),transparent 70%),
+      radial-gradient(520px 220px at 72% 62%,rgba(255,255,255,.22),transparent 72%),
+      radial-gradient(300px 140px at 52% 15%,rgba(255,255,255,.2),transparent 70%);
+    animation:seaGlint 9s ease-in-out infinite alternate}
+  @keyframes seaGlint{from{opacity:.18}to{opacity:.42}}
+
+  .sea-deco{position:absolute;inset:0;width:2600px;height:1500px;overflow:visible;z-index:1;pointer-events:none}
+  .coast-left{position:absolute;z-index:1;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 18px rgba(20,80,80,.14))}
+  /* 全景底图：整张长图铺满世界，左右拖动探索 */
+  .pano-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+  .sea-flow,.sea-glint,.sea-deco,.coast-left{display:none}
+  .map-world.dragging{cursor:grabbing;transition:none}
+  .map-world.has-focus .coast-left{opacity:.55}
+  .route-svg{position:absolute;inset:0;width:2600px;height:1500px;overflow:visible;z-index:2;pointer-events:none}
+  .route-svg path{fill:none;stroke:#ffffff;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:1 16;opacity:.85;animation:routeFlow 4.4s linear infinite;filter:drop-shadow(0 2px 2px rgba(7,43,66,.28))}
+  @keyframes routeFlow{to{stroke-dashoffset:-68}}
+
+  /* ---------- clouds (3 depth layers) ---------- */
+  .cloud-bank{position:absolute;inset:0;z-index:3;pointer-events:none;will-change:transform;
+    transform:translate3d(calc(var(--mx,0)*8px*var(--pf,1)),calc(var(--my,0)*6px*var(--pf,1)),0)}
+  .cloud-drift{position:absolute;left:-360px;animation:cloudX linear infinite;will-change:transform}
+  @keyframes cloudX{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw + 720px),0,0)}}
+  .cloud-bob{animation:cloudBob ease-in-out infinite;will-change:transform}
+  @keyframes cloudBob{0%,100%{transform:translate3d(0,-4px,0)}50%{transform:translate3d(0,5px,0)}}
+  .cloud-scale{transform-origin:50% 60%}
+  .cloud-svg{display:block;filter:drop-shadow(0 8px 14px rgba(10,58,88,.16))}
+
+  /* ---------- island ---------- */
+  .island{position:absolute;transform:translate(-50%,-50%);z-index:6;transition:transform .18s ease,opacity .35s ease;cursor:pointer}
+  .island:hover{transform:translate(-50%,-50%) scale(1.03)}
+  .island.decor{pointer-events:none;cursor:default;z-index:5}
+  .island.sat .island-tag{font-size:7px;padding:2px 7px}
+  .island.sat .island-sign{padding:3px 8px 4px}
+  .island.sat .island-sign b{font-size:11.5px}
+  .island.sat .island-sign small{font-size:6px}
+  .island.sat .island-sign span{font-size:5.5px;letter-spacing:.6px}
+  .island.big .island-tag{font-size:8px;padding:3px 9px}
+  .island.big .island-sign{padding:4px 11px 5px}
+  .island.big .island-sign b{font-size:14px}
+  .island.big .island-sign small{font-size:6.5px}
+  .island.big .island-sign span{font-size:6px;letter-spacing:1px}
+  .island-float{position:relative;width:100%;height:100%;animation:islandFloat 5.2s ease-in-out infinite;will-change:transform}
+  @keyframes islandFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+  .island-aura{position:absolute;left:-10%;bottom:-3%;width:120%;height:30%;z-index:0;pointer-events:none;transform:scaleY(.5);transform-origin:50% 50%}
+  .island-aura::before,.island-aura::after{content:"";position:absolute;inset:0;border-radius:50%;border:2.2px solid rgba(255,255,255,.6);box-shadow:0 0 18px rgba(230,252,255,.5),inset 0 0 20px rgba(160,225,235,.25);animation:waterRipple 6s ease-out infinite}
+  .island-aura::after{animation-delay:3s;border-color:rgba(210,245,250,.42)}
+  @keyframes waterRipple{0%{transform:scale(.55);opacity:0}16%{opacity:.75}70%{opacity:.28}100%{transform:scale(1.2);opacity:0}}
+
+  /* ---------- 第三单位之后的海雾（SVG 湍流雾，由淡到浓分两层） ---------- */
+  .fog-bank{position:absolute;top:0;height:100%;pointer-events:none;overflow:hidden}
+  .fog-back{left:6700px;width:5033px;z-index:3}
+  .fog-front{left:8700px;width:3033px;z-index:7}
+  .fog-bank svg{display:block;width:100%;height:100%}
+  .fog-bank .fog-drift{animation:fogDriftX 30s ease-in-out infinite alternate;will-change:transform}
+  .fog-front .fog-drift{animation-duration:38s;animation-direction:alternate-reverse}
+  @keyframes fogDriftX{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+  .island-shadow{position:absolute;left:18%;right:18%;bottom:1%;height:9%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(7,52,70,.3),rgba(7,52,70,0) 72%);filter:blur(7px);animation:shadowPulse 5.2s ease-in-out infinite;will-change:transform,opacity}
+  @keyframes shadowPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(.93);opacity:.55}}
+  .island-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;overflow:visible;pointer-events:none;user-select:none;-webkit-user-drag:none;z-index:2;filter:drop-shadow(0 8px 12px rgba(9,48,72,.18));transition:filter .2s ease}
+  .island.selected .island-img{filter:drop-shadow(0 8px 12px rgba(9,48,72,.18)) drop-shadow(0 0 16px rgba(255,232,160,.8))}
+  .island-tag{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(2deg);background:var(--ink);color:#f2fdff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px;font-family:var(--latin);font-size:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:1.5px 2px 0 rgba(7,43,66,.25);z-index:6;pointer-events:none}
+  .island-sign{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(175deg,rgba(252,255,255,.97),rgba(227,243,249,.95));border:2px solid rgba(18,74,104,.88);border-radius:7px;padding:4px 11px 5px;text-align:center;box-shadow:2.5px 3px 0 rgba(9,50,76,.22);white-space:nowrap;z-index:6;pointer-events:none;backdrop-filter:blur(3px);transition:transform .18s ease,box-shadow .18s ease}
+  .island:hover .island-sign{transform:translateX(-50%) rotate(-.5deg) translateY(-2px);box-shadow:3px 4px 0 rgba(9,50,76,.26)}
+>>>>>>> Stashed changes
   .island-sign span{display:block;font-family:var(--latin);font-size:6px;font-weight:800;letter-spacing:1px;color:var(--coral);line-height:1.2}
   .island-sign b{display:block;font-family:var(--kai);font-size:14px;line-height:1.25;letter-spacing:.3px}
   .island-sign small{display:block;font-size:6.5px;color:var(--muted);line-height:1.3;letter-spacing:.2px}
+<<<<<<< Updated upstream
   .island.selected .island-sign{box-shadow:3px 4px 0 rgba(43,42,74,.2),0 0 0 4px rgba(223,166,62,.34)}
   .home-cat{position:absolute;left:50%;top:64%;width:25%;transform:translate(-50%,-68%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(43,42,74,.18))}
   .home.island .island-sign b{font-size:15px}
 
+=======
+  .island.selected .island-sign{box-shadow:3px 4px 0 rgba(9,50,76,.26),0 0 0 4px rgba(240,179,74,.42)}
+  .home-cat{position:absolute;left:27%;top:80%;width:15%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(9,48,72,.2))}
+  .home.island .island-sign b{font-size:15px}
+
+  /* ---------- boat / raft dock ---------- */
+  .boat{position:absolute;z-index:5;transform:translate(-50%,-50%);pointer-events:none;width:132px;height:132px;display:none}
+  .boat-bob{width:100%;height:100%;animation:boatBob 4.6s ease-in-out infinite;will-change:transform}
+  .boat-bob svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(7,42,66,.28))}
+  @keyframes boatBob{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-6px,0) rotate(2deg)}}
+  .boat-tag{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);background:rgba(9,52,80,.72);color:#effcff;font-size:8px;font-weight:800;letter-spacing:1px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:2px 7px;white-space:nowrap}
+
+>>>>>>> Stashed changes
   /* focus mode: dim the rest of the sea */
   .map-world.has-focus .island:not(.focused){opacity:0;pointer-events:none}
   .map-world.has-focus .island:not(.focused) .island-tag,
@@ -312,6 +436,25 @@ export default `<!DOCTYPE html>
     .island-sign{padding:3px 8px 4px}
     .island-sign b{font-size:12px}
     .island-sign small{display:none}
+<<<<<<< Updated upstream
+=======
+    .back-link{font-size:11px;padding:5px 9px}
+    .captain-log{top:10px;right:10px;gap:6px;padding:4px 10px 5px 6px}
+    .captain-log::before{display:none}
+    .cl-compass{width:26px;height:26px}
+    .cl-compass svg{width:18px;height:18px}
+    .cl-text small{display:none}
+    .cl-text b{font-size:13px}
+  }
+
+  /* respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce){
+    .island-float,.island-aura,.island-aura::before,.island-aura::after,.island-shadow,.sea-flow i,.sea-glint,
+    .cloud-drift,.cloud-bob,.route-svg path,.boat-bob,.gull-anim,
+    .chapter-node.current,.enter-island,.enter-bar i{animation:none!important}
+    .route-svg path{stroke-dashoffset:0}
+    .cloud-bank{transform:none}
+>>>>>>> Stashed changes
   }
 </style>
 <link rel="stylesheet" href="assets/nav-shell.css">
@@ -352,6 +495,7 @@ export default `<!DOCTYPE html>
        @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag"
        @wheel.prevent="onWheel">
     <div class="map-world" :class="{dragging,'has-focus':!!focusId}" :style="{transform:worldTransform}">
+<<<<<<< Updated upstream
       <svg class="sea-deco" viewBox="0 0 2700 2100" aria-hidden="true">
         <defs>
           <pattern id="wavePat" width="112" height="56" patternUnits="userSpaceOnUse">
@@ -396,10 +540,103 @@ export default `<!DOCTYPE html>
       <svg class="route-svg" viewBox="0 0 2700 2100" aria-hidden="true">
         <path v-for="r in routes" :key="r.id" :d="r.d" :style="{stroke:r.color}"/>
       </svg>
+=======
+
+      <img class="pano-bg" :src="panoSrc" alt="">
+
+      <svg class="sea-deco" viewBox="0 0 2600 1500" aria-hidden="true" v-html="seaDecor"></svg>
+      <svg class="route-svg" viewBox="0 0 2600 1500" aria-hidden="true">
+        <path v-if="routeD" :d="routeD"/>
+      </svg>
+
+      <!-- 第三单位之后的海雾：后层遮住地图，前层让更远的岛屿渐没入雾 -->
+      <div class="fog-bank fog-back" aria-hidden="true">
+        <svg viewBox="0 0 5033 1100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fogBackRamp" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#eef5f6" stop-opacity="0"/>
+              <stop offset=".14" stop-color="#eef5f6" stop-opacity=".3"/>
+              <stop offset=".38" stop-color="#eef5f6" stop-opacity=".6"/>
+              <stop offset=".66" stop-color="#eef5f6" stop-opacity=".84"/>
+              <stop offset="1" stop-color="#eef5f6" stop-opacity=".97"/>
+            </linearGradient>
+            <filter id="fogBackPuff" x="-30%" y="-50%" width="160%" height="200%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.0045" numOctaves="3" seed="8" result="fogNoise"/>
+              <feDisplacementMap in="SourceGraphic" in2="fogNoise" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="16"/>
+            </filter>
+          </defs>
+          <rect width="5033" height="1100" fill="url(#fogBackRamp)"/>
+          <g class="fog-drift" filter="url(#fogBackPuff)">
+            <ellipse cx="600" cy="700" rx="820" ry="230" fill="#f2f8f9" opacity=".5"/>
+            <ellipse cx="1800" cy="420" rx="1000" ry="260" fill="#f2f8f9" opacity=".55"/>
+            <ellipse cx="3000" cy="760" rx="1150" ry="300" fill="#f4f9fa" opacity=".65"/>
+            <ellipse cx="4200" cy="480" rx="1200" ry="320" fill="#f5fafb" opacity=".75"/>
+            <ellipse cx="4600" cy="960" rx="900" ry="220" fill="#f5fafb" opacity=".6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="fog-bank fog-front" aria-hidden="true">
+        <svg viewBox="0 0 3033 1100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fogFrontRamp" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#eef5f6" stop-opacity="0"/>
+              <stop offset=".22" stop-color="#eef5f6" stop-opacity=".32"/>
+              <stop offset=".55" stop-color="#eef5f6" stop-opacity=".66"/>
+              <stop offset="1" stop-color="#eff6f7" stop-opacity=".93"/>
+            </linearGradient>
+            <filter id="fogFrontPuff" x="-30%" y="-50%" width="160%" height="200%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0014 0.004" numOctaves="3" seed="21" result="fogNoise2"/>
+              <feDisplacementMap in="SourceGraphic" in2="fogNoise2" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="18"/>
+            </filter>
+          </defs>
+          <rect width="3033" height="1100" fill="url(#fogFrontRamp)"/>
+          <g class="fog-drift" filter="url(#fogFrontPuff)">
+            <ellipse cx="500" cy="520" rx="900" ry="300" fill="#f3f9fa" opacity=".55"/>
+            <ellipse cx="1600" cy="760" rx="1000" ry="320" fill="#f4fafb" opacity=".7"/>
+            <ellipse cx="2600" cy="420" rx="900" ry="300" fill="#f5fbfc" opacity=".8"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 左侧海岸贴图（图像一左半部分） -->
+      <img class="coast-left" :src="coastLeft.src" alt=""
+           :style="{left:coastLeft.x+'px',top:coastLeft.y+'px',width:coastLeft.w+'px',height:coastLeft.h+'px'}">
+
+      <!-- sailboat / raft dock -->
+      <div class="boat" :style="{left:boat.x+'px',top:boat.y+'px'}">
+        <div class="boat-bob">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <ellipse cx="60" cy="90" rx="34" ry="8" fill="#0b4666" opacity=".26"/>
+            <path d="M26 76 Q60 96 94 76 L84 92 Q60 104 36 92 Z" fill="#b07a45" stroke="#6d4526" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M34 77 H88" stroke="#f0dfae" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M60 78 V28" stroke="#6d4526" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M63 34 L94 73 H63 Z" fill="#fbfeff" stroke="#124a68" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M57 42 L32 73 H57 Z" fill="#dcf3fa" stroke="#124a68" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M60 28 L74 21 L67 35 Z" fill="#e2553f" stroke="#8f2f24" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="boat-tag">码头 · 出发</div>
+      </div>
+>>>>>>> Stashed changes
+
+      <!-- 装饰海岛：同一组 7 座岛沿海面重复两组 -->
+      <div v-for="(d,i) in decor" :key="'decor'+i" class="island decor" aria-hidden="true" :style="pos(d)">
+        <div class="island-float" :style="{animationDelay:(-(i*1.13)).toFixed(2)+'s'}">
+          <div class="island-shadow" :style="{animationDelay:(-(i*1.13)).toFixed(2)+'s'}"></div>
+          <img class="island-img" :src="d.art.src" alt="">
+        </div>
+      </div>
 
       <!-- home island -->
       <div class="island home" :class="{selected:selected==='home'}" data-island="home" :style="pos(home)">
         <div class="island-float" style="animation-delay:-1.2s">
+<<<<<<< Updated upstream
+=======
+          <div class="island-shadow" style="animation-delay:-1.2s"></div>
+          <div class="island-aura" style="animation-delay:-1.2s"></div>
+>>>>>>> Stashed changes
           <img class="island-img" :src="home.art.src" alt="">
           <img class="home-cat" src="assets/lucky-sticker.png" alt="Lucky">
           <div class="island-tag" :style="{background:homeChecked?'#6f8f5f':'#b23a33'}">
@@ -412,11 +649,17 @@ export default `<!DOCTYPE html>
       </div>
 
       <!-- course islands -->
-      <div v-for="(o,i) in islands" :key="o.course.id" class="island"
-           :class="{selected:selected===o.course.id, focused:focusId===o.course.id, many:o.course.tasks.length>4, dense:o.course.tasks.length>8}"
+      <div v-for="(o,i) in islands" :key="o.course.id" class="island sat"
+           :class="{selected:selected===o.course.id, focused:focusId===o.course.id, many:o.course.tasks.length>4, dense:o.course.tasks.length>8, big:o.r>150}"
            :data-island="o.course.id" :style="pos(o)">
         <div class="island-float" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}">
+<<<<<<< Updated upstream
           <img class="island-img" :src="focusId===o.course.id ? o.art.route.src : o.art.src" alt="">
+=======
+          <div class="island-shadow" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}"></div>
+          <div class="island-aura" :style="{animationDelay:(-(i*1.37)).toFixed(2)+'s'}"></div>
+          <img class="island-img" :src="o.art.src" alt="">
+>>>>>>> Stashed changes
           <div class="island-tag" :style="{background:o.course.color}">
             {{ courseDone(o.course) }}/{{ o.course.tasks.length }} 任务
           </div>
@@ -617,7 +860,13 @@ export default `<!DOCTYPE html>
 <script>
 const {createApp} = Vue;
 
+<<<<<<< Updated upstream
 const WORLD_W=2700, WORLD_H=2100;
+=======
+const WORLD_W=11733, WORLD_H=1100;
+const PANO_SRC='assets/dungeon/panorama.png';
+const BOAT={x:Math.round(WORLD_W*.1696),y:Math.round(WORLD_H*.668)};
+>>>>>>> Stashed changes
 const LS_KEY='lucky-checkin-cafe-v1';
 const DU_KEY='lucky-dungeon-v2';
 
@@ -718,6 +967,7 @@ const SEMESTERS=[
   {id:2,term:'大一下',chapter:'第二章',title:'渐入佳境',courses:EXTRA6}
 ];
 
+<<<<<<< Updated upstream
 /* ---------- island artwork (transparent PNG) ---------- */
 const HOME_ART={src:'assets/island/clean/home.png',w:775,h:745};
 const ISLAND_ART=[
@@ -735,6 +985,20 @@ const ISLAND_ART=[
    route:{src:'assets/rout-map/clean/route-ruins.png',w:572,h:403,pts:[[33,52],[42,36],[62,24],[77,72]]}},
   {src:'assets/island/clean/observatory.png',w:775,h:588,
    route:{src:'assets/rout-map/clean/route-observatory.png',w:529,h:407,pts:[[26,59],[46,48],[70,32],[66,76]]}}
+=======
+/* ---------- island artwork（桌面岛屿素材，抠白底后转 WebP） ---------- */
+const ART_BASE='assets/dungeon/islands/';
+const HOME_ART={src:ART_BASE+'base.webp',w:720,h:483,pts:[[26,60],[44,46],[62,30],[80,56]]};
+/* 左侧海岸贴图（从 sea-town 抠出的图像一左半部分） */
+const COAST_LEFT={src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/coast-left.png',x:-20,y:-30,w:933,h:1560};
+const ISLAND_ART=[
+  {src:ART_BASE+'ds.webp',w:720,h:547,pts:[[28,60],[46,44],[63,30],[80,58]]},
+  {src:ART_BASE+'os.webp',w:720,h:554,pts:[[25,62],[43,48],[61,33],[79,60]]},
+  {src:ART_BASE+'db.webp',w:720,h:611,pts:[[27,61],[45,47],[63,32],[81,59]]},
+  {src:ART_BASE+'algo.webp',w:720,h:628,pts:[[26,60],[44,45],[62,31],[80,57]]},
+  {src:ART_BASE+'net.webp',w:720,h:755,pts:[[28,62],[46,47],[64,32],[81,60]]},
+  {src:ART_BASE+'eng.webp',w:720,h:592,pts:[[25,61],[43,46],[61,31],[79,58]]}
+>>>>>>> Stashed changes
 ];
 
 /* ---------- tiny helpers ---------- */
@@ -1040,8 +1304,17 @@ createApp({
       : {food:2,mood:72};
     return {
       semester: (dun.semester===2||dun.dataset===12)?2:1,
+<<<<<<< Updated upstream
       courses:[], islands:[], routes:[],
       home:{id:'home',x:WORLD_W/2,y:WORLD_H/2,r:230,art:HOME_ART},
+=======
+      courses:[], islands:[], decor:[], routeD:'',
+      home:{id:'home',x:Math.round(WORLD_W*.233),y:Math.round(WORLD_H*.5),r:180,art:HOME_ART},
+      panoSrc:PANO_SRC,
+      coastLeft:COAST_LEFT,
+      boat:{x:BOAT.x,y:BOAT.y},
+      seaDecor:buildSeaDecor(), cloudBanks:CLOUD_BANKS, dockOpen:false,
+>>>>>>> Stashed changes
       selected:'home', cardOpen:false, focusId:'', activeTaskId:'', activeChapterName:'', enter:null,
       gateShow:true,
       taskFilter:'all',
@@ -1125,6 +1398,12 @@ createApp({
       this.$nextTick(()=>this.focusIsland(back,true));
     }
     window.addEventListener('keydown',(e)=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        if(this.focusId||this.cardOpen||this.activeChapterName)return;
+        this.cam.tx+=(e.key==='ArrowLeft'?160:-160);
+        this.clampCam();
+        return;
+      }
       if(e.key!=='Escape')return;
       if(this.enter)this.cancelEnter();
       else if(this.activeChapterName)this.activeChapterName='';
@@ -1143,6 +1422,7 @@ createApp({
       });
     },
     layoutIslands(){
+<<<<<<< Updated upstream
       const cx=WORLD_W/2, cy=WORLD_H/2;
       this.home={id:'home',x:cx,y:cy,r:230,art:HOME_ART};
       const n=this.courses.length;
@@ -1165,19 +1445,34 @@ createApp({
         rad+=(this.hash(c.id+'r')-.5)*40;
         const x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad;
         const r=182+Math.min(c.tasks.length,6)*5;
+=======
+      /* 一个单位 = 主岛居中 + 6 座小岛环绕，共重复 3 个单位，每屏一个单位 */
+      const CX=[.233,.435,.639].map(v=>Math.round(WORLD_W*v));
+      const CY=Math.round(WORLD_H*.5);
+      const R_MAIN=180, R_SAT=105;
+      const RING=[[18,-236],[-444,-118],[440,-126],[-424,124],[448,118],[-14,238]];
+      const c0={x:CX[0],y:CY};
+      this.home={id:'home',x:c0.x,y:c0.y,r:R_MAIN,art:HOME_ART};
+      const list=[];
+      this.courses.forEach((c,i)=>{
+        const off=RING[i%RING.length];
+        let x=c0.x+off[0], y=c0.y+off[1], r=R_SAT;
+        /* 大学物理岛放大，放到左侧海岸外的海面 */
+        if(c.id==='phys'){x=Math.round(WORLD_W*.093);y=Math.round(WORLD_H*.712);r=176;}
+        /* 毛概岛放到图中框选的海面 */
+        if(c.id==='pol'){x=Math.round(WORLD_W*.180);y=Math.round(WORLD_H*.738);r=176;}
+        /* 体育岛放到海岸弯道下方的海面 */
+        if(c.id==='pe'){x=Math.round(WORLD_W*.207);y=Math.round(WORLD_H*.187);r=105;}
+>>>>>>> Stashed changes
         const undone=c.tasks.filter(t=>!t.done);
         const cur=undone.length?Math.min.apply(null,undone.map(t=>phaseOfWeek(t.week))):PHASES.length-1;
         const art=ISLAND_ART[i%ISLAND_ART.length];
-        const pts=art.route.pts;
-        const nodes=PHASES.map((p,k)=>{
+        const pts=art.pts;
+        const nodes=PHASES.map((g,k)=>{
           const pt=pts[k%pts.length];
           return {left:pt[0],top:pt[1],side:pt[0]>54?'left':'right',stage:'p'+k,short:this.phaseShort(c,k),color:CHAPTER_COLORS[k%CHAPTER_COLORS.length],current:k===cur};
         });
-        list.push({
-          course:c,x:x,y:y,r:r,
-          art:art,
-          chapterNodes:nodes
-        });
+        list.push({course:c,x:x,y:y,r:r,art:art,chapterNodes:nodes});
       });
       this.routes=list.map(o=>{
         const dx=o.x-cx,dy=o.y-cy,len=Math.max(1,Math.hypot(dx,dy));
@@ -1190,10 +1485,27 @@ createApp({
           d:'M'+sx.toFixed(1)+','+sy.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1)};
       });
       this.islands=list;
+<<<<<<< Updated upstream
+=======
+      /* 后两个单位为装饰性重复 */
+      const decor=[];
+      for(let u=1;u<3;u++){
+        const cx=CX[u],cy=CY;
+        decor.push({x:cx,y:cy,r:R_MAIN,art:HOME_ART});
+        ISLAND_ART.forEach(function(art,k){
+          const off=RING[k];
+          decor.push({x:cx+off[0],y:cy+off[1],r:R_SAT,art:art});
+        });
+      }
+      this.decor=decor;
+      /* 探索航线：本岛 → 课程岛（大学物理独立放在左侧，不连线） */
+      const pts=[[this.home.x,this.home.y]];
+      list.forEach(function(o){if(!['phys','pol','pe'].includes(o.course.id))pts.push([o.x,o.y]);});
+      this.routeD=routePathD(pts);
+>>>>>>> Stashed changes
     },
     pos(o){
-      const art=(o.course&&this.focusId===o.course.id)?o.art.route:o.art;
-      return {left:o.x+'px',top:o.y+'px',width:(o.r*2)+'px',height:(o.r*2*art.h/art.w)+'px'};
+      return {left:o.x+'px',top:o.y+'px',width:(o.r*2)+'px',height:(o.r*2*o.art.h/o.art.w)+'px'};
     },
     courseDone(c){return c.tasks.filter(t=>t.done).length;},
     courseEarned(c){return c.tasks.filter(t=>t.done&&this.rewarded[t.id]).length*10;},
@@ -1206,6 +1518,7 @@ createApp({
     },
     progressOf(c){return c.tasks.length?Math.round(this.courseDone(c)/c.tasks.length*100):0;},
     computeFit(){
+<<<<<<< Updated upstream
       const items=[this.home].concat(this.islands);
       let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
       items.forEach(o=>{
@@ -1221,16 +1534,34 @@ createApp({
       return {s:s,
         tx:padL+aw/2-s*(minX+maxX)/2,
         ty:padT+ah/2-s*(minY+maxY)/2};
+=======
+      /* 全景底图：上下撑满视口高度，水平方向左右拖动探索 */
+      const vw=innerWidth,vh=innerHeight;
+      const s=Math.max(.32,vh/WORLD_H);
+      const anchor=this.home?this.home.x:WORLD_W*.233;
+      return {s:s,
+        tx:vw*.5-s*anchor,
+        ty:0};
+>>>>>>> Stashed changes
     },
     applyFit(){
       this.cam=this.computeFit();
       this.fitS=this.cam.s;
+      this.clampCam();
     },
     clampCam(){
+      /* 背景始终铺满：左右不露出世界外的空白 */
       const vw=innerWidth,vh=innerHeight,s=this.cam.s;
       const w=WORLD_W*s,h=WORLD_H*s;
+<<<<<<< Updated upstream
       if(w>vw){this.cam.tx=Math.min(40,Math.max(vw-w-40,this.cam.tx));}
       if(h>vh){this.cam.ty=Math.min(40,Math.max(vh-h-40,this.cam.ty));}
+=======
+      if(w>vw){this.cam.tx=Math.min(0,Math.max(vw-w,this.cam.tx));}
+      else{this.cam.tx=(vw-w)/2;}
+      if(h>vh){this.cam.ty=Math.min(0,Math.max(vh-h,this.cam.ty));}
+      else{this.cam.ty=(vh-h)/2;}
+>>>>>>> Stashed changes
     },
     focusIsland(id,keep){
       const o=this.islands.find(i=>i.course.id===id);
@@ -1356,6 +1687,7 @@ createApp({
       try{this.$refs.viewport.setPointerCapture(e.pointerId)}catch(_){}
     },
     onDrag(e){
+<<<<<<< Updated upstream
       if(!this.dragging||!this.dragStart)return;
       const dx=e.clientX-this.dragStart.x,dy=e.clientY-this.dragStart.y;
       const dist=Math.hypot(dx,dy);
@@ -1365,6 +1697,13 @@ createApp({
         this.cam.ty=this.dragStart.ty+dy;
         this.clampCam();
       }
+=======
+      /* 左右拖动平移长图 */
+      if(!this.dragging||!this.dragStart)return;
+      const dx=e.clientX-this.dragStart.x,dy=e.clientY-this.dragStart.y;
+      if(Math.hypot(dx,dy)>5)this.moved=Math.max(this.moved,6);
+      if(this.moved>=6){ this.cam.tx=this.dragStart.tx+dx; this.clampCam(); }
+>>>>>>> Stashed changes
     },
     endDrag(){
       if(this.dragging&&this.moved<6){
@@ -1382,6 +1721,7 @@ createApp({
       this.dragging=false;this.dragStart=null;this.pressTarget=null;
     },
     onWheel(e){
+<<<<<<< Updated upstream
       const old=this.cam.s;
       const ns=Math.min(2.8,Math.max(this.fitS*.7,old*Math.exp(-e.deltaY*.0012)));
       if(Math.abs(ns-old)<1e-4)return;
@@ -1390,6 +1730,24 @@ createApp({
       this.cam.ty=my-(my-this.cam.ty)*(ns/old);
       this.cam.s=ns;
       this.clampCam();
+=======
+      /* 滚轮/触控板左右滑动长图 */
+      const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+      this.cam.tx-=delta;
+      this.clampCam();
+    },
+    onParallax(e){
+      if(this._parRaf)return;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const x=e.clientX,y=e.clientY;
+      this._parRaf=requestAnimationFrame(()=>{
+        this._parRaf=0;
+        const shell=this.$refs.shell;
+        if(!shell)return;
+        shell.style.setProperty('--mx',(((x/innerWidth)-.5)*2).toFixed(3));
+        shell.style.setProperty('--my',(((y/innerHeight)-.5)*2).toFixed(3));
+      });
+>>>>>>> Stashed changes
     },
     toggleTask(course,task){
       const was=task.done;
