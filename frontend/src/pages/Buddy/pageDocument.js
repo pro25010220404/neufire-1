@@ -1083,7 +1083,7 @@ export default `<!DOCTYPE html>
 
               <div class="room-pet" @click.stop="petLucky" role="button" tabindex="0" aria-label="摸摸 Lucky">
                 <span class="room-pet-mat"></span>
-                <img class="room-pet-img" src="assets/lucky-sticker.png" alt="Lucky">
+                <img class="room-pet-img" src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png" alt="Lucky">
                 <span class="room-pet-name">Lucky</span>
                 <button class="room-pet-bowl" type="button" @click.stop="feed" title="喂食 Lucky">🍚</button>
               </div>
@@ -1098,7 +1098,7 @@ export default `<!DOCTYPE html>
                 <div class="wall-board">
                   <div class="wb-head"><span class="wb-kicker">LUCKY · ATTR</span><b>属性面板</b><span class="wb-lv">Lv.{{ level }}</span></div>
                   <div class="attr-hero">
-                    <span class="attr-ava"><img src="assets/lucky-sticker.png" alt="Lucky"></span>
+                    <span class="attr-ava"><img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png" alt="Lucky"></span>
                     <div class="attr-id"><b>LUCKY</b><small>客厅常驻 · {{ bondTitle }}</small></div>
                   </div>
                   <div class="attr-line"><span>🍚 饱食度</span><div class="attr-bar"><i :style="{width:pet.satiety+'%'}"></i></div><b>{{ pet.satiety }}%</b></div>
@@ -1431,7 +1431,7 @@ const PLAN_META = [
     "id": "small-boat",
     "tier": "小破船",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/small-boat.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/small-boat.webp",
     "labels": [
       {
         "name": "大客厅",
@@ -1469,7 +1469,7 @@ const PLAN_META = [
     "id": "sailboat",
     "tier": "小帆船",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/sailboat.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/sailboat.webp",
     "labels": [
       {
         "name": "大客厅",
@@ -1519,7 +1519,7 @@ const PLAN_META = [
     "id": "white-yacht-1",
     "tier": "白色游艇",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/white-yacht-1.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/white-yacht-1.webp",
     "labels": [
       {
         "name": "大客厅·餐厅",
@@ -1563,7 +1563,7 @@ const PLAN_META = [
     "id": "white-yacht-2",
     "tier": "白色游艇",
     "floor": "2层",
-    "image": "assets/cabin/plans/cut/white-yacht-2.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/white-yacht-2.webp",
     "labels": [
       {
         "name": "次卧",
@@ -1619,7 +1619,7 @@ const PLAN_META = [
     "id": "luxury-1",
     "tier": "豪华游艇",
     "floor": "1层",
-    "image": "assets/cabin/plans/cut/luxury-1.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/luxury-1.webp",
     "labels": [
       {
         "name": "大客厅·餐厅",
@@ -1681,7 +1681,7 @@ const PLAN_META = [
     "id": "luxury-2",
     "tier": "豪华游艇",
     "floor": "2层",
-    "image": "assets/cabin/plans/cut/luxury-2.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/luxury-2.webp",
     "labels": [
       {
         "name": "家庭厅",
@@ -1749,7 +1749,7 @@ const PLAN_META = [
     "id": "luxury-3",
     "tier": "豪华游艇",
     "floor": "3层",
-    "image": "assets/cabin/plans/cut/luxury-3.webp",
+    "image": "https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/luxury-3.webp",
     "labels": [
       {
         "name": "露天泳池",
@@ -1900,12 +1900,12 @@ createApp({
       ],
       roomTargets:{'玄关':'登船口','大客厅':'休息舱','家庭厅':'休息舱','观景前厅':'甲板','观景平台':'甲板','观景露台':'甲板','露天泳池':'甲板','阳台':'甲板','户外餐区':'甲板','厨房':'厨房','餐厅':'厨房','小商店':'厨房','储物间':'登船口','楼梯·电梯':'登船口','休息舱':'客舱','主卧':'客舱','次卧':'客舱','客房':'客舱','书房':'客舱','影音室':'客舱','健身房':'客舱','SPA·浴室':'洗手间','衣帽间':'客舱','卫生间':'洗手间','客卫':'洗手间','主卫':'洗手间'},
       boatPlans:[
-        [{label:'1层',src:'assets/cabin/plans/cut/sailboat.webp'}],
-        [{label:'1层',src:'assets/cabin/plans/cut/white-yacht-1.webp'},{label:'2层',src:'assets/cabin/plans/cut/white-yacht-2.webp'}],
-        [{label:'1层',src:'assets/cabin/plans/cut/luxury-1.webp'},{label:'2层',src:'assets/cabin/plans/cut/luxury-2.webp'},{label:'3层',src:'assets/cabin/plans/cut/luxury-3.webp'}]
+        [{label:'1层',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/sailboat.webp'}],
+        [{label:'1层',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/white-yacht-1.webp'},{label:'2层',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/white-yacht-2.webp'}],
+        [{label:'1层',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/luxury-1.webp'},{label:'2层',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/luxury-2.webp'},{label:'3层',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/plans/cut/luxury-3.webp'}]
       ],
       boatTiers:[
-        {name:'小帆船',min:0,desc:'带小屋的帆船，能出发',src:'assets/boats/boat-sailboat-house.webp'},
+        {name:'小帆船',min:0,desc:'带小屋的帆船，能出发',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/boat-sailboat-house.webp'},
         {name:'白色游艇',min:0,desc:'干净的白甲板和暖光',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/boat-3.webp'},
         {name:'豪华邮轮',min:0,desc:'整片海都是你的客厅',src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/boat-4.webp'}
       ],

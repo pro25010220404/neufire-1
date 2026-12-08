@@ -492,7 +492,7 @@ export default `<!DOCTYPE html>
             <svg viewBox="0 0 200 80" aria-hidden="true"><use href="#i-island-aura"/></svg>
           </div>
           <img class="island-img" :src="home.art.src" alt="">
-          <img class="home-cat" src="assets/lucky-sticker.png" alt="Lucky">
+          <img class="home-cat" src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png" alt="Lucky">
           <div class="island-tag" :style="{background:homeChecked?'#4f9e74':'#e2553f'}">
             {{ homeChecked ? '✓ 今日已打卡' : '✦ 今日待打卡' }}
           </div>
@@ -590,7 +590,7 @@ export default `<!DOCTYPE html>
       <h2 class="dc-title">Lucky 的小岛</h2>
       <div class="dc-meta">不管这学期几门课，这里永远亮着灯</div>
       <div class="home-lucky">
-        <img src="assets/lucky-sticker.png" alt="Lucky">
+        <img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/lucky-sticker.png" alt="Lucky">
         <div><b>Lucky</b><small>{{ petMood }}</small></div>
         <span class="home-points">✦ {{ points }} 学识</span>
       </div>
@@ -812,24 +812,24 @@ const SEMESTERS=[
 ];
 
 /* ---------- island artwork (transparent PNG) ---------- */
-const HOME_ART={src:'assets/island/clean/home.png',w:775,h:745};
+const HOME_ART={src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/home.png',w:775,h:745};
 /* 左侧海岸贴图（从 sea-town 抠出的图像一左半部分） */
 const COAST_LEFT={src:'assets/island/coast-left.png',x:-20,y:-30,w:933,h:1560};
 const ISLAND_ART=[
-  {src:'assets/island/clean/code.png',w:815,h:520,
-   route:{src:'assets/rout-map/clean/route-code.png',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},
-  {src:'assets/island/clean/art.png',w:820,h:641,
-   route:{src:'assets/rout-map/clean/route-art.png',w:446,h:424,pts:[[23,85],[48,57],[66,25],[82,54]]}},
-  {src:'assets/island/clean/city.png',w:729,h:694,
-   route:{src:'assets/rout-map/clean/route-city.png',w:645,h:423,pts:[[34,70],[43,52],[57,32],[64,72]]}},
-  {src:'assets/island/clean/campus.png',w:735,h:545,
-   route:{src:'assets/rout-map/clean/route-campus.png',w:591,h:395,pts:[[20,56],[45,31],[72,45],[70,72]]}},
-  {src:'assets/island/clean/mountain.png',w:773,h:654,
-   route:{src:'assets/rout-map/clean/route-mountain.png',w:489,h:394,pts:[[27,51],[47,36],[69,25],[82,71]]}},
-  {src:'assets/island/clean/ruins.png',w:781,h:566,
-   route:{src:'assets/rout-map/clean/route-ruins.png',w:572,h:403,pts:[[33,52],[42,36],[62,24],[77,72]]}},
-  {src:'assets/island/clean/observatory.png',w:775,h:588,
-   route:{src:'assets/rout-map/clean/route-observatory.png',w:529,h:407,pts:[[26,59],[46,48],[70,32],[66,76]]}}
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/code.png',w:815,h:520,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-code.png',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/art.png',w:820,h:641,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-art.png',w:446,h:424,pts:[[23,85],[48,57],[66,25],[82,54]]}},
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/city.png',w:729,h:694,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-city.png',w:645,h:423,pts:[[34,70],[43,52],[57,32],[64,72]]}},
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/campus.png',w:735,h:545,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-campus.png',w:591,h:395,pts:[[20,56],[45,31],[72,45],[70,72]]}},
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/mountain.png',w:773,h:654,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-mountain.png',w:489,h:394,pts:[[27,51],[47,36],[69,25],[82,71]]}},
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/ruins.png',w:781,h:566,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-ruins.png',w:572,h:403,pts:[[33,52],[42,36],[62,24],[77,72]]}},
+  {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/observatory.png',w:775,h:588,
+   route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-observatory.png',w:529,h:407,pts:[[26,59],[46,48],[70,32],[66,76]]}}
 ];
 
 /* ---------- tiny helpers ---------- */
