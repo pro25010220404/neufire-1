@@ -814,7 +814,7 @@ const SEMESTERS=[
 /* ---------- island artwork (transparent PNG) ---------- */
 const HOME_ART={src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/home.png',w:775,h:745};
 /* 左侧海岸贴图（从 sea-town 抠出的图像一左半部分） */
-const COAST_LEFT={src:'assets/island/coast-left.png',x:-20,y:-30,w:933,h:1560};
+const COAST_LEFT={src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/coast-left.png',x:-20,y:-30,w:933,h:1560};
 const ISLAND_ART=[
   {src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/island/clean/code.png',w:815,h:520,
    route:{src:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/rout-map/clean/route-code.png',w:523,h:393,pts:[[28,58],[46,42],[68,29],[81,70]]}},

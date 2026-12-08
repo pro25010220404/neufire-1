@@ -797,7 +797,7 @@ export default `<!DOCTYPE html>
     </div>
     <a class="boat-beacon" :class="{alert:beaconUnread}" href="neufire-message-center.html" :aria-label="beaconUnread ? '灯塔有新消息，查看消息中心' : '前往消息中心'" title="灯塔灯号 · 点击查看消息">
       <span class="beacon-beam" aria-hidden="true"></span>
-      <img src="assets/boats/lighthouse.webp" alt="灯塔">
+      <img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/lighthouse.webp" alt="灯塔">
       <span class="beacon-lamp" aria-hidden="true"></span>
       <span class="beacon-flash" aria-hidden="true"></span>
       <span class="beacon-badge" v-if="beaconUnread">1</span>
@@ -1268,7 +1268,7 @@ export default `<!DOCTYPE html>
             <text x="100" y="40" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="currentColor">N</text>
           </svg>
         </div>
-        <div class="shop-lighthouse" aria-hidden="true"><img src="assets/boats/lighthouse.webp" alt=""></div>
+        <div class="shop-lighthouse" aria-hidden="true"><img src="https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/boats/lighthouse.webp" alt=""></div>
         <div class="shop-sign" aria-hidden="true">
           <span class="shop-sign-board"><small>LUCKY'S MARKET</small><b>海风集市</b></span>
         </div>
@@ -1878,21 +1878,21 @@ createApp({
       panelsOpen:false,
       activeRoom:'休息舱', rooms:[{name:'登船口',x:300},{name:'厨房',x:950},{name:'休息舱',x:2100},{name:'客舱',x:3200},{name:'洗手间',x:3675},{name:'甲板',x:4025}],
       planHover:false, planFloor:0, planMeta:PLAN_META, focusLabel:'', selectedTier:0, switching:false,
-      shopLobby:false, activeShop:null, shopMascot:'assets/cabin/shops/mascot.webp',
+      shopLobby:false, activeShop:null, shopMascot:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/shops/mascot.webp',
       shops:[
-        {id:'market',name:'海风超市',desc:'食物和日常补给',image:'assets/cabin/shops/market.webp',items:[
+        {id:'market',name:'海风超市',desc:'食物和日常补给',image:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/shops/market.webp',items:[
           {id:'fish',name:'小鱼干',icon:'🐟',price:20,kind:'food'},
           {id:'can',name:'猫罐头',icon:'🥫',price:35,kind:'food'},
           {id:'apple',name:'脆苹果',icon:'🍎',price:15,kind:'food'},
           {id:'bread',name:'奶油面包',icon:'🍞',price:18,kind:'food'}
         ]},
-        {id:'furniture',name:'木木家具',desc:'绿植、桌子和软装',image:'assets/cabin/shops/furniture.webp',items:[
+        {id:'furniture',name:'木木家具',desc:'绿植、桌子和软装',image:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/shops/furniture.webp',items:[
           {id:'plant',name:'小绿植',icon:'🪴',price:30,kind:'decor',type:'plant'},
           {id:'table',name:'小木桌',icon:'🪑',price:50,kind:'decor',type:'table'},
           {id:'rug',name:'暖色地毯',icon:'🧶',price:40,kind:'decor',type:'table'},
           {id:'lamp',name:'暖光台灯',icon:'🏮',price:60,kind:'decor',type:'table'}
         ]},
-        {id:'estate',name:'海景房产',desc:'小岛、灯塔和小屋',image:'assets/cabin/shops/estate.webp',items:[
+        {id:'estate',name:'海景房产',desc:'小岛、灯塔和小屋',image:'https://student-1387505081.cos.ap-guangzhou.myqcloud.com/assets/cabin/shops/estate.webp',items:[
           {id:'lighthouse',name:'灯塔小屋',icon:'🗼',price:200,kind:'estate'},
           {id:'seaside',name:'海景小屋',icon:'🏠',price:300,kind:'estate'},
           {id:'island',name:'迷你小岛',icon:'🏝️',price:500,kind:'estate'}
