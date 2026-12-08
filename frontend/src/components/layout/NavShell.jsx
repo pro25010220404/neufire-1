@@ -3,13 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import "../../assets/nav-dock.css";
 
 const PAGES = [
-  { href: "/map", label: "放学地图", icon: "map" },
+  { href: "/map", label: "旅行地图", icon: "map" },
   { href: "/dungeon", label: "学习副本", icon: "dungeon" },
-  { href: "/buddy", label: "我的搭子", icon: "buddy" },
-  { href: "/learning-profile", label: "学习画像", icon: "chart" },
+  { href: "/buddy", label: "同航伙伴", icon: "buddy" },
   { href: "/messages", label: "消息中心", icon: "bell" },
   { href: "/assistant", label: "AI 助手", icon: "spark" },
-  { href: "/account", label: "个人中心", icon: "user" },
 ];
 
 const ICONS = {
@@ -28,12 +26,6 @@ const ICONS = {
   buddy: (
     <path d="M12 20s-7-4.6-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.4 12 20 12 20z" />
   ),
-  chart: (
-    <>
-      <path d="M4 20V4M4 20h16" />
-      <path d="M8 16l3-4 3 2 4-6" />
-    </>
-  ),
   bell: (
     <>
       <path d="M18 10a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 15 18 10z" />
@@ -43,10 +35,10 @@ const ICONS = {
   spark: (
     <path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9 12 3.5z" />
   ),
-  user: (
+  account: (
     <>
-      <circle cx="12" cy="8" r="3.4" />
-      <path d="M5 20a7 7 0 0 1 14 0" />
+      <circle cx="12" cy="8.2" r="3.4" />
+      <path d="M5.2 20a6.8 6.8 0 0 1 13.6 0" />
     </>
   ),
 };
@@ -68,11 +60,13 @@ export default function NavShell() {
   const openRef = useRef(open);
   openRef.current = open;
 
-  // 展开后若一段时间无操作，自动收起
+  // 展开后若一段时间无操作，自动收起；指针停留在导航面板上时保持展开
   function bumpIdle() {
     window.clearTimeout(idleTimer.current);
     if (!openRef.current) return;
-    idleTimer.current = window.setTimeout(() => setOpen(false), 600);
+    const dock = dockRef.current;
+    if (dock && dock.matches(":hover")) return;
+    idleTimer.current = window.setTimeout(() => setOpen(false), 1200);
   }
 
   // 展开后的“保持展开”范围：面板左侧留 80px、上下留 40px
@@ -87,10 +81,6 @@ export default function NavShell() {
       y <= rect.bottom + 40
     );
   }
-
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     if (open) bumpIdle();
@@ -170,6 +160,7 @@ export default function NavShell() {
     dock
       .querySelectorAll(".ndk-item")
       .forEach((item) => item.style.setProperty("--sc", "1"));
+    bumpIdle();
   }
 
   return (
@@ -215,8 +206,18 @@ export default function NavShell() {
           onClick={() => setOpen((value) => !value)}
         >
           <span className="ndk-line" aria-hidden="true" />
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-            <path d="M6.4 1.6 2.8 5l3.6 3.4" stroke="currentColor" strokeWidth="1.4" />
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6.4 1.6 2.8 5l3.6 3.4"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            />
           </svg>
         </button>
 
@@ -228,7 +229,6 @@ export default function NavShell() {
               to={page.href}
               tabIndex={open ? undefined : -1}
               title={page.label}
-              onClick={() => setOpen(false)}
             >
               <svg
                 className="ndk-ico"

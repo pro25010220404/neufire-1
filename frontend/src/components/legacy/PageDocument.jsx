@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const FILE_ROUTES = {
@@ -47,15 +47,19 @@ function prepareDocument(doc) {
 }
 
 function routeFor(href) {
+  if (href.startsWith("/")) return href;
   const url = new URL(href, window.location.origin);
   const file = url.pathname.split("/").pop() || "";
   const route = FILE_ROUTES[file];
   if (!route) return null;
-  return route === "/task" ? `${route}${url.search}` : route;
+  // 保留查询串（如学习副本 ?course=os 定位岛屿）
+  return url.search ? `${route}${url.search}` : route;
 }
 
 export default function PageDocument({ doc, title }) {
   const navigate = useNavigate();
+  const frameRef = useRef(null);
+  const [ready, setReady] = useState(false);
   const srcDoc = useMemo(() => prepareDocument(doc), [doc]);
 
   useEffect(() => {
@@ -68,5 +72,79 @@ export default function PageDocument({ doc, title }) {
     return () => window.removeEventListener("message", onMessage);
   }, [navigate]);
 
-  return <iframe className="legacy-frame" title={title} srcDoc={srcDoc} />;
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    let cancelled = false;
+    const apply = () => {
+      if (cancelled) return;
+      try {
+        const win = frame.contentWindow;
+        const settle = () => {
+          if (cancelled) return;
+          win.scrollTo(0, 0);
+          win.dispatchEvent(new Event("resize"));
+        };
+        settle();
+
+        // Let the legacy page finish its first layout and image decode before
+        // revealing the iframe. Without this, percentage-positioned hero art
+        // can settle at the wrong vertical position on the first frame.
+        [80, 220, 480, 760].forEach((delay) => setTimeout(settle, delay));
+        requestAnimationFrame(() => {
+          settle();
+          requestAnimationFrame(() => {
+            settle();
+            setTimeout(() => {
+              settle();
+              if (!cancelled) setReady(true);
+            }, 420);
+          });
+        });
+      } catch {
+        setReady(true);
+      }
+    };
+
+    const observer = new ResizeObserver(() => {
+      try {
+        frame.contentWindow?.dispatchEvent(new Event("resize"));
+      } catch {
+        // The frame may not be ready.
+      }
+    });
+    observer.observe(frame);
+    frame.addEventListener("load", apply);
+    const timer = setTimeout(apply, 1200);
+    if (frame.contentDocument?.readyState === "complete") apply();
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      frame.removeEventListener("load", apply);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <>
+      <iframe
+        ref={frameRef}
+        className="legacy-frame"
+        title={title}
+        srcDoc={srcDoc}
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100vw",
+          height: "100vh",
+          border: 0,
+          opacity: ready ? 1 : 0,
+          transition: "opacity .18s ease",
+        }}
+      />
+      {!ready && <div className="page-loading">正在进入…</div>}
+    </>
+  );
 }

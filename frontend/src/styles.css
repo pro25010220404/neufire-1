@@ -29,3 +29,11 @@ body {
   border: 0;
   background: #f4e8d2;
 }
+
+/* 打卡回顾嵌入模式：整条 iframe 链透明，露出地图毛玻璃 */
+html.embed-mode,
+body.embed-mode,
+body.embed-mode #root,
+body.embed-mode .legacy-frame {
+  background: transparent !important;
+}

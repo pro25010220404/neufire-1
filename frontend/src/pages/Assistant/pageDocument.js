@@ -154,7 +154,7 @@ const { Sparkles, ChevronLeft, ArrowUp, X, Flame, Activity, Trophy, Utensils } =
 const SKINS = {
   tangtang: {
     id: "tangtang",
-    name: "糖糖", en: "Tangtang", img: "assets/mascot-cut.png", avatar: "🧸",
+    name: "糖糖", en: "Tangtang", img: "assets/pages/assistant/mascots/mascot-cut.webp", avatar: "🧸",
     desc: "一只会打瞌睡的软糖小龙",
     hello: "呼啊……糖糖睡醒啦！有什么吩咐嘛？",
     short: "软糖小龙 · 传说 SR",
@@ -163,7 +163,7 @@ const SKINS = {
   },
   yanyan: {
     id: "yanyan",
-    name: "焰焰", en: "YanYan", img: "assets/mascot-fire.png", avatar: "🧡",
+    name: "焰焰", en: "YanYan", img: "assets/pages/assistant/mascots/mascot-fire.webp", avatar: "🧡",
     desc: "一颗精力满满的暖焰小毛球",
     hello: "嘿咻！焰焰火力全开，今天也要加油呀！",
     short: "暖焰小毛球 · 稀有 R",
@@ -172,7 +172,7 @@ const SKINS = {
   },
   yuyuan: {
     id: "yuyuan",
-    name: "芋圆", en: "Yuyuan", img: "assets/mascot-fire-pinkflame.png", avatar: "💜",
+    name: "芋圆", en: "Yuyuan", img: "assets/pages/assistant/mascots/mascot-fire-pinkflame.webp", avatar: "💜",
     desc: "戴着毛线帽的芋泥色小火焰，软乎又香甜",
     hello: "呼哇～芋圆戴着小帽帽，来暖暖地陪你啦！",
     short: "芋泥火焰 · 传说 SR",
@@ -181,7 +181,7 @@ const SKINS = {
   },
   lucky: {
     id: "lucky",
-    name: "Lucky", en: "Lucky", img: "assets/lucky-sticker.png", avatar: "🔥",
+    name: "Lucky", en: "Lucky", img: "assets/pages/shared/pet/lucky-sticker.webp", avatar: "🔥",
     desc: "从贴纸堆里蹦出来的幸运小火人",
     hello: "哔咔！Lucky 待命中～尽管说！",
     short: "幸运小火人 · 至臻 SSR",
@@ -889,9 +889,9 @@ function App() {
           <span className="font-hud text-[6px] font-bold tracking-[.8px] text-[#ffebc7] bg-[rgba(255,250,240,.13)] border border-[rgba(255,250,240,.28)] rounded-full px-1.5 py-0.5">WITH LUCKY</span>
         </div>
         <nav className="hidden md:flex items-center justify-center gap-[26px] flex-1">
-          <a href="neufire-lucky-infinite-route.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">放学地图</a>
+          <a href="neufire-lucky-infinite-route.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">旅行地图</a>
           <a href="neufire-learning-dungeon.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">学习副本</a>
-          <a href="neufire-buddy-space.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">我的搭子</a>
+          <a href="neufire-buddy-space.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">同航伙伴</a>
           <a href="neufire-learning-profile.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">学习画像</a>
           <a href="neufire-message-center.html" className="relative text-[11.5px] text-[rgba(255,248,233,.7)] py-1.5 hover:text-white no-underline whitespace-nowrap">消息中心</a>
           <a href="#" className="relative text-[11.5px] text-white font-bold py-1.5 no-underline whitespace-nowrap">AI助手<span className="absolute left-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-[#dfa63e] -translate-x-1/2" /></a>

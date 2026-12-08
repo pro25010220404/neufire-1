@@ -4,6 +4,9 @@ export default `﻿<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NeuMeta · Lucky 的手账地图 · 每周换一张</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="_vendor/vue.global.prod.js"></script>
 <style>
   :root{
@@ -83,7 +86,7 @@ export default `﻿<!DOCTYPE html>
 
   /* ── background sheet: a complete hand-made collage map per week ── */
   .bg-sheet{position:absolute;inset:0;width:6144px;height:1024px;overflow:hidden;background:#e9dcc2}
-  .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .bg-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
   .bg-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
   .bg-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(96,72,42,.30),inset 0 0 44px rgba(96,72,42,.14);mix-blend-mode:multiply}
   .bg-wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(247,235,211,.26),rgba(247,235,211,0) 32%,rgba(241,225,196,0) 64%,rgba(232,212,178,.30));mix-blend-mode:multiply}
@@ -114,34 +117,41 @@ export default `﻿<!DOCTYPE html>
   .week-stamp b{display:block;font-family:var(--kai);font-size:23px;letter-spacing:2px;line-height:1.1}
   .week-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(150,52,44,.4);border-radius:50%}
 
-  /* ── walking route: yellow dashed only, no road surface ── */
+  /* ── footprint trail: watercolor footsteps, no road surface ── */
   .route-layer{position:absolute;inset:0;width:6144px;height:1024px;z-index:4;pointer-events:none;overflow:visible}
-  .route-under{fill:none;stroke:rgba(92,60,20,.52);stroke-width:6.4;stroke-linecap:round;stroke-dasharray:5 7}
-  .route-pending{fill:none;stroke:#d28a1f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(255,252,236,.9))}
-  .route-done-under{fill:none;stroke:rgba(118,34,22,.58);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
-  .route-done-halo{fill:none;stroke:rgba(255,246,225,.75);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;filter:blur(2px)}
-  .route-done{fill:none;stroke:#d84a32;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(216,74,50,.9))}
-  .route-dot-halo{fill:rgba(241,197,106,.22)}
-  .route-dot{fill:#ffcf6d;stroke:#fff8e6;stroke-width:1.8;filter:drop-shadow(0 0 8px rgba(255,190,90,.9))}
+  .feet{filter:drop-shadow(0 1px 0.8px rgba(110,45,45,.22)) blur(.25px)}
+  .foot{stroke-linejoin:round}
+  .foot.glow{animation:pawGlow 2.6s ease-in-out infinite}
+  @keyframes pawGlow{
+    0%,100%{filter:drop-shadow(0 0 2.5px rgba(255,112,140,.85)) drop-shadow(0 0 7px rgba(255,150,175,.55))}
+    50%{filter:drop-shadow(0 0 4.5px rgba(255,112,140,1)) drop-shadow(0 0 12px rgba(255,150,175,.85))}
+  }
 
-  /* pins (same geometry & state colors as the reference) */
-  .stop-pin{position:absolute;z-index:12;width:58px;height:66px;transform:translate(-50%,-100%);filter:drop-shadow(3px 4px 0 rgba(43,42,74,.2));transition:transform .18s ease;--pin-bg:#eee1c6;--pin-fg:var(--ink)}
-  .stop-pin:hover{transform:translate(-50%,-100%) scale(1.07)}
-  .stop-pin .pin-tail{position:absolute;left:50%;top:43px;width:16px;height:20px;transform:translateX(-50%);background:var(--pin-bg);clip-path:polygon(0 0,100% 0,50% 100%)}
-  .stop-pin .pin-disc{position:absolute;inset:0 0 5px;border-radius:50%;border:2.5px solid var(--ink);background:var(--pin-bg);color:var(--pin-fg);display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-  .stop-pin .pin-num{font-family:var(--latin);font-size:15px;font-weight:800;line-height:1;transform:translateY(-1px)}
-  .stop-pin .pin-tag{position:absolute;z-index:3;left:-9px;top:-9px;background:var(--paper-3);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:2px 4px 1px;font-family:var(--latin);font-size:7px;font-weight:800;transform:rotate(-7deg);white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.16)}
-  .stop-pin.done{--pin-bg:#6f8f5f;--pin-fg:#fff8e9}
-  .stop-pin.current{--pin-bg:#b23a33;--pin-fg:#fff8e9}
-  .stop-pin.locked .pin-disc::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(43,42,74,.38);border-radius:50%}
-  .stop-pin.current .pin-disc::before{content:"";position:absolute;inset:-9px;border:2px solid rgba(178,58,51,.46);border-radius:50%;animation:pinPulse 2.4s ease-out infinite}
-  .stop-pin.current .pin-disc{box-shadow:0 0 0 5px rgba(178,58,51,.14),0 0 22px rgba(178,58,51,.45),inset 0 0 0 2px rgba(255,255,255,.2)}
-  .stop-pin.selected .pin-disc{box-shadow:0 0 0 6px rgba(223,166,62,.32),inset 0 0 0 2px rgba(255,255,255,.2)}
-  @keyframes pinPulse{0%{transform:scale(.84);opacity:.95}75%{transform:scale(1.32);opacity:0}100%{opacity:0}}
-  .pin-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-  .route-start{position:absolute;z-index:15;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;font-family:var(--latin);font-size:6px;font-weight:900;letter-spacing:1px;color:var(--coral-2);white-space:nowrap;text-shadow:0 1px 0 rgba(255,248,232,.8)}
-  .route-start span{width:13px;height:13px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);box-shadow:0 0 0 4px rgba(178,58,51,.16)}
+  /* ── watercolor wooden signposts (Blender-rendered PNGs) ── */
+  .signpost{position:absolute;z-index:12;width:198px;height:222px;transform:translate(-50%,-100%);background:none;border:0;padding:0;overflow:visible;cursor:pointer;filter:drop-shadow(0 0 1.6px rgba(72,54,36,.85)) drop-shadow(0 5px 4px rgba(68,54,38,.28));transition:transform .18s ease}
+  .signpost::before{content:"";position:absolute;left:50%;bottom:0;width:120px;height:15px;transform:translateX(-50%);border-radius:50%;background:rgba(80,62,44,.34);filter:blur(3.2px);pointer-events:none}
+  .signpost:hover{transform:translate(-50%,-100%) scale(1.04)}
+  .signpost.selected{filter:drop-shadow(0 0 8px rgba(223,166,62,.55)) drop-shadow(0 0 1.6px rgba(72,54,36,.85)) drop-shadow(0 5px 4px rgba(68,54,38,.28))}
+  .signpost img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none}
+  /* ── 木牌文字：上牌景点名，下牌“今日任务”（粗黑体，参考路牌字体） ── */
+  .sp-board-name,.sp-board-task{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Arial Black','Microsoft YaHei','PingFang SC','Noto Sans SC','SimHei',sans-serif;font-weight:800;color:#2a2118;text-shadow:0 1px 0 rgba(255,246,224,.26);pointer-events:none;user-select:none}
+  .sp-board-name{left:14%;top:14.5%;width:56%;height:14.5%;font-size:14px;line-height:1;letter-spacing:.02em;white-space:normal;word-break:break-all;text-wrap:balance;overflow:hidden}
+  .sp-board-task{left:27%;top:38.8%;width:46%;height:10%;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:17px;letter-spacing:.06em;text-indent:.06em;transition:left .18s ease,width .18s ease;pointer-events:auto;cursor:pointer}
+  .signpost.done .sp-board-name{color:#f8e7c3;text-shadow:0 1px 1px rgba(92,22,12,.5)}
+  .signpost.done .sp-board-task{left:25%;width:36%;color:#7d2415;font-size:15px;letter-spacing:.04em;text-indent:.04em}
+  .signpost.current .sp-board-name,.signpost.current .sp-board-task{color:#3b2a15}
+  /* ── 下一站指引：金色光晕 + 悬浮木牌标签 ── */
+  .signpost.next::after{content:"";position:absolute;left:50%;bottom:2%;width:250px;height:270px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(255,206,112,.58),rgba(255,206,112,.14) 55%,rgba(255,206,112,0) 76%);
+    border-radius:50%;z-index:-1;pointer-events:none;animation:nextBeacon 2.8s ease-in-out infinite}
+  @keyframes nextBeacon{0%,100%{opacity:.45;transform:translateX(-50%) scale(.92)}50%{opacity:.95;transform:translateX(-50%) scale(1.05)}}
+  .sp-next{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%) rotate(-2.5deg);z-index:3;
+    padding:3px 10px 4px;background:linear-gradient(180deg,#f6d485,#dda43c);border:1.4px solid #6b4f22;border-radius:4px;
+    font-family:var(--kai);font-size:12px;font-weight:700;letter-spacing:1.5px;color:#3d2a10;white-space:nowrap;
+    box-shadow:0 5px 11px rgba(60,40,15,.3);pointer-events:none;animation:nextBob 1.9s ease-in-out infinite}
+  .sp-next::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:#eab84f;
+    border-right:1.4px solid #6b4f22;border-bottom:1.4px solid #6b4f22;transform:translateX(-50%) rotate(45deg)}
+  @keyframes nextBob{0%,100%{transform:translate(-50%,-100%) rotate(-2.5deg)}50%{transform:translate(-50%,-116%) rotate(-2.5deg)}}
   .station-marker{position:absolute;z-index:17;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:rgba(253,247,233,.94);border:1.5px solid var(--ink);border-radius:99px;padding:4px 9px 4px 5px;font-size:8px;font-weight:800;color:var(--ink-2);box-shadow:2px 3px 0 rgba(43,42,74,.15);white-space:nowrap}
   .station-marker .sm-ico{width:22px;height:22px;border-radius:50%;background:#eaf5ff;display:grid;place-items:center;font-size:11px}
   .station-marker:hover{background:#fff6e8}
@@ -149,6 +159,13 @@ export default `﻿<!DOCTYPE html>
   .cat-marker img{width:80px;max-width:80px;height:auto;display:block;margin:0 auto;animation:catFloat 3.8s ease-in-out infinite;transform-origin:50% 88%}
   .cat-marker .cat-tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(4deg);background:var(--paper-3);border:1.5px solid var(--ink);border-radius:4px;padding:2px 6px;font-family:var(--latin);font-size:7.5px;font-weight:800;letter-spacing:.5px;color:var(--coral-2);white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(43,42,74,.15)}
   @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+
+  /* ── Lucky 沿脚印路线跟随打卡 ── */
+  .map-pet{position:absolute;z-index:18;width:86px;transform:translate(-50%,-100%);pointer-events:none;
+    filter:drop-shadow(2px 7px 6px rgba(50,38,20,.30))}
+  .map-pet img{width:100%;display:block;transform-origin:50% 100%;transition:transform .12s linear}
+  .map-pet img.walking{animation:petWalk .28s ease-in-out infinite}
+  @keyframes petWalk{0%,100%{translate:0 0}50%{translate:0 -7px}}
 
   /* screen grain + vignette (foreground) */
   .map-grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.15;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
@@ -294,8 +311,6 @@ export default `﻿<!DOCTYPE html>
   .journey-nav{position:absolute;z-index:37;right:20px;bottom:18px;display:flex;gap:6px}
   .journey-nav button{height:30px;padding:0 10px;border-radius:99px;border:1.5px solid var(--ink);background:rgba(253,247,233,.92);font-size:8px;font-weight:800;color:var(--ink-2);box-shadow:1.5px 2px 0 rgba(43,42,74,.14)}
   .journey-nav button:hover{background:#fff6df}
-  .map-cap{position:absolute;z-index:8;left:16px;bottom:18px;display:flex;align-items:center;gap:7px;background:rgba(253,247,233,.9);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px;font-size:7.5px;font-weight:700;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.12);pointer-events:none}
-  .map-cap i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
   .map-note{position:absolute;z-index:8;right:16px;bottom:56px;font-family:var(--latin);font-size:6.2px;letter-spacing:1.3px;color:#6f6450;opacity:.72;pointer-events:none;text-align:right;line-height:1.7}
 
   .station-card{position:absolute;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-.3deg);width:340px;background:linear-gradient(175deg,#fdf7e9,#f3e5cb);border:2px solid var(--ink);border-radius:12px;box-shadow:8px 10px 0 rgba(43,42,74,.18),0 24px 50px rgba(58,40,20,.24);padding:16px 17px}
@@ -333,9 +348,63 @@ export default `﻿<!DOCTYPE html>
   .wo-progress i{display:block;height:100%;background:linear-gradient(90deg,#b23a33,#dfa63e);width:0;animation:woBar 2.8s linear forwards}
   @keyframes woBar{to{width:100%}}
 
+  /* ── 打卡回顾：毛玻璃 + 绘本翻翻乐 ── */
+  .review-mask{position:fixed;inset:0;z-index:200;
+    background:rgba(42,32,18,.16);
+    -webkit-backdrop-filter:blur(7px) saturate(.92);
+    backdrop-filter:blur(7px) saturate(.92);
+    animation:reviewIn .34s ease}
+  @keyframes reviewIn{from{opacity:0}to{opacity:1}}
+  .review-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;animation:reviewUp .42s cubic-bezier(.2,.8,.3,1)}
+  @keyframes reviewUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .review-close{position:fixed;top:16px;right:18px;z-index:210;width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(253,247,233,.92);color:#4a3a24;font-size:20px;line-height:1;
+    border:1.5px solid rgba(90,70,40,.4);box-shadow:0 6px 16px rgba(30,20,10,.25)}
+  .review-close:hover{background:#fff6df}
+
+  /* ── 旅游回忆录 ── */
+  .memoir-mask{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:rgba(30,24,16,.5);backdrop-filter:blur(6px);animation:reviewIn .3s ease}
+  .memoir-card{position:relative;width:min(960px,calc(100vw - 36px));max-height:calc(100vh - 60px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e1c4);border:2px solid var(--ink);border-radius:16px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 34px 70px rgba(20,15,8,.35);padding:26px 28px 26px;animation:reviewUp .4s cubic-bezier(.2,.8,.3,1)}
+  .memoir-card::-webkit-scrollbar{width:7px}
+  .memoir-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
+  .memoir-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,240,.9);border:1.4px solid rgba(90,70,40,.4);font-size:19px;line-height:1;color:#4a3a24;box-shadow:0 4px 10px rgba(30,20,10,.18)}
+  .memoir-close:hover{background:#fff6df}
+  .mb-kicker{font-family:var(--latin);font-size:7.5px;font-weight:900;letter-spacing:2.4px;color:var(--coral)}
+  .memoir-card h2{margin:5px 0 4px;font-family:var(--kai);font-size:34px;font-weight:800;letter-spacing:.08em}
+  .mb-sub{font-size:10px;color:var(--muted);line-height:1.6}
+  .mb-days{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+  .mb-day{display:flex;gap:12px;padding:10px;border:1.4px solid rgba(43,42,74,.24);border-radius:12px;background:rgba(255,250,240,.72);box-shadow:2px 3px 0 rgba(43,42,74,.06)}
+  .mb-photo{position:relative;flex:0 0 96px;height:116px;border:1.4px solid var(--ink);border-radius:8px;overflow:hidden;background:#2b2a4a}
+  .mb-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95)}
+  .mb-photo span{position:absolute;left:6px;bottom:5px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:8px;font-weight:800;letter-spacing:1.2px;color:#fff8e9;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .mb-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .mb-copy b{font-family:var(--kai);font-size:17px;font-weight:800;color:#1b2b47;line-height:1.2}
+  .mb-copy small{font-size:8px;color:var(--muted)}
+  .mb-copy p{margin:4px 0 0;font-family:var(--kai);font-size:10px;line-height:1.55;color:#6b5940}
+  .mb-copy em{font-style:normal;margin-top:5px;padding:4px 7px;border-left:2px solid var(--mustard);background:rgba(223,166,62,.1);font-size:9px;line-height:1.5;color:#5c4a2e}
+  .mb-empty{margin-top:18px;padding:26px;border:1.4px dashed rgba(43,42,74,.28);border-radius:12px;text-align:center;font-size:11px;color:var(--muted);background:rgba(255,250,240,.5)}
+  .mb-profile{margin-top:22px;padding-top:16px;border-top:1.6px dashed rgba(43,42,74,.24)}
+  .mb-p-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .mb-p-head b{font-family:var(--kai);font-size:18px;font-weight:800}
+  .mb-p-head a{font-size:9px;font-weight:800;color:var(--coral-2);text-decoration:none;border-bottom:1px dotted rgba(178,58,51,.5)}
+  .mb-features{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .mb-features span{padding:5px 9px;border-radius:999px;border:1px solid rgba(43,42,74,.2);background:rgba(255,250,240,.8);font-size:9px;color:#5c4a2e}
+  .mb-features b{color:#2b2a4a}
+  .mb-mastery{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:12px}
+  .mb-m-row{display:flex;align-items:center;gap:8px}
+  .mb-m-row span{flex:0 0 78px;font-size:9px;color:#5c4a2e;white-space:nowrap}
+  .mb-m-row b{flex:0 0 38px;text-align:right;font-family:var(--latin);font-size:8.5px;color:var(--coral-2)}
+  .mb-m-bar{flex:1;height:7px;border-radius:99px;background:rgba(43,42,74,.12);border:1px solid rgba(43,42,74,.16);overflow:hidden}
+  .mb-m-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#dfa63e,#8f4f3a)}
+  @media (max-width:760px){
+    .memoir-card{padding:20px 16px}
+    .memoir-card h2{font-size:26px}
+    .mb-days{grid-template-columns:1fr}
+    .mb-mastery{grid-template-columns:1fr}
+  }
+
   /* ── atlas collection ── */
-  .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}
-  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
+  .atlas-overlay{position:absolute;inset:0;z-index:76;display:grid;place-items:center;background:rgba(44,36,26,.45);backdrop-filter:blur(2px)}  .atlas-card{position:relative;width:min(880px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:linear-gradient(175deg,#fdf8ec,#f0e0c2);border:2px solid var(--ink);border-radius:12px;box-shadow:10px 12px 0 rgba(43,42,74,.22),0 30px 60px rgba(30,20,10,.35);padding:24px 26px 20px}
   .atlas-card::-webkit-scrollbar{width:6px}
   .atlas-card::-webkit-scrollbar-thumb{background:#d6c3a0;border-radius:99px}
   .atlas-title{font-family:var(--kai);font-size:30px;font-weight:700;margin-top:4px}
@@ -394,8 +463,134 @@ export default `﻿<!DOCTYPE html>
     .day-tab{flex:0 0 42px;padding:4px 0 3px}
     .day-tab .date{font-size:9.5px}
     .mobile-atlas{display:flex;align-items:center;gap:4px;position:absolute;right:12px;top:12px;z-index:40;background:rgba(253,247,233,.92);border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-size:9px;font-weight:800;color:var(--ink-2);box-shadow:2px 2px 0 rgba(43,42,74,.14)}
-    .journey-nav,.map-cap{display:none}
+    .journey-nav{display:none}
     .deco-title .en{font-size:38px}
+  }
+
+  /* ══════════ 左上角：拍立得卡片 ══════════ */
+  .left-stack{position:absolute;z-index:32;left:26px;top:56px;width:378px;display:flex;flex-direction:column;gap:10px}
+  .polaroid-card{position:relative;padding:11px 11px 12px;background:#fdfbf4;border-radius:3px;
+    transform:rotate(-2.2deg);transform-origin:50% 20%;
+    box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 16px 30px rgba(40,28,10,.30),5px 7px 0 rgba(43,42,74,.07);
+    font-family:var(--kai);color:#22324e}
+  .polaroid-card::before{content:"";position:absolute;left:50%;top:-10px;width:82px;height:19px;transform:translateX(-50%) rotate(-3deg);
+    background:rgba(228,203,152,.74);border-left:1px dashed rgba(120,95,55,.3);border-right:1px dashed rgba(120,95,55,.3);
+    box-shadow:0 1px 2px rgba(80,60,35,.1);pointer-events:none}
+  .po-photo{position:relative;aspect-ratio:1.14;overflow:hidden;background:#2b2a4a}
+  .po-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.94) contrast(1.02)}
+  .po-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 24px rgba(60,42,20,.30);pointer-events:none}
+  .po-week{position:absolute;left:9px;bottom:8px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:9px;font-weight:700;letter-spacing:1.4px;color:#f6ecd8;text-shadow:0 1px 3px rgba(20,14,6,.7)}
+  .po-caption{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:10px 2px 0}
+  .po-city{font-family:var(--kai);font-size:20px;font-weight:700;letter-spacing:1.8px;color:#1b2b47;line-height:1.1}
+  .po-city small{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:9px;font-weight:700;letter-spacing:1.2px;color:#8a7554;margin-left:5px}
+  .po-date{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:12.5px;font-weight:700;color:#6b5940;white-space:nowrap}
+  .po-actions{display:flex;gap:8px;margin:11px 1px 0;padding-top:10px;border-top:1px dashed rgba(120,100,70,.32)}
+  .po-btn{flex:1;height:33px;display:flex;align-items:center;justify-content:center;gap:6px;
+    border:1.4px solid rgba(43,42,74,.5);border-radius:6px;background:rgba(255,252,244,.75);
+    font-family:var(--kai);font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#3d3a5e;
+    box-shadow:2px 2px 0 rgba(43,42,74,.1);transition:.15s}
+  .po-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .po-btn:hover{background:#2b2a4a;border-color:#2b2a4a;color:#fff8e9;box-shadow:2px 2px 0 rgba(43,42,74,.22)}
+
+  /* 卡内：今日任务清单（复古手账排版） */
+  .polaroid-card.tasks-mode{transform:rotate(-1deg);padding:18px 18px 18px;min-height:430px;max-height:calc(100vh - 92px);overflow:auto}
+  .ic-tasks{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;flex:1;animation:icTasksIn .28s ease}
+  @keyframes icTasksIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .it-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .it-head-acts{display:flex;gap:6px;flex-wrap:wrap}
+  .po-btn.mini{flex:0 0 auto;height:25px;padding:0 9px;font-size:8.5px;gap:4px}
+  .it-back{flex:0 0 auto;height:18px;padding:0 7px;border-radius:999px;display:grid;place-items:center;
+    border:1.2px solid rgba(110,86,52,.45);background:rgba(255,250,240,.5);color:#5a4a33;
+    font-family:var(--kai);font-size:8.5px;font-weight:700;letter-spacing:.5px;line-height:1;transition:.15s}
+  .it-back:hover{background:#fff6df;border-color:rgba(110,86,52,.7)}
+  .it-kicker{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:8px;font-weight:700;letter-spacing:1.7px;color:#7a6444}
+  .it-title{margin-top:8px;font-family:var(--kai);font-size:26px;font-weight:700;letter-spacing:2px;color:#1b2b47;line-height:1.15}
+  .it-date{margin-top:4px;font-family:var(--kai);font-size:10px;font-weight:600;letter-spacing:.7px;color:#6b5940}
+  .it-rule{height:1px;margin:9px 0 11px;background:linear-gradient(90deg,rgba(120,96,60,0),rgba(120,96,60,.5) 18%,rgba(120,96,60,.5) 82%,rgba(120,96,60,0))}
+  .it-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;min-height:0}
+  .it-item{display:flex;align-items:flex-start;gap:9px}
+  .it-item.locked{opacity:.55}
+  .it-check{flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+    border:1.3px solid rgba(106,82,50,.55);background:rgba(255,250,240,.5);
+    color:transparent;font-size:8px;line-height:1;transition:.15s}
+  .it-check:hover{border-color:#6f8f5f;background:#f3f7ec}
+  .it-check.on{background:#6f8f5f;border-color:#5c7a4e;color:#fff8e9}
+  .it-body{min-width:0;display:block;text-decoration:none;color:inherit;cursor:pointer;transition:.15s}
+  .it-body:hover .it-name{color:#9a4632;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+  .it-body:hover .it-meta{color:#9a4632}
+  .it-name{display:block;font-family:var(--kai);font-size:15px;font-weight:700;line-height:1.4;color:#2b2a4a;letter-spacing:.2px;word-break:break-all}
+  .it-item.done .it-name{color:#94866c;text-decoration:line-through;text-decoration-color:rgba(148,134,108,.7)}
+  .it-meta{display:block;margin-top:3px;font-family:var(--kai);font-size:11px;font-weight:600;line-height:1.4;color:#746044;letter-spacing:.15px}
+  .it-item.done .it-meta{color:#a0937b}
+  .it-empty{margin:2px 0 0;font-family:var(--kai);font-size:12px;font-weight:600;line-height:1.7;color:#6b5940;letter-spacing:.4px}
+  .it-note-box{margin-top:13px;padding-top:11px;border-top:1px dashed rgba(120,100,70,.28)}
+  .it-note-box label{display:block;font-family:var(--kai);font-size:11px;font-weight:800;color:#5c4a2e;letter-spacing:.05em;margin-bottom:6px}
+  .it-note-row{display:flex;gap:6px}
+  .it-note-row input{flex:1;min-width:0;height:32px;padding:0 9px;border:1.3px solid rgba(90,70,40,.35);border-radius:7px;background:rgba(255,252,244,.8);font-family:var(--kai);font-size:11px;color:#3b2a17;outline:none}
+  .it-note-row input:focus{border-color:#9a6b2f;background:#fffdf7}
+  .it-note-row input[readonly]{opacity:.85;background:rgba(240,232,215,.6)}
+  .it-note-row button{flex:0 0 auto;height:32px;padding:0 11px;border-radius:7px;border:1.4px solid var(--ink);background:linear-gradient(135deg,#FFF9E8,#F1CF83);font-size:10px;font-weight:800;color:var(--ink)}
+  .it-ai{margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border:1.3px solid rgba(43,42,74,.24);border-radius:8px;background:rgba(255,250,240,.7)}
+  .it-ai span{font-size:10px;line-height:1.5;color:#5c4a2e}
+  .it-ai .le-btn{flex:0 0 auto}
+  .it-ai-ok{flex:0 0 auto;font-weight:800;color:#6f8f5f}
+  .it-nohw{margin-top:8px;padding:0;border:0;background:none;font-family:var(--kai);font-size:9.5px;font-weight:700;color:#8a7554;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+  .it-nohw:hover{color:#9a4632}
+  .it-forward{margin-top:11px;width:100%;height:34px;border-radius:8px;border:1.4px solid var(--ink);background:linear-gradient(135deg,#d84a32,#b23a33);color:#fff8e9;font-size:11px;font-weight:800;box-shadow:2px 3px 0 rgba(43,42,74,.18)}
+  .it-pet{margin-top:12px;display:flex;align-items:center;gap:8px;padding-bottom:2px}
+  .it-pet img{flex:0 0 auto;width:36px;height:36px;object-fit:contain;transform:rotate(-3deg);filter:drop-shadow(0 2px 3px rgba(40,30,14,.22))}
+  .it-pet span{font-family:var(--kai);font-size:10.5px;font-weight:600;line-height:1.5;color:#6b5940;letter-spacing:.4px}
+  .it-note{margin-top:5px;font-family:var(--kai);font-size:9px;font-weight:600;letter-spacing:.6px;color:#8a7554}
+  .it-note span{color:#b23a33;font-size:8px;margin-right:3px}
+  .it-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(120,100,70,.3)}
+  .it-count{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:11.5px;font-weight:700;color:#3d4a63;letter-spacing:.2px}
+  .it-stamp{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:8px;font-weight:700;letter-spacing:1.3px;color:#9a4632;
+    border:1px dashed rgba(154,70,50,.55);border-radius:2px;padding:2px 5px;transform:rotate(-6deg)}
+
+  /* 右：工具栏 + 今日任务面板 */
+  .side-panel{position:absolute;z-index:32;right:20px;top:12px;width:auto;display:flex;flex-direction:column;gap:10px}
+  .sp-toolbar{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;padding:9px;border-radius:999px;width:max-content;
+    background:rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);
+    box-shadow:0 14px 34px rgba(20,34,56,.13)}
+  .sp-ico{width:35px;height:35px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;
+    color:#2b3a52;background:rgba(255,255,255,.5);border:1px solid rgba(158,170,186,.5);
+    box-shadow:0 3px 8px rgba(30,45,70,.10);text-decoration:none;padding:0;
+    transition:width .24s cubic-bezier(.4,0,.2,1),border-radius .24s,background .15s,color .15s,border-color .15s,gap .24s}
+  .sp-ico svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sp-ico .lb{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+    font-family:'Quicksand','Segoe UI','PingFang SC',sans-serif;font-size:11px;font-weight:600;letter-spacing:.3px;
+    transition:max-width .24s cubic-bezier(.4,0,.2,1),opacity .16s .04s}
+  .sp-ico:hover{width:98px;border-radius:999px;background:#1f2f4a;border-color:#1f2f4a;color:#fff;gap:7px}
+  .sp-ico:hover .lb{max-width:70px;opacity:1}
+
+  .sp-card{padding:14px 15px 15px;display:flex;flex-direction:column;background:rgba(255,255,255,.78)}
+  .sp-top{display:flex;align-items:flex-start;justify-content:space-between}
+  .sp-top h3{margin:0;font-size:16px;font-weight:700;color:#1f2f4a;letter-spacing:.2px}
+  .sp-x{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.6);border:1px solid rgba(31,47,74,.1);
+    color:#3c4c66;font-size:15px;line-height:1;display:grid;place-items:center}
+  .sp-x:hover{background:#fff}
+
+  @media (max-width:760px){
+    .left-stack{width:min(272px,calc(100vw - 28px));left:10px;top:10px;gap:8px}
+    .polaroid-card{padding:12px 12px 13px;transform:rotate(-1.6deg)}
+    .po-caption{margin-top:7px}
+    .po-city{font-size:14px;letter-spacing:1px}
+    .po-city small{font-size:7px;letter-spacing:.8px;margin-left:3px}
+    .po-date{font-size:9.5px}
+    .po-actions{gap:5px;margin-top:7px;padding-top:7px}
+    .po-btn{height:24px;font-size:9px;gap:3px}
+    .po-btn.mini{height:22px;padding:0 7px;font-size:8px}
+    .po-btn svg{width:11px;height:11px}
+    .po-week{font-size:7px}
+    .polaroid-card.tasks-mode{min-height:0;max-height:calc(100vh - 26px);padding:12px 12px 13px}
+    .it-title{font-size:20px;letter-spacing:1px}
+    .it-name{font-size:13.5px}
+    .it-meta{font-size:10px}
+    .it-date{font-size:8.5px}
+    .it-count{font-size:10px}
+    .side-panel{width:calc(100vw - 20px);left:10px;right:10px;top:auto;bottom:10px}
+    .sp-card{max-height:40vh}
   }
 </style>
 </head>
@@ -407,14 +602,63 @@ export default `﻿<!DOCTYPE html>
 </svg>
 
 <main id="app" class="map-shell" v-cloak>
-  <button class="house-tab" v-if="!cardOpen" :class="{open:menuOpen}" @click="menuOpen=!menuOpen" aria-label="打开导航">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4.5 15.5L16 5.5l11.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.5 14v12h17V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-    </svg>
-    <span>导航</span>
-  </button>
+  <!-- 左上角：直接展示所选日子的任务，不再翻转 -->
+  <div class="left-stack" v-if="!cardOpen">
+    <section class="polaroid-card tasks-mode" aria-label="当日任务">
+      <div class="ic-tasks">
+        <div class="it-head">
+          <span class="it-kicker">DAILY TASKS · {{ selectedDay.state==='done' ? 'DONE' : (selectedDay.isToday ? 'TODAY' : 'PREVIEW') }}</span>
+          <div class="it-head-acts">
+            <button class="po-btn mini" @click="reviewOpen=true">旅游回忆录</button>
+            <button class="po-btn mini" @click="atlasOpen=true">地图图鉴</button>
+          </div>
+        </div>
+        <div class="it-title">{{ selectedDay.place }}</div>
+        <div class="it-date">{{ selectedDay.md }} · {{ selectedDay.dow }} · DAY {{ pad(selectedDay.n) }} · WEEK {{ pad(shownWeek) }}</div>
+        <div class="it-rule"></div>
+
+        <ul class="it-list" v-if="selectedDayTasks.length">
+          <li v-for="(t,i) in selectedDayTasks" :key="'it'+i" class="it-item" :class="{done:t.done, locked:!selectedDay.isToday && selectedDay.state!=='done'}">
+            <button class="it-check" :class="{on:t.done}" :disabled="!selectedDay.isToday || selectedDay.state==='done'" @click="toggleTask(t)" :aria-label="t.done?'标记未完成':'标记完成'">✓</button>
+            <a class="it-body" href="neufire-task-detail.html" @click="openTaskDetail(t)" :title="'进入任务「'+t.title+'」详情'">
+              <b class="it-name">{{ t.title }}</b>
+              <small class="it-meta">{{ t.meta }}</small>
+            </a>
+          </li>
+        </ul>
+        <p class="it-empty" v-else>老师今天没有布置作业<br>去和 AI 创建一次学习对话，回来即可打卡。</p>
+
+        <div class="it-note-box" v-if="selectedDay.isToday || selectedDay.state==='done'">
+          <label>{{ selectedDay.isToday ? '今日学习心得' : '那天的学习心得' }}</label>
+          <div class="it-note-row">
+            <input v-model="noteDraft" :readonly="selectedDay.state==='done'" :placeholder="selectedDay.isToday ? '写一句今天学到什么…' : '没有留下心得'" @keyup.enter="saveNote">
+            <button v-if="selectedDay.isToday" @click="saveNote">记下</button>
+          </div>
+        </div>
+
+        <div class="it-ai" v-if="selectedDay.isToday && selectedDay.state!=='done' && noHomework">
+          <span>{{ aiTalked ? '已完成 AI 学习对话 · 自动打卡' : '今日无任务 · 去 AI 助手创建一次学习对话' }}</span>
+          <a v-if="!aiTalked" class="le-btn" href="neufire-assistant.html">去创建对话</a>
+          <span v-else class="it-ai-ok">✓ 已完成</span>
+        </div>
+        <button class="it-nohw" v-if="selectedDay.isToday && selectedDay.state!=='done'" @click="toggleNoHomework">{{ noHomework ? '今天其实有作业' : '老师今天没布置作业' }}</button>
+
+        <div class="it-foot">
+          <span class="it-count" v-if="selectedDay.state==='done'">✓ 已打卡</span>
+          <span class="it-count" v-else-if="selectedDay.isToday">{{ noHomework ? '完成 AI 对话后自动打卡' : doneTasks + ' / ' + tasks.length + ' 已完成 · 全部划掉自动打卡' }}</span>
+          <span class="it-count" v-else>未到这一天</span>
+          <span class="it-stamp">{{ selectedDay.state==='done' ? 'DONE' : selectedDay.isToday ? 'TODAY' : 'SOON' }}</span>
+        </div>
+        <button v-if="selectedDay.isToday && selectedDay.state==='done'" class="it-forward" @click="advance">继续往前走 →</button>
+
+        <div class="it-pet">
+          <img src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky">
+          <span>{{ selectedDay.state==='done' ? '这一天已经收进回忆录了。' : (noHomework ? '没有作业的日子，也要和 AI 聊一聊呀。' : '慢慢来，今天也能划掉一项。') }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <div class="nav-mask" v-if="menuOpen" @click="menuOpen=false"></div>
   <aside class="nav-drawer" v-if="menuOpen">
     <div class="nd-head">
@@ -428,22 +672,22 @@ export default `﻿<!DOCTYPE html>
       <span class="nd-points">✦ {{ points }}</span>
     </div>
     <div class="nd-sec">页面导航</div>
-    <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>放学地图</a>
-    <a class="nd-link" href="neufire-map-book.html"><i></i>地图绘本 · 翻翻乐</a>
+    <a class="nd-link active" href="neufire-lucky-infinite-route.html"><i></i>旅行地图</a>
+    <button class="nd-link" @click="reviewOpen=true; menuOpen=false"><i></i>旅游回忆录</button>
     <a class="nd-link" href="neufire-learning-dungeon.html"><i></i>学习副本</a>
-    <a class="nd-link" href="neufire-buddy-space.html"><i></i>我的搭子</a>
+    <a class="nd-link" href="neufire-buddy-space.html"><i></i>同航伙伴</a>
     <a class="nd-link" href="neufire-learning-profile.html"><i></i>学习画像</a>
     <a class="nd-link" href="neufire-message-center.html"><i></i>消息中心</a>
     <a class="nd-link" href="neufire-assistant.html"><i></i>AI 助手</a>
     <a class="nd-link" href="neufire-profile-center.html"><i></i>个人中心</a>
   </aside>
-  <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onDrag" @pointerup="endDrag" @pointercancel="endDrag" @wheel.prevent="onWheel">
-    <div class="map-world" :class="{dragging,'no-anim':!worldReady}" :style="{transform:worldTransform}">
+  <div class="map-viewport" ref="viewport" @pointerdown="startDrag" @pointermove="onPointerMove" @pointerup="endDrag" @pointercancel="endDrag" @pointerleave="onViewportLeave" @wheel.prevent="onWheel" @dragstart.prevent>
+    <div class="map-world" :class="{dragging,'no-anim':!worldReady||edgePanning}" :style="{transform:worldTransform}">
 
       <!-- ── LAYER 1: weekly map background (the only layer that changes) ── -->
       <transition name="mapfade">
         <div class="bg-sheet" :key="currentMap.id">
-          <img class="bg-map" :src="currentMap.src" :alt="currentMap.city + ' 手账拼贴地图'">
+          <img class="bg-map" :src="currentMap.src" :alt="currentMap.city + ' 手账拼贴地图'" draggable="false">
           <div class="bg-wash"></div>
           <div class="bg-stains"></div>
 
@@ -477,81 +721,55 @@ export default `﻿<!DOCTYPE html>
             </svg>
           </div>
 
-          <div class="deco deco-note" :style="{left:currentMap.deco.note.x+'px',top:currentMap.deco.note.y+'px'}">
-            <div class="hand">{{ currentMap.deco.note.hand }}</div>
-            <div class="cn">{{ currentMap.deco.note.cn }}</div>
-          </div>
-
           <div class="deco deco-tape" :style="currentMap.deco.tape"></div>
-          <div class="deco week-stamp" :style="{left:currentMap.deco.stamp.x+'px',top:currentMap.deco.stamp.y+'px'}">
-            <div>WEEK {{ pad(weekNo) }}<b>第{{ weekNo }}周</b>{{ weekRange }}</div>
-          </div>
         </div>
       </transition>
 
       <!-- ── LAYER 2: fixed route system (never re-mounted when the map changes) ── -->
       <svg class="route-layer" viewBox="0 0 6144 1024" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
-        <path class="route-under" :d="routePath"/>
-        <path ref="routeBase" id="routeBase" class="route-pending" :d="routePath"/>
-        <path v-if="donePath" class="route-done-under" :d="donePath"/>
-        <path v-if="donePath" class="route-done-halo" :d="donePath"/>
-        <path v-if="donePath" class="route-done" :d="donePath"/>
-        <g class="route-walker">
-          <circle class="route-dot-halo" r="12"/>
-          <circle class="route-dot" r="3.4"/>
-          <animateMotion dur="16s" repeatCount="indefinite" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-            <mpath xlink:href="#routeBase" href="#routeBase"/>
-          </animateMotion>
+        <defs>
+          <!-- 猫爪印：圆润四趾 + 胖掌垫 -->
+          <g id="footprint">
+            <ellipse cx="-11.2" cy="-9.4" rx="3.5" ry="4.3" transform="rotate(-24 -11.2 -9.4)"/>
+            <ellipse cx="-3.9" cy="-14.2" rx="3.6" ry="4.5" transform="rotate(-8 -3.9 -14.2)"/>
+            <ellipse cx="3.9" cy="-14.2" rx="3.6" ry="4.5" transform="rotate(8 3.9 -14.2)"/>
+            <ellipse cx="11.2" cy="-9.4" rx="3.5" ry="4.3" transform="rotate(24 11.2 -9.4)"/>
+            <path d="M 0 -3.8 C 5.6 -4.4 11.4 -0.8 11.9 4.8 C 12.4 10 7.4 14.4 0 14.4 C -7.4 14.4 -12.4 10 -11.9 4.8 C -11.4 -0.8 -5.6 -4.4 0 -3.8 Z"/>
+          </g>
+        </defs>
+        <path ref="routeBase" id="routeBase" :d="routePath" fill="none" stroke="none"/>
+        <g class="feet">
+          <use v-for="(f,i) in feet" :key="'ft'+i" class="foot" href="#footprint" xlink:href="#footprint"
+               :transform="'translate('+f.x.toFixed(1)+','+f.y.toFixed(1)+') rotate('+f.rot.toFixed(1)+') scale('+(f.mx*f.s).toFixed(2)+','+f.s.toFixed(2)+')'"
+               :fill="f.fill" :stroke="f.stroke" stroke-width="0.9" :opacity="f.op"
+               :class="{glow:f.glow}"/>
         </g>
       </svg>
 
-      <div class="route-start" style="left:92px;top:392px"><span></span>START</div>
-
-      <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin" :class="[d.state,{selected:selected===d.n}]"
-              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
-        <span class="pin-tail"></span>
-        <span class="pin-disc">
-          <svg v-if="d.state==='done'" viewBox="0 0 24 24" class="pin-ico"><use href="#i-check"/></svg>
-          <span v-else class="pin-num">{{ d.n }}</span>
-        </span>
-        <span class="pin-tag">D{{ d.n }}</span>
-      </button>
-
-      <div class="cat-marker" :style="{left:(selectedDay.left/100*6144+44)+'px',top:(selectedDay.top/100*1024-14)+'px'}">
-        <img src="assets/lucky-sticker.png" alt="Lucky">
-        <span class="cat-tag">LUCKY</span>
+      <!-- Lucky 沿着脚印路线跟随打卡进度移动 -->
+      <div class="map-pet" v-if="petPos" :style="{left:petPos.x+'px', top:petPos.y+'px'}">
+        <img :class="{walking:petWalking}" :style="{transform:'scaleX('+petFlip+')'}"
+             src="assets/pages/shared/pet/lucky-sticker.webp" alt="Lucky" draggable="false">
       </div>
+
+      <button v-for="d in weekDays" :key="'pin-'+d.n" class="stop-pin signpost" :class="[d.state,{selected:selected===d.n,next:nextStopIdx===d.idx}]"
+              :style="{left:(d.left/100*6144)+'px',top:(d.top/100*1024)+'px'}" @click="selectDay(d.n)" :title="d.place">
+        <span class="sp-next" v-if="nextStopIdx===d.idx">下一站</span>
+        <img class="sp-img"
+             :src="d.state==='done' ? 'assets/pages/map/signposts/signpost_done_w.webp' : d.state==='current' ? 'assets/pages/map/signposts/signpost_progress_w.webp' : 'assets/pages/map/signposts/signpost_todo_w.webp'"
+             :alt="d.place + (d.state==='done' ? ' 已打卡' : d.state==='current' ? ' 进行中' : ' 未打卡')"
+             draggable="false">
+        <span class="sp-board-name">{{ d.place }}</span>
+        <span class="sp-board-task" @click.stop="selectDay(d.n)" :title="'查看当日任务'">{{ d.dow }}</span>
+      </button>
     </div>
   </div>
 
   <div class="map-grain"></div>
   <div class="map-vignette"></div>
 
-  <span class="map-cap"><i></i>地图 {{ pad(mapNo) }}/{{ pad(maps.length) }} · {{ currentMap.city }} · {{ currentMap.sub }}</span>
   <span class="map-note">DRAG · WALK · TURN THE PAGE<br>ONE ROAD · A NEW MAP EVERY 7 DAYS</span>
 
-  <button class="task-cta" v-if="!cardOpen" @click="openDayCard">
-    <span class="tc-ico">📌</span>
-    <span class="tc-main">
-      <b>今日任务</b>
-      <small>{{ noHomework ? '无作业 · AI 对话 + 心得' : selectedDay.place + ' · ' + doneTasks + '/' + tasks.length }}</small>
-    </span>
-    <span class="tc-go">查看 →</span>
-  </button>
-
-  <aside class="pet-card">
-    <div class="pc-top"><span class="pc-kicker">TODAY'S LUCKY</span><span class="pc-day">DAY {{ pad(todayIdx+1) }}/7</span></div>
-    <div class="pc-main">
-      <div class="pet-cat"><img src="assets/lucky-sticker.png" alt="Lucky"></div>
-      <div class="pc-name">Lucky<small>{{ petMood }}</small></div>
-    </div>
-    <div class="pc-bars">
-      <div class="pc-bar"><i :style="{width:pet.mood+'%'}"></i></div>
-      <div class="pc-stats"><span>食物 <b>{{ pet.food }}</b></span><span>心情 <b>{{ pet.mood }}</b></span></div>
-    </div>
-    <span class="streak-chip"><i>🔥</i> 连续打卡 {{ streak }} 天</span>
-    <span class="points-chip"><i>✦</i> {{ points }} 学识</span>
-  </aside>
 
   <transition name="card">
     <section class="day-card" :class="{flipped:cardFlipped}" v-if="cardOpen && selectedDay" :key="'card-'+selectedDay.n" :style="postcardStyle">
@@ -561,7 +779,7 @@ export default `﻿<!DOCTYPE html>
         <div class="photo-cap"><span>{{ selectedDay.place }}</span><small>DAY {{ pad(selectedDay.n) }} · {{ selectedDay.md }}</small></div>
       </div>
       <div>
-        <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.en }} · WEEK {{ pad(shownWeek) }}</span>
+        <span class="dc-kicker">DAY {{ pad(selectedDay.n) }} · {{ selectedDay.dow }} · WEEK {{ pad(shownWeek) }}</span>
         <span class="dc-state" :class="selectedDay.state">{{ stateLabel }}</span>
       </div>
       <h2 class="dc-title">{{ selectedDay.place }}</h2>
@@ -666,27 +884,14 @@ export default `﻿<!DOCTYPE html>
     </div>
   </transition>
 
-  <section class="route-dock">
-    <div class="dock-top">
-      <button class="week-arrow" :disabled="!canPrev" :title="canPrev?'上一周':'已经是最早的一周'" @click="goWeek(-1)">‹</button>
-      <div class="week-title"><span class="kicker">ROUTE WEEK {{ pad(shownWeek) }}<em v-if="isArchive" class="arch">· 回顾</em><em v-else-if="previewMode" class="arch">· 预览</em></span><b>{{ weekRange }}</b><span class="city">{{ currentMap.en }}</span></div>
-      <button class="week-arrow" :disabled="!canNext" :title="canNext?'下一周':'这是本周'" @click="goWeek(1)">›</button>
-      <div class="dock-spacer"></div>
-      <span class="dock-points">✦ {{ points }} 学识</span>
-      <button class="atlas-btn" @click="atlasOpen=true">地图册</button>
-      <button v-if="isArchive || previewMode" class="today-pill" @click="backToLive">回到本周</button>
-      <button v-else class="today-pill" @click="goToday">回到今天</button>
-    </div>
-    <div class="day-tabs">
-      <button v-for="d in weekDays" :key="'tab'+d.n" class="day-tab" :class="{active:selected===d.n,done:d.state==='done',current:d.isToday&&d.state!=='done',locked:d.state==='locked'}" @click="selectDay(d.n)">
-        <span class="dnum">D{{ d.n }}</span><span class="dow">{{ d.dow }}</span><span class="date">{{ d.md }}</span><span class="tab-state"></span>
-      </button>
-    </div>
-  </section>
 
-  <div class="journey-nav">
-    <button @click="goStart">← 起点</button>
-  </div>
+
+  <transition name="card">
+    <div class="review-mask" v-if="reviewOpen">
+      <iframe class="review-frame" src="map-book?embed=1" title="旅游回忆录 · 打卡绘本"></iframe>
+      <button class="review-close" @click="reviewOpen=false" aria-label="关闭">×</button>
+    </div>
+  </transition>
 
   <div class="toast" :class="{show:!!toast}">{{ toast }}</div>
 </main>
@@ -702,10 +907,10 @@ const PIN_POS = [[7,62],[19,48],[32,60],[45,43],[58,55],[71,67],[84,50]];
 const MAPS = [
   {
     id:'vienna', city:'维也纳', cn:'维也纳', en:'VIENNA', country:'AUSTRIA', sub:'夜色、马车与圆舞曲',
-    src:'assets/maps/维也纳.jpg',
-    route:'M92,850 C400,858 900,866 1167,862 C1500,858 1750,838 1966,844 C2250,852 2550,866 2765,862 C3050,858 3350,838 3564,844 C3850,852 4150,870 4362,866 C4650,862 4950,842 5161,846 C5450,850 5700,864 5868,858',
-    pins:[[7,83],[19,85],[32,83],[45,85],[58,83],[71,85],[84,83]],
-    start:{x:92,y:850}, end:{x:5868,y:858},
+    src:'assets/pages/shared/maps/维也纳.webp',
+    route:'M92.0,849.9 C148.3,849.9 230.4,875.5 430.1,849.9 C629.8,824.3 1024.0,698.0 1290.2,696.3 C1556.5,694.6 1761.3,853.3 2027.5,839.7 C2293.8,826.0 2611.2,624.6 2887.7,614.4 C3164.2,604.2 3420.2,768.0 3686.4,778.2 C3952.6,788.5 4229.1,665.6 4485.1,675.8 C4741.1,686.1 4991.9,812.4 5222.4,839.7 C5452.9,867.0 5760.4,839.7 5868.0,839.7',
+    pins:[[7,83],[21,68],[33,82],[47,60],[60,76],[73,66],[85,82]],
+    start:{x:92,y:850}, end:{x:5868,y:840},
     stops:[
       {name:'国家歌剧院', type:'daily'},
       {name:'克恩顿大街', type:'street'},
@@ -726,7 +931,9 @@ const MAPS = [
   },
   {
     id:'shanghai-bund', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'海派旧梦',
-    src:'assets/maps/shanghai.jpg?v=2',
+    src:'assets/pages/shared/maps/shanghai.webp?v=2',
+    route:'M92.0,829.4 C138.1,829.4 199.7,844.8 368.6,829.4 C537.6,814.1 849.9,732.2 1105.9,737.3 C1361.9,742.4 1638.4,877.2 1904.6,860.2 C2170.9,843.1 2426.9,645.1 2703.4,634.9 C2979.8,624.6 3287.0,788.5 3563.5,798.7 C3840.0,809.0 4096.0,687.8 4362.2,696.3 C4628.5,704.9 4910.0,824.3 5161.0,849.9 C5411.9,875.5 5750.2,849.9 5868.0,849.9',
+    pins:[[6,81],[18,72],[31,84],[44,62],[58,78],[71,68],[84,83]],
     stops:[
       {name:'外滩', type:'street'},
       {name:'南京路步行街', type:'food'},
@@ -747,7 +954,9 @@ const MAPS = [
   },
   {
     id:'xiuxian', city:'修仙界', cn:'修仙', en:'IMMORTAL REALM', country:'云海', sub:'山门与丹霞',
-    src:'assets/maps/修仙.png',
+    src:'assets/pages/shared/maps/修仙.webp',
+    route:'M92.0,798.7 C148.3,798.7 240.6,829.4 430.1,798.7 C619.5,768.0 952.3,611.0 1228.8,614.4 C1505.3,617.8 1822.7,805.5 2089.0,819.2 C2355.2,832.9 2570.2,740.7 2826.2,696.3 C3082.2,651.9 3358.7,549.5 3625.0,553.0 C3891.2,556.4 4147.2,669.0 4423.7,716.8 C4700.2,764.6 5043.1,819.2 5283.8,839.7 C5524.6,860.2 5770.6,839.7 5868.0,839.7',
+    pins:[[7,78],[20,60],[34,80],[46,68],[59,54],[72,70],[86,82]],
     stops:[
       {name:'焚天祭坛', type:'daily'},
       {name:'莲池仙岛', type:'cafe'},
@@ -768,7 +977,9 @@ const MAPS = [
   },
   {
     id:'magic', city:'魔法界', cn:'魔法', en:'ARCANE REALM', country:'星界', sub:'法师与浮空城',
-    src:'assets/maps/魔法.png',
+    src:'assets/pages/shared/maps/魔法.webp',
+    route:'M92.0,839.7 C138.1,839.7 189.4,867.0 368.6,839.7 C547.9,812.4 890.9,672.4 1167.4,675.8 C1443.8,679.3 1761.3,873.8 2027.5,860.2 C2293.8,846.5 2508.8,607.6 2764.8,593.9 C3020.8,580.3 3307.5,768.0 3563.5,778.2 C3819.5,788.5 4024.3,643.4 4300.8,655.4 C4577.3,667.3 4961.2,817.5 5222.4,849.9 C5483.6,882.3 5760.4,849.9 5868.0,849.9',
+    pins:[[6,82],[19,66],[33,84],[45,58],[58,76],[70,64],[85,83]],
     stops:[
       {name:'暗紫法坛', type:'daily'},
       {name:'星象法阵', type:'cafe'},
@@ -789,7 +1000,9 @@ const MAPS = [
   },
   {
     id:'seoul', city:'首尔', cn:'首尔', en:'SEOUL', country:'KOREA', sub:'古宫与汉江',
-    src:'assets/maps/首尔.png',
+    src:'assets/pages/shared/maps/首尔.webp',
+    route:'M92.0,819.2 C148.3,819.2 240.6,836.3 430.1,819.2 C619.5,802.1 972.8,710.0 1228.8,716.8 C1484.8,723.6 1699.8,873.8 1966.1,860.2 C2232.3,846.5 2549.8,643.4 2826.2,634.9 C3102.7,626.3 3358.7,798.7 3625.0,809.0 C3891.2,819.2 4167.7,691.2 4423.7,696.3 C4679.7,701.4 4920.2,815.8 5161.0,839.7 C5401.7,863.6 5750.2,839.7 5868.0,839.7',
+    pins:[[7,80],[20,70],[32,84],[46,62],[59,79],[72,68],[84,82]],
     stops:[
       {name:'景福宫', type:'daily'},
       {name:'北村韩屋', type:'cafe'},
@@ -810,7 +1023,9 @@ const MAPS = [
   },
   {
     id:'athens', city:'雅典', cn:'雅典', en:'ATHENS', country:'GREECE', sub:'卫城与爱琴海',
-    src:'assets/maps/雅典.png',
+    src:'assets/pages/shared/maps/雅典.webp',
+    route:'M92.0,829.4 C138.1,829.4 199.7,861.9 368.6,829.4 C537.6,797.0 839.7,640.0 1105.9,634.9 C1372.2,629.8 1689.6,809.0 1966.1,798.7 C2242.6,788.5 2508.8,580.3 2764.8,573.4 C3020.8,566.6 3246.1,740.7 3502.1,757.8 C3758.1,774.8 4003.8,660.5 4300.8,675.8 C4597.8,691.2 5022.6,820.9 5283.8,849.9 C5545.0,878.9 5770.6,849.9 5868.0,849.9',
+    pins:[[6,81],[18,62],[32,78],[45,56],[57,74],[70,66],[86,83]],
     stops:[
       {name:'雅典卫城', type:'daily'},
       {name:'雅典娜神像', type:'cafe'},
@@ -831,10 +1046,10 @@ const MAPS = [
   },
   {
     id:'paris', city:'巴黎', cn:'巴黎', en:'PARIS', country:'FRANCE', sub:'塞纳河与左岸手账',
-    src:'assets/maps/巴黎.jpg',
-    route:'M92,700 C400,720 900,732 1167,727 C1500,722 1750,700 1966,707 C2250,716 2550,724 2765,717 C3050,708 3350,700 3564,707 C3850,716 4150,732 4362,727 C4650,721 4950,703 5161,707 C5450,712 5700,694 5868,700',
-    pins:[[7,70],[19,71],[32,69],[45,70],[58,69],[71,71],[84,69]],
-    start:{x:92,y:700}, end:{x:5868,y:700},
+    src:'assets/pages/shared/maps/巴黎.webp',
+    route:'M92.0,860.2 C148.3,860.2 230.4,884.1 430.1,860.2 C629.8,836.3 1013.8,718.5 1290.2,716.8 C1566.7,715.1 1822.7,863.6 2089.0,849.9 C2355.2,836.3 2621.4,643.4 2887.7,634.9 C3153.9,626.3 3420.2,805.5 3686.4,798.7 C3952.6,791.9 4229.1,587.1 4485.1,593.9 C4741.1,600.7 4991.9,798.7 5222.4,839.7 C5452.9,880.6 5760.4,839.7 5868.0,839.7',
+    pins:[[7,84],[21,70],[34,83],[47,62],[60,78],[73,58],[85,82]],
+    start:{x:92,y:860}, end:{x:5868,y:840},
     stops:[
       {name:'塞纳河畔', type:'street'},
       {name:'埃菲尔铁塔', type:'daily'},
@@ -855,10 +1070,10 @@ const MAPS = [
   },
   {
     id:'chuanxi', city:'川西', cn:'川西', en:'WEST SICHUAN', country:'CHINA', sub:'雪山海子与彩林',
-    src:'assets/maps/川西.jpg',
-    route:'M92,760 C400,745 900,735 1167,730 C1500,724 1750,745 1966,750 C2250,756 2550,726 2765,720 C3050,714 3350,736 3564,740 C3850,745 4150,762 4362,760 C4650,758 4950,736 5161,730 C5450,724 5700,744 5868,750',
-    pins:[[7,74],[19,71],[32,73],[45,70],[58,72],[71,74],[84,71]],
-    start:{x:92,y:760}, end:{x:5868,y:750},
+    src:'assets/pages/shared/maps/川西.webp',
+    route:'M92.0,778.2 C138.1,778.2 189.4,812.4 368.6,778.2 C547.9,744.1 890.9,570.0 1167.4,573.4 C1443.8,576.9 1771.5,785.1 2027.5,798.7 C2283.5,812.4 2447.4,699.7 2703.4,655.4 C2959.4,611.0 3287.0,525.7 3563.5,532.5 C3840.0,539.3 4085.8,650.2 4362.2,696.3 C4638.7,742.4 4971.4,790.2 5222.4,809.0 C5473.4,827.7 5760.4,809.0 5868.0,809.0',
+    pins:[[6,76],[19,56],[33,78],[44,64],[58,52],[71,68],[85,79]],
+    start:{x:92,y:778}, end:{x:5868,y:809},
     stops:[
       {name:'雪山垭口', type:'daily'},
       {name:'高山海子', type:'daily'},
@@ -879,10 +1094,10 @@ const MAPS = [
   },
   {
     id:'london', city:'伦敦', cn:'伦敦', en:'LONDON', country:'UK', sub:'红色巴士与泰晤士河',
-    src:'assets/maps/伦敦.jpg',
-    route:'M92,790 C400,775 900,762 1167,760 C1500,758 1750,772 1966,775 C2250,778 2550,754 2765,750 C3050,746 3350,776 3564,780 C3850,784 4150,766 4362,760 C4650,754 4950,780 5161,785 C5450,790 5700,780 5868,780',
-    pins:[[7,77],[19,74],[32,76],[45,73],[58,76],[71,74],[84,77]],
-    start:{x:92,y:790}, end:{x:5868,y:780},
+    src:'assets/pages/shared/maps/伦敦.webp',
+    route:'M92.0,849.9 C148.3,849.9 240.6,872.1 430.1,849.9 C619.5,827.7 983.0,715.1 1228.8,716.8 C1474.6,718.5 1648.6,870.4 1904.6,860.2 C2160.6,849.9 2488.3,662.2 2764.8,655.4 C3041.3,648.5 3287.0,829.4 3563.5,819.2 C3840.0,809.0 4137.0,588.8 4423.7,593.9 C4710.4,599.0 5043.1,807.3 5283.8,849.9 C5524.6,892.6 5770.6,849.9 5868.0,849.9',
+    pins:[[7,83],[20,70],[31,84],[45,64],[58,80],[72,58],[86,83]],
+    start:{x:92,y:850}, end:{x:5868,y:850},
     stops:[
       {name:'塔桥', type:'daily'},
       {name:'大本钟', type:'daily'},
@@ -903,10 +1118,10 @@ const MAPS = [
   },
   {
     id:'sydney', city:'悉尼', cn:'悉尼', en:'SYDNEY', country:'AUSTRALIA', sub:'歌剧院与海港风',
-    src:'assets/maps/悉尼.jpg',
-    route:'M92,800 C400,785 900,772 1167,770 C1500,768 1750,786 1966,790 C2250,794 2550,764 2765,760 C3050,756 3350,790 3564,795 C3850,800 4150,776 4362,770 C4650,764 4950,796 5161,800 C5450,804 5700,792 5868,790',
-    pins:[[7,78],[19,75],[32,77],[45,74],[58,78],[71,75],[84,78]],
-    start:{x:92,y:800}, end:{x:5868,y:790},
+    src:'assets/pages/shared/maps/悉尼.webp',
+    route:'M92.0,839.7 C138.1,839.7 199.7,863.6 368.6,839.7 C537.6,815.8 829.4,692.9 1105.9,696.3 C1382.4,699.7 1740.8,873.8 2027.5,860.2 C2314.2,846.5 2560.0,622.9 2826.2,614.4 C3092.5,605.9 3369.0,798.7 3625.0,809.0 C3881.0,819.2 4106.2,667.3 4362.2,675.8 C4618.2,684.4 4910.0,829.4 5161.0,860.2 C5411.9,890.9 5750.2,860.2 5868.0,860.2',
+    pins:[[6,82],[18,68],[33,84],[46,60],[59,79],[71,66],[84,84]],
+    start:{x:92,y:840}, end:{x:5868,y:860},
     stops:[
       {name:'歌剧院', type:'daily'},
       {name:'海港大桥', type:'daily'},
@@ -927,10 +1142,10 @@ const MAPS = [
   },
   {
     id:'iceland', city:'冰岛', cn:'冰岛', en:'ICELAND', country:'ICELAND', sub:'冰湖与极光',
-    src:'assets/maps/冰岛.jpg',
-    route:'M92,720 C400,735 900,742 1167,738 C1500,734 1750,712 1966,718 C2250,726 2550,742 2765,738 C3050,734 3350,712 3564,718 C3850,726 4150,748 4362,744 C4650,740 4950,718 5161,722 C5450,726 5700,742 5868,736',
-    pins:[[7,71],[19,72],[32,70],[45,72],[58,70],[71,73],[84,70]],
-    start:{x:92,y:720}, end:{x:5868,y:736},
+    src:'assets/pages/shared/maps/冰岛.webp',
+    route:'M92.0,798.7 C148.3,798.7 240.6,832.9 430.1,798.7 C619.5,764.6 952.3,590.5 1228.8,593.9 C1505.3,597.3 1833.0,829.4 2089.0,819.2 C2345.0,809.0 2529.3,546.1 2764.8,532.5 C3000.3,518.8 3246.1,720.2 3502.1,737.3 C3758.1,754.3 4014.1,617.8 4300.8,634.9 C4587.5,651.9 4961.2,805.5 5222.4,839.7 C5483.6,873.8 5760.4,839.7 5868.0,839.7',
+    pins:[[7,78],[20,58],[34,80],[45,52],[57,72],[70,62],[85,82]],
+    start:{x:92,y:799}, end:{x:5868,y:840},
     stops:[
       {name:'冰川泻湖', type:'daily'},
       {name:'浮冰滩', type:'street'},
@@ -951,10 +1166,10 @@ const MAPS = [
   },
   {
     id:'sanfrancisco', city:'旧金山', cn:'旧金山', en:'SAN FRANCISCO', country:'USA', sub:'金门大桥与叮叮车',
-    src:'assets/maps/旧金山.jpg',
-    route:'M92,750 C400,762 900,772 1167,768 C1500,764 1750,740 1966,746 C2250,754 2550,772 2765,768 C3050,764 3350,740 3564,746 C3850,754 4150,778 4362,774 C4650,770 4950,746 5161,750 C5450,754 5700,772 5868,766',
-    pins:[[7,73],[19,75],[32,73],[45,75],[58,73],[71,75],[84,73]],
-    start:{x:92,y:750}, end:{x:5868,y:766},
+    src:'assets/pages/shared/maps/旧金山.webp',
+    route:'M92.0,860.2 C138.1,860.2 189.4,887.5 368.6,860.2 C547.9,832.9 901.1,698.0 1167.4,696.3 C1433.6,694.6 1689.6,860.2 1966.1,849.9 C2242.6,839.7 2539.5,640.0 2826.2,634.9 C3113.0,629.8 3409.9,829.4 3686.4,819.2 C3962.9,809.0 4218.9,566.6 4485.1,573.4 C4751.4,580.3 5053.4,812.4 5283.8,860.2 C5514.3,907.9 5770.6,860.2 5868.0,860.2',
+    pins:[[6,84],[19,68],[32,83],[46,62],[60,80],[73,56],[86,84]],
+    start:{x:92,y:860}, end:{x:5868,y:860},
     stops:[
       {name:'金门大桥', type:'daily'},
       {name:'渔人码头', type:'food'},
@@ -975,10 +1190,10 @@ const MAPS = [
   },
   {
     id:'qingdao', city:'青岛', cn:'青岛', en:'QINGDAO', country:'CHINA', sub:'红瓦绿树与海风',
-    src:'assets/maps/青岛.jpg',
-    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
-    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
-    start:{x:92,y:790}, end:{x:5868,y:800},
+    src:'assets/pages/shared/maps/青岛.webp',
+    route:'M92.0,829.4 C148.3,829.4 230.4,861.9 430.1,829.4 C629.8,797.0 1024.0,631.5 1290.2,634.9 C1556.5,638.3 1792.0,860.2 2027.5,849.9 C2263.0,839.7 2447.4,582.0 2703.4,573.4 C2959.4,564.9 3287.0,781.7 3563.5,798.7 C3840.0,815.8 4096.0,667.3 4362.2,675.8 C4628.5,684.4 4910.0,820.9 5161.0,849.9 C5411.9,878.9 5750.2,849.9 5868.0,849.9',
+    pins:[[7,81],[21,62],[33,83],[44,56],[58,78],[71,66],[84,83]],
+    start:{x:92,y:829}, end:{x:5868,y:850},
     stops:[
       {name:'栈桥', type:'daily'},
       {name:'天主教堂', type:'daily'},
@@ -999,10 +1214,10 @@ const MAPS = [
   },
   {
     id:'weihai', city:'威海', cn:'威海', en:'WEIHAI', country:'CHINA', sub:'雪后灯塔与海',
-    src:'assets/maps/威海.jpg',
-    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
-    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
-    start:{x:92,y:820}, end:{x:5868,y:830},
+    src:'assets/pages/shared/maps/威海.webp',
+    route:'M92.0,839.7 C138.1,839.7 199.7,867.0 368.6,839.7 C537.6,812.4 849.9,672.4 1105.9,675.8 C1361.9,679.3 1628.2,870.4 1904.6,860.2 C2181.1,849.9 2478.1,621.2 2764.8,614.4 C3051.5,607.6 3348.5,829.4 3625.0,819.2 C3901.4,809.0 4157.4,547.8 4423.7,553.0 C4689.9,558.1 4981.7,800.4 5222.4,849.9 C5463.1,899.4 5760.4,849.9 5868.0,849.9',
+    pins:[[6,82],[18,66],[31,84],[45,60],[59,80],[72,54],[85,83]],
+    start:{x:92,y:840}, end:{x:5868,y:850},
     stops:[
       {name:'灯塔', type:'daily'},
       {name:'幸福门', type:'daily'},
@@ -1023,10 +1238,10 @@ const MAPS = [
   },
   {
     id:'hawaii', city:'夏威夷', cn:'夏威夷', en:'HAWAII', country:'USA', sub:'威基基落日与海湾',
-    src:'assets/maps/夏威夷.jpg',
-    route:'M92,790 C400,800 900,808 1167,804 C1500,800 1750,778 1966,784 C2250,792 2550,808 2765,804 C3050,800 3350,778 3564,784 C3850,792 4150,812 4362,808 C4650,804 4950,782 5161,786 C5450,790 5700,806 5868,800',
-    pins:[[7,77],[19,79],[32,77],[45,79],[58,77],[71,79],[84,77]],
-    start:{x:92,y:790}, end:{x:5868,y:800},
+    src:'assets/pages/shared/maps/夏威夷.webp',
+    route:'M92.0,778.2 C148.3,778.2 240.6,812.4 430.1,778.2 C619.5,744.1 952.3,568.3 1228.8,573.4 C1505.3,578.6 1812.5,815.8 2089.0,809.0 C2365.4,802.1 2641.9,547.8 2887.7,532.5 C3133.4,517.1 3328.0,703.1 3563.5,716.8 C3799.0,730.5 4014.1,597.3 4300.8,614.4 C4587.5,631.5 5022.6,785.1 5283.8,819.2 C5545.0,853.3 5770.6,819.2 5868.0,819.2',
+    pins:[[7,76],[20,56],[34,79],[47,52],[58,70],[70,60],[86,80]],
+    start:{x:92,y:778}, end:{x:5868,y:819},
     stops:[
       {name:'威基基海滩', type:'daily'},
       {name:'棕榈大道', type:'street'},
@@ -1047,10 +1262,10 @@ const MAPS = [
   },
   {
     id:'amusement', city:'游乐园', cn:'游乐园', en:'AMUSEMENT PARK', country:'DREAMLAND', sub:'城堡、木马与烟花',
-    src:'assets/maps/游乐园.jpg',
-    route:'M92,820 C400,830 900,838 1167,834 C1500,830 1750,808 1966,814 C2250,822 2550,838 2765,834 C3050,830 3350,808 3564,814 C3850,822 4150,842 4362,838 C4650,834 4950,812 5161,816 C5450,820 5700,836 5868,830',
-    pins:[[7,80],[19,82],[32,80],[45,82],[58,80],[71,82],[84,80]],
-    start:{x:92,y:820}, end:{x:5868,y:830},
+    src:'assets/pages/shared/maps/游乐园.webp',
+    route:'M92.0,829.4 C138.1,829.4 189.4,861.9 368.6,829.4 C547.9,797.0 901.1,631.5 1167.4,634.9 C1433.6,638.3 1699.8,860.2 1966.1,849.9 C2232.3,839.7 2508.8,580.3 2764.8,573.4 C3020.8,566.6 3235.8,791.9 3502.1,809.0 C3768.3,826.0 4085.8,667.3 4362.2,675.8 C4638.7,684.4 4910.0,829.4 5161.0,860.2 C5411.9,890.9 5750.2,860.2 5868.0,860.2',
+    pins:[[6,81],[19,62],[32,83],[45,56],[57,79],[71,66],[84,84]],
+    start:{x:92,y:829}, end:{x:5868,y:860},
     stops:[
       {name:'城堡大门', type:'daily'},
       {name:'花园喷泉', type:'street'},
@@ -1072,10 +1287,10 @@ const MAPS = [
 
   {
     id:'florence', city:'佛罗伦萨', cn:'佛罗伦萨', en:'FLORENCE', country:'ITALY', sub:'红顶、钟楼与落日',
-    src:'assets/maps/佛罗伦萨.jpg',
-    route:'M92,830 C400,840 900,848 1167,844 C1500,840 1750,818 1966,824 C2250,832 2550,846 2765,842 C3050,838 3350,818 3564,824 C3850,832 4150,852 4362,848 C4650,844 4950,822 5161,826 C5450,830 5700,846 5868,840',
-    pins:[[7,81],[19,83],[32,81],[45,83],[58,81],[71,83],[84,81]],
-    start:{x:92,y:830}, end:{x:5868,y:840},
+    src:'assets/pages/shared/maps/佛罗伦萨.webp',
+    route:'M92.0,809.0 C148.3,809.0 230.4,844.8 430.1,809.0 C629.8,773.1 1024.0,590.5 1290.2,593.9 C1556.5,597.3 1771.5,836.3 2027.5,829.4 C2283.5,822.6 2560.0,561.5 2826.2,553.0 C3092.5,544.4 3358.7,761.2 3625.0,778.2 C3891.2,795.3 4157.4,645.1 4423.7,655.4 C4689.9,665.6 4981.7,809.0 5222.4,839.7 C5463.1,870.4 5760.4,839.7 5868.0,839.7',
+    pins:[[7,79],[21,58],[33,81],[46,54],[59,76],[72,64],[85,82]],
+    start:{x:92,y:809}, end:{x:5868,y:840},
     stops:[
       {name:'老桥', type:'daily'},
       {name:'阿诺河畔', type:'street'},
@@ -1096,7 +1311,9 @@ const MAPS = [
   },
   {
     id:'beijing-axis', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'中轴线上的七站',
-    src:'assets/maps/beijing.jpg',
+    src:'assets/pages/shared/maps/beijing.webp',
+    route:'M92.0,849.9 C138.1,849.9 199.7,872.1 368.6,849.9 C537.6,827.7 839.7,715.1 1105.9,716.8 C1372.2,718.5 1699.8,867.0 1966.1,860.2 C2232.3,853.3 2437.1,679.3 2703.4,675.8 C2969.6,672.4 3297.3,853.3 3563.5,839.7 C3829.8,826.0 4014.1,590.5 4300.8,593.9 C4587.5,597.3 5022.6,815.8 5283.8,860.2 C5545.0,904.5 5770.6,860.2 5868.0,860.2',
+    pins:[[6,83],[18,70],[32,84],[44,66],[58,82],[70,58],[86,84]],
     stops:[
       {name:'天安门', type:'street'},
       {name:'故宫', type:'daily'},
@@ -1117,7 +1334,9 @@ const MAPS = [
   },
   {
     id:'beijing-modern', city:'北京', cn:'北京', en:'BEIJING', country:'CHINA', sub:'老城新景',
-    src:'assets/maps/beijing-modern.jpg',
+    src:'assets/pages/shared/maps/beijing-modern.webp',
+    route:'M92.0,860.2 C148.3,860.2 240.6,880.6 430.1,860.2 C619.5,839.7 962.6,737.3 1228.8,737.3 C1495.0,737.3 1751.0,867.0 2027.5,860.2 C2304.0,853.3 2611.2,699.7 2887.7,696.3 C3164.2,692.9 3420.2,853.3 3686.4,839.7 C3952.6,826.0 4239.4,611.0 4485.1,614.4 C4730.9,617.8 4930.5,819.2 5161.0,860.2 C5391.4,901.1 5750.2,860.2 5868.0,860.2',
+    pins:[[7,84],[20,72],[33,84],[47,68],[60,82],[73,60],[84,84]],
     stops:[
       {name:'什刹海', type:'cafe'},
       {name:'前门大街', type:'food'},
@@ -1139,7 +1358,9 @@ const MAPS = [
 
   {
     id:'shanghai-future', city:'上海', cn:'上海', en:'SHANGHAI', country:'CHINA', sub:'摩登新岸',
-    src:'assets/maps/shanghai-future.jpg',
+    src:'assets/pages/shared/maps/shanghai-future.webp',
+    route:'M92.0,849.9 C138.1,849.9 189.4,878.9 368.6,849.9 C547.9,820.9 911.4,674.1 1167.4,675.8 C1423.4,677.5 1638.4,873.8 1904.6,860.2 C2170.9,846.5 2478.1,597.3 2764.8,593.9 C3051.5,590.5 3348.5,819.2 3625.0,839.7 C3901.4,860.2 4157.4,713.4 4423.7,716.8 C4689.9,720.2 4981.7,836.3 5222.4,860.2 C5463.1,884.1 5760.4,860.2 5868.0,860.2',
+    pins:[[6,83],[19,66],[31,84],[45,58],[59,82],[72,70],[85,84]],
     stops:[
       {name:'陆家嘴三件套', type:'street'},
       {name:'东方明珠', type:'daily'},
@@ -1232,6 +1453,7 @@ const WEEK0 = new Date(2026,10,30); // Monday 11/30/2026
 const LS_KEY = 'lucky-weekly-atlas-v1';
 const ATLAS_VERSION = 2;
 const EXTRA_KEY = 'lucky-daily-extra-v1';
+const MEMOIR_KEY = 'lucky-travel-memoir-v1';
 const QUOTES = [
   '新的一天，从慢慢走开始。','路边的风有点凉，记得把外套拉好。','今天不用很快，走到这里就很好。','如果有点累，就看看树影晃一晃。',
   '超市的灯亮着，像在说：进来看看吧。','给自己买点甜的，日子会软一点。','街角的晚风，今天也很温柔。','湖面很安静，你也可以安静一会儿。',
@@ -1249,9 +1471,9 @@ const SHOPS = {
   daily:[{name:'小鱼干',price:10,icon:'🐟'},{name:'猫饼干',price:8,icon:'🍪'},{name:'猫罐头',price:18,icon:'🥫'}]
 };
 const TASK_POOL = [
-  {title:'页面置换随堂测',meta:'操作系统 · 已提交'},
-  {title:'排序算法对比实验报告',meta:'算法设计与分析 · 明天 23:59'},
-  {title:'多表查询实验报告',meta:'数据库系统 · 周四 23:59'}
+  {title:'页面置换随堂测',meta:'操作系统 · 已提交',course:'os'},
+  {title:'排序算法对比实验报告',meta:'算法设计与分析 · 明天 23:59',course:'algo'},
+  {title:'多表查询实验报告',meta:'数据库系统 · 周四 23:59',course:'db'}
 ];
 
 function pad(n){return String(n).padStart(2,'0')}
@@ -1296,9 +1518,12 @@ createApp({
       points,
       pet,
       cardOpen: false,
+      cardView: 'info',
       menuOpen: false,
       stationOpen: false,
       atlasOpen: false,
+      reviewOpen: false,
+      panelOpen: true,
       previewMode: false,
       weekComplete: false,
       viewWeek: null,
@@ -1308,12 +1533,30 @@ createApp({
       noHomeworkMap: extra.noHomework || {},
       noteDraft: '',
       aiTalked: false,
+      memoirFeatures: [
+        { emoji:'🌙', title:'专注高峰', text:'19:00–22:00 效率最高，适合攻克难题' },
+        { emoji:'🎨', title:'学习风格', text:'视觉 + 动手实践型，偏好图解与代码实操' },
+        { emoji:'🌱', title:'学习节奏', text:'稳定推进，日均专注 2.4 小时' },
+        { emoji:'🔁', title:'复习习惯', text:'每周日晚回顾错题，平均 1 次 / 周' }
+      ],
+      memoirMastery: [
+        ['链表与树',82],['图与最短路径',68],['文献阅读',90],
+        ['实验设计',76],['学术写作',72],['代码实现',85]
+      ],
       cam: (()=>{const vw=innerWidth,vh=innerHeight;return {s:Math.max(vw/6144, vh/1024), tx:0, ty:0};})(),
       worldReady: false,
       dragging: false,
       dragStart: null,
       routeLen: 0,
-      pinLens: []
+      pinLens: [],
+      feet: [],
+      petPos: null,
+      petLen: null,
+      petFlip: 1,
+      petWalking: false,
+      edgeDir: 0,
+      edgePower: 0,
+      edgePanning: false,
     };
   },
 
@@ -1327,23 +1570,6 @@ createApp({
     nextMap(){ return MAPS[this.shownWeek % MAPS.length]; },
     mapNo(){ return ((this.shownWeek - 1) % MAPS.length) + 1; },
     collectedCount(){ return this.maps.reduce((n,m,i) => n + (this.mapStatus(i) === 'locked' ? 0 : 1), 0); },
-
-    /* red dashed segment: from the start to the furthest completed node */
-    donePath(){
-      if(!this.routeLen || !this.pinLens.length) return '';
-      if(this.previewMode) return '';
-      if(this.isArchive) return this.buildPath(this.routeLen);
-      const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
-      const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
-      if(idx < 0) return '';
-      let d = this.buildPath(this.pinLens[idx]);
-      if(d){
-        const px = PIN_POS[idx][0] / 100 * 6144;
-        const py = PIN_POS[idx][1] / 100 * 1024;
-        d += 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
-      }
-      return d;
-    },
 
     weekDays(){
       const map = this.currentMap;
@@ -1363,6 +1589,20 @@ createApp({
         };
       });
     },
+    /* Lucky 站在最后一个已打卡的指示牌旁 */
+    petTargetIdx(){
+      let last = -1;
+      this.weekDays.forEach(d => { if(d.state === 'done') last = d.idx; });
+      return last < 0 ? 0 : last;
+    },
+    /* 下一站：从 Lucky 所在位置往后第一个未打卡的路标 */
+    nextStopIdx(){
+      if(this.previewMode || this.isArchive) return -1;
+      for(let i = this.petTargetIdx; i < this.weekDays.length; i++){
+        if(this.weekDays[i].state !== 'done') return i;
+      }
+      return -1;
+    },
 
     selectedDay(){ return this.weekDays[this.selected - 1] || this.weekDays[0]; },
     weekRange(){ return dateFor(this.shownWeek, 0).md + ' — ' + dateFor(this.shownWeek, 6).md; },
@@ -1370,10 +1610,20 @@ createApp({
     shopItems(){ return SHOPS[this.selectedDay.shopType] || SHOPS.daily; },
     petMood(){ return this.pet.mood >= 80 ? '今天心情超好' : this.pet.mood >= 50 ? '暖乎乎地跟着你' : '有点饿了，想吃饭团'; },
     doneTasks(){ return this.tasks.filter(t => t.done).length; },
+    selectedDayTasks(){
+      const d = this.selectedDay;
+      if(!d) return [];
+      if(d.isToday) return this.noHomework ? [] : this.tasks;
+      const base = TASK_POOL;
+      const off = d.idx % base.length;
+      const list = base.slice(off).concat(base.slice(0, off));
+      return list.map(t => ({...t, done: d.state === 'done'}));
+    },
+    doneWeekDays(){ return this.weekDays.filter(d => d.state === 'done'); },
     dayKey(){ return this.weekNo + '-' + this.todayIdx; },
     noHomework(){ return !!this.noHomeworkMap[this.dayKey]; },
-    noteSaved(){ return !!(this.notes[this.dayKey] || '').trim(); },
-    checkinReady(){ return this.aiTalked && (!this.noHomework || this.noteSaved); },
+    noteSaved(){ const d = this.selectedDay; return !!(d && (this.notes[this.noteKeyFor(d.idx)] || '').trim()); },
+    checkinReady(){ return this.noHomework ? this.aiTalked : (this.tasks.length > 0 && this.tasks.every(t => t.done)); },
     checkinLabel(){
       if(!this.aiTalked) return '先完成 AI 学习对话';
       if(this.noHomework && !this.noteSaved) return '再写下今天的学习心得';
@@ -1405,7 +1655,9 @@ createApp({
       this.syncHeader();
       this.$nextTick(() => { try{ this.measureRoute(); }catch(e){} });
     },
-    todayIdx(){ this.syncHeader(); }
+    todayIdx(){ this.syncHeader(); },
+    doneDays(){ this.$nextTick(() => { try{ this.buildFeet(); }catch(e){} try{ this.syncPet(false); }catch(e){} }); },
+    selected(){ this.$nextTick(() => { try{ this.buildFeet(); }catch(e){} }); }
   },
 
   methods:{
@@ -1467,16 +1719,88 @@ createApp({
         return L * best / N;
       });
       this.routeLen = L;
+      this.buildFeet();
+      this.syncPet(true);
     },
-    buildPath(len){
+    /* 沿路线铺设左右交替的猫爪印，已走路段深玫粉、未走路段浅粉 */
+    buildFeet(){
       const el = this.$refs.routeBase;
-      if(!el || !this.routeLen) return '';
-      let d = '';
-      for(let l = 0; l <= len; l += 7){
-        const p = el.getPointAtLength(l);
-        d += (l ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' ';
+      if(!el || !this.routeLen){ this.feet = []; return; }
+      const L = this.routeLen;
+      let doneLen = 0;
+      if(!this.previewMode){
+        if(this.isArchive) doneLen = L;
+        else {
+          const doneMax = this.doneDays.length ? Math.max(...this.doneDays) : -1;
+          const idx = Math.max(this.todayIdx, this.selected - 1, doneMax);
+          if(idx >= 0 && this.pinLens[idx] != null) doneLen = this.pinLens[idx];
+        }
       }
-      return d;
+      const step = 66, off = 8, out = [];
+      const doneRGB = [166, 72, 68], todoRGB = [229, 158, 150];
+      const fade = 220;
+      let k = 0;
+      for(let l = 10; l <= L - 10; l += step){
+        const p = el.getPointAtLength(l);
+        const p2 = el.getPointAtLength(Math.min(L, l + 3));
+        const a = Math.atan2(p2.y - p.y, p2.x - p.x);
+        const side = (k % 2 === 0) ? 1 : -1;
+        const jitter = ((k * 37) % 7) - 3;
+        const t = Math.min(1, Math.max(0, (l - doneLen) / fade)); // 0=已走 1=未走
+        const rgb = doneRGB.map((v, i) => Math.round(v + (todoRGB[i] - v) * t));
+        const line = rgb.map(v => Math.max(0, Math.round(v * 0.7)));
+        out.push({
+          x: p.x - Math.sin(a) * off * side,
+          y: p.y + Math.cos(a) * off * side,
+          rot: a * 180 / Math.PI + 90 + side * 6 + jitter,
+          mx: side,
+          s: 0.84 + ((k * 13) % 5) * 0.016,
+          fill: 'rgb(' + rgb.join(',') + ')',
+          stroke: 'rgb(' + line.join(',') + ')',
+          glow: t < 0.12,
+          op: (1 - 0.22 * t).toFixed(2)
+        });
+        k++;
+      }
+      this.feet = out;
+    },
+
+    /* ── Lucky 跟随：沿脚印路线走到最新打卡的指示牌 ── */
+    syncPet(instant){
+      const idx = this.petTargetIdx;
+      const len = this.pinLens && this.pinLens[idx];
+      if(len == null){ this.petPos = null; return; }
+      if(instant || this.petLen == null || Math.abs(this.petLen - len) < 2){
+        cancelAnimationFrame(this._petRAF);
+        this.petWalking = false;
+        const p = this.$refs.routeBase && this.$refs.routeBase.getPointAtLength(len);
+        if(p){ this.petPos = { x: p.x + 2, y: p.y + 20 }; this.petLen = len; }
+        return;
+      }
+      this.walkPet(len);
+    },
+    walkPet(to){
+      const el = this.$refs.routeBase;
+      if(!el) return;
+      const from = this.petLen;
+      const dur = Math.max(650, Math.min(2400, Math.abs(to - from) * 2.6));
+      const t0 = performance.now();
+      cancelAnimationFrame(this._petRAF);
+      this.petWalking = true;
+      const frame = (now)=>{
+        const k = Math.min(1, (now - t0) / dur);
+        const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const len = from + (to - from) * e;
+        const p = el.getPointAtLength(len);
+        const p2 = el.getPointAtLength(Math.min(this.routeLen, len + 4));
+        const dx = p2.x - p.x;
+        if(Math.abs(dx) > 0.05) this.petFlip = dx < 0 ? -1 : 1;
+        this.petPos = { x: p.x + 2, y: p.y + 20 };
+        this.petLen = len;
+        if(k < 1) this._petRAF = requestAnimationFrame(frame);
+        else { this.petWalking = false; this.petLen = to; }
+      };
+      this._petRAF = requestAnimationFrame(frame);
     },
 
     /* ── camera ── */
@@ -1510,18 +1834,89 @@ createApp({
     startDrag(e){
       if(e.button !== 0) return;
       if(e.target.closest('.stop-pin,.day-card,.pet-card,.route-dock,.station-marker,.journey-nav')) return;
+      this.stopEdgePan();
+      this.edgeDir = 0;
       this.dragging = true;
       this.dragStart = {x:e.clientX, y:e.clientY, tx:this.cam.tx, ty:this.cam.ty};
       if(this.$refs.viewport?.setPointerCapture) this.$refs.viewport.setPointerCapture(e.pointerId);
     },
+    onPointerMove(e){
+      this.onDrag(e);
+      this.edgeHover(e);
+    },
     onDrag(e){
       if(!this.dragging || !this.dragStart) return;
-      this.cam.tx = this.dragStart.tx + (e.clientX - this.dragStart.x);
-      this.cam.ty = this.dragStart.ty + (e.clientY - this.dragStart.y);
+      const dx = e.clientX - this.dragStart.x;
+      const dy = e.clientY - this.dragStart.y;
+      const vw = innerWidth, vh = innerHeight;
+      const w = 6144 * this.cam.s, h = 1024 * this.cam.s;
+      const rubber = (v, min, max) => {
+        const limit = 130;
+        if(v > max) return max + Math.min(limit, (v - max) * 0.35);
+        if(v < min) return min - Math.min(limit, (min - v) * 0.35);
+        return v;
+      };
+      let tx = this.dragStart.tx + dx;
+      let ty = this.dragStart.ty + dy;
+      tx = w > vw ? rubber(tx, vw - w, 0) : (vw - w) / 2;
+      ty = h > vh ? rubber(ty, vh - h, 0) : (vh - h) / 2;
+      this.cam.tx = tx;
+      this.cam.ty = ty;
+    },
+    endDrag(){
+      this.dragging = false;
+      this.dragStart = null;
       this.clampCam();
     },
-    endDrag(){ this.dragging = false; this.dragStart = null; },
+    /* 点击路标时让 Lucky 沿脚印路线走到对应节点 */
+    walkPetTo(idx){
+      const len = this.pinLens && this.pinLens[idx];
+      if(len == null){ this.syncPet(true); return; }
+      if(this.petLen == null){ this.petLen = len; this.syncPet(true); return; }
+      if(Math.abs(this.petLen - len) < 2) return;
+      this.walkPet(len);
+    },
+    /* 鼠标靠近左右边缘时连续平移，露出长卷的两侧 */
+    edgeHover(e){
+      if(this.dragging) return;
+      if(e.pointerType && e.pointerType !== 'mouse') return;
+      if(e.target.closest('.stop-pin,.day-card,.pet-card,.route-dock,.station-marker,.journey-nav')){ this.edgeDir = 0; this.stopEdgePan(); return; }
+      const vw = innerWidth;
+      const zone = Math.max(120, Math.min(240, vw * 0.16));
+      const x = e.clientX;
+      let dir = 0, power = 0;
+      if(x < zone){ dir = 1; power = Math.min(1, (zone - x) / zone); }
+      else if(x > vw - zone){ dir = -1; power = Math.min(1, (x - (vw - zone)) / zone); }
+      this.edgeDir = dir;
+      this.edgePower = power;
+      if(dir) this.startEdgePan();
+      else this.stopEdgePan();
+    },
+    startEdgePan(){
+      if(this._edgeRAF) return;
+      this.edgePanning = true;
+      let last = performance.now();
+      const step = (now)=>{
+        if(!this.edgeDir || this.dragging){ this.edgePanning = false; this._edgeRAF = null; return; }
+        const dt = Math.min(50, now - last); last = now;
+        const speed = (4 + 24 * this.edgePower) * dt / 16.7;
+        this.cam.tx += this.edgeDir * speed;
+        this.clampCam();
+        this._edgeRAF = requestAnimationFrame(step);
+      };
+      this._edgeRAF = requestAnimationFrame(step);
+    },
+    stopEdgePan(){
+      if(this._edgeRAF){ cancelAnimationFrame(this._edgeRAF); this._edgeRAF = null; }
+      this.edgePanning = false;
+    },
+    onViewportLeave(){
+      this.edgeDir = 0;
+      this.stopEdgePan();
+    },
     onWheel(e){
+      this.stopEdgePan();
+      this.edgeDir = 0;
       const base = this.baseScale(), old = this.cam.s || base;
       const ns = Math.min(2.4, Math.max(base, old * Math.exp(-e.deltaY * 0.0012)));
       if(Math.abs(ns - old) < 0.0001) return;
@@ -1537,8 +1932,9 @@ createApp({
       const d = this.weekDays[n-1]; if(!d) return;
       this.selected = n;
       this.stationOpen = false;
-      if(d.isToday) this.syncDayExtras();
+      this.syncDayExtras();
       this.centerOn(d.idx);
+      this.$nextTick(() => { try{ this.walkPetTo(d.idx); }catch(e){} });
     },
     openDayCard(){
       this.stationOpen = false;
@@ -1586,8 +1982,11 @@ createApp({
       this.$nextTick(() => this.centerAt(PIN_POS[3][0], PIN_POS[3][1]));
     },
 
+    noteKeyFor(idx){ return this.weekNo + '-' + idx; },
+    noteForDay(d){ return this.notes[this.noteKeyFor(d.idx)] || ''; },
     syncDayExtras(){
-      this.noteDraft = this.notes[this.dayKey] || '';
+      const idx = this.selectedDay ? this.selectedDay.idx : this.todayIdx;
+      this.noteDraft = this.notes[this.noteKeyFor(idx)] || '';
       this.checkAIChat();
     },
     checkAIChat(){
@@ -1598,17 +1997,39 @@ createApp({
           (c.msgs || []).some(m => m.from === 'me' && m.time && new Date(m.time).toDateString() === today)
         );
       }catch(e){ this.aiTalked = false; }
+      this.$nextTick(() => this.maybeAutoCheckIn());
     },
     saveExtra(){
       try{ localStorage.setItem(EXTRA_KEY, JSON.stringify({ notes: this.notes, noHomework: this.noHomeworkMap })); }catch(e){}
     },
+    recordMemoir(){
+      try{
+        let list = [];
+        try{ list = JSON.parse(localStorage.getItem(MEMOIR_KEY) || '[]'); }catch(e){}
+        if(!Array.isArray(list)) list = [];
+        const push = (week) => {
+          const m = MAPS[(week - 1) % MAPS.length];
+          if(!m) return;
+          const entry = { week, city:m.city, cn:m.cn, en:m.en, country:m.country, sub:m.sub, src:m.src, note:m.note, id:m.id };
+          const idx = list.findIndex(x => x.week === week);
+          if(idx >= 0) list[idx] = entry; else list.push(entry);
+        };
+        for(let w = 1; w < this.weekNo; w++) push(w);
+        if(this.doneDays.length > 0) push(this.weekNo);
+        list.sort((a,b) => a.week - b.week);
+        localStorage.setItem(MEMOIR_KEY, JSON.stringify(list));
+      }catch(e){}
+    },
     saveNote(){
+      const d = this.selectedDay;
+      if(!d || !d.isToday) return;
       const text = (this.noteDraft || '').trim();
+      const key = this.noteKeyFor(d.idx);
       const m = {...this.notes};
-      if(text) m[this.dayKey] = text; else delete m[this.dayKey];
+      if(text) m[key] = text; else delete m[key];
       this.notes = m;
       this.saveExtra();
-      this.toast = text ? '学习记录已收好 · 今天有学习凭证了' : '学习记录已清空';
+      this.toast = text ? '学习心得已收好' : '学习心得已清空';
       this.flash();
     },
     toggleNoHomework(){
@@ -1617,11 +2038,44 @@ createApp({
       if(m[key]) delete m[key]; else m[key] = true;
       this.noHomeworkMap = m;
       this.saveExtra();
-      this.toast = m[key] ? '今天没有作业 · 自主学习也算打卡' : '已恢复今日作业';
+      this.toast = m[key] ? '今天没有作业 · 和 AI 聊一聊也能打卡' : '已恢复今日作业';
       this.flash();
+      this.$nextTick(() => this.maybeAutoCheckIn());
     },
 
-    toggleTask(t){ t.done = !t.done; },
+    toggleTask(t){
+      if(!this.selectedDay || !this.selectedDay.isToday || this.selectedDay.state === 'done') return;
+      t.done = !t.done;
+      this.maybeAutoCheckIn();
+    },
+    openTaskDetail(t){
+      const names = { os:'操作系统', algo:'算法设计与分析', db:'数据库系统' };
+      const parts = (t.meta || '').split('·');
+      const courseName = names[t.course] || (parts[0] || '课程').trim();
+      const due = (parts[1] || '今日 23:59').trim();
+      const type = /测|考试/.test(t.title) ? '测试' : /实验/.test(t.title) ? '实验' : '作业';
+      const detail = {
+        id: t.course + '-' + t.title,
+        title: t.title,
+        stage: '今日任务',
+        type,
+        est: '约 40 分钟',
+        due: due,
+        desc: '完成「' + t.title + '」，按老师要求提交。',
+        done: !!t.done
+      };
+      const ctx = { course: { id: t.course, name: courseName }, index: 0, tasks: [detail] };
+      try{ sessionStorage.setItem('lucky-task-ctx', JSON.stringify(ctx)); }catch(e){}
+    },
+    maybeAutoCheckIn(){
+      if(this.isArchive || this.previewMode) return;
+      const d = this.selectedDay;
+      if(!d || d.idx !== this.todayIdx || d.state === 'done') return;
+      const ready = this.noHomework
+        ? this.aiTalked
+        : (this.tasks.length > 0 && this.tasks.every(t => t.done));
+      if(ready) this.checkIn();
+    },
     buy(item){
       if(this.points < item.price) return;
       this.points -= item.price;
@@ -1634,13 +2088,18 @@ createApp({
     checkIn(){
       if(this.isArchive) return;
       const d = this.selectedDay;
-      if(!d || d.idx !== this.todayIdx || d.state === 'done' || !this.checkinReady) return;
+      if(!d || d.idx !== this.todayIdx || d.state === 'done') return;
+      const ready = this.noHomework
+        ? this.aiTalked
+        : (this.tasks.length > 0 && this.tasks.every(t => t.done));
+      if(!ready) return;
       this.doneDays = [...this.doneDays, d.idx].sort((a,b) => a-b);
       this.streak += 1;
       this.points += 20;
       this.pet.mood = Math.min(100, this.pet.mood + 3);
       this.save();
-      this.toast = '打卡成功 · +20 学识 · 暖句已收好';
+      this.recordMemoir();
+      this.toast = this.noHomework ? 'AI 对话完成 · 打卡成功 · +20 学识' : '任务全部完成 · 打卡成功 · +20 学识';
       this.flash();
 
       if(this.doneDays.length >= 7){
@@ -1656,8 +2115,8 @@ createApp({
       if(!cur || cur.state !== 'done' || cur.idx >= 6) return;
       this.todayIdx = cur.idx + 1;
       this.selected = cur.idx + 2;
-      this.tasks.forEach(t => t.done = false);
-      this.cardOpen = true;
+      this.tasks = TASK_POOL.map(t => ({...t, done:false}));
+      this.cardOpen = false;
       this.stationOpen = false;
       this.syncDayExtras();
       this.centerOn(this.todayIdx);
@@ -1702,6 +2161,7 @@ createApp({
 
   mounted(){
     this.syncDayExtras();
+    this.recordMemoir();
     this.$nextTick(() => {
       try { this.measureRoute(); } catch(e) {}
       this.centerOn(this.todayIdx, false);
